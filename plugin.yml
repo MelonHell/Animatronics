@@ -1,15 +1,12 @@
-name: HotCoffee
+name: WBJH-PlayerDummies
 version: 1.0
-main: ru.wbjh.hotcoffee.Main
+main: ru.wbjh.playerdummies.Main
 api-version: 1.15
 authors: [MelonHell]
 load: POSTWORLD
-softdepend: [TitleAPI]
+softdepend: [NBTAPI]
+
 commands:
-  sex:
-    description: Sex
-    usage: /sex <name>
-    permission: hotcoffee.sex
   generateskin:
     description: generateskin
     usage: /generateskin <name> [url]
@@ -18,26 +15,3 @@ commands:
     description: fixskin
     usage: /fixskin <name> <limb>
     permission: hotcoffee.fixskin
-  summonskull:
-    description: summon skull
-    usage: /summonskull <pos x> <pos y> <pos z> <rot x> <rot y> <rot z>
-    permission: hotcoffee.test
-  summonlimb:
-    description: 123
-    usage: 123
-    permission: hotcoffee.test
-  summondummy:
-    description: 123
-    usage: 123
-    permission: hotcoffee.test
-  fixspeed:
-      description: 123
-      usage: 123
-      permission: hotcoffee.test
-  ts:
-    description: 123
-    usage: 123
-    permission: hotcoffee.test
-permissions:
-  hotcoffee.bypasscooldowns:
-    description: Allows you to bypass cooldowns
