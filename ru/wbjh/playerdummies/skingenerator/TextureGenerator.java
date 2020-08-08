@@ -22,6 +22,28 @@ public class TextureGenerator {
     return newArm;
   }
   
+  private static BufferedImage mirrorImage(BufferedImage image) {
+    AffineTransform tx = AffineTransform.getScaleInstance(-1.0D, 1.0D);
+    tx.translate(-image.getWidth(null), 0.0D);
+    AffineTransformOp op = new AffineTransformOp(tx, 1);
+    image = op.filter(image, (BufferedImage)null);
+    return image;
+  }
+  
+  public static BufferedImage mirrorLimb(BufferedImage sourceSkin, int x, int y, int multiply) {
+    BufferedImage newLimb = new BufferedImage(16 * multiply, 16 * multiply, 2);
+    Graphics g = newLimb.getGraphics();
+    BufferedImage sub = sourceSkin.getSubimage((x + 4) * multiply, (y + 0) * multiply, 4 * multiply, 4 * multiply);
+    g.drawImage(mirrorImage(sub), 4 * multiply, 0, null);
+    sub = sourceSkin.getSubimage((x + 8) * multiply, (y + 0) * multiply, 4 * multiply, 4 * multiply);
+    g.drawImage(mirrorImage(sub), 8 * multiply, 0, null);
+    sub = sourceSkin.getSubimage((x + 0) * multiply, (y + 4) * multiply, 12 * multiply, 12 * multiply);
+    g.drawImage(mirrorImage(sub), 0, 4 * multiply, null);
+    sub = sourceSkin.getSubimage((x + 12) * multiply, (y + 4) * multiply, 4 * multiply, 12 * multiply);
+    g.drawImage(mirrorImage(sub), 12 * multiply, 4 * multiply, null);
+    return newLimb;
+  }
+  
   public static BufferedImage alexToSteve(BufferedImage sourceSkin) {
     int multiply = sourceSkin.getWidth() / 64;
     Color c = new Color(sourceSkin.getRGB(54 * multiply, 20 * multiply), true);
@@ -33,6 +55,18 @@ public class TextureGenerator {
       g.drawImage(transformArm(sourceSkin, 48, 48, multiply), 48 * multiply, 48 * multiply, null);
     } 
     return sourceSkin;
+  }
+  
+  public static BufferedImage old32ToNew64(BufferedImage sourceSkin) {
+    int multiply = sourceSkin.getWidth() / 64;
+    BufferedImage newSkin = new BufferedImage(64 * multiply, 64 * multiply, 2);
+    Graphics g = newSkin.getGraphics();
+    g.drawImage(sourceSkin, 0, 0, null);
+    BufferedImage newLeg = mirrorLimb(sourceSkin, 0, 16, multiply);
+    g.drawImage(newLeg, 16, 48, null);
+    BufferedImage newArm = mirrorLimb(sourceSkin, 40, 16, multiply);
+    g.drawImage(newArm, 32, 48, null);
+    return newSkin;
   }
   
   public static BufferedImage getSubImage(BufferedImage sourceSkin, int x, int y) {
@@ -54,7 +88,11 @@ public class TextureGenerator {
   public static BufferedImage generateSkinPart(BufferedImage sourceSkin, SkinPartInfo spi_head, SkinPartInfo spi_hat, boolean fix_skin) {
     BufferedImage newSkin = new BufferedImage(64, 64, 2);
     Graphics g = newSkin.getGraphics();
-    sourceSkin = alexToSteve(sourceSkin);
+    if (sourceSkin.getWidth() != sourceSkin.getHeight()) {
+      sourceSkin = old32ToNew64(sourceSkin);
+    } else {
+      sourceSkin = alexToSteve(sourceSkin);
+    } 
     BufferedImage head_top = getSubImage(sourceSkin, spi_head.x_top, spi_head.y_top);
     BufferedImage head_bottom = getSubImage(sourceSkin, spi_head.x_bottom, spi_head.y_bottom);
     BufferedImage head_right = getSubImage(sourceSkin, spi_head.x_right, spi_head.y_right);

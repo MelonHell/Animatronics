@@ -32,7 +32,7 @@ public class Animations {
               pose[i] = new Pose(fileConfiguration, ((Integer)poseIdsList.get(i)).intValue()); 
             pose[posesCount] = new Pose(fileConfiguration, ((Integer)poseIdsList.get(0)).intValue());
             Thread.sleep(1000L);
-            int fps = 18;
+            int fps = 7;
             for (int j = 0; j < repeats; j++) {
               for (int k = 0; k < posesCount; k++) {
                 int delay = ((Integer)delaysList.get(k)).intValue();
@@ -44,8 +44,7 @@ public class Animations {
                     if ((((k == 1) ? 1 : 0) & ((m == 2) ? 1 : 0)) != 0)
                       p.playSound(location, Sound.ENTITY_SALMON_HURT, 0.2F, 0.8F); 
                   } 
-                  boolean teleport = (m % 3 == 1);
-                  loadPose(new Pose(pose[k], pose[k + 1], Double.valueOf(m / frames)), dummy, location, rot, teleport);
+                  loadPose(new Pose(pose[k], pose[k + 1], Double.valueOf(m / frames)), dummy, location, rot);
                   Thread.sleep((delay / frames));
                 } 
               } 
@@ -57,17 +56,17 @@ public class Animations {
         });
   }
   
-  public static void loadPose(Pose pose, Dummy dummy, Location loc, double rot, boolean teleport) {
+  public static void loadPose(Pose pose, Dummy dummy, Location loc, double rot) {
     EulerAngle dummyRotation = pose.dummy.add(0.0D, rot, 0.0D);
     double[] result_rotate = PolarRotate.polar_rotate_2d(pose.pos_x, pose.pos_z, rot);
     dummy.location = (new Location(dummy.location.getWorld(), result_rotate[0], pose.pos_y, result_rotate[1])).add(loc);
     dummy.eulerAngle = dummyRotation;
-    dummy.setHeadPose(pose.head, teleport);
-    dummy.setBodyPose(pose.body, teleport);
-    dummy.setLeftLegPose(pose.leftLeg, teleport);
-    dummy.setRightLegPose(pose.rightLeg, teleport);
-    dummy.setLeftArmPose(pose.leftArm, teleport);
-    dummy.setRightArmPose(pose.rightArm, teleport);
-    dummy.setDickPose(pose.dick, teleport);
+    dummy.setHeadPose(pose.head);
+    dummy.setBodyPose(pose.body);
+    dummy.setLeftLegPose(pose.leftLeg);
+    dummy.setRightLegPose(pose.rightLeg);
+    dummy.setLeftArmPose(pose.leftArm);
+    dummy.setRightArmPose(pose.rightArm);
+    dummy.setDickPose(pose.dick);
   }
 }

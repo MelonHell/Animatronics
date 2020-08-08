@@ -1,5 +1,5 @@
 name: WBJH-PlayerDummies
-version: 1.0
+version: 1.1
 main: ru.wbjh.playerdummies.Main
 api-version: 1.15
 authors: [MelonHell]

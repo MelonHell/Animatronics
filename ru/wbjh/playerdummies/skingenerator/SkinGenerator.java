@@ -73,16 +73,14 @@ public class SkinGenerator {
     } 
   }
   
-  public static void generateSkinFile(String name, String skinUrl) {
-    SkinGeneratorCallback callback = () -> {
-      
-      };
-    generateSkinFile(name.toLowerCase(), skinUrl, callback);
-  }
-  
-  public static void generateSkinFile(String name, String skinUrl, SkinGeneratorCallback callback) {
+  public static void generateSkinFile(String name, String skinName, SkinGeneratorCallback callback) {
     String name_lower = name.toLowerCase();
     requestExecutor.execute(() -> {
+          String skinUrl = DataConverter.skinsRestorerUrl(skinName);
+          if (skinUrl == null) {
+            callback.noSkin();
+            return;
+          } 
           try {
             URL url = new URL(skinUrl);
             BufferedImage img = ImageIO.read(url);
@@ -104,7 +102,6 @@ public class SkinGenerator {
           } catch (IOException e) {
             e.printStackTrace();
           } 
-          generatePart(name_lower, skinUrl, "head", false, callback);
           generatePart(name_lower, skinUrl, "body", false, callback);
           generatePart(name_lower, skinUrl, "leftLeg", false, callback);
           generatePart(name_lower, skinUrl, "rightLeg", false, callback);
@@ -116,19 +113,12 @@ public class SkinGenerator {
   
   public static void loadSkin(String name, Dummy dummy) {
     FileConfiguration fileConfiguration = CustomConfig.get("skins", name.toLowerCase());
-    int w;
-    for (w = 0; w < 2; w++) {
-      for (int i = 0; i < 2; i++) {
-        for (int d = 0; d < 2; d++) {
-          String url = fileConfiguration.getString(String.format("head.%d.%d.%d", new Object[] { Integer.valueOf(w), Integer.valueOf(i), Integer.valueOf(d) }));
-          dummy.head.miniSkulls[w][i][d].setTexture(DataConverter.dataToTexture(url));
-        } 
-      } 
-    } 
-    for (w = 0; w < 2; w++) {
+    String headTexture = fileConfiguration.getString(String.format("original", new Object[0]));
+    dummy.head.setTexture(DataConverter.dataToTexture(headTexture));
+    for (int w = 0; w < 2; w++) {
       for (int i = 0; i < 3; i++) {
-        String url = fileConfiguration.getString(String.format("body.%d.%d.%d", new Object[] { Integer.valueOf(w), Integer.valueOf(i), Integer.valueOf(0) }));
-        dummy.body.miniSkulls[w][i][0].setTexture(DataConverter.dataToTexture(url));
+        String texture = fileConfiguration.getString(String.format("body.%d.%d.%d", new Object[] { Integer.valueOf(w), Integer.valueOf(i), Integer.valueOf(0) }));
+        dummy.body.miniSkulls[w][i][0].setTexture(DataConverter.dataToTexture(texture));
       } 
     } 
     int h;

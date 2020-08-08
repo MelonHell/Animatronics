@@ -8,16 +8,8 @@ public class StandPos {
   
   public EulerAngle angle;
   
-  public float rot;
-  
-  public StandPos(Location teleport, EulerAngle armPose, float rot_s) {
+  public StandPos(Location teleport, EulerAngle armPose) {
     this.loc = teleport;
     this.angle = armPose;
-    this.rot = rot_s;
-  }
-  
-  public StandPos(EulerAngle armPose, float rot_s) {
-    this.angle = armPose;
-    this.rot = rot_s;
   }
 }

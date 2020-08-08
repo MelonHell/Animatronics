@@ -18,12 +18,12 @@ public class PolarRotate {
     double[] result_rotate = polar_rotate_2d(loc.getY(), loc.getZ(), angle.getX());
     loc.setY(result_rotate[0]);
     loc.setZ(result_rotate[1]);
-    result_rotate = polar_rotate_2d(loc.getX(), loc.getZ(), angle.getY());
-    loc.setX(result_rotate[0]);
-    loc.setZ(result_rotate[1]);
     result_rotate = polar_rotate_2d(loc.getX(), loc.getY(), -angle.getZ());
     loc.setX(result_rotate[0]);
     loc.setY(result_rotate[1]);
+    result_rotate = polar_rotate_2d(loc.getX(), loc.getZ(), angle.getY());
+    loc.setX(result_rotate[0]);
+    loc.setZ(result_rotate[1]);
     return loc;
   }
   

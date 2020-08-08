@@ -4,21 +4,29 @@ import com.mojang.authlib.GameProfile;
 import com.mojang.authlib.properties.Property;
 import java.lang.reflect.Method;
 import java.util.UUID;
+import org.apache.commons.math3.geometry.euclidean.threed.Rotation;
+import org.apache.commons.math3.geometry.euclidean.threed.RotationConvention;
+import org.apache.commons.math3.geometry.euclidean.threed.RotationOrder;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
-import org.bukkit.World;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.SkullMeta;
+import org.bukkit.plugin.Plugin;
+import org.bukkit.scheduler.BukkitScheduler;
 import org.bukkit.util.EulerAngle;
+import ru.wbjh.playerdummies.Main;
 import ru.wbjh.playerdummies.funcs.Cleaner;
 import ru.wbjh.playerdummies.funcs.NBT;
 import ru.wbjh.playerdummies.funcs.PolarRotate;
 import ru.wbjh.playerdummies.objects.StandPos;
 
 public class MiniSkull {
-  ArmorStand armorStand;
+  ArmorStand armorStandActive;
+  
+  ArmorStand armorStandInactive;
   
   Location location;
   
@@ -28,34 +36,28 @@ public class MiniSkull {
   
   ItemStack customSkull;
   
+  Main plugin = (Main)Main.getPlugin(Main.class);
+  
+  BukkitScheduler scheduler = Bukkit.getServer().getScheduler();
+  
   public MiniSkull(Location loc, EulerAngle angle) {
-    summon(loc, angle);
+    this.armorStandActive = summon(loc, angle);
+    this.armorStandInactive = summon(loc, angle);
   }
   
-  private void summon(Location loc, EulerAngle angle) {
-    World world = loc.getWorld();
+  public ArmorStand summon(Location loc, EulerAngle angle) {
     StandPos standPos = generate_pos(loc, angle);
-    this.armorStand = (ArmorStand)world.spawn(standPos.loc, ArmorStand.class, stand -> {
+    ArmorStand newArmorStand = (ArmorStand)loc.getWorld().spawn(standPos.loc, ArmorStand.class, stand -> {
           stand.setSilent(true);
           stand.setVisible(false);
-          stand.setRotation(standPos.rot, 0.0F);
         });
-    Cleaner.addUUID(this.armorStand);
-    this.armorStand.setCustomName("WBJH-DummyPart");
-    this.armorStand.setRightArmPose(standPos.angle);
-    this.armorStand.setGravity(false);
-    this.armorStand.setBasePlate(false);
-    this.armorStand.setArms(true);
-    this.armorStand.getEquipment().setItemInMainHand(new ItemStack(Material.PLAYER_HEAD));
-    NBT.armorStandBlockAllSlots(this.armorStand);
-  }
-  
-  public void hide(boolean isHidden) {
-    if (isHidden) {
-      this.armorStand.getEquipment().setItemInMainHand(new ItemStack(Material.AIR));
-    } else {
-      this.armorStand.getEquipment().setItemInMainHand(this.customSkull);
-    } 
+    newArmorStand.setRightArmPose(standPos.angle);
+    Cleaner.addUUID(newArmorStand);
+    newArmorStand.setCustomName("WBJH-DummyPart");
+    newArmorStand.setGravity(false);
+    newArmorStand.setArms(true);
+    NBT.armorStandBlockAllSlots(newArmorStand);
+    return newArmorStand;
   }
   
   private ItemStack getCustomSkull(String url) {
@@ -78,20 +80,26 @@ public class MiniSkull {
   }
   
   public void remove() {
-    Cleaner.removeUUID(this.armorStand);
-    this.armorStand.remove();
+    Cleaner.removeUUID(this.armorStandActive);
+    Cleaner.removeUUID(this.armorStandInactive);
+    this.scheduler.scheduleSyncDelayedTask((Plugin)this.plugin, () -> {
+          this.armorStandActive.remove();
+          this.armorStandInactive.remove();
+        }2L);
   }
   
-  public static StandPos generate_pos(Location loc, EulerAngle angle) {
+  public StandPos generate_pos(Location loc, EulerAngle angle) {
     double def_arm_pos_x = -0.5125D;
     double def_arm_pos_y = 0.345D;
     double def_arm_pos_z = 0.425D;
     double arm_pos_x = def_arm_pos_x;
     double arm_pos_y = def_arm_pos_y;
     double arm_pos_z = def_arm_pos_z;
-    double arm_rot_z = angle.getX();
-    double arm_rot_s = angle.getY() - Math.toRadians(90.0D);
-    double arm_rot_y = Math.toRadians(90.0D);
+    Rotation rot = new Rotation(RotationOrder.XZY, RotationConvention.VECTOR_OPERATOR, angle.getX() + 1.0E-4D, -angle.getZ() + 1.0E-4D, angle.getY() + 1.0E-4D);
+    double[] angles = rot.getAngles(RotationOrder.YZY, RotationConvention.VECTOR_OPERATOR);
+    double arm_rot_z = angles[1];
+    double arm_rot_s = angles[2];
+    double arm_rot_y = angles[0];
     double[] result_rotate_y = PolarRotate.polar_rotate_2d(arm_pos_x, arm_pos_z, arm_rot_y);
     arm_pos_x = result_rotate_y[0];
     arm_pos_z = result_rotate_y[1];
@@ -108,41 +116,34 @@ public class MiniSkull {
     double stand_rot_y = Math.toRadians(225.0D) + arm_rot_y;
     double stand_rot_z = -arm_rot_z;
     double stand_rot_s = arm_rot_s;
+    this.location = loc;
+    this.eulerAngle = angle;
     Location teleport = (new Location(loc.getWorld(), stand_pos_x, stand_pos_y, stand_pos_z)).add(loc);
+    teleport.setYaw((float)Math.toDegrees(stand_rot_s));
     EulerAngle armPose = new EulerAngle(stand_rot_x, stand_rot_y, stand_rot_z);
-    return new StandPos(teleport, armPose, (float)Math.toDegrees(stand_rot_s));
-  }
-  
-  private StandPos generate_rot(EulerAngle angle) {
-    double arm_rot_z = angle.getX();
-    double arm_rot_s = angle.getY() - Math.toRadians(90.0D);
-    double arm_rot_y = Math.toRadians(90.0D);
-    double stand_rot_x = Math.toRadians(315.0D);
-    double stand_rot_y = Math.toRadians(225.0D) + arm_rot_y;
-    double stand_rot_z = -arm_rot_z;
-    double stand_rot_s = arm_rot_s;
-    EulerAngle armPose = new EulerAngle(stand_rot_x, stand_rot_y, stand_rot_z);
-    return new StandPos(armPose, (float)Math.toDegrees(stand_rot_s));
+    return new StandPos(teleport, armPose);
   }
   
   public void move(Location loc, EulerAngle angle) {
-    if (angle == this.eulerAngle) {
-      this.armorStand.teleport(this.armorStand.getLocation().add(loc.subtract(this.location)));
-      return;
-    } 
     StandPos standPos = generate_pos(loc, angle);
-    this.armorStand.teleport(standPos.loc);
-    this.armorStand.setRotation(standPos.rot, 0.0F);
-    this.armorStand.setRightArmPose(standPos.angle);
-  }
-  
-  public void move(EulerAngle angle) {
-    StandPos standPos = generate_rot(angle);
-    this.armorStand.setRightArmPose(standPos.angle);
+    this.scheduler.scheduleSyncDelayedTask((Plugin)this.plugin, () -> {
+          this.armorStandActive.teleport(standPos.loc);
+          this.armorStandActive.setRightArmPose(standPos.angle);
+        }0L);
+    this.scheduler.scheduleSyncDelayedTask((Plugin)this.plugin, () -> this.armorStandActive.getEquipment().setItemInMainHand(this.customSkull), 2L);
+    this.scheduler.scheduleSyncDelayedTask((Plugin)this.plugin, () -> {
+          Location tp2loc = new Location(loc.getWorld(), 25000.0D, 1.0D, 25000.0D);
+          tp2loc.setYaw(standPos.loc.getYaw());
+          this.armorStandInactive.teleport(tp2loc);
+          this.armorStandInactive.getEquipment().setItemInMainHand(new ItemStack(Material.AIR));
+          ArmorStand temp = this.armorStandActive;
+          this.armorStandActive = this.armorStandInactive;
+          this.armorStandInactive = temp;
+        }3L);
   }
   
   public void setTexture(String texture) {
     this.texture = texture;
-    this.armorStand.getEquipment().setItemInMainHand(getCustomSkull(texture));
+    getCustomSkull(texture);
   }
 }
