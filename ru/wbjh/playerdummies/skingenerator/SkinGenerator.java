@@ -73,21 +73,11 @@ public class SkinGenerator {
     } 
   }
   
-  public static void generateSkinFile(String name, String skinName, SkinGeneratorCallback callback) {
+  public static void generateSkinFile(String name, String skinUrl, SkinGeneratorCallback callback) {
     String name_lower = name.toLowerCase();
     requestExecutor.execute(() -> {
-          String skinUrl = DataConverter.skinsRestorerUrl(skinName);
-          if (skinUrl == null) {
-            callback.noSkin();
-            return;
-          } 
-          try {
-            URL url = new URL(skinUrl);
-            BufferedImage img = ImageIO.read(url);
-            Skin skin = MineskinCustom.generateUploadImage(img);
-            String skin_data = DataConverter.skinToData(skin);
-            if (skin_data == null)
-              return; 
+          if (skinUrl.startsWith("http://textures.minecraft.net/texture/")) {
+            String skin_data = DataConverter.urlToData(skinUrl);
             ArrayList<FileConfiguration> fc_list = CustomConfig.getList("skins");
             for (FileConfiguration fc : fc_list) {
               if (skin_data.equals(fc.getString("original"))) {
@@ -99,8 +89,6 @@ public class SkinGenerator {
             FileConfiguration fileConfiguration = CustomConfig.get("skins", name_lower);
             fileConfiguration.set("original", skin_data);
             CustomConfig.save("skins", name_lower, fileConfiguration);
-          } catch (IOException e) {
-            e.printStackTrace();
           } 
           generatePart(name_lower, skinUrl, "body", false, callback);
           generatePart(name_lower, skinUrl, "leftLeg", false, callback);
@@ -112,8 +100,17 @@ public class SkinGenerator {
   }
   
   public static void loadSkin(String name, Dummy dummy) {
+    loadSkin(name, dummy, null);
+  }
+  
+  public static void loadSkin(String name, Dummy dummy, String customHead) {
+    String headTexture;
     FileConfiguration fileConfiguration = CustomConfig.get("skins", name.toLowerCase());
-    String headTexture = fileConfiguration.getString(String.format("original", new Object[0]));
+    if (customHead == null) {
+      headTexture = fileConfiguration.getString(String.format("original", new Object[0]));
+    } else {
+      headTexture = customHead;
+    } 
     dummy.head.setTexture(DataConverter.dataToTexture(headTexture));
     for (int w = 0; w < 2; w++) {
       for (int i = 0; i < 3; i++) {

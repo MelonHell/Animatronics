@@ -13,11 +13,15 @@ import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.JSONValue;
 import org.mineskin.data.Skin;
-import ru.wbjh.playerdummies.skinsrestorer.SkinsRestorer;
+import ru.wbjh.playerdummies.skinsrestorer.GetSkinV2;
 
 public class DataConverter {
   public static String skinToData(Skin skin) {
     return skin.data.texture.url.replace("http://textures.minecraft.net/texture/", "");
+  }
+  
+  public static String urlToData(String url) {
+    return url.replace("http://textures.minecraft.net/texture/", "");
   }
   
   public static String dataToUrl(String short_url) {
@@ -60,27 +64,8 @@ public class DataConverter {
     } 
   }
   
-  public static String skinsRestorerUrl(String name) {
-    String skinUrl;
-    name = name.toLowerCase();
-    String skinName = SkinsRestorer.getPlayerSkinName(name);
-    if (skinName != null) {
-      skinUrl = TextureToUrl(SkinsRestorer.getSkinTexture(skinName));
-    } else {
-      skinUrl = nameToUrl(name);
-    } 
-    return skinUrl;
-  }
-  
   public static String nameToUrl(String name) {
-    String uuid = nameToUuid(name);
-    Bukkit.getLogger().info(uuid);
-    if (uuid.equals("error"))
-      return null; 
-    String texture = uuidToTexture(uuid);
-    if (texture.equals("error"))
-      return null; 
-    return TextureToUrl(texture);
+    return GetSkinV2.getSkin(Bukkit.getPlayer(name));
   }
   
   public static String TextureToUrl(String texture) {

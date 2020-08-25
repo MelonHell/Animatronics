@@ -10,8 +10,12 @@ commands:
   generateskin:
     description: generateskin
     usage: /generateskin <name> [url]
-    permission: hotcoffee.generateskin
+    permission: hotcoffee.admin
   fixskin:
     description: fixskin
     usage: /fixskin <name> <limb>
-    permission: hotcoffee.fixskin
+    permission: hotcoffee.admin
+  getskin:
+    description: getskin
+    usage: /getskin <name> <limb>
+    permission: hotcoffee.admin

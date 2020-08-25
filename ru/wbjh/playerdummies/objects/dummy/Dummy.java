@@ -143,6 +143,11 @@ public class Dummy {
     SkinGenerator.loadSkin(skin_name, this);
   }
   
+  public void setSkin(String skin_name, String customHead) {
+    this.skinName = skin_name;
+    SkinGenerator.loadSkin(skin_name, this, customHead);
+  }
+  
   public void runAnimation(FileConfiguration fc, int id, double rotation, int repeats, AnimationCallback callback) {
     (new Animations()).runAnimation(fc, id, this, rotation, repeats, callback);
   }

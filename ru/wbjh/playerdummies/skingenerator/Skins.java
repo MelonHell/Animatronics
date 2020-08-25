@@ -11,7 +11,7 @@ public class Skins {
   public static void setByName(String name, SkinGeneratorCallback callback) {
     name = name.toLowerCase();
     if (!has(name)) {
-      SkinGenerator.generateSkinFile(name, name, callback);
+      SkinGenerator.generateSkinFile(name, DataConverter.nameToUrl(name), callback);
     } else {
       callback.done();
     } 
