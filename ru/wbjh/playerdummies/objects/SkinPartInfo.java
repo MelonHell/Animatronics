@@ -106,7 +106,7 @@ public class SkinPartInfo {
         case "head":
           return new SkinPartInfo((8 + w * 4) * h, d * 4 * h, (16 + w * 4) * (1 - h), d * 4 * (1 - h), d * 4 * (1 - w), (12 - h * 4) * (1 - w), (8 + w * 4) * d, (12 - h * 4) * d, (20 - d * 4) * w, (12 - h * 4) * w, (28 - w * 4) * (1 - d), (12 - h * 4) * (1 - d));
         case "body":
-          return new SkinPartInfo((20 + w * 4) * ((h == 2) ? 1 : 0), 16 * ((h == 2) ? 1 : 0), (28 + w * 4) * ((h == 0) ? 1 : 0), 16 * ((h == 0) ? 1 : 0), 16 * (1 - w), (28 - h * 4) * (1 - w), 20 + w * 4, 28 - h * 4, 36 * w, (28 - h * 4) * w, 32 - w * 4, 28 - h * 4);
+          return new SkinPartInfo((20 + w * 4) * ((h == 2) ? 1 : 0), 16 * ((h == 2) ? 1 : 0), (28 + w * 4) * ((h == 0) ? 1 : 0), 16 * ((h == 0) ? 1 : 0), 16 * (1 - w), (28 - h * 4) * (1 - w), 20 + w * 4, 28 - h * 4, 28 * w, (28 - h * 4) * w, 36 - w * 4, 28 - h * 4);
         case "leftLeg":
           return new SkinPartInfo(16, 60 - h * 4, 20 * ((h == 2) ? 1 : 0), 48 * ((h == 2) ? 1 : 0), 24 * ((h == 0) ? 1 : 0), 48 * ((h == 0) ? 1 : 0));
         case "rightLeg":
@@ -123,7 +123,7 @@ public class SkinPartInfo {
           spi_head = new SkinPartInfo((8 + w * 4) * h, d * 4 * h, (16 + w * 4) * (1 - h), d * 4 * (1 - h), d * 4 * (1 - w), (12 - h * 4) * (1 - w), (8 + w * 4) * d, (12 - h * 4) * d, (20 - d * 4) * w, (12 - h * 4) * w, (28 - w * 4) * (1 - d), (12 - h * 4) * (1 - d));
           return new SkinPartInfo(spi_head, 32, 0);
         case "body":
-          spi_head = new SkinPartInfo((20 + w * 4) * ((h == 2) ? 1 : 0), 16 * ((h == 2) ? 1 : 0), (28 + w * 4) * ((h == 0) ? 1 : 0), 16 * ((h == 0) ? 1 : 0), 16 * (1 - w), (28 - h * 4) * (1 - w), 20 + w * 4, 28 - h * 4, 36 * w, (28 - h * 4) * w, 32 - w * 4, 28 - h * 4);
+          spi_head = new SkinPartInfo((20 + w * 4) * ((h == 2) ? 1 : 0), 16 * ((h == 2) ? 1 : 0), (28 + w * 4) * ((h == 0) ? 1 : 0), 16 * ((h == 0) ? 1 : 0), 16 * (1 - w), (28 - h * 4) * (1 - w), 20 + w * 4, 28 - h * 4, 28 * w, (28 - h * 4) * w, 36 - w * 4, 28 - h * 4);
           return new SkinPartInfo(spi_head, 0, 16);
         case "leftLeg":
           spi_head = new SkinPartInfo(16, 60 - h * 4, 20 * ((h == 2) ? 1 : 0), 48 * ((h == 2) ? 1 : 0), 24 * ((h == 0) ? 1 : 0), 48 * ((h == 0) ? 1 : 0));

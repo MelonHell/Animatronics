@@ -1,11 +1,11 @@
 package ru.wbjh.playerdummies.skingenerator;
 
+import ru.wbjh.playerdummies.Main;
 import ru.wbjh.playerdummies.callbacks.SkinGeneratorCallback;
-import ru.wbjh.playerdummies.configs.CustomConfig;
 
 public class Skins {
   public static boolean has(String name) {
-    return CustomConfig.has("skins", name.toLowerCase());
+    return Main.configManager.has("skins", name.toLowerCase());
   }
   
   public static void setByName(String name, SkinGeneratorCallback callback) {

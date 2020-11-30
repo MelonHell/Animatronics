@@ -13,7 +13,7 @@ import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.JSONValue;
 import org.mineskin.data.Skin;
-import ru.wbjh.playerdummies.skinsrestorer.GetSkinV2;
+import ru.wbjh.library.nms.NMS;
 
 public class DataConverter {
   public static String skinToData(Skin skin) {
@@ -65,7 +65,8 @@ public class DataConverter {
   }
   
   public static String nameToUrl(String name) {
-    return GetSkinV2.getSkin(Bukkit.getPlayer(name));
+    String texture = NMS.getSkin(Bukkit.getPlayer(name));
+    return TextureToUrl(texture);
   }
   
   public static String TextureToUrl(String texture) {

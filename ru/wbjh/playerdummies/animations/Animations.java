@@ -3,7 +3,6 @@ package ru.wbjh.playerdummies.animations;
 import java.util.List;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -23,16 +22,15 @@ public class Animations {
     this.requestExecutor.execute(() -> {
           try {
             Location location = dummy.location;
-            List<Integer> poseIdsList = fileConfiguration.getList("animations." + id + ".poses");
-            List<Integer> delaysList = fileConfiguration.getList("animations." + id + ".delays");
-            Bukkit.getLogger().info(fileConfiguration.getInt("poses.0.position.y") + "");
+            List<Integer> poseIdsList = fileConfiguration.getIntegerList("animations." + id + ".poses");
+            List<Integer> delaysList = fileConfiguration.getIntegerList("animations." + id + ".delays");
             int posesCount = poseIdsList.size();
             Pose[] pose = new Pose[posesCount + 1];
             for (int i = 0; i < posesCount; i++)
               pose[i] = new Pose(fileConfiguration, ((Integer)poseIdsList.get(i)).intValue()); 
             pose[posesCount] = new Pose(fileConfiguration, ((Integer)poseIdsList.get(0)).intValue());
             Thread.sleep(1000L);
-            int fps = 7;
+            int fps = 10;
             for (int j = 0; j < repeats; j++) {
               for (int k = 0; k < posesCount; k++) {
                 int delay = ((Integer)delaysList.get(k)).intValue();
@@ -61,12 +59,13 @@ public class Animations {
     double[] result_rotate = PolarRotate.polar_rotate_2d(pose.pos_x, pose.pos_z, rot);
     dummy.location = (new Location(dummy.location.getWorld(), result_rotate[0], pose.pos_y, result_rotate[1])).add(loc);
     dummy.eulerAngle = dummyRotation;
-    dummy.setHeadPose(pose.head);
-    dummy.setBodyPose(pose.body);
-    dummy.setLeftLegPose(pose.leftLeg);
-    dummy.setRightLegPose(pose.rightLeg);
-    dummy.setLeftArmPose(pose.leftArm);
-    dummy.setRightArmPose(pose.rightArm);
-    dummy.setDickPose(pose.dick);
+    dummy.headPose = pose.head;
+    dummy.bodyPose = pose.body;
+    dummy.leftLegPose = pose.leftLeg;
+    dummy.rightLegPose = pose.rightLeg;
+    dummy.leftArmPose = pose.leftArm;
+    dummy.rightArmPose = pose.rightArm;
+    dummy.dickPose = pose.dick;
+    dummy.updatePose();
   }
 }

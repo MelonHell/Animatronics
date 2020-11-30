@@ -1,21 +1,25 @@
 name: WBJH-PlayerDummies
 version: 1.1
 main: ru.wbjh.playerdummies.Main
-api-version: 1.15
+api-version: 1.16
 authors: [MelonHell]
 load: POSTWORLD
-softdepend: [NBTAPI]
+depend: [WBJH-Library]
 
 commands:
   generateskin:
     description: generateskin
     usage: /generateskin <name> [url]
-    permission: hotcoffee.admin
+    permission: wbjh.admin
   fixskin:
     description: fixskin
     usage: /fixskin <name> <limb>
-    permission: hotcoffee.admin
+    permission: wbjh.admin
   getskin:
     description: getskin
     usage: /getskin <name> <limb>
-    permission: hotcoffee.admin
+    permission: wbjh.admin
+#  test228:
+#    description: test228
+#    usage: /test228
+#    permission: wbjh.admin

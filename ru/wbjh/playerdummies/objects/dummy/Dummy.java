@@ -89,53 +89,15 @@ public class Dummy {
       this.dick.remove(); 
   }
   
-  public void move(Location loc, EulerAngle angle) {
-    this.location = loc;
-    this.eulerAngle = angle;
-    this.head.move(PolarRotate.polar_rotate_3d(new Location(loc.getWorld(), 0.0D, 1.5D, 0.0D), angle).add(loc), PolarRotate.angleSum(this.headPose, this.eulerAngle));
-    this.body.move(PolarRotate.polar_rotate_3d(new Location(loc.getWorld(), 0.0D, 1.5D, 0.0D), angle).add(loc), PolarRotate.angleSum(this.bodyPose, this.eulerAngle));
-    this.leftLeg.move(PolarRotate.polar_rotate_3d(new Location(loc.getWorld(), 0.125D, 0.75D, 0.0D), angle).add(loc), PolarRotate.angleSum(this.leftLegPose, this.eulerAngle));
-    this.rightLeg.move(PolarRotate.polar_rotate_3d(new Location(loc.getWorld(), -0.125D, 0.75D, 0.0D), angle).add(loc), PolarRotate.angleSum(this.rightLegPose, this.eulerAngle));
-    this.leftArm.move(PolarRotate.polar_rotate_3d(new Location(loc.getWorld(), 0.375D, 1.375D, 0.0D), angle).add(loc), PolarRotate.angleSum(this.leftArmPose, this.eulerAngle));
-    this.rightArm.move(PolarRotate.polar_rotate_3d(new Location(loc.getWorld(), -0.375D, 1.375D, 0.0D), angle).add(loc), PolarRotate.angleSum(this.rightArmPose, this.eulerAngle));
-    this.dick.move(PolarRotate.polar_rotate_3d(new Location(loc.getWorld(), 0.0D, 0.75D, 0.0D), this.eulerAngle).add(loc), PolarRotate.angleSum(this.dickPose, this.eulerAngle));
-  }
-  
-  public void setHeadPose(EulerAngle angle) {
-    this.headPose = angle;
-    this.head.move(PolarRotate.polar_rotate_3d(new Location(this.location.getWorld(), 0.0D, 1.5D, 0.0D), this.eulerAngle).add(this.location), PolarRotate.angleSum(angle, this.eulerAngle));
-  }
-  
-  public void setBodyPose(EulerAngle angle) {
-    this.bodyPose = angle;
-    this.body.move(PolarRotate.polar_rotate_3d(new Location(this.location.getWorld(), 0.0D, 1.5D, 0.0D), this.eulerAngle).add(this.location), PolarRotate.angleSum(angle, this.eulerAngle));
-  }
-  
-  public void setLeftLegPose(EulerAngle angle) {
-    this.leftLegPose = angle;
-    this.leftLeg.move(PolarRotate.polar_rotate_3d(new Location(this.location.getWorld(), 0.125D, 0.75D, 0.0D), this.eulerAngle).add(this.location), PolarRotate.angleSum(angle, this.eulerAngle));
-  }
-  
-  public void setRightLegPose(EulerAngle angle) {
-    this.rightLegPose = angle;
-    this.rightLeg.move(PolarRotate.polar_rotate_3d(new Location(this.location.getWorld(), -0.125D, 0.75D, 0.0D), this.eulerAngle).add(this.location), PolarRotate.angleSum(angle, this.eulerAngle));
-  }
-  
-  public void setLeftArmPose(EulerAngle angle) {
-    this.leftArmPose = angle;
-    this.leftArm.move(PolarRotate.polar_rotate_3d(new Location(this.location.getWorld(), 0.375D, 1.375D, 0.0D), this.eulerAngle).add(this.location), PolarRotate.angleSum(angle, this.eulerAngle));
-  }
-  
-  public void setRightArmPose(EulerAngle angle) {
-    this.rightArmPose = angle;
-    this.rightArm.move(PolarRotate.polar_rotate_3d(new Location(this.location.getWorld(), -0.375D, 1.375D, 0.0D), this.eulerAngle).add(this.location), PolarRotate.angleSum(angle, this.eulerAngle));
-  }
-  
-  public void setDickPose(EulerAngle angle) {
-    if (this.dick != null) {
-      this.dickPose = angle;
-      this.dick.move(PolarRotate.polar_rotate_3d(new Location(this.location.getWorld(), 0.0D, 0.75D, 0.0D), this.eulerAngle).add(this.location), PolarRotate.angleSum(angle, this.eulerAngle));
-    } 
+  public void updatePose() {
+    this.head.move(PolarRotate.polar_rotate_3d(new Location(this.location.getWorld(), 0.0D, 1.5D, 0.0D), this.eulerAngle).add(this.location), PolarRotate.angleSum(this.headPose, this.eulerAngle));
+    this.body.move(PolarRotate.polar_rotate_3d(new Location(this.location.getWorld(), 0.0D, 1.5D, 0.0D), this.eulerAngle).add(this.location), PolarRotate.angleSum(this.bodyPose, this.eulerAngle));
+    this.leftLeg.move(PolarRotate.polar_rotate_3d(new Location(this.location.getWorld(), 0.125D, 0.75D, 0.0D), this.eulerAngle).add(this.location), PolarRotate.angleSum(this.leftLegPose, this.eulerAngle));
+    this.rightLeg.move(PolarRotate.polar_rotate_3d(new Location(this.location.getWorld(), -0.125D, 0.75D, 0.0D), this.eulerAngle).add(this.location), PolarRotate.angleSum(this.rightLegPose, this.eulerAngle));
+    this.leftArm.move(PolarRotate.polar_rotate_3d(new Location(this.location.getWorld(), 0.375D, 1.375D, 0.0D), this.eulerAngle).add(this.location), PolarRotate.angleSum(this.leftArmPose, this.eulerAngle));
+    this.rightArm.move(PolarRotate.polar_rotate_3d(new Location(this.location.getWorld(), -0.375D, 1.375D, 0.0D), this.eulerAngle).add(this.location), PolarRotate.angleSum(this.rightArmPose, this.eulerAngle));
+    if (this.dick != null)
+      this.dick.move(PolarRotate.polar_rotate_3d(new Location(this.location.getWorld(), 0.0D, 0.75D, 0.0D), this.eulerAngle).add(this.location), PolarRotate.angleSum(this.dickPose, this.eulerAngle)); 
   }
   
   public void setSkin(String skin_name) {

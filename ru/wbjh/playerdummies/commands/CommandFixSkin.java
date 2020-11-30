@@ -6,7 +6,6 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.FileConfiguration;
 import ru.wbjh.playerdummies.Main;
 import ru.wbjh.playerdummies.callbacks.SkinGeneratorCallback;
-import ru.wbjh.playerdummies.configs.CustomConfig;
 import ru.wbjh.playerdummies.skingenerator.DataConverter;
 import ru.wbjh.playerdummies.skingenerator.SkinGenerator;
 
@@ -23,7 +22,7 @@ public class CommandFixSkin implements CommandExecutor {
         commandSender.sendMessage("/fixskin <PartName>");
         return true;
       } 
-      FileConfiguration fc = CustomConfig.get("skins", strings[0]);
+      FileConfiguration fc = Main.configManager.get("skins", strings[0]);
       String skinUrl = DataConverter.dataToUrl(fc.getString("original"));
       SkinGenerator.requestExecutor.execute(() -> SkinGenerator.generatePart(strings[0], skinUrl, strings[1], true, new SkinGeneratorCallback() {
               public void done() {}

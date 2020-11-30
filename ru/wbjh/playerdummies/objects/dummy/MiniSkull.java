@@ -4,29 +4,24 @@ import com.mojang.authlib.GameProfile;
 import com.mojang.authlib.properties.Property;
 import java.lang.reflect.Method;
 import java.util.UUID;
+import net.minecraft.server.v1_16_R3.EnumItemSlot;
 import org.apache.commons.math3.geometry.euclidean.threed.Rotation;
 import org.apache.commons.math3.geometry.euclidean.threed.RotationConvention;
 import org.apache.commons.math3.geometry.euclidean.threed.RotationOrder;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
-import org.bukkit.entity.ArmorStand;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.SkullMeta;
-import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitScheduler;
 import org.bukkit.util.EulerAngle;
 import ru.wbjh.playerdummies.Main;
-import ru.wbjh.playerdummies.funcs.Cleaner;
-import ru.wbjh.playerdummies.funcs.NBT;
 import ru.wbjh.playerdummies.funcs.PolarRotate;
 import ru.wbjh.playerdummies.objects.StandPos;
 
 public class MiniSkull {
-  ArmorStand armorStandActive;
-  
-  ArmorStand armorStandInactive;
+  PacketArmorStand armorStand;
   
   Location location;
   
@@ -41,22 +36,13 @@ public class MiniSkull {
   BukkitScheduler scheduler = Bukkit.getServer().getScheduler();
   
   public MiniSkull(Location loc, EulerAngle angle) {
-    this.armorStandActive = summon(loc, angle);
-    this.armorStandInactive = summon(loc, angle);
+    this.armorStand = summon(loc, angle);
   }
   
-  public ArmorStand summon(Location loc, EulerAngle angle) {
+  public PacketArmorStand summon(Location loc, EulerAngle angle) {
     StandPos standPos = generate_pos(loc, angle);
-    ArmorStand newArmorStand = (ArmorStand)loc.getWorld().spawn(standPos.loc, ArmorStand.class, stand -> {
-          stand.setSilent(true);
-          stand.setVisible(false);
-        });
-    newArmorStand.setRightArmPose(standPos.angle);
-    Cleaner.addUUID(newArmorStand);
-    newArmorStand.setCustomName("WBJH-DummyPart");
-    newArmorStand.setGravity(false);
-    newArmorStand.setArms(true);
-    NBT.armorStandBlockAllSlots(newArmorStand);
+    PacketArmorStand newArmorStand = new PacketArmorStand(standPos.loc);
+    newArmorStand.setArmPose(standPos.angle);
     return newArmorStand;
   }
   
@@ -80,12 +66,7 @@ public class MiniSkull {
   }
   
   public void remove() {
-    Cleaner.removeUUID(this.armorStandActive);
-    Cleaner.removeUUID(this.armorStandInactive);
-    this.scheduler.scheduleSyncDelayedTask((Plugin)this.plugin, () -> {
-          this.armorStandActive.remove();
-          this.armorStandInactive.remove();
-        }2L);
+    this.armorStand.remove();
   }
   
   public StandPos generate_pos(Location loc, EulerAngle angle) {
@@ -126,24 +107,13 @@ public class MiniSkull {
   
   public void move(Location loc, EulerAngle angle) {
     StandPos standPos = generate_pos(loc, angle);
-    this.scheduler.scheduleSyncDelayedTask((Plugin)this.plugin, () -> {
-          this.armorStandActive.teleport(standPos.loc);
-          this.armorStandActive.setRightArmPose(standPos.angle);
-        }0L);
-    this.scheduler.scheduleSyncDelayedTask((Plugin)this.plugin, () -> this.armorStandActive.getEquipment().setItemInMainHand(this.customSkull), 2L);
-    this.scheduler.scheduleSyncDelayedTask((Plugin)this.plugin, () -> {
-          Location tp2loc = new Location(loc.getWorld(), 25000.0D, 1.0D, 25000.0D);
-          tp2loc.setYaw(standPos.loc.getYaw());
-          this.armorStandInactive.teleport(tp2loc);
-          this.armorStandInactive.getEquipment().setItemInMainHand(new ItemStack(Material.AIR));
-          ArmorStand temp = this.armorStandActive;
-          this.armorStandActive = this.armorStandInactive;
-          this.armorStandInactive = temp;
-        }3L);
+    this.armorStand.setArmPose(standPos.angle);
+    this.armorStand.teleport(standPos.loc);
   }
   
   public void setTexture(String texture) {
     this.texture = texture;
     getCustomSkull(texture);
+    this.armorStand.setItem(EnumItemSlot.MAINHAND, this.customSkull);
   }
 }

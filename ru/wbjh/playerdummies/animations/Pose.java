@@ -35,8 +35,7 @@ public class Pose {
       double x = Math.toRadians(fileConfiguration.getDouble("poses." + id + "." + limbName + ".x"));
       double y = Math.toRadians(fileConfiguration.getDouble("poses." + id + "." + limbName + ".y"));
       double z = Math.toRadians(fileConfiguration.getDouble("poses." + id + "." + limbName + ".z"));
-      EulerAngle angle = null;
-      angle = new EulerAngle(x, -y, z);
+      EulerAngle angle = new EulerAngle(x, -y, z);
       switch (limbName) {
         case "dummy":
           this.dummy = angle;
