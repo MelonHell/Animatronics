@@ -1,0 +1,19 @@
+package ru.wbjh.playerdummies.animationsv2;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import org.bukkit.util.EulerAngle;
+import org.bukkit.util.Vector;
+
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+public class Keyframe {
+    private Vector pos;
+    private EulerAngle rot;
+    private double bend;
+    private String transition;
+}
