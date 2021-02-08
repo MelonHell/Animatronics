@@ -49,7 +49,6 @@ public class AnimationsV2 {
             Scheduler.delayed(() -> {
                 fc = Main.configManager.get(null, "debug");
                 loadFrame(0);
-                //Bukkit.getLogger().info(dummies.get(0) + "");
             }, i * speed);
         }
     }
@@ -60,7 +59,6 @@ public class AnimationsV2 {
             Scheduler.delayed(() -> {
                 loadFrame(finalI);
                 Bukkit.getLogger().info("frame: " + finalI);
-                //Bukkit.getLogger().info(dummies.get(0) + "");
             }, i * speed);
         }
         Scheduler.delayed(runnable, frames * speed);
@@ -128,132 +126,8 @@ public class AnimationsV2 {
         keyframe = getKeyframe(standId, "dick", frame);
         if (keyframe != null)
             pose.setDickRot(keyframe.getRot());
-
-
-//        pose.setCharPos(getPartPos(standId, "dummyPos", frame));
-//        pose.setCharRot(getPartRot(standId, "dummyRot", frame));
-//        pose.setHeadRot(getPartRot(standId, "headRot", frame));
-//        pose.setBodyRot(getPartRot(standId, "bodyRot", frame));
-//        pose.setLLegRot(getPartRot(standId, "leftLegRot", frame));
-//        pose.setRLegRot(getPartRot(standId, "rightLegRot", frame));
-//        pose.setLArmRot(getPartRot(standId, "leftArmRot", frame));
-//        pose.setRArmRot(getPartRot(standId, "rightArmRot", frame));
-//        pose.setDickRot(getPartRot(standId, "dickRot", frame));
         return pose;
     }
-
-//    Vector getPartPos(int standId, String bodyPart, int frame) {
-//        double x = getVar(standId, bodyPart, "x", frame);
-//        double y = getVar(standId, bodyPart, "y", frame);
-//        double z = getVar(standId, bodyPart, "z", frame);
-////        if (x == null || y == null || z == null) {
-////            //Bukkit.getLogger().info(bodyPart + " getPartPos = null");
-////            return null;
-////        }
-//        return new Vector(x / 16f, y / 16f, z / 16f);
-//    }
-//    EulerAngle getPartRot(int standId, String bodyPart, int frame) {
-//        double x = getVar(standId, bodyPart, "x", frame);
-//        double y = getVar(standId, bodyPart, "y", frame);
-//        double z = getVar(standId, bodyPart, "z", frame);
-////        if (x == null || y == null || z == null) {
-////            //Bukkit.getLogger().info(bodyPart + " getPartRot = null");
-////            return null;
-////        }
-//        return new EulerAngle(Math.toRadians(x), Math.toRadians(y), Math.toRadians(z));
-//    }
-
-//    double getVar(int standId, String bodyPart, String var, int frame) {
-//        ConfigurationSection section = fc.getConfigurationSection(String.format("dummies.%d.%s.keyframes", standId, bodyPart, frame));
-//        if (section == null) return 0;
-//        Set<String> keyframes_fc = section.getKeys(false);
-//        List<Integer> keyframes = new ArrayList<>();
-//        keyframes_fc.forEach(keyframe -> {
-//            if (fc.get(String.format("dummies.%d.%s.keyframes.%s.%s", standId, bodyPart, keyframe, var)) != null) {
-//                keyframes.add(Integer.valueOf(keyframe));
-//            }
-//        });
-//        Collections.sort(keyframes);
-//        //Bukkit.getLogger().info(keyframes.toString());
-//
-//        if (keyframes.contains(frame)) {
-//            return rawGetVar(standId, bodyPart, var, frame);
-//        }
-//        if (keyframes.size() >= 1 && frame > keyframes.get(keyframes.size()-1)) {
-//            return rawGetVar(standId, bodyPart, var, keyframes.get(keyframes.size()-1));
-//        }
-//        for (int i = 0; i < keyframes.size(); i++) {
-//            if (keyframes.get(i) > frame) {
-//                return rawGetVar(standId, bodyPart, var, frame, keyframes.get(i-1), keyframes.get(i));
-//            }
-//        }
-//        Bukkit.getLogger().info("getVar null");
-//        return 0.0;
-//    }
-
-//    double rawGetVar(int standId, String bodyPart, String var, int frame) {
-//        //Bukkit.getLogger().info(fc.getDouble(String.format("dummies.%d.%s.keyframes.%d.%s", standId, bodyPart, frame, var)) + "");
-//        return fc.getDouble(String.format("dummies.%d.%s.keyframes.%d.%s", standId, bodyPart, frame, var));
-//    }
-//    double rawGetVar(int standId, String bodyPart, String var, int frame, int prev, int next) {
-//        double varPrev = rawGetVar(standId, bodyPart, var, prev);
-//        double varNext = rawGetVar(standId, bodyPart, var, next);
-//        double value = ((double) frame-prev) / ((double) next-prev);
-//        return varPrev + (varNext - varPrev) * value;
-//    }
-
-//    EulerAngle toAngle(Vector vector) {
-//        return new EulerAngle(vector.getX(), vector.getY(), vector.getZ());
-//    }
-
-//    Vector getPartPos(int standId, String bodyPart, int frame) {
-//        Vector vector = getPartPose(standId, bodyPart, frame);
-//        if (vector == null) return null;
-//        return new Vector(vector.getX()/16f, vector.getY()/16f, vector.getZ()/16f);
-//    }
-//    EulerAngle getPartRot(int standId, String bodyPart, int frame) {
-//        Vector vector = getPartPose(standId, bodyPart, frame);
-//        if (vector == null) Bukkit.getLogger().info(bodyPart + " " + frame + " null");
-//        if (vector == null) return null;
-//        EulerAngle angle = new EulerAngle(Math.toRadians(vector.getX()), Math.toRadians(vector.getY()), Math.toRadians(vector.getZ()));
-//        return MathShit.convertZYXtoXZY(angle);
-//    }
-
-//    Vector getPartPos(int standId, String bodyPart, int frame) {
-//        ConfigurationSection section = fc.getConfigurationSection(String.format("dummies.%d.%s.keyframes", standId, bodyPart));
-//        if (section == null) return null;
-//        Set<String> keyframes_fc = section.getKeys(false);
-//        List<Integer> keyframes = new ArrayList<>();
-//        keyframes_fc.forEach(keyframe -> keyframes.add(Integer.valueOf(keyframe)));
-//        Collections.sort(keyframes);
-//        if (keyframes.contains(frame))
-//            return rawGetPartPos(standId, bodyPart, frame);
-//        if (keyframes.size() >= 1 && frame > keyframes.get(keyframes.size()-1))
-//            return rawGetPartPos(standId, bodyPart, keyframes.get(keyframes.size()-1));
-//        for (int i = 0; i < keyframes.size(); i++) {
-//            if (keyframes.get(i) > frame)
-//                return rawGetPartPos(standId, bodyPart, frame, keyframes.get(i), keyframes.get(i-1));
-//        }
-//        return null;
-//    }
-//
-//    EulerAngle getPartRot(int standId, String bodyPart, int frame) {
-//        ConfigurationSection section = fc.getConfigurationSection(String.format("dummies.%d.%s.keyframes", standId, bodyPart));
-//        if (section == null) return null;
-//        Set<String> keyframes_fc = section.getKeys(false);
-//        List<Integer> keyframes = new ArrayList<>();
-//        keyframes_fc.forEach(keyframe -> keyframes.add(Integer.valueOf(keyframe)));
-//        Collections.sort(keyframes);
-//        if (keyframes.contains(frame))
-//            return rawGetPartRot(standId, bodyPart, frame);
-//        if (keyframes.size() >= 1 && frame > keyframes.get(keyframes.size()-1))
-//            return rawGetPartRot(standId, bodyPart, keyframes.get(keyframes.size()-1));
-//        for (int i = 0; i < keyframes.size(); i++) {
-//            if (keyframes.get(i) > frame)
-//                return rawGetPartRot(standId, bodyPart, frame, keyframes.get(i), keyframes.get(i-1));
-//        }
-//        return null;
-//    }
 
     Keyframe getKeyframe(int standId, String bodyPart, int frame) {
         ConfigurationSection section = fc.getConfigurationSection(String.format("dummies.%d.%s.keyframes", standId, bodyPart));
@@ -272,39 +146,6 @@ public class AnimationsV2 {
         }
         return null;
     }
-
-//    EulerAngle rawGetPartRot(int standId, String bodyPart, int frame) {
-//        double x = fc.getDouble(String.format("dummies.%d.%s.keyframes.%d.x", standId, bodyPart, frame));
-//        double y = fc.getDouble(String.format("dummies.%d.%s.keyframes.%d.y", standId, bodyPart, frame));
-//        double z = fc.getDouble(String.format("dummies.%d.%s.keyframes.%d.z", standId, bodyPart, frame));
-//        EulerAngle angle = new EulerAngle(Math.toRadians(x), -Math.toRadians(y), Math.toRadians(z));
-//        //return angle;
-//        return MathShit.convertZXYtoXZY(angle);
-//    }
-//
-//    EulerAngle rawGetPartRot(int standId, String bodyPart, int frame, int prev, int next) {
-//        EulerAngle posePrev = rawGetPartRot(standId, bodyPart, prev);
-//        EulerAngle poseNext = rawGetPartRot(standId, bodyPart, next);
-//        double value = ((double) frame-prev) / ((double) next-prev);
-//        EulerAngle angle = MathShit.average(posePrev, poseNext, value);
-//        //return MathShit.convertZXYtoXZY(angle);
-//        return angle;
-//    }
-
-//    Vector rawGetPartPos(int standId, String bodyPart, int frame) {
-//        double x = fc.getDouble(String.format("dummies.%d.%s.keyframes.%d.x", standId, bodyPart, frame));
-//        double y = fc.getDouble(String.format("dummies.%d.%s.keyframes.%d.y", standId, bodyPart, frame));
-//        double z = fc.getDouble(String.format("dummies.%d.%s.keyframes.%d.z", standId, bodyPart, frame));
-//        return new Vector(x/16f, y/16f, z/16f);
-//    }
-//
-//    Vector rawGetPartPos(int standId, String bodyPart, int frame, int prev, int next) {
-//        Vector posePrev = rawGetPartPos(standId, bodyPart, prev);
-//        Vector poseNext = rawGetPartPos(standId, bodyPart, next);
-//        double value = ((double) frame-prev) / ((double) next-prev);
-//        return MathShit.average(posePrev, poseNext, value);
-//    }
-
 
     Keyframe rawGetKeyframe(int standId, String bodyPart, int frame) {
         String path = String.format("dummies.%d.%s.keyframes.%d.", standId, bodyPart, frame);
