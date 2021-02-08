@@ -1,4 +1,4 @@
-package ru.wbjh.playerdummies.animationsv2;
+package ru.wbjh.playerdummies.animations;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

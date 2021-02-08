@@ -1,4 +1,4 @@
-package ru.wbjh.playerdummies.animationsv2;
+package ru.wbjh.playerdummies.animations;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -23,7 +23,7 @@ import java.util.*;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class AnimationsV2 {
+public class Animations {
 
     List<Dummy> dummies;
     FileConfiguration fc;
@@ -39,7 +39,7 @@ public class AnimationsV2 {
         //testDummy.setSkin("striptizersha_hd");
         testDummy.setSkin("f91af259ab6379ae152eac7c4960e9222b70bd296e7250d1daaa683258b6ad10");
         FileConfiguration fc = Main.configManager.get(null, "testanim_mi");
-        AnimationsV2 anim = new AnimationsV2(Arrays.asList(new Dummy[]{testDummy}.clone()), fc, location, 0);
+        Animations anim = new Animations(Arrays.asList(new Dummy[]{testDummy}.clone()), fc, location, 0);
         anim.testRun(150, 1, testDummy::remove);
         //anim.testRun2(1000, 2, testDummy::remove);
     }
@@ -66,13 +66,13 @@ public class AnimationsV2 {
 
     public void loadFrame(int frame) {
         for (int i = 0; i < dummies.size(); i++) {
-            PoseV2 pose = getPose(i, frame);
-            dummies.get(i).loadPoseV2(pose, location, yaw);
+            Pose pose = getPose(i, frame);
+            dummies.get(i).loadPose(pose, location, yaw);
         }
     }
 
-    PoseV2 getPose(int standId, int frame) {
-        PoseV2 pose = new PoseV2();
+    Pose getPose(int standId, int frame) {
+        Pose pose = new Pose();
 
         Keyframe keyframe;
 

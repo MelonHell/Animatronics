@@ -1,4 +1,4 @@
-package ru.wbjh.playerdummies.animationsv2;
+package ru.wbjh.playerdummies.animations;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -11,7 +11,7 @@ import org.bukkit.util.Vector;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class PoseV2 {
+public class Pose {
     Vector charPos;
     Vector headPos;
     Vector bodyPos;

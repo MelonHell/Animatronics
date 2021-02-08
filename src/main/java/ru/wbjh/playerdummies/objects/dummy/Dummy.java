@@ -3,10 +3,9 @@ package ru.wbjh.playerdummies.objects.dummy;
 import lombok.Getter;
 import lombok.Setter;
 import org.bukkit.Location;
-import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
-import ru.wbjh.playerdummies.animationsv2.PoseV2;
+import ru.wbjh.playerdummies.animations.Pose;
 import ru.wbjh.playerdummies.funcs.MathShit;
 import ru.wbjh.playerdummies.objects.dummy.bodyparts.*;
 import ru.wbjh.playerdummies.skingenerator.SkinGenerator;
@@ -30,7 +29,7 @@ public class Dummy {
 
 	BodyPart tits;
 
-	PoseV2 pose;
+	Pose pose;
 
 	public Dummy(Location location, EulerAngle rotation) {
 		construct(location, rotation);
@@ -108,7 +107,7 @@ public class Dummy {
 		SkinGenerator.loadSkin(skin_name, this, customHead);
 	}
 
-	public void loadPoseV2(PoseV2 pose, Location location, double yaw) {
+	public void loadPose(Pose pose, Location location, double yaw) {
 		if (pose.getCharPos() != null) {
 			double[] result_rotate = MathShit.polarRotate2D(pose.getCharPos().getX(), pose.getCharPos().getZ(), yaw);
 			this.location = new Location(this.location.getWorld(), result_rotate[0], pose.getCharPos().getY(), result_rotate[1]).add(location);

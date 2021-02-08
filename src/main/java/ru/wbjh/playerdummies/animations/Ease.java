@@ -1,4 +1,4 @@
-package ru.wbjh.playerdummies.animationsv2;
+package ru.wbjh.playerdummies.animations;
 
 public class Ease {
     public static double ease(String name, double x) {
