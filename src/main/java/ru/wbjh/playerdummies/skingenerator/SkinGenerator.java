@@ -37,43 +37,45 @@ public class SkinGenerator {
 	}
 
 	private static void generateSkin(String skinFileName, BufferedImage sourceSkin, Runnable callback, boolean isMinecraftTexture) {
-		FileConfiguration fileConfiguration = Main.configManager.get("skins", skinFileName);
-		fileConfiguration.set("version", "eduheads");
-		List<BufferedImage> bufferedImageList = new ArrayList<>();
+		new Thread(() -> {
+			FileConfiguration fileConfiguration = Main.configManager.get("skins", skinFileName);
+			fileConfiguration.set("version", "eduheads");
+			List<BufferedImage> bufferedImageList = new ArrayList<>();
 
-		if ((sourceSkin.getWidth() != sourceSkin.getHeight()*2) && (sourceSkin.getWidth() != sourceSkin.getHeight())) {
-			Bukkit.getLogger().info("INVALID SKIN SIZE");
-			return;
-		}
+			if ((sourceSkin.getWidth() != sourceSkin.getHeight()*2) && (sourceSkin.getWidth() != sourceSkin.getHeight())) {
+				Bukkit.getLogger().info("INVALID SKIN SIZE");
+				return;
+			}
 
-		if (isMinecraftTexture) {
-			fileConfiguration.set("original", skinFileName);
-		}
-		else {
-			BufferedImage headSkin = new BufferedImage(sourceSkin.getWidth(), sourceSkin.getWidth(), BufferedImage.TYPE_INT_ARGB);
-			headSkin.getGraphics().drawImage(sourceSkin, 0, 0, null);
-			bufferedImageList.add(headSkin);
-			String partTextureName = Upload.getName(headSkin);
-			fileConfiguration.set("head", partTextureName);
-		}
+			if (isMinecraftTexture) {
+				fileConfiguration.set("original", skinFileName);
+			}
+			else {
+				BufferedImage headSkin = new BufferedImage(sourceSkin.getWidth(), sourceSkin.getWidth(), BufferedImage.TYPE_INT_ARGB);
+				headSkin.getGraphics().drawImage(sourceSkin, 0, 0, null);
+				bufferedImageList.add(headSkin);
+				String partTextureName = Upload.getName(headSkin);
+				fileConfiguration.set("head", partTextureName);
+			}
 
-		for (BodyPart bodyPart : new BodyPart[]{BodyPart.BODY, BodyPart.LEFT_LEG, BodyPart.RIGHT_LEG, BodyPart.LEFT_ARM, BodyPart.RIGHT_ARM}) {
-			generateBodyPart(sourceSkin, bodyPart, bufferedImageList, fileConfiguration);
-		}
+			for (BodyPart bodyPart : new BodyPart[]{BodyPart.BODY, BodyPart.LEFT_LEG, BodyPart.RIGHT_LEG, BodyPart.LEFT_ARM, BodyPart.RIGHT_ARM}) {
+				generateBodyPart(sourceSkin, bodyPart, bufferedImageList, fileConfiguration);
+			}
 
-		long timeStarted = System.currentTimeMillis();
+			long timeStarted = System.currentTimeMillis();
 
-		Upload upload = new Upload(bufferedImageList.toArray(new BufferedImage[0]));
-		upload.setOnSuccess(() -> {
-			Main.configManager.save("skins", skinFileName, fileConfiguration);
-			callback.run();
-			Bukkit.getLogger().info("SKIN UPLOADED IN " + (System.currentTimeMillis() - timeStarted) + " ms");
-		});
-		upload.setOnError(() -> {
-			Bukkit.getLogger().warning("SKIN UPLOAD ERROR. SKIN NAME: " + skinFileName);
-		});
-		Bukkit.getLogger().info("SKIN UPLOAD STARTED");
-		upload.run();
+			Upload upload = new Upload(bufferedImageList.toArray(new BufferedImage[0]));
+			upload.setOnSuccess(() -> {
+				Main.configManager.save("skins", skinFileName, fileConfiguration);
+				callback.run();
+				Bukkit.getLogger().info("SKIN UPLOADED IN " + (System.currentTimeMillis() - timeStarted) + " ms");
+			});
+			upload.setOnError(() -> {
+				Bukkit.getLogger().warning("SKIN UPLOAD ERROR. SKIN NAME: " + skinFileName);
+			});
+			Bukkit.getLogger().info("SKIN UPLOAD STARTED");
+			upload.run();
+		}).start();
 	}
 
 	private static void generateBodyPart(BufferedImage sourceSkin, BodyPart bodyPart, List<BufferedImage> bufferedImageList, FileConfiguration fileConfiguration) {
