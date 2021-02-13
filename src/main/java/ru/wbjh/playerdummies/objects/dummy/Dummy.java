@@ -3,10 +3,13 @@ package ru.wbjh.playerdummies.objects.dummy;
 import lombok.Getter;
 import lombok.Setter;
 import org.bukkit.Location;
+import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
+import ru.wbjh.playerdummies.animations.Animations;
 import ru.wbjh.playerdummies.animations.Pose;
 import ru.wbjh.playerdummies.funcs.MathShit;
+import ru.wbjh.playerdummies.legacy.LegacyAnimations;
 import ru.wbjh.playerdummies.objects.dummy.bodyparts.*;
 import ru.wbjh.playerdummies.skingenerator.SkinGenerator;
 
@@ -116,4 +119,9 @@ public class Dummy {
 		if (pose.getCharRot() != null) this.rotation = pose.getCharRot().add(0, yaw, 0);
 		updatePose();
 	}
+
+//	@Deprecated
+//	public void runAnimation(FileConfiguration fc, int id, double rotation, int repeats, Runnable callback) {
+//		new LegacyAnimations().runAnimation(fc, id, this, rotation, repeats, callback);
+//	}
 }

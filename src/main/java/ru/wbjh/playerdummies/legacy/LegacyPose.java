@@ -1,0 +1,101 @@
+package ru.wbjh.playerdummies.legacy;
+
+import org.bukkit.Location;
+import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.util.EulerAngle;
+import org.bukkit.util.Vector;
+import ru.wbjh.playerdummies.animations.Pose;
+import ru.wbjh.playerdummies.objects.dummy.Dummy;
+
+public class LegacyPose {
+	public EulerAngle dummy;
+	public EulerAngle head;
+	public EulerAngle body;
+	public EulerAngle leftLeg;
+	public EulerAngle rightLeg;
+	public EulerAngle leftArm;
+	public EulerAngle rightArm;
+	public EulerAngle dick;
+	public double pos_x;
+	public double pos_y;
+	public double pos_z;
+
+	public LegacyPose(FileConfiguration fileConfiguration, int id) {
+
+		pos_x = fileConfiguration.getDouble("poses." + id + "." + "position" + ".x") / 16f;
+		pos_y = fileConfiguration.getDouble("poses." + id + "." + "position" + ".y") / 16f;
+		pos_z = fileConfiguration.getDouble("poses." + id + "." + "position" + ".z") / 16f;
+
+		String[] limbs = {"head", "body", "leftLeg", "rightLeg", "leftArm", "rightArm", "dummy", "dick"};
+		for (String limbName : limbs) {
+			double x = Math.toRadians(fileConfiguration.getDouble("poses." + id + "." + limbName + ".x"));
+			double y = Math.toRadians(fileConfiguration.getDouble("poses." + id + "." + limbName + ".y"));
+			double z = Math.toRadians(fileConfiguration.getDouble("poses." + id + "." + limbName + ".z"));
+			EulerAngle angle;
+			angle = new EulerAngle(x, -y, z);
+			switch (limbName) {
+				case "dummy":
+					dummy = angle;
+					break;
+				case "head":
+					head = angle;
+					break;
+				case "body":
+					body = angle;
+					break;
+				case "leftLeg":
+					leftLeg = angle;
+					break;
+				case "rightLeg":
+					rightLeg = angle;
+					break;
+				case "leftArm":
+					leftArm = angle;
+					break;
+				case "rightArm":
+					rightArm = angle;
+					break;
+				case "dick":
+					dick = angle;
+					break;
+			}
+		}
+	}
+
+	public LegacyPose(LegacyPose legacyPose1, LegacyPose legacyPose2, Double value) {
+		dummy = getAngle(legacyPose1.dummy, legacyPose2.dummy, value);
+		head = getAngle(legacyPose1.head, legacyPose2.head, value);
+		body = getAngle(legacyPose1.body, legacyPose2.body, value);
+		leftLeg = getAngle(legacyPose1.leftLeg, legacyPose2.leftLeg, value);
+		rightLeg = getAngle(legacyPose1.rightLeg, legacyPose2.rightLeg, value);
+		leftArm = getAngle(legacyPose1.leftArm, legacyPose2.leftArm, value);
+		rightArm = getAngle(legacyPose1.rightArm, legacyPose2.rightArm, value);
+		dick = getAngle(legacyPose1.dick, legacyPose2.dick, value);
+
+		pos_x = legacyPose1.pos_x + (legacyPose2.pos_x - legacyPose1.pos_x) * value;
+		pos_y = legacyPose1.pos_y + (legacyPose2.pos_y - legacyPose1.pos_y) * value;
+		pos_z = legacyPose1.pos_z + (legacyPose2.pos_z - legacyPose1.pos_z) * value;
+	}
+
+	private EulerAngle getAngle(EulerAngle angle1, EulerAngle angle2, Double value) {
+		Double x = angle1.getX() + (angle2.getX() - angle1.getX()) * value;
+		Double y = angle1.getY() + (angle2.getY() - angle1.getY()) * value;
+		Double z = angle1.getZ() + (angle2.getZ() - angle1.getZ()) * value;
+
+		return new EulerAngle(x, y, z);
+	}
+
+	public void load(Dummy dummy, Location location, double yaw) {
+		Pose pose = new Pose();
+		pose.setCharPos(new Vector(pos_x, pos_y, pos_z));
+		pose.setCharRot(this.dummy);
+		pose.setHeadRot(head);
+		pose.setBodyRot(body);
+		pose.setLLegRot(leftLeg);
+		pose.setRLegRot(rightLeg);
+		pose.setLArmRot(leftArm);
+		pose.setRArmRot(rightArm);
+		pose.setDickRot(dick);
+		dummy.loadPose(pose, location, yaw);
+	}
+}
