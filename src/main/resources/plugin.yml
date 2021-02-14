@@ -11,3 +11,7 @@ commands:
     description: generateskin
     usage: /generateskin <name> <url>
     permission: wbjh.admin
+  playanim:
+    description: playanim
+    usage: /playanim <name>
+    permission: wbjh.admin
