@@ -3,13 +3,10 @@ package ru.wbjh.playerdummies.objects.dummy;
 import lombok.Getter;
 import lombok.Setter;
 import org.bukkit.Location;
-import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
-import ru.wbjh.playerdummies.animations.Animations;
 import ru.wbjh.playerdummies.animations.Pose;
 import ru.wbjh.playerdummies.funcs.MathShit;
-import ru.wbjh.playerdummies.legacy.LegacyAnimations;
 import ru.wbjh.playerdummies.objects.dummy.bodyparts.*;
 import ru.wbjh.playerdummies.skingenerator.SkinGenerator;
 
