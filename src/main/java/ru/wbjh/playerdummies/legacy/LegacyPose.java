@@ -88,14 +88,14 @@ public class LegacyPose {
 	public void load(Dummy dummy, Location location, double yaw) {
 		Pose pose = new Pose();
 		pose.setCharPos(new Vector(pos_x, pos_y, pos_z));
-		pose.setCharRot(this.dummy);
-		pose.setHeadRot(head);
-		pose.setBodyRot(body);
-		pose.setLLegRot(leftLeg);
-		pose.setRLegRot(rightLeg);
-		pose.setLArmRot(leftArm);
-		pose.setRArmRot(rightArm);
-		pose.setDickRot(dick);
+		pose.setCharRot(new EulerAngle(this.dummy.getX(), this.dummy.getY(), -this.dummy.getZ()));
+		pose.setHeadRot(new EulerAngle(head.getX(), head.getY(), -head.getZ()));
+		pose.setBodyRot(new EulerAngle(body.getX(), body.getY(), -body.getZ()));
+		pose.setLLegRot(new EulerAngle(leftLeg.getX(), leftLeg.getY(), -leftLeg.getZ()));
+		pose.setRLegRot(new EulerAngle(rightLeg.getX(), rightLeg.getY(), -rightLeg.getZ()));
+		pose.setLArmRot(new EulerAngle(leftArm.getX(), leftArm.getY(), -leftArm.getZ()));
+		pose.setRArmRot(new EulerAngle(rightArm.getX(), rightArm.getY(), -rightArm.getZ()));
+		pose.setDickRot(new EulerAngle(dick.getX(), dick.getY(), -dick.getZ()));
 		dummy.loadPose(pose, location, yaw);
 	}
 }
