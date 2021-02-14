@@ -8,7 +8,6 @@ import org.bukkit.util.Vector;
 import ru.wbjh.playerdummies.animations.Pose;
 import ru.wbjh.playerdummies.funcs.MathShit;
 import ru.wbjh.playerdummies.objects.dummy.bodyparts.*;
-import ru.wbjh.playerdummies.skingenerator.SkinGenerator;
 
 @Getter
 @Setter
@@ -89,8 +88,6 @@ public class Dummy {
 
 		body.move(charCenterLoc, bodyCenterRot, pose.getBodyBend());
 
-		//tits.move(pr3d(bodyTopLoc,));
-
 		if (pose.getHeadRot() != null) head.move(pr3d(bodyTopLoc, pose.getHeadPos(), bodyTopRot, 0, 0, 0), MathShit.sum(pose.getHeadRot(), bodyTopRot));
 		if (pose.getLArmRot() != null) lArm.move(pr3d(bodyTopLoc, pose.getLArmPos(), bodyTopRot, 0.375, -0.125, 0), MathShit.sum(pose.getLArmRot(), bodyTopRot), -pose.getLArmBend());
 		if (pose.getRArmRot() != null) rArm.move(pr3d(bodyTopLoc, pose.getRArmPos(), bodyTopRot, -0.375, -0.125, 0), MathShit.sum(pose.getRArmRot(), bodyTopRot), -pose.getRArmBend());
@@ -98,13 +95,6 @@ public class Dummy {
 		if (pose.getRLegRot() != null) rLeg.move(pr3d(location, pose.getRLegPos(), rotation, -0.125, 0.75, 0), MathShit.sum(pose.getRLegRot(), rotation), pose.getRLegBend());
 
 		if (dick != null && pose.getDickRot() != null) dick.move(location.clone().add(MathShit.polarRotate3D(0, 0.75, 0, rotation)), MathShit.sum(pose.getDickRot(), rotation));
-	}
-
-	public void setSkin(String skin_name) {
-		SkinGenerator.loadSkin(skin_name, this);
-	}
-	public void setSkin(String skin_name, String customHead) {
-		SkinGenerator.loadSkin(skin_name, this, customHead);
 	}
 
 	public void loadPose(Pose pose, Location location, double yaw) {
@@ -116,9 +106,4 @@ public class Dummy {
 		if (pose.getCharRot() != null) this.rotation = pose.getCharRot().add(0, yaw, 0);
 		updatePose();
 	}
-
-//	@Deprecated
-//	public void runAnimation(FileConfiguration fc, int id, double rotation, int repeats, Runnable callback) {
-//		new LegacyAnimations().runAnimation(fc, id, this, rotation, repeats, callback);
-//	}
 }
