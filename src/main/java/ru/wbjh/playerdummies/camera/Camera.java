@@ -1,5 +1,6 @@
 package ru.wbjh.playerdummies.camera;
 
+import lombok.AllArgsConstructor;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -22,15 +23,12 @@ import java.util.Map;
 
 public class Camera implements Listener {
 
+	@AllArgsConstructor
 	static class CameraData {
-		public Location centerLocation;
-		public PacketArmorStand chairEntity;
-		public int task;
-		public CameraData(Location centerLocation, PacketArmorStand chairEntity, int task) {
-			this.centerLocation = centerLocation;
-			this.chairEntity = chairEntity;
-			this.task = task;
-		}
+		Location centerLocation;
+		Location backLocation;
+		PacketArmorStand chairEntity;
+		int task;
 		public void stopTask() {
 			Bukkit.getScheduler().cancelTask(task);
 		}
@@ -93,7 +91,7 @@ public class Camera implements Listener {
 		int task = Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, () -> {
 			lockCameraEventFunc(player, player.getLocation());
 		}, 0, 2);
-		cameraDataMap.put(player, new CameraData(center, chairEntity, task));
+		cameraDataMap.put(player, new CameraData(center, player.getLocation().clone(), chairEntity, task));
 		chairEntity.addPassenger(player);
 		Hider.hide(player);
 	}
@@ -107,10 +105,7 @@ public class Camera implements Listener {
 		Hider.show(player);
 
 		Bukkit.getScheduler().runTask(plugin, () -> {
-			Location backLocation = cameraData.centerLocation.clone();
-			backLocation.setYaw(player.getLocation().getYaw());
-			backLocation.setPitch(player.getLocation().getPitch());
-			player.teleport(backLocation);
+			player.teleport(cameraData.backLocation);
 		});
 	}
 }
