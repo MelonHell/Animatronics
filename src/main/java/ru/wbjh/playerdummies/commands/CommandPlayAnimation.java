@@ -1,0 +1,22 @@
+package ru.wbjh.playerdummies.commands;
+
+import org.bukkit.Bukkit;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandExecutor;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+import ru.wbjh.library.Cooldown;
+import ru.wbjh.playerdummies.animations.PlayerAnimation;
+
+public class CommandPlayAnimation implements CommandExecutor {
+	@Override
+	public boolean onCommand(CommandSender sender, Command command, String s, String[] args) {
+		Player player = Bukkit.getPlayer(args[0]);
+		if (player == null) return false;
+		String animName = args[1];
+		if (Cooldown.cooldown(player, "dance", 30)) return true;
+		PlayerAnimation pa = new PlayerAnimation(animName, player);
+		pa.play();
+		return true;
+	}
+}
