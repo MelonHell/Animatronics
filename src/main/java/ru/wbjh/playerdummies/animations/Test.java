@@ -7,6 +7,7 @@ import org.bukkit.configuration.file.FileConfiguration;
 import ru.wbjh.playerdummies.Main;
 import ru.wbjh.playerdummies.funcs.Scheduler;
 import ru.wbjh.playerdummies.objects.dummy.Dummy;
+import ru.wbjh.playerdummies.skingenerator.SkinLoader;
 
 public class Test {
 	public static Dummy testDummy;
@@ -17,7 +18,7 @@ public class Test {
 		Location location = new Location(world, 8.0, 74.0, 0.0);
 		testDummy = new Dummy(location);
 		//testDummy.setSkin("striptizersha_hd");
-		testDummy.setSkin("f91af259ab6379ae152eac7c4960e9222b70bd296e7250d1daaa683258b6ad10");
+		SkinLoader.loadSkin(testDummy, "f91af259ab6379ae152eac7c4960e9222b70bd296e7250d1daaa683258b6ad10");
 		FileConfiguration fc = Main.configManager.get(null, "testanim_mi");
 		anim = new AnimationLoader(testDummy, fc, location, 0);
 		testRun(150, 1, testDummy::remove);

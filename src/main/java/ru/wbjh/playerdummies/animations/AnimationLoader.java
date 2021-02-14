@@ -4,12 +4,14 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 import ru.wbjh.playerdummies.funcs.MathShit;
+import ru.wbjh.playerdummies.funcs.Scheduler;
 import ru.wbjh.playerdummies.objects.dummy.Dummy;
 
 import java.util.ArrayList;
@@ -27,6 +29,16 @@ public class AnimationLoader {
     FileConfiguration fc;
     Location location;
     double yaw;
+
+    public void play(int frames, int speed, Runnable runnable) {
+        for (int i = 0; i < frames; i+=speed) {
+            int finalI = i;
+            Scheduler.delayed(() -> {
+                loadFrame(finalI);
+            }, i * speed);
+        }
+        Scheduler.delayed(runnable, frames * speed);
+    }
 
     public void loadFrame(int frame) {
             Pose pose = getPose(frame);
