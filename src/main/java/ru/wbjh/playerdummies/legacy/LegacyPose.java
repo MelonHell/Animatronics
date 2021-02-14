@@ -5,6 +5,7 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 import ru.wbjh.playerdummies.animations.Pose;
+import ru.wbjh.playerdummies.funcs.MathShit;
 import ru.wbjh.playerdummies.objects.dummy.Dummy;
 
 public class LegacyPose {
@@ -63,26 +64,18 @@ public class LegacyPose {
 	}
 
 	public LegacyPose(LegacyPose legacyPose1, LegacyPose legacyPose2, Double value) {
-		dummy = getAngle(legacyPose1.dummy, legacyPose2.dummy, value);
-		head = getAngle(legacyPose1.head, legacyPose2.head, value);
-		body = getAngle(legacyPose1.body, legacyPose2.body, value);
-		leftLeg = getAngle(legacyPose1.leftLeg, legacyPose2.leftLeg, value);
-		rightLeg = getAngle(legacyPose1.rightLeg, legacyPose2.rightLeg, value);
-		leftArm = getAngle(legacyPose1.leftArm, legacyPose2.leftArm, value);
-		rightArm = getAngle(legacyPose1.rightArm, legacyPose2.rightArm, value);
-		dick = getAngle(legacyPose1.dick, legacyPose2.dick, value);
+		dummy = MathShit.average(legacyPose1.dummy, legacyPose2.dummy, value);
+		head = MathShit.average(legacyPose1.head, legacyPose2.head, value);
+		body = MathShit.average(legacyPose1.body, legacyPose2.body, value);
+		leftLeg = MathShit.average(legacyPose1.leftLeg, legacyPose2.leftLeg, value);
+		rightLeg = MathShit.average(legacyPose1.rightLeg, legacyPose2.rightLeg, value);
+		leftArm = MathShit.average(legacyPose1.leftArm, legacyPose2.leftArm, value);
+		rightArm = MathShit.average(legacyPose1.rightArm, legacyPose2.rightArm, value);
+		dick = MathShit.average(legacyPose1.dick, legacyPose2.dick, value);
 
 		pos_x = legacyPose1.pos_x + (legacyPose2.pos_x - legacyPose1.pos_x) * value;
 		pos_y = legacyPose1.pos_y + (legacyPose2.pos_y - legacyPose1.pos_y) * value;
 		pos_z = legacyPose1.pos_z + (legacyPose2.pos_z - legacyPose1.pos_z) * value;
-	}
-
-	private EulerAngle getAngle(EulerAngle angle1, EulerAngle angle2, Double value) {
-		Double x = angle1.getX() + (angle2.getX() - angle1.getX()) * value;
-		Double y = angle1.getY() + (angle2.getY() - angle1.getY()) * value;
-		Double z = angle1.getZ() + (angle2.getZ() - angle1.getZ()) * value;
-
-		return new EulerAngle(x, y, z);
 	}
 
 	public void load(Dummy dummy, Location location, double yaw) {
