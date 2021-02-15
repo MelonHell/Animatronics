@@ -11,10 +11,14 @@ import static ru.wbjh.playerdummies.Main.configManager;
 public class SkinLoader {
 
 	public static boolean hasSkin(String name) {
-		return configManager.has("skins", name.toLowerCase());
+		return configManager.has("skins-player", name.toLowerCase());
 	}
 
 	public static void loadSkin(Dummy dummy, Player player) {
+		loadSkin(dummy, player, "steve");
+	}
+
+	public static void loadSkin(Dummy dummy, Player player, String defaultSkin) {
 		String texture = NMS.getSkin(player);
 		if (texture == null) return;
 		String skinName = DataConverter.minecraftUrlToName(DataConverter.textureToUrl(texture));
@@ -25,13 +29,7 @@ public class SkinLoader {
 			SkinGenerator.generateSkinFromMinecraftUrl(DataConverter.textureToUrl(texture), () -> {
 				loadSkin(dummy, skinName);
 			});
-
-			loadSkin(dummy, "sex_male");
-
-//			if (gender.equalsIgnoreCase("female"))
-//				dummy.setSkin(config.getString("default_skin_female"), skinName_active);
-//			else
-//				dummy.setSkin(config.getString("default_skin_male"), skinName_active);
+			loadSkin(dummy, defaultSkin, skinName);
 		}
 	}
 
@@ -40,7 +38,9 @@ public class SkinLoader {
 	}
 
 	public static void loadSkin(Dummy dummy, String name, String customHead) {
-		FileConfiguration fileConfiguration = Main.configManager.get("skins", name);
+		FileConfiguration fileConfiguration = Main.configManager.get("skins-player", name);
+		if (fileConfiguration.get("body") == null) fileConfiguration = Main.configManager.get("skins-custom", name);
+		if (fileConfiguration.get("body") == null) return;
 		String version = fileConfiguration.getString("version");
 		if (version == null) version = "legacy";
 

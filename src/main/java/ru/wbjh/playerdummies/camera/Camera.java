@@ -98,6 +98,7 @@ public class Camera implements Listener {
 
 	public static void unlockCamera(Player player) {
 		CameraData cameraData = cameraDataMap.get(player);
+		if (cameraData == null) return;
 		cameraData.stopTask();
 		cameraData.chairEntity.remove();
 		cameraDataMap.remove(player);

@@ -14,5 +14,9 @@ commands:
     permission: wbjh.admin
   playanim:
     description: playanim
-    usage: /playanim <name>
+    usage: /playanim <player> <name>
+    permission: wbjh.admin
+  pddbg:
+    description: pddbg
+    usage: /pddbg
     permission: wbjh.admin

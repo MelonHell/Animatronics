@@ -2,6 +2,7 @@ package ru.wbjh.playerdummies;
 
 import org.bukkit.plugin.java.JavaPlugin;
 import ru.wbjh.library.ConfigManager;
+import ru.wbjh.playerdummies.commands.CommandDebug;
 import ru.wbjh.playerdummies.commands.CommandGenerateSkin;
 import ru.wbjh.playerdummies.commands.CommandPlayAnimation;
 
@@ -18,6 +19,7 @@ public class Main extends JavaPlugin {
         // commands
         getCommand("generateskin").setExecutor(new CommandGenerateSkin());
         getCommand("playanim").setExecutor(new CommandPlayAnimation());
+        getCommand("pddbg").setExecutor(new CommandDebug());
     }
 
     @Override

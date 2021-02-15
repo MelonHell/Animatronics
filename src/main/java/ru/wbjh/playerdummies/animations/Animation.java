@@ -9,6 +9,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.configuration.file.FileConfiguration;
 import ru.wbjh.playerdummies.Main;
+import ru.wbjh.playerdummies.funcs.Scheduler;
 import ru.wbjh.playerdummies.objects.dummy.Dummy;
 
 import java.io.File;
@@ -24,10 +25,12 @@ public class Animation {
 	int frames;
 	boolean cycle;
 	int times;
+	int duration;
 	Location location;
 	double yaw;
 	@Setter
 	Runnable callback = () -> {};
+	PositionSongPlayer psp;
 
 	public Animation(String animName, Dummy[] dummies, Location location, double yaw) {
 		load(animName, dummies, location, yaw);
@@ -42,6 +45,7 @@ public class Animation {
 		frames = fc.getInt("frames");
 		cycle = fc.getBoolean("cycle");
 		times = fc.getInt("times");
+		duration = fc.getInt("duration");
 
 		int charsCount = fc.getInt("charsCount");
 		for (int i = 0; i < charsCount; i++) {
@@ -54,27 +58,33 @@ public class Animation {
 	}
 
 	void playAudio() {
-		if (fc.getString("soundType") != null && fc.getString("soundType").equalsIgnoreCase("nbs")) {
-			String songFileName = fc.getString("sound");
+		if (fc.getString("sound.type") != null && fc.getString("sound.type").equalsIgnoreCase("nbs")) {
+			if (psp != null) psp.setPlaying(false);
+			String songFileName = fc.getString("sound.file");
 			Song song = NBSDecoder.parse(new File(Main.getPlugin(Main.class).getDataFolder() + File.separator + path + File.separator + songFileName));
-			PositionSongPlayer psp = new PositionSongPlayer(song);
+			psp = new PositionSongPlayer(song);
 			psp.setTargetLocation(location);
 			psp.setDistance(16);
 			Bukkit.getOnlinePlayers().forEach(psp::addPlayer);
 			psp.setAutoDestroy(true);
+			if (fc.get("sound.start") != null) psp.setTick((short) fc.getInt("sound.start"));
 			psp.setPlaying(true);
 		}
 	}
 
 	public void play() {
-		try {
-			playAudio();
-		} catch (Exception e) {
-			e.printStackTrace();
+		for (int i = 0; i < times; i++) {
+			Scheduler.delayed(() -> {
+				playAudio();
+				for (AnimationLoader animationLoader : animationLoaders) {
+					if (cycle) animationLoader.playCycle(duration, frames, 1);
+					else animationLoader.play(duration, 1);
+				}
+			}, i * duration);
 		}
-		for (AnimationLoader animationLoader : animationLoaders) {
-			animationLoader.play(frames, 1, callback);
-		}
+		Scheduler.delayed(() -> {
+			if (psp != null) psp.setPlaying(false);
+			callback.run();
+		}, duration*times);
 	}
-
 }

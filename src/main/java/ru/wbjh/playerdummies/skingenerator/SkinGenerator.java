@@ -37,7 +37,7 @@ public class SkinGenerator {
 
 	private static void generateSkin(String skinFileName, BufferedImage sourceSkin, Runnable callback, boolean isMinecraftTexture) {
 		new Thread(() -> {
-			FileConfiguration fileConfiguration = Main.configManager.get("skins", skinFileName);
+			FileConfiguration fileConfiguration = Main.configManager.get("skins-player", skinFileName);
 			fileConfiguration.set("version", "eduheads");
 			List<BufferedImage> bufferedImageList = new ArrayList<>();
 
@@ -65,7 +65,7 @@ public class SkinGenerator {
 
 			Upload upload = new Upload(bufferedImageList.toArray(new BufferedImage[0]));
 			upload.setOnSuccess(() -> {
-				Main.configManager.save("skins", skinFileName, fileConfiguration);
+				Main.configManager.save("skins-player", skinFileName, fileConfiguration);
 				callback.run();
 				Bukkit.getLogger().info("SKIN UPLOADED IN " + (System.currentTimeMillis() - timeStarted) + " ms");
 			});

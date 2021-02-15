@@ -30,14 +30,32 @@ public class AnimationLoader {
     Location location;
     double yaw;
 
-    public void play(int frames, int speed, Runnable runnable) {
-        for (int i = 0; i < frames; i+=speed) {
+    public void play(int duration, int speed) {
+        play(duration, speed, () -> {});
+    }
+
+    public void play(int duration, int speed, Runnable runnable) {
+        for (int i = 0; i < duration; i+=speed) {
             int finalI = i;
             Scheduler.delayed(() -> {
                 loadFrame(finalI);
             }, i * speed);
         }
-        Scheduler.delayed(runnable, frames * speed);
+        Scheduler.delayed(runnable, duration * speed);
+    }
+
+    public void playCycle(int duration, int frames, int speed) {
+        playCycle(duration, frames, speed, () -> {});
+    }
+
+    public void playCycle(int duration, int frames, int speed, Runnable runnable) {
+        for (int i = 0; i < duration; i+=speed) {
+            int finalI = i % frames;
+            Scheduler.delayed(() -> {
+                loadFrame(finalI);
+            }, i * speed);
+        }
+        Scheduler.delayed(runnable, duration * speed);
     }
 
     public void loadFrame(int frame) {
