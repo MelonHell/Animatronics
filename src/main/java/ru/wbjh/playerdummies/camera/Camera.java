@@ -7,10 +7,7 @@ import org.bukkit.World;
 import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.player.PlayerDropItemEvent;
-import org.bukkit.event.player.PlayerInteractEvent;
-import org.bukkit.event.player.PlayerJoinEvent;
-import org.bukkit.event.player.PlayerMoveEvent;
+import org.bukkit.event.player.*;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.util.RayTraceResult;
@@ -37,7 +34,7 @@ public class Camera implements Listener {
 
 	static Main plugin = Main.getPlugin(Main.class);
 
-	static boolean isLocked(Player player) {
+	public static boolean isLocked(Player player) {
 		CameraData cameraData = cameraDataMap.get(player);
 		return cameraData != null;
 	}
@@ -46,6 +43,11 @@ public class Camera implements Listener {
 	public void playerMoveEvent(PlayerMoveEvent e) {
 		CameraData cameraData = cameraDataMap.get(e.getPlayer());
 		if (cameraData != null) cameraData.chairEntity.addPassenger(e.getPlayer());
+	}
+
+	@EventHandler
+	public void playerQuitEvent(PlayerQuitEvent e) {
+		if (isLocked(e.getPlayer())) unlockCamera(e.getPlayer());
 	}
 
 	@EventHandler
