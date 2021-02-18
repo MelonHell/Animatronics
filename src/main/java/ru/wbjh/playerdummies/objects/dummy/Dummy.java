@@ -86,13 +86,13 @@ public class Dummy {
 		EulerAngle bodyTopRot = MathShit.sum(new EulerAngle(pose.getBodyBend(), 0, 0), bodyCenterRot);
 		Location bodyTopLoc = bodyCenterLoc.clone().add(MathShit.polarRotate3D(0, 0.375, 0, bodyTopRot));
 
-		body.move(charCenterLoc, bodyCenterRot, pose.getBodyBend());
+		body.move(charCenterLoc, bodyCenterRot, pose.getBodyBend() > 0 ? pose.getBodyBend() : 0);
 
 		if (pose.getHeadRot() != null) head.move(pr3d(bodyTopLoc, pose.getHeadPos(), bodyTopRot, 0, 0, 0), MathShit.sum(pose.getHeadRot(), bodyTopRot));
-		if (pose.getLArmRot() != null) lArm.move(pr3d(bodyTopLoc, pose.getLArmPos(), bodyTopRot, 0.375, -0.125, 0), MathShit.sum(pose.getLArmRot(), bodyTopRot), -pose.getLArmBend());
-		if (pose.getRArmRot() != null) rArm.move(pr3d(bodyTopLoc, pose.getRArmPos(), bodyTopRot, -0.375, -0.125, 0), MathShit.sum(pose.getRArmRot(), bodyTopRot), -pose.getRArmBend());
-		if (pose.getLLegRot() != null) lLeg.move(pr3d(location, pose.getLLegPos(), rotation, 0.125, 0.75, 0), MathShit.sum(pose.getLLegRot(), rotation), pose.getLLegBend());
-		if (pose.getRLegRot() != null) rLeg.move(pr3d(location, pose.getRLegPos(), rotation, -0.125, 0.75, 0), MathShit.sum(pose.getRLegRot(), rotation), pose.getRLegBend());
+		if (pose.getLArmRot() != null) lArm.move(pr3d(bodyTopLoc, pose.getLArmPos(), bodyTopRot, 0.375, -0.125, 0), MathShit.sum(pose.getLArmRot(), bodyTopRot), pose.getLArmBend() > 0 ? -pose.getLArmBend() : 0);
+		if (pose.getRArmRot() != null) rArm.move(pr3d(bodyTopLoc, pose.getRArmPos(), bodyTopRot, -0.375, -0.125, 0), MathShit.sum(pose.getRArmRot(), bodyTopRot), pose.getRArmBend() > 0 ? -pose.getRArmBend() : 0);
+		if (pose.getLLegRot() != null) lLeg.move(pr3d(location, pose.getLLegPos(), rotation, 0.125, 0.75, 0), MathShit.sum(pose.getLLegRot(), rotation), pose.getLLegBend() > 0 ? pose.getLLegBend() : 0);
+		if (pose.getRLegRot() != null) rLeg.move(pr3d(location, pose.getRLegPos(), rotation, -0.125, 0.75, 0), MathShit.sum(pose.getRLegRot(), rotation), pose.getRLegBend() > 0 ? pose.getRLegBend() : 0);
 
 		if (dick != null && pose.getDickRot() != null) dick.move(location.clone().add(MathShit.polarRotate3D(0, 0.75, 0, rotation)), MathShit.sum(pose.getDickRot(), rotation));
 	}
