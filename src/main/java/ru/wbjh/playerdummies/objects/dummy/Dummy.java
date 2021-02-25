@@ -86,7 +86,7 @@ public class Dummy {
 		EulerAngle bodyTopRot = MathShit.sum(new EulerAngle(pose.getBodyBend(), 0, 0), bodyCenterRot);
 		Location bodyTopLoc = bodyCenterLoc.clone().add(MathShit.polarRotate3D(0, 0.375, 0, bodyTopRot));
 
-		body.move(charCenterLoc, bodyCenterRot, pose.getBodyBend() > 0 ? pose.getBodyBend() : 0);
+		body.move(charCenterLoc, bodyCenterRot, pose.getBodyBend());
 
 		if (pose.getHeadRot() != null) head.move(pr3d(bodyTopLoc, pose.getHeadPos(), bodyTopRot, 0, 0, 0), MathShit.sum(pose.getHeadRot(), bodyTopRot));
 		if (pose.getLArmRot() != null) lArm.move(pr3d(bodyTopLoc, pose.getLArmPos(), bodyTopRot, 0.375, -0.125, 0), MathShit.sum(pose.getLArmRot(), bodyTopRot), pose.getLArmBend() > 0 ? -pose.getLArmBend() : 0);
