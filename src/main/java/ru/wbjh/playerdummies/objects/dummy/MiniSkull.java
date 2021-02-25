@@ -1,13 +1,21 @@
 package ru.wbjh.playerdummies.objects.dummy;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
 import org.bukkit.Location;
 import org.bukkit.util.EulerAngle;
 import ru.wbjh.library.Heads;
 import ru.wbjh.library.nms.DoublePacketArmorStand;
 import ru.wbjh.playerdummies.funcs.MathShit;
-import ru.wbjh.playerdummies.objects.StandPos;
 
 public class MiniSkull {
+
+	@Getter
+	@AllArgsConstructor
+	class StandPos {
+		Location location;
+		EulerAngle rotation;
+	}
 
 	DoublePacketArmorStand armorStand;
 	boolean isActive = true;
