@@ -120,9 +120,9 @@ public class AnimationLoader {
         keyframes_fc.forEach(keyframe -> keyframes.add(Integer.valueOf(keyframe)));
         Collections.sort(keyframes);
         if (keyframes.contains(frame))
-            return rawGetKeyframe(bodyPart, frame);
+            return rawGetKeyframe(bodyPart, frame, true);
         if (keyframes.size() >= 1 && frame > keyframes.get(keyframes.size()-1))
-            return rawGetKeyframe(bodyPart, keyframes.get(keyframes.size()-1));
+            return rawGetKeyframe(bodyPart, keyframes.get(keyframes.size()-1), true);
         for (int i = 0; i < keyframes.size(); i++) {
             if (keyframes.get(i) > frame)
                 return rawGetKeyframe(bodyPart, frame, keyframes.get(i), keyframes.get(i-1));
@@ -130,7 +130,7 @@ public class AnimationLoader {
         return null;
     }
 
-    Keyframe rawGetKeyframe(String bodyPart, int frame) {
+    Keyframe rawGetKeyframe(String bodyPart, int frame, boolean convert) {
         String path = String.format("%s.keyframes.%d.", bodyPart, frame);
         double posX = fc.getDouble(path + "posX");
         double posY = fc.getDouble(path + "posY");
@@ -139,7 +139,8 @@ public class AnimationLoader {
         double rotX = fc.getDouble(path + "rotX");
         double rotY = fc.getDouble(path + "rotY");
         double rotZ = fc.getDouble(path + "rotZ");
-        EulerAngle rot = MathShit.convertZXYtoXZY(new EulerAngle(Math.toRadians(rotX), -Math.toRadians(rotY), Math.toRadians(rotZ)));
+        EulerAngle rot = new EulerAngle(Math.toRadians(rotX), -Math.toRadians(rotY), Math.toRadians(rotZ));
+        if (convert) rot = MathShit.convertZXYtoXZY(rot);
         double bend = 0;
         if (fc.get(path + "bend") != null) bend = Math.toRadians(fc.getDouble(path + "bend"));
         String transition = "linear";
@@ -148,12 +149,13 @@ public class AnimationLoader {
     }
 
     Keyframe rawGetKeyframe(String bodyPart, int frame, int prev, int next) {
-        Keyframe keyframePrev = rawGetKeyframe(bodyPart, prev);
-        Keyframe keyframeNext = rawGetKeyframe(bodyPart, next);
+        Keyframe keyframePrev = rawGetKeyframe(bodyPart, prev, false);
+        Keyframe keyframeNext = rawGetKeyframe(bodyPart, next, false);
         double rawValue = ((double) frame-prev) / ((double) next-prev);
         double value = Ease.ease(keyframePrev.getTransition(), rawValue);
         Vector pos = MathShit.average(keyframePrev.getPos(), keyframeNext.getPos(), value);
         EulerAngle rot = MathShit.average(keyframePrev.getRot(), keyframeNext.getRot(), value);
+        rot = MathShit.convertZXYtoXZY(rot);
         double bend = MathShit.average(keyframePrev.getBend(), keyframeNext.getBend(), value);
         return new Keyframe(pos, rot, bend, keyframePrev.getTransition());
     }
