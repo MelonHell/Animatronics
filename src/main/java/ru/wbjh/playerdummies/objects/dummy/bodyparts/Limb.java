@@ -15,6 +15,10 @@ public class Limb {
 	boolean isRight;
 	double bendAngle = 0;
 
+	public Limb(Location location, Vector axis, boolean isRight) {
+		construct(location, axis, new EulerAngle(0, 0, 0), isRight);
+	}
+
 	public Limb(Location location, Vector axis, EulerAngle rotation, boolean isRight) {
         construct(location, axis, rotation, isRight);
 	}

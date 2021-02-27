@@ -17,6 +17,10 @@ public class Body {
     Vector attachAxis;
     double bendAngle = 0;
 
+    public Body(Location location, Vector axis) {
+        construct(location, axis, new EulerAngle(0, 0, 0));
+    }
+
     public Body(Location location, Vector axis, EulerAngle angle) {
         construct(location, axis, angle);
     }

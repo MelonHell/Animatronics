@@ -17,6 +17,10 @@ public class BodyPart {
 	int height;
 	int depth;
 
+	public BodyPart(Location location, Vector axis, int width, int height, int depth) {
+		construct(location, axis, new EulerAngle(0, 0, 0), width, height, depth);
+	}
+
 	public BodyPart(Location location, Vector axis, EulerAngle angle, int width, int height, int depth) {
 		construct(location, axis, angle, width, height, depth);
 	}

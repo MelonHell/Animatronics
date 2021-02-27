@@ -13,7 +13,15 @@ public class Dick {
 	Location location;
 	EulerAngle eulerAngle;
 
+	public Dick (Location loc) {
+		construct(loc, new EulerAngle(0, 0, 0));
+	}
+
 	public Dick (Location loc, EulerAngle angle) {
+		construct(loc, angle);
+	}
+
+	void construct(Location loc, EulerAngle angle) {
 		angle = angle.add(Math.toRadians(90), 0, 0);
 		location = loc;
 		eulerAngle = angle;

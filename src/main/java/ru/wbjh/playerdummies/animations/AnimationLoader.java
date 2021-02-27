@@ -1,10 +1,6 @@
 package ru.wbjh.playerdummies.animations;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import org.bukkit.Bukkit;
+import lombok.*;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -21,14 +17,13 @@ import java.util.Set;
 
 @Getter
 @Setter
-@NoArgsConstructor
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class AnimationLoader {
 
-    Dummy dummy;
-    FileConfiguration fc;
-    Location location;
-    double yaw;
+    final Dummy dummy;
+    final FileConfiguration fc;
+    final Location location;
+    final double yaw;
 
     public void play(int duration, int speed) {
         play(duration, speed, () -> {});
@@ -59,11 +54,12 @@ public class AnimationLoader {
     }
 
     public void loadFrame(int frame) {
-            Pose pose = getPose(frame);
-            dummy.loadPose(pose, location, yaw);
+        double tempo = (fc.get("tempo") != null) ? fc.getDouble("tempo") : 20.0;
+        Pose pose = getPose(frame * tempo / 20.0);
+        dummy.loadPose(pose, location, yaw);
     }
 
-    Pose getPose(int frame) {
+    Pose getPose(double frame) {
         Pose pose = new Pose();
         Keyframe keyframe;
         keyframe = getKeyframe("char", frame);
@@ -112,15 +108,15 @@ public class AnimationLoader {
         return pose;
     }
 
-    Keyframe getKeyframe(String bodyPart, int frame) {
+    Keyframe getKeyframe(String bodyPart, double frame) {
         ConfigurationSection section = fc.getConfigurationSection(String.format("%s.keyframes", bodyPart));
         if (section == null) return null;
         Set<String> keyframes_fc = section.getKeys(false);
         List<Integer> keyframes = new ArrayList<>();
         keyframes_fc.forEach(keyframe -> keyframes.add(Integer.valueOf(keyframe)));
         Collections.sort(keyframes);
-        if (keyframes.contains(frame))
-            return rawGetKeyframe(bodyPart, frame, true);
+//        if (keyframes.contains(frame))
+//            return rawGetKeyframe(bodyPart, (int) Math.round(frame), true);
         if (keyframes.size() >= 1 && frame > keyframes.get(keyframes.size()-1))
             return rawGetKeyframe(bodyPart, keyframes.get(keyframes.size()-1), true);
         for (int i = 0; i < keyframes.size(); i++) {
@@ -148,7 +144,7 @@ public class AnimationLoader {
         return new Keyframe(pos, rot, bend, transition);
     }
 
-    Keyframe rawGetKeyframe(String bodyPart, int frame, int prev, int next) {
+    Keyframe rawGetKeyframe(String bodyPart, double frame, int prev, int next) {
         Keyframe keyframePrev = rawGetKeyframe(bodyPart, prev, false);
         Keyframe keyframeNext = rawGetKeyframe(bodyPart, next, false);
         double rawValue = ((double) frame-prev) / ((double) next-prev);

@@ -19,7 +19,15 @@ public class Head {
 	Location location;
 	EulerAngle eulerAngle;
 
+	public Head (Location loc) {
+		construct(loc, new EulerAngle(0, 0, 0));
+	}
+
 	public Head (Location loc, EulerAngle angle) {
+		construct(loc, angle);
+	}
+
+	void construct(Location loc, EulerAngle angle) {
 		location = loc;
 		eulerAngle = angle;
 
