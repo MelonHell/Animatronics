@@ -32,6 +32,9 @@ public class Animation {
 	Runnable callback = () -> {};
 	PositionSongPlayer psp;
 
+	@Setter
+	boolean isPlaying = false;
+
 	public Animation(String animName, Dummy[] dummies, Location location, double yaw) {
 		load(animName, dummies, location, yaw);
 	}
@@ -72,19 +75,38 @@ public class Animation {
 		}
 	}
 
+	void stopAudio() {
+		if (psp != null) psp.setPlaying(false);
+	}
+
 	public void play() {
+		setPlaying(true);
 		for (int i = 0; i < times; i++) {
 			Scheduler.delayed(() -> {
-				playAudio();
-				for (AnimationLoader animationLoader : animationLoaders) {
-					if (cycle) animationLoader.playCycle(duration, frames, 1);
-					else animationLoader.play(duration, 1);
+				if (isPlaying()) {
+					playAudio();
+					for (AnimationLoader animationLoader : animationLoaders) {
+						if (cycle) animationLoader.playCycle(duration, frames, 1);
+						else animationLoader.play(duration, 1);
+					}
 				}
 			}, i * duration);
 		}
 		Scheduler.delayed(() -> {
-			if (psp != null) psp.setPlaying(false);
-			callback.run();
+			if (isPlaying()) {
+				setPlaying(false);
+				stopAudio();
+				callback.run();
+			}
 		}, duration*times);
+	}
+
+	public void stop() {
+		setPlaying(false);
+		for (AnimationLoader animationLoader : animationLoaders) {
+			animationLoader.stop();
+		}
+		stopAudio();
+		callback.run();
 	}
 }

@@ -16,6 +16,7 @@ public class PlayerAnimation {
 
 	List<Player> players = new ArrayList<>();
 	String animName;
+	Animation animation;
 
 	public PlayerAnimation(String animName, Player player) {
 		this.animName = animName;
@@ -26,10 +27,12 @@ public class PlayerAnimation {
 		players.add(player);
 	}
 
+	public void stop() {
+		animation.stop();
+	}
+
 	public void play() {
-
 		Location location = players.get(0).getLocation();
-
 		if (!players.get(0).isOnGround()) {
 			World world = players.get(0).getWorld();
 			RayTraceResult rtr = world.rayTraceBlocks(players.get(0).getLocation(), new Vector(0, -1, 0), 32);
@@ -39,16 +42,17 @@ public class PlayerAnimation {
 				location.setPitch(players.get(0).getLocation().getPitch());
 			}
 		}
-
 		List<Dummy> dummies = new ArrayList<>();
 		for (Player player : players) {
 			Dummy dummy = new Dummy(location);
 			SkinLoader.loadSkin(dummy, player);
 			dummies.add(dummy);
-			Camera.lockCamera(player, location.clone().add(0, 1.5, 0));
+			Camera.CameraData cameraData = Camera.lockCamera(player, location.clone().add(0, 1.5, 0));
+			cameraData.setStopOnShift(true);
+			cameraData.setRunOnShift(this::stop);
 		}
 		Dummy[] dummiesArr = dummies.toArray(new Dummy[0]);
-		Animation animation = new Animation(animName, dummiesArr, location, Math.toRadians(location.getYaw()));
+		animation = new Animation(animName, dummiesArr, location, Math.toRadians(location.getYaw()));
 		animation.setCallback(() -> {
 			for (Player player : players) {
 				Camera.unlockCamera(player);

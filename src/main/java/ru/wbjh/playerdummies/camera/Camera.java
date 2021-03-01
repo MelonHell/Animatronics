@@ -1,6 +1,8 @@
 package ru.wbjh.playerdummies.camera;
 
-import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.Setter;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -20,13 +22,19 @@ import java.util.Map;
 
 public class Camera implements Listener {
 
-	@AllArgsConstructor
-	static class CameraData {
-		Location centerLocation;
-		Location backLocation;
-		PacketArmorStand chairEntity;
-		int task;
-		public void stopTask() {
+	@RequiredArgsConstructor
+	public static class CameraData {
+		final Location centerLocation;
+		final Location backLocation;
+		final PacketArmorStand chairEntity;
+		final int task;
+		@Setter
+		@Getter
+		boolean stopOnShift = false;
+		@Setter
+		@Getter
+		Runnable runOnShift = () -> {};
+ 		public void stopTask() {
 			Bukkit.getScheduler().cancelTask(task);
 		}
 	}
@@ -40,9 +48,21 @@ public class Camera implements Listener {
 	}
 
 	@EventHandler
+	public void playerToggleSneakEvent(PlayerToggleSneakEvent e) {
+		if (!e.isSneaking()) return;
+		CameraData cameraData = cameraDataMap.get(e.getPlayer());
+		if (cameraData == null) return;
+		if (cameraData.stopOnShift) unlockCamera(e.getPlayer());
+		cameraData.runOnShift.run();
+	}
+
+	@EventHandler
 	public void playerMoveEvent(PlayerMoveEvent e) {
 		CameraData cameraData = cameraDataMap.get(e.getPlayer());
-		if (cameraData != null) cameraData.chairEntity.addPassenger(e.getPlayer());
+		if (cameraData == null) return;
+		if (cameraData.stopOnShift) return;
+		cameraData.chairEntity.addPassenger(e.getPlayer());
+
 	}
 
 	@EventHandler
@@ -87,15 +107,17 @@ public class Camera implements Listener {
 		addEffects(player);
 	}
 
-	public static void lockCamera(Player player, Location center) {
+	public static CameraData lockCamera(Player player, Location center) {
 		PacketArmorStand chairEntity = new PacketArmorStand(center);
 		chairEntity.stand.setSmall(true);
 		int task = Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, () -> {
 			lockCameraEventFunc(player, player.getLocation());
 		}, 0, 2);
-		cameraDataMap.put(player, new CameraData(center, player.getLocation().clone(), chairEntity, task));
+		CameraData cameraData = new CameraData(center, player.getLocation().clone(), chairEntity, task);
+		cameraDataMap.put(player, cameraData);
 		chairEntity.addPassenger(player);
 		Hider.hide(player);
+		return cameraData;
 	}
 
 	public static void unlockCamera(Player player) {

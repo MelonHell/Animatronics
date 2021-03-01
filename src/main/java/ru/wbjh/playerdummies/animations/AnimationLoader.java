@@ -25,32 +25,45 @@ public class AnimationLoader {
     final Location location;
     final double yaw;
 
-    public void play(int duration, int speed) {
-        play(duration, speed, () -> {});
-    }
+    Runnable callback = () -> {};
 
-    public void play(int duration, int speed, Runnable runnable) {
+    boolean isPlaying = false;
+
+    public void play(int duration, int speed) {
+        setPlaying(true);
         for (int i = 0; i < duration; i+=speed) {
             int finalI = i;
             Scheduler.delayed(() -> {
-                loadFrame(finalI);
+                if (isPlaying()) loadFrame(finalI);
             }, i * speed);
         }
-        Scheduler.delayed(runnable, duration * speed);
+        Scheduler.delayed(() -> {
+            if (isPlaying()) {
+                callback.run();
+                setPlaying(false);
+            }
+        }, duration * speed);
+    }
+
+    public void stop() {
+        setPlaying(false);
+        callback.run();
     }
 
     public void playCycle(int duration, int frames, int speed) {
-        playCycle(duration, frames, speed, () -> {});
-    }
-
-    public void playCycle(int duration, int frames, int speed, Runnable runnable) {
+        setPlaying(true);
         for (int i = 0; i < duration; i+=speed) {
             int finalI = i % frames;
             Scheduler.delayed(() -> {
-                loadFrame(finalI);
+                if (isPlaying()) loadFrame(finalI);
             }, i * speed);
         }
-        Scheduler.delayed(runnable, duration * speed);
+        Scheduler.delayed(() -> {
+            if (isPlaying()) {
+                callback.run();
+                setPlaying(false);
+            }
+        }, duration * speed);
     }
 
     public void loadFrame(int frame) {
@@ -147,7 +160,7 @@ public class AnimationLoader {
     Keyframe rawGetKeyframe(String bodyPart, double frame, int prev, int next) {
         Keyframe keyframePrev = rawGetKeyframe(bodyPart, prev, false);
         Keyframe keyframeNext = rawGetKeyframe(bodyPart, next, false);
-        double rawValue = ((double) frame-prev) / ((double) next-prev);
+        double rawValue = (frame-prev) / (next-prev);
         double value = Ease.ease(keyframePrev.getTransition(), rawValue);
         Vector pos = MathShit.average(keyframePrev.getPos(), keyframeNext.getPos(), value);
         EulerAngle rot = MathShit.average(keyframePrev.getRot(), keyframeNext.getRot(), value);
