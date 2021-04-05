@@ -4,8 +4,8 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import org.bukkit.Location;
 import org.bukkit.util.EulerAngle;
-import ru.wbjh.library.Heads;
-import ru.wbjh.library.nms.DoublePacketArmorStand;
+import ru.wbjh.library.utils.HeadUtils;
+import ru.wbjh.playerdummies.armorstand.DoubleArmorStand;
 import ru.wbjh.playerdummies.funcs.MathShit;
 
 public class MiniSkull {
@@ -17,17 +17,17 @@ public class MiniSkull {
 		EulerAngle rotation;
 	}
 
-	DoublePacketArmorStand armorStand;
+	DoubleArmorStand armorStand;
 	boolean isActive = true;
 
 	public MiniSkull(Location loc, EulerAngle angle) {
 		armorStand = summon(loc, angle);
 	}
 
-	public DoublePacketArmorStand summon(Location loc, EulerAngle angle) {
+	public DoubleArmorStand summon(Location loc, EulerAngle angle) {
 		StandPos standPos = generatePos(loc, angle);
 
-		DoublePacketArmorStand newArmorStand = new DoublePacketArmorStand(standPos.getLocation());
+		DoubleArmorStand newArmorStand = new DoubleArmorStand(standPos.getLocation());
 		newArmorStand.setArmPose(standPos.getRotation());
 
 		return newArmorStand;
@@ -89,7 +89,7 @@ public class MiniSkull {
 	}
 
 	public void setTexture(String texture) {
-		armorStand.setItem("MAINHAND", Heads.getHead(texture));
+		armorStand.setArmItem(HeadUtils.getHead(texture));
 	}
 
 	public void setActive(boolean active) {

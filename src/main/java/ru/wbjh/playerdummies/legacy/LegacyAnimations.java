@@ -36,6 +36,8 @@ public class LegacyAnimations {
 							for (Player p : plugin.getServer().getOnlinePlayers()) {
 								if (j == 0 & k == 2) p.playSound(location, Sound.ENTITY_SLIME_HURT_SMALL, 0.2f, 0.8f);
 								if (j == 1 & k == 2) p.playSound(location, Sound.ENTITY_SALMON_HURT, 0.2f, 0.8f);
+								if (j == 0 & k == 2) p.playSound(location, Sound.ENTITY_SMALL_SLIME_HURT, 0.2f, 0.8f);
+								if (j == 1 & k == 2) p.playSound(location, Sound.ENTITY_, 0.2f, 0.8f);
 							}
 							//dummy.loadLegacyPose(new LegacyPose(legacyPose[j], legacyPose[j+1], (k / (double)frames)), location, rot);
 							new LegacyPose(legacyPose[j], legacyPose[j+1], (k / (double)frames)).load(dummy, location, rot);

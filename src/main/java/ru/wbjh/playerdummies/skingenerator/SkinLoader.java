@@ -2,7 +2,7 @@ package ru.wbjh.playerdummies.skingenerator;
 
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
-import ru.wbjh.library.nms.NMS;
+import ru.wbjh.library.utils.SkinUtils;
 import ru.wbjh.playerdummies.Main;
 import ru.wbjh.playerdummies.objects.dummy.Dummy;
 
@@ -19,7 +19,7 @@ public class SkinLoader {
 	}
 
 	public static void loadSkin(Dummy dummy, Player player, String defaultSkin) {
-		String texture = NMS.getSkin(player);
+		String texture = SkinUtils.getSkin(player);
 		if (texture == null) return;
 		String skinName = DataConverter.minecraftUrlToName(DataConverter.textureToUrl(texture));
 

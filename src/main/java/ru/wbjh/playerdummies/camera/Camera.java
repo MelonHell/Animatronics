@@ -6,16 +6,16 @@ import lombok.Setter;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
-import org.bukkit.entity.*;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.*;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-import org.bukkit.util.RayTraceResult;
-import ru.wbjh.library.nms.PacketArmorStand;
 import ru.wbjh.playerdummies.Main;
+import ru.wbjh.playerdummies.armorstand.ArmorStand;
 import ru.wbjh.playerdummies.funcs.MathShit;
+import ru.wbjh.playerdummies.funcs.RayTrace;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -26,7 +26,7 @@ public class Camera implements Listener {
 	public static class CameraData {
 		final Location centerLocation;
 		final Location backLocation;
-		final PacketArmorStand chairEntity;
+		final ArmorStand chairEntity;
 		final int task;
 		@Setter
 		@Getter
@@ -86,11 +86,11 @@ public class Camera implements Listener {
 	}
 
 	public static void addEffects(Player player) {
-		player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 20, 0, false, false, false));
-		player.addPotionEffect(new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, 20, 10, false, false, false));
-		player.addPotionEffect(new PotionEffect(PotionEffectType.WEAKNESS, 20, 10, false, false, false));
-		player.addPotionEffect(new PotionEffect(PotionEffectType.SLOW_DIGGING, 20, 10, false, false, false));
-		player.addPotionEffect(new PotionEffect(PotionEffectType.HUNGER, 10, 0, false, false, false));
+			player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 20, 0, false, false));
+			player.addPotionEffect(new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, 20, 10, false, false));
+			player.addPotionEffect(new PotionEffect(PotionEffectType.WEAKNESS, 20, 10, false, false));
+			player.addPotionEffect(new PotionEffect(PotionEffectType.SLOW_DIGGING, 20, 10, false, false));
+			player.addPotionEffect(new PotionEffect(PotionEffectType.HUNGER, 10, 0, false, false));
 	}
 
 	public static void lockCameraEventFunc(Player player, Location location) {
@@ -98,18 +98,17 @@ public class Camera implements Listener {
 		if (cameraData == null) return;
 		Location center = cameraData.centerLocation.clone();
 		World world = center.getWorld();
-		RayTraceResult rtr = world.rayTraceBlocks(center, player.getLocation().getDirection().multiply(-1), 5);
-		double radius;
-		if (rtr == null) radius = 5;
-		else radius = center.distance(rtr.getHitPosition().toLocation(world));
+		Double radius;
+		radius = RayTrace.worldRayTraceBlocks(center, player.getLocation().getDirection().multiply(-1), 5);
+		if (radius == null) radius = 5.0;
 		Location newLoc = MathShit.getCameraLoc(center, location.getYaw(), location.getPitch(), radius-1).add(0, -2, 0);
 		cameraData.chairEntity.teleport(newLoc);
 		addEffects(player);
 	}
 
 	public static CameraData lockCamera(Player player, Location center) {
-		PacketArmorStand chairEntity = new PacketArmorStand(center);
-		chairEntity.stand.setSmall(true);
+		ArmorStand chairEntity = ArmorStand.create(center);
+		chairEntity.setSmall(true);
 		int task = Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, () -> {
 			lockCameraEventFunc(player, player.getLocation());
 		}, 0, 2);

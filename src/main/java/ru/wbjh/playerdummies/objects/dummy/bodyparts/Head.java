@@ -1,21 +1,13 @@
 package ru.wbjh.playerdummies.objects.dummy.bodyparts;
 
-import com.mojang.authlib.GameProfile;
-import com.mojang.authlib.properties.Property;
 import org.bukkit.Location;
-import org.bukkit.Material;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.SkullMeta;
 import org.bukkit.util.EulerAngle;
-import ru.wbjh.library.nms.DoublePacketArmorStand;
-
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.UUID;
+import ru.wbjh.library.utils.HeadUtils;
+import ru.wbjh.playerdummies.armorstand.DoubleArmorStand;
 
 public class Head {
 
-	DoublePacketArmorStand entity;
+	DoubleArmorStand entity;
 	Location location;
 	EulerAngle eulerAngle;
 
@@ -33,7 +25,7 @@ public class Head {
 
 		Location spawn_pos = new Location(loc.getWorld(), 0, -1.5, 0).add(loc);
 
-		entity = new DoublePacketArmorStand(spawn_pos);
+		entity = new DoubleArmorStand(spawn_pos);
 		entity.setHeadPose(angle);
 	}
 
@@ -51,30 +43,30 @@ public class Head {
 		entity.remove();
 	}
 
-	private ItemStack getCustomSkull(String url) {
-
-		ItemStack head = new ItemStack(Material.PLAYER_HEAD);
-		if (url.isEmpty()) return head;
-
-		SkullMeta skullMeta = (SkullMeta) head.getItemMeta();
-		GameProfile profile = new GameProfile(UUID.randomUUID(), null);
-
-		profile.getProperties().put("textures", new Property("textures", url));
-
-		try {
-			Method mtd = skullMeta.getClass().getDeclaredMethod("setProfile", GameProfile.class);
-			mtd.setAccessible(true);
-			mtd.invoke(skullMeta, profile);
-		} catch (IllegalAccessException | InvocationTargetException | NoSuchMethodException ex) {
-			ex.printStackTrace();
-		}
-
-		head.setItemMeta(skullMeta);
-
-		return head;
-	}
+//	private ItemStack getCustomSkull(String url) {
+//
+//		ItemStack head = new ItemStack(Material.PLAYER_HEAD);
+//		if (url.isEmpty()) return head;
+//
+//		SkullMeta skullMeta = (SkullMeta) head.getItemMeta();
+//		GameProfile profile = new GameProfile(UUID.randomUUID(), null);
+//
+//		profile.getProperties().put("textures", new Property("textures", url));
+//
+//		try {
+//			Method mtd = skullMeta.getClass().getDeclaredMethod("setProfile", GameProfile.class);
+//			mtd.setAccessible(true);
+//			mtd.invoke(skullMeta, profile);
+//		} catch (IllegalAccessException | InvocationTargetException | NoSuchMethodException ex) {
+//			ex.printStackTrace();
+//		}
+//
+//		head.setItemMeta(skullMeta);
+//
+//		return head;
+//	}
 
 	public void setTexture(String texture) {
-		entity.setItem("HEAD", getCustomSkull(texture));
+		entity.setHeadItem(HeadUtils.getHead(texture));
 	}
 }
