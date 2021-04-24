@@ -34,10 +34,16 @@ public class LegacyAnimations {
 						int frames = (int)Math.round(fps*delay/1000.0);
 						for (int k = 0; k < frames; k++) {
 							for (Player p : plugin.getServer().getOnlinePlayers()) {
-								if (j == 0 & k == 2) p.playSound(location, Sound.ENTITY_SLIME_HURT_SMALL, 0.2f, 0.8f);
-								if (j == 1 & k == 2) p.playSound(location, Sound.ENTITY_SALMON_HURT, 0.2f, 0.8f);
-								if (j == 0 & k == 2) p.playSound(location, Sound.ENTITY_SMALL_SLIME_HURT, 0.2f, 0.8f);
-								if (j == 1 & k == 2) p.playSound(location, Sound.ENTITY_, 0.2f, 0.8f);
+								try {
+									if (j == 0 & k == 2) p.playSound(location, Sound.valueOf("ENTITY_SLIME_HURT_SMALL"), 0.2f, 0.8f);
+									if (j == 1 & k == 2) p.playSound(location, Sound.valueOf("ENTITY_SALMON_HURT"), 0.2f, 0.8f);
+								} catch (Exception ignored) {
+									try {
+										if (j == 0) p.playSound(location, Sound.valueOf("ENTITY_SMALL_SLIME_HURT"), 0.2f, 0.8f);
+										if (j == 1) p.playSound(location, Sound.valueOf("BLOCK_SLIME_HIT"), 0.2f, 0.8f);
+									} catch (Exception ignored1) {}
+								}
+
 							}
 							//dummy.loadLegacyPose(new LegacyPose(legacyPose[j], legacyPose[j+1], (k / (double)frames)), location, rot);
 							new LegacyPose(legacyPose[j], legacyPose[j+1], (k / (double)frames)).load(dummy, location, rot);
