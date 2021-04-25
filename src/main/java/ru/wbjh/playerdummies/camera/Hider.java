@@ -13,7 +13,6 @@ public class Hider {
 		for (Player other : Bukkit.getServer().getOnlinePlayers()) {
 			if (!other.getName().equalsIgnoreCase(player.getName())) {
 				other.hidePlayer(plugin, player);
-//				showTab(other, player);
 				NmsUtils.getInstance().showTab(other, player);
 			}
 		}
@@ -23,7 +22,8 @@ public class Hider {
 		for (Player other : Bukkit.getServer().getOnlinePlayers()) {
 			try {
 				other.showPlayer(plugin, player);
-			} catch (IllegalStateException ignored) {}
+			} catch (IllegalStateException ignored) {
+			}
 		}
 	}
 }

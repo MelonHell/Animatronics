@@ -8,6 +8,7 @@ import ru.wbjh.playerdummies.animations.Pose;
 import ru.wbjh.playerdummies.funcs.MathShit;
 import ru.wbjh.playerdummies.objects.dummy.Dummy;
 
+@Deprecated
 public class LegacyPose {
 	public EulerAngle dummy;
 	public EulerAngle head;

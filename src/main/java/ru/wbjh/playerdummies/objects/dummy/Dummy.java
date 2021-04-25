@@ -16,7 +16,6 @@ public class Dummy {
 	boolean hasDick = false;
 
 	Location location;
-//	EulerAngle rotation;
 	double yaw;
 
 	Head head;
@@ -27,7 +26,7 @@ public class Dummy {
 	Limb rArm;
 	Dick dick;
 
-	BodyPart tits;
+	LegacyBodyPart tits;
 
 	Pose pose;
 
@@ -38,14 +37,12 @@ public class Dummy {
 	private void construct(Location location) {
 		this.location = location;
 
-//		tits = new BodyPart(location.clone(), new Vector(0, 0,	0), 2, 1, 1);
-
-		head = new Head(location.clone().add(0,		1.5,		0));
-		body = new Body(location.clone().add(0, 		0.75,	0), new Vector(0, -0.375,	0));
-		lLeg = new Limb(location.clone().add(0.125,	0.75,	0), new Vector(0, 0.375,	0), false);
-		rLeg = new Limb(location.clone().add(-0.125,	0.75,	0), new Vector(0, 0.375,	0), true);
-		lArm = new Limb(location.clone().add(0.375,	1.375,	0), new Vector(0, 0.25,		0), false);
-		rArm = new Limb(location.clone().add(-0.375,	1.375,	0), new Vector(0, 0.25, 	0), true);
+		head = new Head(location.clone().add(0, 1.5, 0));
+		body = new Body(location.clone().add(0, 0.75, 0), new Vector(0, -0.375, 0));
+		lLeg = new Limb(location.clone().add(0.125, 0.75, 0), new Vector(0, 0.375, 0), false);
+		rLeg = new Limb(location.clone().add(-0.125, 0.75, 0), new Vector(0, 0.375, 0), true);
+		lArm = new Limb(location.clone().add(0.375, 1.375, 0), new Vector(0, 0.25, 0), false);
+		rArm = new Limb(location.clone().add(-0.375, 1.375, 0), new Vector(0, 0.25, 0), true);
 	}
 
 	public void setHasDick(boolean hasDick) {
@@ -93,24 +90,25 @@ public class Dummy {
 
 		body.move(charCenterLoc, bodyCenterRot, pose.getBodyBend());
 
-		if (pose.getHeadRot() != null) head.move(pr3d(bodyTopLoc, pose.getHeadPos(), bodyTopRot, 0, 0, 0), MathShit.sum(pose.getHeadRot(), bodyTopRot));
-		if (pose.getLArmRot() != null) lArm.move(pr3d(bodyTopLoc, pose.getLArmPos(), bodyTopRot, 0.375, -0.125, 0), MathShit.sum(pose.getLArmRot(), bodyTopRot), pose.getLArmBend() > 0 ? -pose.getLArmBend() : 0);
-		if (pose.getRArmRot() != null) rArm.move(pr3d(bodyTopLoc, pose.getRArmPos(), bodyTopRot, -0.375, -0.125, 0), MathShit.sum(pose.getRArmRot(), bodyTopRot), pose.getRArmBend() > 0 ? -pose.getRArmBend() : 0);
-		if (pose.getLLegRot() != null) lLeg.move(pr3d(loc, pose.getLLegPos(), rot, 0.125, 0.75, 0), MathShit.sum(pose.getLLegRot(), rot), pose.getLLegBend() > 0 ? pose.getLLegBend() : 0);
-		if (pose.getRLegRot() != null) rLeg.move(pr3d(loc, pose.getRLegPos(), rot, -0.125, 0.75, 0), MathShit.sum(pose.getRLegRot(), rot), pose.getRLegBend() > 0 ? pose.getRLegBend() : 0);
+		if (pose.getHeadRot() != null)
+			head.move(pr3d(bodyTopLoc, pose.getHeadPos(), bodyTopRot, 0, 0, 0), MathShit.sum(pose.getHeadRot(), bodyTopRot));
+		if (pose.getLArmRot() != null)
+			lArm.move(pr3d(bodyTopLoc, pose.getLArmPos(), bodyTopRot, 0.375, -0.125, 0), MathShit.sum(pose.getLArmRot(), bodyTopRot), pose.getLArmBend() > 0 ? -pose.getLArmBend() : 0);
+		if (pose.getRArmRot() != null)
+			rArm.move(pr3d(bodyTopLoc, pose.getRArmPos(), bodyTopRot, -0.375, -0.125, 0), MathShit.sum(pose.getRArmRot(), bodyTopRot), pose.getRArmBend() > 0 ? -pose.getRArmBend() : 0);
+		if (pose.getLLegRot() != null)
+			lLeg.move(pr3d(loc, pose.getLLegPos(), rot, 0.125, 0.75, 0), MathShit.sum(pose.getLLegRot(), rot), pose.getLLegBend() > 0 ? pose.getLLegBend() : 0);
+		if (pose.getRLegRot() != null)
+			rLeg.move(pr3d(loc, pose.getRLegPos(), rot, -0.125, 0.75, 0), MathShit.sum(pose.getRLegRot(), rot), pose.getRLegBend() > 0 ? pose.getRLegBend() : 0);
 
-		if (dick != null && pose.getDickRot() != null) dick.move(location.clone().add(MathShit.polarRotate3D(0, 0.75, 0, rot)), MathShit.sum(pose.getDickRot(), rot));
+		if (dick != null && pose.getDickRot() != null)
+			dick.move(location.clone().add(MathShit.polarRotate3D(0, 0.75, 0, rot)), MathShit.sum(pose.getDickRot(), rot));
 	}
 
 	public void loadPose(Pose pose, Location location, double yaw) {
-//		if (pose.getCharPos() != null) {
-////			double[] result_rotate = MathShit.polarRotate2D(pose.getCharPos().getX(), pose.getCharPos().getZ(), yaw);
-////			this.location = new Location(this.location.getWorld(), result_rotate[0], pose.getCharPos().getY(), result_rotate[1]).add(location);
-//		}
 		this.location = location;
 		this.pose = pose;
 		this.yaw = yaw;
-//		if (pose.getCharRot() != null) this.rotation = pose.getCharRot().add(0, yaw, 0);
 		updatePose();
 	}
 }

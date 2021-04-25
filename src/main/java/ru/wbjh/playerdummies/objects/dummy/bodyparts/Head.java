@@ -11,11 +11,11 @@ public class Head {
 	Location location;
 	EulerAngle eulerAngle;
 
-	public Head (Location loc) {
+	public Head(Location loc) {
 		construct(loc, new EulerAngle(0, 0, 0));
 	}
 
-	public Head (Location loc, EulerAngle angle) {
+	public Head(Location loc, EulerAngle angle) {
 		construct(loc, angle);
 	}
 
@@ -42,29 +42,6 @@ public class Head {
 	public void remove() {
 		entity.remove();
 	}
-
-//	private ItemStack getCustomSkull(String url) {
-//
-//		ItemStack head = new ItemStack(Material.PLAYER_HEAD);
-//		if (url.isEmpty()) return head;
-//
-//		SkullMeta skullMeta = (SkullMeta) head.getItemMeta();
-//		GameProfile profile = new GameProfile(UUID.randomUUID(), null);
-//
-//		profile.getProperties().put("textures", new Property("textures", url));
-//
-//		try {
-//			Method mtd = skullMeta.getClass().getDeclaredMethod("setProfile", GameProfile.class);
-//			mtd.setAccessible(true);
-//			mtd.invoke(skullMeta, profile);
-//		} catch (IllegalAccessException | InvocationTargetException | NoSuchMethodException ex) {
-//			ex.printStackTrace();
-//		}
-//
-//		head.setItemMeta(skullMeta);
-//
-//		return head;
-//	}
 
 	public void setTexture(String texture) {
 		entity.setHeadItem(HeadUtils.getHead(texture));

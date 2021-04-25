@@ -41,15 +41,14 @@ public class SkinGenerator {
 			fileConfiguration.set("version", "eduheads");
 			List<BufferedImage> bufferedImageList = new ArrayList<>();
 
-			if ((sourceSkin.getWidth() != sourceSkin.getHeight()*2) && (sourceSkin.getWidth() != sourceSkin.getHeight())) {
+			if ((sourceSkin.getWidth() != sourceSkin.getHeight() * 2) && (sourceSkin.getWidth() != sourceSkin.getHeight())) {
 				Bukkit.getLogger().info("INVALID SKIN SIZE");
 				return;
 			}
 
 			if (isMinecraftTexture) {
 				fileConfiguration.set("original", skinFileName);
-			}
-			else {
+			} else {
 				BufferedImage headSkin = new BufferedImage(sourceSkin.getWidth(), sourceSkin.getWidth(), BufferedImage.TYPE_INT_ARGB);
 				headSkin.getGraphics().drawImage(sourceSkin, 0, 0, null);
 				bufferedImageList.add(headSkin);

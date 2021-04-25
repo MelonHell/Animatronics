@@ -29,7 +29,8 @@ public class Animation {
 	Location location;
 	double yaw;
 	@Setter
-	Runnable callback = () -> {};
+	Runnable callback = () -> {
+	};
 	PositionSongPlayer psp;
 
 	@Setter
@@ -98,7 +99,7 @@ public class Animation {
 				stopAudio();
 				callback.run();
 			}
-		}, duration*times);
+		}, duration * times);
 	}
 
 	public void stop() {

@@ -33,11 +33,14 @@ public class Camera implements Listener {
 		boolean stopOnShift = false;
 		@Setter
 		@Getter
-		Runnable runOnShift = () -> {};
- 		public void stopTask() {
+		Runnable runOnShift = () -> {
+		};
+
+		public void stopTask() {
 			Bukkit.getScheduler().cancelTask(task);
 		}
 	}
+
 	static Map<Player, CameraData> cameraDataMap = new HashMap<>();
 
 	static Main plugin = Main.getPlugin(Main.class);
@@ -86,11 +89,11 @@ public class Camera implements Listener {
 	}
 
 	public static void addEffects(Player player) {
-			player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 20, 0, false, false));
-			player.addPotionEffect(new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, 20, 10, false, false));
-			player.addPotionEffect(new PotionEffect(PotionEffectType.WEAKNESS, 20, 10, false, false));
-			player.addPotionEffect(new PotionEffect(PotionEffectType.SLOW_DIGGING, 20, 10, false, false));
-			player.addPotionEffect(new PotionEffect(PotionEffectType.HUNGER, 10, 0, false, false));
+		player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 20, 0, false, false));
+		player.addPotionEffect(new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, 20, 10, false, false));
+		player.addPotionEffect(new PotionEffect(PotionEffectType.WEAKNESS, 20, 10, false, false));
+		player.addPotionEffect(new PotionEffect(PotionEffectType.SLOW_DIGGING, 20, 10, false, false));
+		player.addPotionEffect(new PotionEffect(PotionEffectType.HUNGER, 10, 0, false, false));
 	}
 
 	public static void lockCameraEventFunc(Player player, Location location) {
@@ -101,7 +104,7 @@ public class Camera implements Listener {
 		Double radius;
 		radius = RayTrace.worldRayTraceBlocks(center, player.getLocation().getDirection().multiply(-1), 5);
 		if (radius == null) radius = 5.0;
-		Location newLoc = MathShit.getCameraLoc(center, location.getYaw(), location.getPitch(), radius-1).add(0, -2, 0);
+		Location newLoc = MathShit.getCameraLoc(center, location.getYaw(), location.getPitch(), radius - 1).add(0, -2, 0);
 		cameraData.chairEntity.teleport(newLoc);
 		addEffects(player);
 	}

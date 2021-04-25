@@ -12,7 +12,7 @@ public class MiniSkull {
 
 	@Getter
 	@AllArgsConstructor
-	class StandPos {
+	static class StandPos {
 		Location location;
 		EulerAngle rotation;
 	}
@@ -38,19 +38,18 @@ public class MiniSkull {
 	}
 
 	public StandPos generatePos(Location loc, EulerAngle angle) {
+		// это вроде положение руки относительно стенда (константа)
 		double def_arm_pos_x = -0.5125;
 		double def_arm_pos_y = 0.345;
 		double def_arm_pos_z = 0.425;
 
+		// тут мы указываем положение руки, но уже не константа
 		double arm_pos_x = def_arm_pos_x;
 		double arm_pos_y = def_arm_pos_y;
 		double arm_pos_z = def_arm_pos_z;
 
-		//Rotation rot = new Rotation(RotationOrder.XZY, RotationConvention.VECTOR_OPERATOR, angle.getX() + 0.0001, angle.getZ() + 0.0001, angle.getY() + 0.0001);
-		//double[] angles = rot.getAngles(RotationOrder.YZY, RotationConvention.VECTOR_OPERATOR);
-
+		// конвертируем майнкрафтовый угол в угол для арморстенда
 		double[] angles = MathShit.convertXZYtoYZY(angle);
-
 		double arm_rot_y = angles[0];
 		double arm_rot_z = angles[1];
 		double arm_rot_s = angles[2];
@@ -66,11 +65,12 @@ public class MiniSkull {
 		arm_pos_y = result_rotate_z[1];
 
 		// преобразовываем коорды
+		// поизция стенда = позиция руки минус хуйня из констант и ещё добавляем смещение которое означает что-то типа длины руки
 		double stand_pos_x = arm_pos_x - def_arm_pos_x - 0.2f;
 		double stand_pos_y = arm_pos_y - def_arm_pos_y - 1.03f;
 		double stand_pos_z = arm_pos_z - def_arm_pos_z + 0.425f;
 
-		// поворачиваем по S
+		// поворачиваем по S (Y2) (по сути поворот самого стенда)
 		double[] result_rotate_s = MathShit.polarRotate2D(stand_pos_x, stand_pos_z, arm_rot_s);
 		stand_pos_x = result_rotate_s[0];
 		stand_pos_z = result_rotate_s[1];

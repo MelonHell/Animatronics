@@ -27,6 +27,7 @@ public class v1_16_R3 implements ArmorStand {
 	private void sendPacket(Packet packet) {
 		Bukkit.getOnlinePlayers().forEach(player -> ((CraftPlayer) player).getHandle().playerConnection.sendPacket(packet));
 	}
+
 	private void sendPacket(Packet packet, Location location) {
 
 		Bukkit.getOnlinePlayers().forEach(player -> {
@@ -59,12 +60,12 @@ public class v1_16_R3 implements ArmorStand {
 	}
 
 	@Override
-	public void setArmPose(EulerAngle angle){
+	public void setArmPose(EulerAngle angle) {
 		stand.setRightArmPose(new Vector3f((float) Math.toDegrees(angle.getX()), (float) Math.toDegrees(angle.getY()), (float) Math.toDegrees(angle.getZ())));
 	}
 
 	@Override
-	public void setHeadPose(EulerAngle angle){
+	public void setHeadPose(EulerAngle angle) {
 		stand.setHeadPose(new Vector3f((float) Math.toDegrees(angle.getX()), (float) Math.toDegrees(angle.getY()), (float) Math.toDegrees(angle.getZ())));
 	}
 
@@ -78,7 +79,7 @@ public class v1_16_R3 implements ArmorStand {
 		setItem("HEAD", item);
 	}
 
-	public void setItem(String slot, org.bukkit.inventory.ItemStack itemStack){
+	public void setItem(String slot, org.bukkit.inventory.ItemStack itemStack) {
 		EnumItemSlot eSlot = EnumItemSlot.valueOf(slot);
 		final List<Pair<EnumItemSlot, ItemStack>> equipmentList = new ArrayList<>();
 		equipmentList.add(new Pair<>(eSlot, CraftItemStack.asNMSCopy(itemStack)));

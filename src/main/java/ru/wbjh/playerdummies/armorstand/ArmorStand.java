@@ -10,13 +10,21 @@ import ru.wbjh.playerdummies.armorstand.versions.v1_16_R3;
 
 public interface ArmorStand {
 	void setArmPose(EulerAngle angle);
+
 	void setHeadPose(EulerAngle angle);
-	void setArmItem (ItemStack item);
-	void setHeadItem (ItemStack item);
+
+	void setArmItem(ItemStack item);
+
+	void setHeadItem(ItemStack item);
+
 	void teleport(Location location);
+
 	void remove();
+
 	void setSmall(boolean small);
+
 	void addPassenger(Entity entity);
+
 	void setHidden(Location location, boolean isHidden);
 
 	static ArmorStand create(Location location) {

@@ -6,7 +6,8 @@ import org.bukkit.util.Vector;
 import ru.wbjh.playerdummies.funcs.MathShit;
 import ru.wbjh.playerdummies.objects.dummy.MiniSkull;
 
-public class BodyPart {
+@Deprecated
+public class LegacyBodyPart {
 
 	public MiniSkull[][][] miniSkulls;
 	Location location;
@@ -17,11 +18,11 @@ public class BodyPart {
 	int height;
 	int depth;
 
-	public BodyPart(Location location, Vector axis, int width, int height, int depth) {
+	public LegacyBodyPart(Location location, Vector axis, int width, int height, int depth) {
 		construct(location, axis, new EulerAngle(0, 0, 0), width, height, depth);
 	}
 
-	public BodyPart(Location location, Vector axis, EulerAngle angle, int width, int height, int depth) {
+	public LegacyBodyPart(Location location, Vector axis, EulerAngle angle, int width, int height, int depth) {
 		construct(location, axis, angle, width, height, depth);
 	}
 
@@ -37,9 +38,9 @@ public class BodyPart {
 		for (int w = 0; w < width; w++) {
 			for (int h = 0; h < height; h++) {
 				for (int d = 0; d < depth; d++) {
-					double pos_x = w/4f - width/8f  + 0.125f - axis.getX();
-					double pos_y = h/4f - height/8f + 0.125f - axis.getY();
-					double pos_z = d/4f - depth/8f  + 0.125f - axis.getZ();
+					double pos_x = w / 4f - width / 8f + 0.125f - axis.getX();
+					double pos_y = h / 4f - height / 8f + 0.125f - axis.getY();
+					double pos_z = d / 4f - depth / 8f + 0.125f - axis.getZ();
 					Location skull_loc = location.clone().add(MathShit.polarRotate3D(pos_x, pos_y, pos_z, rotation));
 					miniSkulls[w][h][d] = new MiniSkull(skull_loc, rotation);
 				}
@@ -61,9 +62,9 @@ public class BodyPart {
 		for (int w = 0; w < width; w++) {
 			for (int h = 0; h < height; h++) {
 				for (int d = 0; d < depth; d++) {
-					double pos_x = w/4f - width/8f + 0.125f - axis.getX();
-					double pos_y = h/4f - height/8f + 0.125f - axis.getY();
-					double pos_z = d/4f - depth/8f + 0.125f - axis.getZ();
+					double pos_x = w / 4f - width / 8f + 0.125f - axis.getX();
+					double pos_y = h / 4f - height / 8f + 0.125f - axis.getY();
+					double pos_z = d / 4f - depth / 8f + 0.125f - axis.getZ();
 					Location skull_loc = loc.clone().add(MathShit.polarRotate3D(pos_x, pos_y, pos_z, angle));
 					miniSkulls[w][h][d].move(skull_loc, angle);
 				}
