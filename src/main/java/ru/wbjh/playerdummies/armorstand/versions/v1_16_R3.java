@@ -46,6 +46,7 @@ public class v1_16_R3 implements ArmorStand {
 		newStand.setSilent(true);
 		newStand.setNoGravity(true);
 		newStand.setInvisible(true);
+		newStand.setMarker(true);
 		newStand.disabledSlots = 2039583;
 		return newStand;
 	}

@@ -43,6 +43,7 @@ public class v1_12_R1 implements ArmorStand {
 		newStand.setSilent(true);
 		newStand.setNoGravity(true);
 		newStand.setInvisible(true);
+		newStand.setMarker(true);
 		try {
 			Field field = EntityArmorStand.class.getDeclaredField("bB");
 			field.setAccessible(true);
