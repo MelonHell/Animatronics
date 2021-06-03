@@ -1,10 +1,11 @@
 package ru.wbjh.playerdummies.armorstand;
 
 import org.bukkit.Location;
+import org.bukkit.entity.Entity;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.EulerAngle;
 
-public class DoubleArmorStand {
+public class DoubleArmorStand implements ArmorStand {
 
 	boolean isFirst = true;
 	ArmorStand armorStand1;
@@ -49,5 +50,15 @@ public class DoubleArmorStand {
 	public void setSmall(boolean small) {
 		armorStand1.setSmall(small);
 		armorStand2.setSmall(small);
+	}
+
+	@Override
+	public void addPassenger(Entity entity) {
+		// НЕ ЮЗАЕТСЯ
+	}
+
+	@Override
+	public void setHidden(Location location, boolean isHidden) {
+		// НЕ ЮЗАЕТСЯ
 	}
 }

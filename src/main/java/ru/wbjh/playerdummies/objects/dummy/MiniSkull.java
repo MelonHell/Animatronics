@@ -5,7 +5,9 @@ import lombok.Getter;
 import org.bukkit.Location;
 import org.bukkit.util.EulerAngle;
 import ru.wbjh.library.utils.HeadUtils;
+import ru.wbjh.playerdummies.armorstand.ArmorStand;
 import ru.wbjh.playerdummies.armorstand.DoubleArmorStand;
+import ru.wbjh.playerdummies.armorstand.FiveTpArmorStand;
 import ru.wbjh.playerdummies.funcs.MathShit;
 
 public class MiniSkull {
@@ -17,17 +19,17 @@ public class MiniSkull {
 		EulerAngle rotation;
 	}
 
-	DoubleArmorStand armorStand;
+	ArmorStand armorStand;
 	boolean isActive = true;
 
 	public MiniSkull(Location loc, EulerAngle angle) {
 		armorStand = summon(loc, angle);
 	}
 
-	public DoubleArmorStand summon(Location loc, EulerAngle angle) {
+	public ArmorStand summon(Location loc, EulerAngle angle) {
 		StandPos standPos = generatePos(loc, angle);
 
-		DoubleArmorStand newArmorStand = new DoubleArmorStand(standPos.getLocation());
+		ArmorStand newArmorStand = new FiveTpArmorStand(standPos.getLocation());
 		newArmorStand.setArmPose(standPos.getRotation());
 
 		return newArmorStand;

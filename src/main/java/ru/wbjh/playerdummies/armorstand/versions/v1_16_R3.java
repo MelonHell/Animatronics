@@ -23,6 +23,8 @@ public class v1_16_R3 implements ArmorStand {
 	PacketPlayOutEntityMetadata packetData;
 	PacketPlayOutEntityDestroy packetDestroy;
 	PacketPlayOutEntityEquipment packetEquipment;
+	final List<Pair<EnumItemSlot, ItemStack>> equipmentList = new ArrayList<>();
+
 
 	private void sendPacket(Packet packet) {
 		Bukkit.getOnlinePlayers().forEach(player -> ((CraftPlayer) player).getHandle().playerConnection.sendPacket(packet));
@@ -81,7 +83,6 @@ public class v1_16_R3 implements ArmorStand {
 
 	public void setItem(String slot, org.bukkit.inventory.ItemStack itemStack) {
 		EnumItemSlot eSlot = EnumItemSlot.valueOf(slot);
-		final List<Pair<EnumItemSlot, ItemStack>> equipmentList = new ArrayList<>();
 		equipmentList.add(new Pair<>(eSlot, CraftItemStack.asNMSCopy(itemStack)));
 
 		packetEquipment = new PacketPlayOutEntityEquipment(stand.getId(), equipmentList);
