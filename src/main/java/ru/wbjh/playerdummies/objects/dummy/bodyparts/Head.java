@@ -4,7 +4,7 @@ import org.bukkit.Location;
 import org.bukkit.util.EulerAngle;
 import ru.wbjh.library.utils.HeadUtils;
 import ru.wbjh.playerdummies.armorstand.ArmorStand;
-import ru.wbjh.playerdummies.armorstand.FiveTpArmorStand;
+import ru.wbjh.playerdummies.armorstand.DoubleArmorStand;
 
 public class Head {
 
@@ -26,7 +26,7 @@ public class Head {
 
 		Location spawn_pos = new Location(loc.getWorld(), 0, -1.5, 0).add(loc);
 
-		entity = new FiveTpArmorStand(spawn_pos);
+		entity = new DoubleArmorStand(spawn_pos);
 		entity.setHeadPose(angle);
 	}
 
