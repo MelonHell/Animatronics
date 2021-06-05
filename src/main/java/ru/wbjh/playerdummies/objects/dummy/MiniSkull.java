@@ -5,7 +5,7 @@ import lombok.Getter;
 import org.bukkit.Location;
 import org.bukkit.util.EulerAngle;
 import ru.wbjh.library.utils.HeadUtils;
-import ru.wbjh.packetarmorstandapi.armorstands.PentaArmorStand;
+import ru.wbjh.packetarmorstandapi.armorstands.MultiArmorStand;
 import ru.wbjh.packetarmorstandapi.armorstands.SimpleArmorStand;
 import ru.wbjh.packetarmorstandapi.data.ArmorStandEquipment;
 import ru.wbjh.packetarmorstandapi.data.ArmorStandMetadata;
@@ -34,7 +34,7 @@ public class MiniSkull {
 		meta.setInvisible(true);
 		meta.setRightArmPose(standPos.getRotation());
 
-		return new PentaArmorStand(standPos.getLocation(), meta);
+		return new MultiArmorStand(standPos.getLocation(), meta);
 	}
 
 	public void remove() {

@@ -4,7 +4,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.EulerAngle;
-import ru.wbjh.packetarmorstandapi.armorstands.PentaArmorStand;
+import ru.wbjh.packetarmorstandapi.armorstands.MultiArmorStand;
 import ru.wbjh.packetarmorstandapi.armorstands.SimpleArmorStand;
 import ru.wbjh.packetarmorstandapi.data.ArmorStandEquipment;
 import ru.wbjh.packetarmorstandapi.data.ArmorStandMetadata;
@@ -37,7 +37,7 @@ public class Dick {
 		meta.setHeadPose(head_angle);
 		meta.setInvisible(true);
 
-		entity = new PentaArmorStand(spawn_pos, meta);
+		entity = new MultiArmorStand(spawn_pos, meta);
 		ArmorStandEquipment equipment = entity.getEquipment();
 		equipment.setHelmetItem(new ItemStack(Material.END_ROD));
 		entity.setEquipment(equipment);

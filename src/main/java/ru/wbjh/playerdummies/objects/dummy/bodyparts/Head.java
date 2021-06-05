@@ -3,7 +3,7 @@ package ru.wbjh.playerdummies.objects.dummy.bodyparts;
 import org.bukkit.Location;
 import org.bukkit.util.EulerAngle;
 import ru.wbjh.library.utils.HeadUtils;
-import ru.wbjh.packetarmorstandapi.armorstands.PentaArmorStand;
+import ru.wbjh.packetarmorstandapi.armorstands.MultiArmorStand;
 import ru.wbjh.packetarmorstandapi.armorstands.SimpleArmorStand;
 import ru.wbjh.packetarmorstandapi.data.ArmorStandEquipment;
 import ru.wbjh.packetarmorstandapi.data.ArmorStandMetadata;
@@ -32,7 +32,7 @@ public class Head {
 		meta.setInvisible(true);
 		meta.setHeadPose(angle);
 
-		entity = new PentaArmorStand(spawn_pos, meta);
+		entity = new MultiArmorStand(spawn_pos, meta);
 	}
 
 	public void move(Location loc, EulerAngle angle) {
