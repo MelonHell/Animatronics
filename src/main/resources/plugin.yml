@@ -6,6 +6,7 @@ authors: [ MelonHell ]
 depend:
   - WBJH-Library
   - WBJH-EduHeadsAPI
+  - WBJH-PacketArmorStandAPI
   - NoteBlockAPI
 commands:
   generateskin:

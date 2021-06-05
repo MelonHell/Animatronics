@@ -33,6 +33,7 @@ dependencies {
     compile 'org.apache.commons:commons-math3:3.6.1'
 //    implementation files('D:\\Games\\Minecraft\\Servers\\WBJH Plugin test\\plugins\\WBJH-Library.jar')
 //    implementation files('D:\\Games\\Minecraft\\Servers\\WBJH Plugin test\\plugins\\WBJH-EduHeadsAPI.jar')
+    implementation files('D:\\Games\\Minecraft\\Servers\\WBJH Plugin test\\plugins\\WBJH-PacketArmorStandAPI.jar')
     compileOnly 'com.github.koca2000:NoteBlockAPI:-SNAPSHOT'
 
     compileOnly 'org.projectlombok:lombok:1.18.16'

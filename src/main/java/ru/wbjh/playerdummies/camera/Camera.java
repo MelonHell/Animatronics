@@ -12,8 +12,9 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.*;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
+import ru.wbjh.packetarmorstandapi.armorstands.SingleArmorStand;
+import ru.wbjh.packetarmorstandapi.data.ArmorStandMetadata;
 import ru.wbjh.playerdummies.Main;
-import ru.wbjh.playerdummies.armorstand.ArmorStand;
 import ru.wbjh.playerdummies.funcs.MathShit;
 import ru.wbjh.playerdummies.funcs.RayTrace;
 
@@ -26,7 +27,7 @@ public class Camera implements Listener {
 	public static class CameraData {
 		final Location centerLocation;
 		final Location backLocation;
-		final ArmorStand chairEntity;
+		final SingleArmorStand chairEntity;
 		final int task;
 		@Setter
 		@Getter
@@ -64,7 +65,7 @@ public class Camera implements Listener {
 		CameraData cameraData = cameraDataMap.get(e.getPlayer());
 		if (cameraData == null) return;
 		if (cameraData.stopOnShift) return;
-		cameraData.chairEntity.addPassenger(e.getPlayer());
+		cameraData.chairEntity.setPassengers(new Player[]{e.getPlayer()});
 
 	}
 
@@ -110,14 +111,16 @@ public class Camera implements Listener {
 	}
 
 	public static CameraData lockCamera(Player player, Location center) {
-		ArmorStand chairEntity = ArmorStand.create(center);
-		chairEntity.setSmall(true);
+		ArmorStandMetadata meta = new ArmorStandMetadata();
+		meta.setSmall(true);
+		meta.setInvisible(true);
+		SingleArmorStand chairEntity = new SingleArmorStand(center, meta);
 		int task = Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, () -> {
 			lockCameraEventFunc(player, player.getLocation());
 		}, 0, 2);
 		CameraData cameraData = new CameraData(center, player.getLocation().clone(), chairEntity, task);
 		cameraDataMap.put(player, cameraData);
-		chairEntity.addPassenger(player);
+		chairEntity.setPassengers(new Player[]{player});
 		Hider.hide(player);
 		return cameraData;
 	}

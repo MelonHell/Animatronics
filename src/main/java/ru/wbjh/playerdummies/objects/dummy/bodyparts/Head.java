@@ -3,12 +3,14 @@ package ru.wbjh.playerdummies.objects.dummy.bodyparts;
 import org.bukkit.Location;
 import org.bukkit.util.EulerAngle;
 import ru.wbjh.library.utils.HeadUtils;
-import ru.wbjh.playerdummies.armorstand.ArmorStand;
-import ru.wbjh.playerdummies.armorstand.DoubleArmorStand;
+import ru.wbjh.packetarmorstandapi.armorstands.PentaArmorStand;
+import ru.wbjh.packetarmorstandapi.armorstands.SimpleArmorStand;
+import ru.wbjh.packetarmorstandapi.data.ArmorStandEquipment;
+import ru.wbjh.packetarmorstandapi.data.ArmorStandMetadata;
 
 public class Head {
 
-	ArmorStand entity;
+	SimpleArmorStand entity;
 	Location location;
 	EulerAngle eulerAngle;
 
@@ -26,8 +28,11 @@ public class Head {
 
 		Location spawn_pos = new Location(loc.getWorld(), 0, -1.5, 0).add(loc);
 
-		entity = new DoubleArmorStand(spawn_pos);
-		entity.setHeadPose(angle);
+		ArmorStandMetadata meta = new ArmorStandMetadata();
+		meta.setInvisible(true);
+		meta.setHeadPose(angle);
+
+		entity = new PentaArmorStand(spawn_pos, meta);
 	}
 
 	public void move(Location loc, EulerAngle angle) {
@@ -36,7 +41,10 @@ public class Head {
 
 		Location spawnLoc = new Location(loc.getWorld(), 0, -1.435, 0, (float) Math.toDegrees(angle.getY()), 0).add(loc);
 
-		entity.setHeadPose(angle.setY(0));
+//		entity.setHeadPose(angle.setY(0));
+		ArmorStandMetadata meta = entity.getMetadata();
+		meta.setHeadPose(angle.setY(0));
+		entity.setMetadata(meta);
 		entity.teleport(spawnLoc);
 	}
 
@@ -45,6 +53,8 @@ public class Head {
 	}
 
 	public void setTexture(String texture) {
-		entity.setHeadItem(HeadUtils.getHead(texture));
+		ArmorStandEquipment equipment = entity.getEquipment();
+		equipment.setHelmetItem(HeadUtils.getHead(texture));
+		entity.setEquipment(equipment);
 	}
 }

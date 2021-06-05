@@ -5,8 +5,10 @@ import lombok.Getter;
 import org.bukkit.Location;
 import org.bukkit.util.EulerAngle;
 import ru.wbjh.library.utils.HeadUtils;
-import ru.wbjh.playerdummies.armorstand.ArmorStand;
-import ru.wbjh.playerdummies.armorstand.DoubleArmorStand;
+import ru.wbjh.packetarmorstandapi.armorstands.PentaArmorStand;
+import ru.wbjh.packetarmorstandapi.armorstands.SimpleArmorStand;
+import ru.wbjh.packetarmorstandapi.data.ArmorStandEquipment;
+import ru.wbjh.packetarmorstandapi.data.ArmorStandMetadata;
 import ru.wbjh.playerdummies.funcs.MathShit;
 
 public class MiniSkull {
@@ -18,20 +20,21 @@ public class MiniSkull {
 		EulerAngle rotation;
 	}
 
-	ArmorStand armorStand;
+	SimpleArmorStand armorStand;
 	boolean isActive = true;
 
 	public MiniSkull(Location loc, EulerAngle angle) {
 		armorStand = summon(loc, angle);
 	}
 
-	public ArmorStand summon(Location loc, EulerAngle angle) {
+	public SimpleArmorStand summon(Location loc, EulerAngle angle) {
 		StandPos standPos = generatePos(loc, angle);
 
-		ArmorStand newArmorStand = new DoubleArmorStand(standPos.getLocation());
-		newArmorStand.setArmPose(standPos.getRotation());
+		ArmorStandMetadata meta = new ArmorStandMetadata();
+		meta.setInvisible(true);
+		meta.setRightArmPose(standPos.getRotation());
 
-		return newArmorStand;
+		return new PentaArmorStand(standPos.getLocation(), meta);
 	}
 
 	public void remove() {
@@ -85,12 +88,16 @@ public class MiniSkull {
 	public void move(Location loc, EulerAngle angle) {
 		if (!isActive) return;
 		StandPos standPos = generatePos(loc, angle);
-		armorStand.setArmPose(standPos.getRotation());
+		ArmorStandMetadata meta = armorStand.getMetadata();
+		meta.setRightArmPose(standPos.getRotation());
+		armorStand.setMetadata(meta);
 		armorStand.teleport(standPos.getLocation());
 	}
 
 	public void setTexture(String texture) {
-		armorStand.setArmItem(HeadUtils.getHead(texture));
+		ArmorStandEquipment equipment = armorStand.getEquipment();
+		equipment.setMainHandItem(HeadUtils.getHead(texture));
+		armorStand.setEquipment(equipment);
 	}
 
 	public void setActive(boolean active) {

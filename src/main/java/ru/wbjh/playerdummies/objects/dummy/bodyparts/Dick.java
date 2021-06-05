@@ -4,13 +4,15 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.EulerAngle;
-import ru.wbjh.playerdummies.armorstand.ArmorStand;
-import ru.wbjh.playerdummies.armorstand.DoubleArmorStand;
+import ru.wbjh.packetarmorstandapi.armorstands.PentaArmorStand;
+import ru.wbjh.packetarmorstandapi.armorstands.SimpleArmorStand;
+import ru.wbjh.packetarmorstandapi.data.ArmorStandEquipment;
+import ru.wbjh.packetarmorstandapi.data.ArmorStandMetadata;
 import ru.wbjh.playerdummies.funcs.MathShit;
 
 public class Dick {
 
-	ArmorStand entity;
+	SimpleArmorStand entity;
 	Location location;
 	EulerAngle eulerAngle;
 
@@ -30,10 +32,15 @@ public class Dick {
 		EulerAngle head_angle = new EulerAngle(angle.getX() + Math.toRadians(-60), angle.getY(), angle.getZ());
 		Location spawn_pos = loc.clone().add(MathShit.polarRotate3D(0, (-6.88 + 3) / 32f, 4.72 / 32f, angle)).add(0, -0.703125, 0);
 
-		entity = new DoubleArmorStand(spawn_pos);
-		entity.setSmall(true);
-		entity.setHeadItem(new ItemStack(Material.END_ROD));
-		entity.setHeadPose(head_angle);
+		ArmorStandMetadata meta = new ArmorStandMetadata();
+		meta.setSmall(true);
+		meta.setHeadPose(head_angle);
+		meta.setInvisible(true);
+
+		entity = new PentaArmorStand(spawn_pos, meta);
+		ArmorStandEquipment equipment = entity.getEquipment();
+		equipment.setHelmetItem(new ItemStack(Material.END_ROD));
+		entity.setEquipment(equipment);
 	}
 
 	public void move(Location loc, EulerAngle angle) {
@@ -44,7 +51,10 @@ public class Dick {
 		Location spawnLoc = loc.clone().add(MathShit.polarRotate3D(0, (-6.88 + 3) / 32f, 4.72 / 32f, angle)).add(0, -0.703125, 0);
 		EulerAngle head_angle = new EulerAngle(angle.getX() + Math.toRadians(-60), angle.getY(), angle.getZ());
 
-		entity.setHeadPose(head_angle);
+		ArmorStandMetadata meta = entity.getMetadata();
+		meta.setHeadPose(head_angle);
+		entity.setMetadata(meta);
+
 		entity.teleport(spawnLoc);
 	}
 
