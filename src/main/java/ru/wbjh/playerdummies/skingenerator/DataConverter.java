@@ -13,7 +13,7 @@ public class DataConverter {
 		if (version.equalsIgnoreCase("legacy")) {
 			textureRaw = "{\"textures\" : {\"SKIN\" : {\"url\" : \"http://textures.minecraft.net/texture/" + name + "\"}}}";
 		} else if (version.equalsIgnoreCase("eduheads")) {
-			textureRaw = "{\"textures\" : {\"SKIN\" : {\"url\" : \"https://education.minecraft.net/wp-content/uploads/" + name + ".png\"}}}";
+			textureRaw = "{\"textures\" : {\"SKIN\" : {\"url\" : \"https://educatioN.minecraft.net/wp-content/uploads/" + name + ".png\"}}}";
 		}
 		if (textureRaw == null) return null;
 		return Base64.getEncoder().encodeToString(textureRaw.getBytes());
