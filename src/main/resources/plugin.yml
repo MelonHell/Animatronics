@@ -1,13 +1,13 @@
 name: WBJH-PlayerDummies
-version: 1.1
+version: @version@
 main: ru.wbjh.playerdummies.Main
 api-version: 1.16
 authors: [ MelonHell ]
 depend:
   - WBJH-Library
-  - WBJH-EduHeadsAPI
   - WBJH-PacketArmorStandAPI
   - NoteBlockAPI
+  - SkinsRestorer
 commands:
   generateskin:
     description: generateskin

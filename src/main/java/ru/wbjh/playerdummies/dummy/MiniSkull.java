@@ -1,4 +1,4 @@
-package ru.wbjh.playerdummies.objects.dummy;
+package ru.wbjh.playerdummies.dummy;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

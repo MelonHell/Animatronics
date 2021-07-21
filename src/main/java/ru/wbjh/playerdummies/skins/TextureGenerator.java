@@ -1,4 +1,6 @@
-package ru.wbjh.playerdummies.skingenerator;
+package ru.wbjh.playerdummies.skins;
+
+import ru.wbjh.playerdummies.skins.BodyPartTextureMap;
 
 import java.awt.*;
 import java.awt.geom.AffineTransform;

@@ -1,10 +1,10 @@
-package ru.wbjh.playerdummies.skingenerator;
+package ru.wbjh.playerdummies.skins;
 
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 import ru.wbjh.library.utils.SkinUtils;
 import ru.wbjh.playerdummies.Main;
-import ru.wbjh.playerdummies.objects.dummy.Dummy;
+import ru.wbjh.playerdummies.dummy.Dummy;
 
 import static ru.wbjh.playerdummies.Main.configManager;
 
@@ -43,42 +43,43 @@ public class SkinLoader {
 		if (fileConfiguration.get("body") == null) return;
 		String version = fileConfiguration.getString("version");
 		if (version == null) version = "legacy";
+		if (version.equals("eduheads")) configManager.delete("skins-player", name);
 
 		//head
 		String original = fileConfiguration.getString("original");
 		if (customHead != null) original = customHead;
-		if (original != null) dummy.getHead().setTexture(DataConverter.nameToTexture(original, "legacy"));
+		if (original != null) dummy.getHead().setTexture(DataConverter.nameToTexture(original));
 		else {
 			String head = fileConfiguration.getString("head");
-			if (head != null) dummy.getHead().setTexture(DataConverter.nameToTexture(head, version));
+			if (head != null) dummy.getHead().setTexture(DataConverter.nameToTexture(head));
 		}
 		//body
 		for (int w = 0; w < 2; w++) {
 			for (int h = 0; h < 3; h++) {
 				String texture = fileConfiguration.getString(String.format("body.%d.%d.%d", w, h, 0));
 				//dummy.getBody().miniSkulls[w][h][0].setTexture(DataConverter.nameToTexture(texture, version));
-				dummy.getBody().setMiniSkullTexture(w, h, DataConverter.nameToTexture(texture, version));
+				dummy.getBody().setMiniSkullTexture(w, h, DataConverter.nameToTexture(texture));
 			}
 		}
 		//leftLeg
 		for (int h = 0; h < 3; h++) {
 			String texture = fileConfiguration.getString(String.format("leftLeg.%d.%d.%d", 0, h, 0));
-			dummy.getLLeg().setMiniSkullTexture(h, DataConverter.nameToTexture(texture, version));
+			dummy.getLLeg().setMiniSkullTexture(h, DataConverter.nameToTexture(texture));
 		}
 		//rightLeg
 		for (int h = 0; h < 3; h++) {
 			String texture = fileConfiguration.getString(String.format("rightLeg.%d.%d.%d", 0, h, 0));
-			dummy.getRLeg().setMiniSkullTexture(h, DataConverter.nameToTexture(texture, version));
+			dummy.getRLeg().setMiniSkullTexture(h, DataConverter.nameToTexture(texture));
 		}
 		//leftArm
 		for (int h = 0; h < 3; h++) {
 			String texture = fileConfiguration.getString(String.format("leftArm.%d.%d.%d", 0, h, 0));
-			dummy.getLArm().setMiniSkullTexture(h, DataConverter.nameToTexture(texture, version));
+			dummy.getLArm().setMiniSkullTexture(h, DataConverter.nameToTexture(texture));
 		}
 		//rightArm
 		for (int h = 0; h < 3; h++) {
 			String texture = fileConfiguration.getString(String.format("rightArm.%d.%d.%d", 0, h, 0));
-			dummy.getRArm().setMiniSkullTexture(h, DataConverter.nameToTexture(texture, version));
+			dummy.getRArm().setMiniSkullTexture(h, DataConverter.nameToTexture(texture));
 		}
 	}
 }

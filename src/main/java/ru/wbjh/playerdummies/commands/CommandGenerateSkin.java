@@ -3,7 +3,7 @@ package ru.wbjh.playerdummies.commands;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
-import ru.wbjh.playerdummies.skingenerator.SkinGenerator;
+import ru.wbjh.playerdummies.skins.SkinGenerator;
 
 public class CommandGenerateSkin implements CommandExecutor {
 	@Override

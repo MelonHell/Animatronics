@@ -1,4 +1,4 @@
-package ru.wbjh.playerdummies.objects.dummy.bodyparts;
+package ru.wbjh.playerdummies.dummy.bodyparts;
 
 import org.bukkit.Location;
 import org.bukkit.util.EulerAngle;

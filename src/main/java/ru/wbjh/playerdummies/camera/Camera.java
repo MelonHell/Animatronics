@@ -5,13 +5,13 @@ import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.*;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
+import org.spigotmc.event.entity.EntityDismountEvent;
 import ru.wbjh.packetarmorstandapi.armorstands.SingleArmorStand;
 import ru.wbjh.packetarmorstandapi.data.ArmorStandMetadata;
 import ru.wbjh.playerdummies.Main;
@@ -51,14 +51,39 @@ public class Camera implements Listener {
 		return cameraData != null;
 	}
 
-	@EventHandler
-	public void playerToggleSneakEvent(PlayerToggleSneakEvent e) {
-		if (!e.isSneaking()) return;
-		CameraData cameraData = cameraDataMap.get(e.getPlayer());
-		if (cameraData == null) return;
-		if (cameraData.stopOnShift) unlockCamera(e.getPlayer());
-		cameraData.runOnShift.run();
-	}
+
+//	@EventHandler
+//	public void EntityDismountEvent(EntityDismountEvent event) {
+//		if (!(event.getEntity() instanceof Player)) return;
+//		Player player = (Player) event.getEntity();
+//		Bukkit.getLogger().info("EntityDismountEvent " + player.getName());
+//	}
+//
+//	@EventHandler
+//	public void PlayerToggleSneakEvent(PlayerToggleSneakEvent event) {
+//		Player player = event.getPlayer();
+//		Bukkit.getLogger().info("PlayerToggleSneakEvent " + player.getName());
+//	}
+
+//	@EventHandler
+//	public void EntityDismountEvent(EntityDismountEvent event) {
+//		Bukkit.getLogger().info("EntityDismountEvent");
+//		if (!(event.getEntity() instanceof Player)) return;
+//		Player player = (Player) event.getEntity();
+//		CameraData cameraData = cameraDataMap.get(player);
+//		if (cameraData == null) return;
+//		if (cameraData.stopOnShift) unlockCamera(player);
+//		cameraData.runOnShift.run();
+//	}
+
+//	@EventHandler
+//	public void PlayerToggleSneakEvent(PlayerToggleSneakEvent event) {
+//		if (!event.isSneaking()) return;
+//		CameraData cameraData = cameraDataMap.get(event.getPlayer());
+//		if (cameraData == null) return;
+//		if (cameraData.stopOnShift) unlockCamera(event.getPlayer());
+//		cameraData.runOnShift.run();
+//	}
 
 	@EventHandler
 	public void playerMoveEvent(PlayerMoveEvent e) {
@@ -94,14 +119,12 @@ public class Camera implements Listener {
 		player.addPotionEffect(new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, 20, 10, false, false));
 		player.addPotionEffect(new PotionEffect(PotionEffectType.WEAKNESS, 20, 10, false, false));
 		player.addPotionEffect(new PotionEffect(PotionEffectType.SLOW_DIGGING, 20, 10, false, false));
-		player.addPotionEffect(new PotionEffect(PotionEffectType.HUNGER, 10, 0, false, false));
 	}
 
 	public static void lockCameraEventFunc(Player player, Location location) {
 		CameraData cameraData = cameraDataMap.get(player);
 		if (cameraData == null) return;
 		Location center = cameraData.centerLocation.clone();
-		World world = center.getWorld();
 		Double radius;
 		radius = RayTrace.worldRayTraceBlocks(center, player.getLocation().getDirection().multiply(-1), 5);
 		if (radius == null) radius = 5.0;

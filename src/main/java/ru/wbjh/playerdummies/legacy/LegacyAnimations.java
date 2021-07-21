@@ -5,7 +5,7 @@ import org.bukkit.Sound;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 import ru.wbjh.playerdummies.Main;
-import ru.wbjh.playerdummies.objects.dummy.Dummy;
+import ru.wbjh.playerdummies.dummy.Dummy;
 
 import java.util.List;
 

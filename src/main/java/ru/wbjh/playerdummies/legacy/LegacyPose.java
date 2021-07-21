@@ -6,7 +6,7 @@ import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 import ru.wbjh.playerdummies.animations.Pose;
 import ru.wbjh.playerdummies.funcs.MathShit;
-import ru.wbjh.playerdummies.objects.dummy.Dummy;
+import ru.wbjh.playerdummies.dummy.Dummy;
 
 @Deprecated
 public class LegacyPose {

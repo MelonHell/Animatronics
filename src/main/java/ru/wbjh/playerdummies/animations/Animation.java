@@ -10,7 +10,7 @@ import org.bukkit.Location;
 import org.bukkit.configuration.file.FileConfiguration;
 import ru.wbjh.playerdummies.Main;
 import ru.wbjh.playerdummies.funcs.Scheduler;
-import ru.wbjh.playerdummies.objects.dummy.Dummy;
+import ru.wbjh.playerdummies.dummy.Dummy;
 
 import java.io.File;
 import java.util.ArrayList;

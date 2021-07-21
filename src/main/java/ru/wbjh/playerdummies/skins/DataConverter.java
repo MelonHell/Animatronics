@@ -1,4 +1,4 @@
-package ru.wbjh.playerdummies.skingenerator;
+package ru.wbjh.playerdummies.skins;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -8,14 +8,14 @@ import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 
 public class DataConverter {
-	public static String nameToTexture(String name, String version) {
+	public static String nameToTexture(String name) {
 		String textureRaw = null;
-		if (version.equalsIgnoreCase("legacy")) {
+//		if (version.equalsIgnoreCase("legacy")) {
 			textureRaw = "{\"textures\" : {\"SKIN\" : {\"url\" : \"http://textures.minecraft.net/texture/" + name + "\"}}}";
-		} else if (version.equalsIgnoreCase("eduheads")) {
-			textureRaw = "{\"textures\" : {\"SKIN\" : {\"url\" : \"https://educatioN.minecraft.net/wp-content/uploads/" + name + ".png\"}}}";
-		}
-		if (textureRaw == null) return null;
+//		} else if (version.equalsIgnoreCase("eduheads")) {
+//			textureRaw = "{\"textures\" : {\"SKIN\" : {\"url\" : \"https://educatioN.minecraft.net/wp-content/uploads/" + name + ".png\"}}}";
+//		}
+//		if (textureRaw == null) return null;
 		return Base64.getEncoder().encodeToString(textureRaw.getBytes());
 	}
 

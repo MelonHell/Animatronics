@@ -10,7 +10,7 @@ import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 import ru.wbjh.playerdummies.funcs.MathShit;
 import ru.wbjh.playerdummies.funcs.Scheduler;
-import ru.wbjh.playerdummies.objects.dummy.Dummy;
+import ru.wbjh.playerdummies.dummy.Dummy;
 
 import java.util.ArrayList;
 import java.util.Collections;

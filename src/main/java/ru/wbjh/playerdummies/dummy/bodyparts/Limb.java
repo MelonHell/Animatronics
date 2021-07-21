@@ -1,10 +1,10 @@
-package ru.wbjh.playerdummies.objects.dummy.bodyparts;
+package ru.wbjh.playerdummies.dummy.bodyparts;
 
 import org.bukkit.Location;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
+import ru.wbjh.playerdummies.dummy.MiniSkull;
 import ru.wbjh.playerdummies.funcs.MathShit;
-import ru.wbjh.playerdummies.objects.dummy.MiniSkull;
 
 public class Limb {
 

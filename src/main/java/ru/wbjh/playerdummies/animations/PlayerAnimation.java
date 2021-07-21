@@ -5,8 +5,8 @@ import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
 import ru.wbjh.playerdummies.camera.Camera;
 import ru.wbjh.playerdummies.funcs.RayTrace;
-import ru.wbjh.playerdummies.objects.dummy.Dummy;
-import ru.wbjh.playerdummies.skingenerator.SkinLoader;
+import ru.wbjh.playerdummies.dummy.Dummy;
+import ru.wbjh.playerdummies.skins.SkinLoader;
 
 import java.util.ArrayList;
 import java.util.List;

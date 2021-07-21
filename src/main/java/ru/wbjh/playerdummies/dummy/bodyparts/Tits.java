@@ -1,4 +1,4 @@
-package ru.wbjh.playerdummies.objects.dummy.bodyparts;
+package ru.wbjh.playerdummies.dummy.bodyparts;
 
 public class Tits {
 

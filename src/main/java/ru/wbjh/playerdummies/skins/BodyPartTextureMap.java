@@ -1,4 +1,4 @@
-package ru.wbjh.playerdummies.skingenerator;
+package ru.wbjh.playerdummies.skins;
 
 public class BodyPartTextureMap {
 	static class ImgXY {
@@ -69,18 +69,18 @@ public class BodyPartTextureMap {
 	}
 
 	public static PartMap generateMain(BodyPart bodyPart, int w, int h, int d) {
-		switch (bodyPart.name()) {
-			case "HEAD":
+		switch (bodyPart) {
+			case HEAD:
 				return generatePartMap((8 + w * 4) * h, (d * 4) * h, (16 + w * 4) * (1 - h), (d * 4) * (1 - h), (d * 4) * (1 - w), (12 - h * 4) * (1 - w), (8 + w * 4) * d, (12 - h * 4) * d, (20 - d * 4) * w, (12 - h * 4) * w, (28 - w * 4) * (1 - d), (12 - h * 4) * (1 - d));
-			case "BODY":
+			case BODY:
 				return generatePartMap((20 + w * 4) * (h == 2 ? 1 : 0), 16 * (h == 2 ? 1 : 0), (28 + w * 4) * (h == 0 ? 1 : 0), 16 * (h == 0 ? 1 : 0), 16 * (1 - w), (28 - h * 4) * (1 - w), 20 + w * 4, 28 - h * 4, 28 * w, (28 - h * 4) * w, 36 - w * 4, 28 - h * 4);
-			case "LEFT_LEG":
+			case LEFT_LEG:
 				return generatePartMap(16, 60 - h * 4, 20 * (h == 2 ? 1 : 0), 48 * (h == 2 ? 1 : 0), 24 * (h == 0 ? 1 : 0), 48 * (h == 0 ? 1 : 0));
-			case "RIGHT_LEG":
+			case RIGHT_LEG:
 				return generatePartMap(0, 28 - h * 4, 4 * (h == 2 ? 1 : 0), 16 * (h == 2 ? 1 : 0), 8 * (h == 0 ? 1 : 0), 16 * (h == 0 ? 1 : 0));
-			case "LEFT_ARM":
+			case LEFT_ARM:
 				return generatePartMap(32, 60 - h * 4, 36 * (h == 2 ? 1 : 0), 48 * (h == 2 ? 1 : 0), 40 * (h == 0 ? 1 : 0), 48 * (h == 0 ? 1 : 0));
-			case "RIGHT_ARM":
+			case RIGHT_ARM:
 				return generatePartMap(40, 28 - h * 4, 44 * (h == 2 ? 1 : 0), 16 * (h == 2 ? 1 : 0), 48 * (h == 0 ? 1 : 0), 16 * (h == 0 ? 1 : 0));
 		}
 		return null;
@@ -89,19 +89,19 @@ public class BodyPartTextureMap {
 	public static PartMap generateOverlay(BodyPart bodyPart, int w, int h, int d) {
 		int add_x = 0;
 		int add_y = 0;
-		switch (bodyPart.name()) {
-			case "HEAD":
+		switch (bodyPart) {
+			case HEAD:
 				add_x = 32;
 				break;
-			case "BODY":
-			case "RIGHT_ARM":
-			case "RIGHT_LEG":
+			case BODY:
+			case RIGHT_ARM:
+			case RIGHT_LEG:
 				add_y = 16;
 				break;
-			case "LEFT_LEG":
+			case LEFT_LEG:
 				add_x = -16;
 				break;
-			case "LEFT_ARM":
+			case LEFT_ARM:
 				add_x = 16;
 				break;
 		}

@@ -1,8 +1,9 @@
-package ru.wbjh.playerdummies.skingenerator;
+package ru.wbjh.playerdummies.skins;
 
 import com.google.common.base.CaseFormat;
 
 public enum BodyPart {
+	HEAD(2, 2, 2),
 	BODY(2, 3, 1),
 	LEFT_LEG(1, 3, 1),
 	RIGHT_LEG(1, 3, 1),

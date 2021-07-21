@@ -1,4 +1,4 @@
-package ru.wbjh.playerdummies.objects.dummy;
+package ru.wbjh.playerdummies.dummy;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -6,8 +6,8 @@ import org.bukkit.Location;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 import ru.wbjh.playerdummies.animations.Pose;
+import ru.wbjh.playerdummies.dummy.bodyparts.*;
 import ru.wbjh.playerdummies.funcs.MathShit;
-import ru.wbjh.playerdummies.objects.dummy.bodyparts.*;
 
 @Getter
 @Setter
