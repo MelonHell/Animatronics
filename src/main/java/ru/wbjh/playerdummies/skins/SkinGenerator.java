@@ -58,7 +58,7 @@ public class SkinGenerator {
 			generating.add(skinFileName);
 			Bukkit.getLogger().info("SKIN UPLOAD STARTED");
 
-			for (BodyPart bodyPart : new BodyPart[]{BodyPart.BODY, BodyPart.LEFT_ARM, BodyPart.LEFT_LEG, BodyPart.RIGHT_ARM, BodyPart.LEFT_ARM}) {
+			for (BodyPart bodyPart : new BodyPart[]{BodyPart.BODY, BodyPart.LEFT_LEG, BodyPart.RIGHT_LEG, BodyPart.LEFT_ARM, BodyPart.RIGHT_ARM}) {
 				generateBodyPart(sourceSkin, bodyPart, fileConfiguration);
 			}
 
