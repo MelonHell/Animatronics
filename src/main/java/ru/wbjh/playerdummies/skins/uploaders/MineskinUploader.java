@@ -9,43 +9,46 @@ import org.apache.http.impl.client.HttpClients;
 import org.apache.http.util.EntityUtils;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
-import org.json.simple.parser.ParseException;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
-import java.io.IOException;
 
 public class MineskinUploader implements ISkinUploader {
 
     static String url_format = "https://api.mineskin.org/generate/upload?name=&model=%s&visibility=0";
 
     public IProperty upload(BufferedImage img) {
-        try {
-            String skinType = guessSkinType(img);
-            String url = String.format(url_format, skinType);
+        for (int i = 0; i < 20; i++) {
+            try {
+                String skinType = guessSkinType(img);
+                String url = String.format(url_format, skinType);
 
-            CloseableHttpClient httpClient = HttpClients.createDefault();
-            HttpPost uploadFile = new HttpPost(url);
+                CloseableHttpClient httpClient = HttpClients.createDefault();
+                HttpPost uploadFile = new HttpPost(url);
 
-            ByteArrayOutputStream os = new ByteArrayOutputStream();
-            ImageIO.write(img, "png", os);
+                ByteArrayOutputStream os = new ByteArrayOutputStream();
+                ImageIO.write(img, "png", os);
 
-            MultipartEntityBuilder builder = MultipartEntityBuilder.create();
-            builder.addBinaryBody("file", os.toByteArray());
+                MultipartEntityBuilder builder = MultipartEntityBuilder.create();
+                builder.addBinaryBody("file", os.toByteArray());
 
-            uploadFile.setEntity(builder.build());
-            String response = EntityUtils.toString(httpClient.execute(uploadFile).getEntity());
+                uploadFile.setEntity(builder.build());
+                String response = EntityUtils.toString(httpClient.execute(uploadFile).getEntity());
 
-            JSONObject obj = (JSONObject) new JSONParser().parse(response);
-            JSONObject data = (JSONObject) obj.get("data");
-            JSONObject texture = (JSONObject) data.get("texture");
-            String value = (String) texture.get("value");
-            String signature = (String) texture.get("signature");
+                JSONObject obj = (JSONObject) new JSONParser().parse(response);
+                JSONObject data = (JSONObject) obj.get("data");
+                JSONObject texture = (JSONObject) data.get("texture");
+                String value = (String) texture.get("value");
+                String signature = (String) texture.get("signature");
 
-            return SkinsRestorer.getPlugin(SkinsRestorer.class).getMojangAPI().createProperty("textures", value, signature);
+                return SkinsRestorer.getPlugin(SkinsRestorer.class).getMojangAPI().createProperty("textures", value, signature);
 
-        } catch (IOException | ParseException ignored) {}
+            } catch (Exception ignored) {}
+            try {
+                Thread.sleep(5000);
+            } catch (InterruptedException ignored) {}
+        }
         return null;
     }
 

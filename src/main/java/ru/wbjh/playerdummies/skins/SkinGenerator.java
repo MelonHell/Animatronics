@@ -10,13 +10,16 @@ import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 
 public class SkinGenerator {
 
 	static final ISkinUploader skinUploader = new MineskinUploader();
 
+	static List<String> generating = new ArrayList<>();
+
 	public static void generateSkinFromMinecraftUrl(String url, Runnable callback) {
-		if (!url.startsWith("http://textures.minecraft.net/texture/")) return;
 		String skinFileName = DataConverter.minecraftUrlToName(url);
 		try {
 			BufferedImage sourceSkin = ImageIO.read(new URL(url));
@@ -36,7 +39,11 @@ public class SkinGenerator {
 	}
 
 	private static void generateSkin(String skinFileName, BufferedImage sourceSkin, Runnable callback, boolean isMinecraftTexture) {
-		new Thread( ()-> {
+		if (generating.contains(skinFileName)) {
+			Bukkit.getLogger().info("SKIN IS ALREADY GENERATING");
+			return;
+		}
+		new Thread(() -> {
 			FileConfiguration fileConfiguration = Main.configManager.get("skins-player", skinFileName);
 			fileConfiguration.set("format", "1");
 			if ((sourceSkin.getWidth() != sourceSkin.getHeight() * 2) && (sourceSkin.getWidth() != sourceSkin.getHeight())) {
@@ -44,19 +51,22 @@ public class SkinGenerator {
 				return;
 			}
 			if (isMinecraftTexture) {
-				fileConfiguration.set("source", skinFileName);
+				fileConfiguration.set("original", skinFileName);
 			}
 
 			long timeStarted = System.currentTimeMillis();
-            Bukkit.getLogger().info("SKIN UPLOAD STARTED");
+			generating.add(skinFileName);
+			Bukkit.getLogger().info("SKIN UPLOAD STARTED");
 
-			for (BodyPart bodyPart : BodyPart.values()) {
+			for (BodyPart bodyPart : new BodyPart[]{BodyPart.BODY, BodyPart.LEFT_ARM, BodyPart.LEFT_LEG, BodyPart.RIGHT_ARM, BodyPart.LEFT_ARM}) {
 				generateBodyPart(sourceSkin, bodyPart, fileConfiguration);
 			}
 
-            callback.run();
-            Bukkit.getLogger().info("SKIN UPLOADED IN " + (System.currentTimeMillis() - timeStarted) + " ms");
-		});
+			Main.configManager.save("skins-player", skinFileName, fileConfiguration);
+			generating.remove(skinFileName);
+			Bukkit.getLogger().info("SKIN UPLOADED IN " + (System.currentTimeMillis() - timeStarted) + " ms");
+			callback.run();
+		}).start();
 	}
 
 	private static void generateBodyPart(BufferedImage sourceSkin, BodyPart bodyPart, FileConfiguration fileConfiguration) {
@@ -66,7 +76,8 @@ public class SkinGenerator {
 					BodyPartTextureMap bodyPartTextureMap = new BodyPartTextureMap(bodyPart, w, h, d);
 					BufferedImage image = TextureGenerator.generateSkinPart(sourceSkin, bodyPartTextureMap);
 					String path = bodyPart.getCamelName() + "." + w + "." + h + "." + d;
-					String partTextureName = DataConverter.minecraftUrlToName(skinUploader.upload(image).getValue());
+					String partTextureName = DataConverter.minecraftUrlToName(DataConverter.textureToUrl(skinUploader.upload(image).getValue()));
+					Bukkit.getLogger().info("Uploaded " + path);
 					fileConfiguration.set(path, partTextureName);
 				}
 			}

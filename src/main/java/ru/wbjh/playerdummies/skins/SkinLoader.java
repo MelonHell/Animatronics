@@ -26,9 +26,7 @@ public class SkinLoader {
 		if (hasSkin(skinName)) {
 			loadSkin(dummy, skinName);
 		} else {
-			SkinGenerator.generateSkinFromMinecraftUrl(DataConverter.textureToUrl(texture), () -> {
-				loadSkin(dummy, skinName);
-			});
+			SkinGenerator.generateSkinFromMinecraftUrl(DataConverter.textureToUrl(texture), () -> loadSkin(dummy, skinName));
 			loadSkin(dummy, defaultSkin, skinName);
 		}
 	}
