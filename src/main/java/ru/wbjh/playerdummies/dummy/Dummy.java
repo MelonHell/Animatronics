@@ -47,12 +47,14 @@ public class Dummy {
 
 	public void setHasDick(boolean hasDick) {
 		if (this.hasDick == hasDick) return;
-		this.hasDick = hasDick;
-		if (hasDick) {
-			dick = new Dick(location.clone().add(0, 0.75, 0));
-		} else {
-			dick.remove();
-		}
+		try {
+			this.hasDick = hasDick;
+			if (hasDick) {
+				dick = new Dick(location.clone().add(0, 0.75, 0));
+			} else {
+				dick.remove();
+			}
+		} catch (Exception ignored) {}
 	}
 
 	public void remove() {
