@@ -1,24 +1,27 @@
 package ru.wbjh.playerdummies.skins;
 
+import lombok.RequiredArgsConstructor;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
+import ru.wbjh.library.objects.ConfigManager;
 import ru.wbjh.library.utils.SkinUtils;
-import ru.wbjh.playerdummies.Main;
 import ru.wbjh.playerdummies.dummy.Dummy;
 
-import static ru.wbjh.playerdummies.Main.configManager;
-
+@RequiredArgsConstructor
 public class SkinLoader {
 
-	public static boolean hasSkin(String name) {
+	private final ConfigManager configManager;
+	private final SkinGenerator skinGenerator;
+
+	public boolean hasSkin(String name) {
 		return configManager.has("skins-player", name.toLowerCase());
 	}
 
-	public static void loadSkin(Dummy dummy, Player player) {
+	public void loadSkin(Dummy dummy, Player player) {
 		loadSkin(dummy, player, "steve");
 	}
 
-	public static void loadSkin(Dummy dummy, Player player, String defaultSkin) {
+	public void loadSkin(Dummy dummy, Player player, String defaultSkin) {
 		String texture = SkinUtils.getSkin(player);
 		if (texture == null) return;
 		String skinName = DataConverter.minecraftUrlToName(DataConverter.textureToUrl(texture));
@@ -26,18 +29,18 @@ public class SkinLoader {
 		if (hasSkin(skinName)) {
 			loadSkin(dummy, skinName);
 		} else {
-			SkinGenerator.generateSkinFromMinecraftUrl(DataConverter.textureToUrl(texture), () -> loadSkin(dummy, skinName));
+			skinGenerator.generateSkinFromMinecraftUrl(DataConverter.textureToUrl(texture), () -> loadSkin(dummy, skinName));
 			loadSkin(dummy, defaultSkin, skinName);
 		}
 	}
 
-	public static void loadSkin(Dummy dummy, String name) {
+	public void loadSkin(Dummy dummy, String name) {
 		loadSkin(dummy, name, null);
 	}
 
-	public static void loadSkin(Dummy dummy, String name, String customHead) {
-		FileConfiguration fileConfiguration = Main.configManager.get("skins-player", name);
-		if (fileConfiguration.get("body") == null) fileConfiguration = Main.configManager.get("skins-custom", name);
+	public void loadSkin(Dummy dummy, String name, String customHead) {
+		FileConfiguration fileConfiguration = configManager.get("skins-player", name);
+		if (fileConfiguration.get("body") == null) fileConfiguration = configManager.get("skins-custom", name);
 		if (fileConfiguration.get("body") == null) return;
 		String version = fileConfiguration.getString("version");
 		if (version == null) version = "legacy";

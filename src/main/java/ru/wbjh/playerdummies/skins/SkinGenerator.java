@@ -1,8 +1,10 @@
 package ru.wbjh.playerdummies.skins;
 
+import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.FileConfiguration;
-import ru.wbjh.playerdummies.Main;
+import ru.wbjh.library.objects.ConfigManager;
+import ru.wbjh.playerdummies.PlayerDummies;
 import ru.wbjh.playerdummies.skins.uploaders.ISkinUploader;
 import ru.wbjh.playerdummies.skins.uploaders.MineskinUploader;
 
@@ -13,13 +15,15 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 
+@RequiredArgsConstructor
 public class SkinGenerator {
 
-	static final ISkinUploader skinUploader = new MineskinUploader();
+	private final ISkinUploader skinUploader;
+	private final ConfigManager configManager;
 
 	static List<String> generating = new ArrayList<>();
 
-	public static void generateSkinFromMinecraftUrl(String url, Runnable callback) {
+	public void generateSkinFromMinecraftUrl(String url, Runnable callback) {
 		String skinFileName = DataConverter.minecraftUrlToName(url);
 		try {
 			BufferedImage sourceSkin = ImageIO.read(new URL(url));
@@ -29,7 +33,7 @@ public class SkinGenerator {
 		}
 	}
 
-	public static void generateSkinFromUrl(String url, String name, Runnable callback) {
+	public void generateSkinFromUrl(String url, String name, Runnable callback) {
 		try {
 			BufferedImage sourceSkin = ImageIO.read(new URL(url));
 			generateSkin(name, sourceSkin, callback, false);
@@ -38,13 +42,13 @@ public class SkinGenerator {
 		}
 	}
 
-	private static void generateSkin(String skinFileName, BufferedImage sourceSkin, Runnable callback, boolean isMinecraftTexture) {
+	private void generateSkin(String skinFileName, BufferedImage sourceSkin, Runnable callback, boolean isMinecraftTexture) {
 		if (generating.contains(skinFileName)) {
 			Bukkit.getLogger().info("SKIN IS ALREADY GENERATING");
 			return;
 		}
 		new Thread(() -> {
-			FileConfiguration fileConfiguration = Main.configManager.get("skins-player", skinFileName);
+			FileConfiguration fileConfiguration = configManager.get("skins-player", skinFileName);
 			fileConfiguration.set("format", "1");
 			if ((sourceSkin.getWidth() != sourceSkin.getHeight() * 2) && (sourceSkin.getWidth() != sourceSkin.getHeight())) {
 				Bukkit.getLogger().info("INVALID SKIN SIZE");
@@ -62,14 +66,14 @@ public class SkinGenerator {
 				generateBodyPart(sourceSkin, bodyPart, fileConfiguration);
 			}
 
-			Main.configManager.save("skins-player", skinFileName, fileConfiguration);
+			configManager.save("skins-player", skinFileName, fileConfiguration);
 			generating.remove(skinFileName);
 			Bukkit.getLogger().info("SKIN UPLOADED IN " + (System.currentTimeMillis() - timeStarted) + " ms");
 			callback.run();
 		}).start();
 	}
 
-	private static void generateBodyPart(BufferedImage sourceSkin, BodyPart bodyPart, FileConfiguration fileConfiguration) {
+	private void generateBodyPart(BufferedImage sourceSkin, BodyPart bodyPart, FileConfiguration fileConfiguration) {
 		for (int w = 0; w < bodyPart.getWidth(); w++) {
 			for (int h = 0; h < bodyPart.getHeight(); h++) {
 				for (int d = 0; d < bodyPart.getDepth(); d++) {

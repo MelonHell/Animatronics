@@ -2,11 +2,11 @@ package ru.wbjh.playerdummies.funcs;
 
 import org.bukkit.Bukkit;
 import org.bukkit.scheduler.BukkitScheduler;
-import ru.wbjh.playerdummies.Main;
+import ru.wbjh.playerdummies.PlayerDummies;
 
 public class Scheduler {
 	static BukkitScheduler scheduler = Bukkit.getScheduler();
-	static Main plugin = Main.getPlugin(Main.class);
+	static PlayerDummies plugin = PlayerDummies.getPlugin(PlayerDummies.class);
 
 	public static int delayed(Runnable runnable, int delay) {
 		return scheduler.scheduleSyncDelayedTask(plugin, runnable, delay);

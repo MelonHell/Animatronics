@@ -3,11 +3,11 @@ package ru.wbjh.playerdummies.camera;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import ru.wbjh.library.nms.NmsUtils;
-import ru.wbjh.playerdummies.Main;
+import ru.wbjh.playerdummies.PlayerDummies;
 
 public class Hider {
 
-	static Main plugin = Main.getPlugin(Main.class);
+	static PlayerDummies plugin = PlayerDummies.getPlugin(PlayerDummies.class);
 
 	public static void hide(Player player) {
 		for (Player other : Bukkit.getServer().getOnlinePlayers()) {

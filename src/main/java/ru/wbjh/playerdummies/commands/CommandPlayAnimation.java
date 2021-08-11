@@ -1,23 +1,32 @@
 package ru.wbjh.playerdummies.commands;
 
+import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import ru.wbjh.library.api.CooldownAPI;
+import ru.wbjh.library.objects.ConfigManager;
 import ru.wbjh.playerdummies.animations.PlayerAnimation;
-import ru.wbjh.playerdummies.camera.Camera;
+import ru.wbjh.playerdummies.camera.CameraManager;
+import ru.wbjh.playerdummies.skins.SkinLoader;
 
+@RequiredArgsConstructor
 public class CommandPlayAnimation implements CommandExecutor {
+
+	private final SkinLoader skinLoader;
+	private final CameraManager cameraManager;
+	private final ConfigManager configManager;
+
 	@Override
 	public boolean onCommand(CommandSender sender, Command command, String s, String[] args) {
 		Player player = Bukkit.getPlayer(args[0]);
 		if (player == null) return false;
 		String animName = args[1];
-		if (Camera.isLocked(player)) return true;
+		if (cameraManager.isLocked(player)) return true;
 		if (CooldownAPI.cooldown(player, "dance", 30)) return true;
-		PlayerAnimation pa = new PlayerAnimation(animName, player);
+		PlayerAnimation pa = new PlayerAnimation(animName, player, skinLoader, cameraManager, configManager);
 		pa.play();
 		return true;
 	}

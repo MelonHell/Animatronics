@@ -8,7 +8,8 @@ import lombok.Setter;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.configuration.file.FileConfiguration;
-import ru.wbjh.playerdummies.Main;
+import ru.wbjh.library.objects.ConfigManager;
+import ru.wbjh.playerdummies.PlayerDummies;
 import ru.wbjh.playerdummies.funcs.Scheduler;
 import ru.wbjh.playerdummies.dummy.Dummy;
 
@@ -18,6 +19,8 @@ import java.util.List;
 
 @Getter
 public class Animation {
+
+	private final ConfigManager configManager;
 	FileConfiguration fc;
 	String path;
 
@@ -36,13 +39,14 @@ public class Animation {
 	@Setter
 	boolean isPlaying = false;
 
-	public Animation(String animName, Dummy[] dummies, Location location, double yaw) {
+	public Animation(String animName, Dummy[] dummies, Location location, double yaw, ConfigManager configManager) {
+		this.configManager = configManager;
 		load(animName, dummies, location, yaw);
 	}
 
 	void load(String animName, Dummy[] dummies, Location location, double yaw) {
 		path = "animations" + File.separator + animName;
-		fc = Main.configManager.get(path, "anim");
+		fc = configManager.get(path, "anim");
 
 		this.location = location;
 		this.yaw = yaw;
@@ -55,7 +59,7 @@ public class Animation {
 		for (int i = 0; i < charsCount; i++) {
 			if (i < dummies.length) {
 				String animFcName = fc.getString("animations." + i);
-				FileConfiguration animFc = Main.configManager.get(path, animFcName);
+				FileConfiguration animFc = configManager.get(path, animFcName);
 				animationLoaders.add(new AnimationLoader(dummies[i], animFc, location, yaw));
 			}
 		}
@@ -65,7 +69,7 @@ public class Animation {
 		if (fc.getString("sound.type") != null && fc.getString("sound.type").equalsIgnoreCase("nbs")) {
 			if (psp != null) psp.setPlaying(false);
 			String songFileName = fc.getString("sound.file");
-			Song song = NBSDecoder.parse(new File(Main.getPlugin(Main.class).getDataFolder() + File.separator + path + File.separator + songFileName));
+			Song song = NBSDecoder.parse(new File(PlayerDummies.getPlugin(PlayerDummies.class).getDataFolder() + File.separator + path + File.separator + songFileName));
 			psp = new PositionSongPlayer(song);
 			psp.setTargetLocation(location);
 			psp.setDistance(16);

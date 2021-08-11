@@ -3,7 +3,9 @@ package ru.wbjh.playerdummies.animations;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
+import ru.wbjh.library.objects.ConfigManager;
 import ru.wbjh.playerdummies.camera.Camera;
+import ru.wbjh.playerdummies.camera.CameraManager;
 import ru.wbjh.playerdummies.funcs.RayTrace;
 import ru.wbjh.playerdummies.dummy.Dummy;
 import ru.wbjh.playerdummies.skins.SkinLoader;
@@ -13,12 +15,18 @@ import java.util.List;
 
 public class PlayerAnimation {
 
+	private final String animName;
+	private final SkinLoader skinLoader;
+	private final CameraManager cameraManager;
+	private final ConfigManager configManager;
 	List<Player> players = new ArrayList<>();
-	String animName;
 	Animation animation;
 
-	public PlayerAnimation(String animName, Player player) {
+	public PlayerAnimation(String animName, Player player, SkinLoader skinLoader, CameraManager cameraManager, ConfigManager configManager) {
 		this.animName = animName;
+		this.skinLoader = skinLoader;
+		this.cameraManager = cameraManager;
+		this.configManager = configManager;
 		addPlayer(player);
 	}
 
@@ -43,17 +51,17 @@ public class PlayerAnimation {
 		List<Dummy> dummies = new ArrayList<>();
 		for (Player player : players) {
 			Dummy dummy = new Dummy(location);
-			SkinLoader.loadSkin(dummy, player);
+			skinLoader.loadSkin(dummy, player);
 			dummies.add(dummy);
-			Camera.CameraData cameraData = Camera.lockCamera(player, location.clone().add(0, 1.5, 0));
-			cameraData.setStopOnShift(true);
-			cameraData.setRunOnShift(this::stop);
+			Camera camera = cameraManager.lock(player, location.clone().add(0, 1.5, 0));
+			camera.setStopOnShift(true);
+			camera.setRunOnShift(this::stop);
 		}
 		Dummy[] dummiesArr = dummies.toArray(new Dummy[0]);
-		animation = new Animation(animName, dummiesArr, location, Math.toRadians(location.getYaw()));
+		animation = new Animation(animName, dummiesArr, location, Math.toRadians(location.getYaw()), configManager);
 		animation.setCallback(() -> {
 			for (Player player : players) {
-				Camera.unlockCamera(player);
+				cameraManager.unlock(player);
 			}
 			for (Dummy dummy : dummiesArr) {
 				dummy.remove();

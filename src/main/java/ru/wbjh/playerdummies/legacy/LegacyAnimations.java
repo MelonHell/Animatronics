@@ -4,7 +4,7 @@ import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
-import ru.wbjh.playerdummies.Main;
+import ru.wbjh.playerdummies.PlayerDummies;
 import ru.wbjh.playerdummies.dummy.Dummy;
 
 import java.util.List;
@@ -12,7 +12,7 @@ import java.util.List;
 @Deprecated
 public class LegacyAnimations {
 
-	static Main plugin = Main.getPlugin(Main.class);
+	static PlayerDummies plugin = PlayerDummies.getPlugin(PlayerDummies.class);
 
 	public static void runAnimation(FileConfiguration fileConfiguration, int id, Dummy dummy, double rot, int repeats, Runnable callback) {
 
