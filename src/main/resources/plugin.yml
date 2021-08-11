@@ -1,6 +1,6 @@
-name: WBJH-PlayerDummies
+name: PlayerDummies
 version: @version@
-main: ru.wbjh.playerdummies.Main
+main: ru.melonhell.playerdummies.PlayerDummies
 api-version: 1.16
 authors: [ MelonHell ]
 depend:

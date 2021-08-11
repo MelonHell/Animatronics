@@ -1,4 +1,5 @@
 import org.apache.tools.ant.filters.ReplaceTokens
+import com.github.jengelman.gradle.plugins.shadow.tasks.ConfigureShadowRelocation
 
 plugins {
     id 'java'
@@ -6,7 +7,7 @@ plugins {
     id 'com.github.johnrengelman.shadow' version '7.0.0'
 }
 
-group = 'ru.wbjh'
+group = 'ru.melonhell'
 version = 'SNAPSHOT'
 
 sourceCompatibility = '1.8'
@@ -32,13 +33,15 @@ repositories {
     }
 }
 
-//noinspection UnnecessaryQualifiedReference
-task relocateShadowJar(type: com.github.jengelman.gradle.plugins.shadow.tasks.ConfigureShadowRelocation) {
+task relocateShadowJar(type: ConfigureShadowRelocation) {
     target = tasks.shadowJar
-    prefix = "ru.wbjh.playerdummies.shadow"
+    prefix = "${project.group}.playerdummies.shadow"
 }
-tasks.shadowJar.dependsOn tasks.relocateShadowJar
-tasks.assemble.dependsOn tasks.shadowJar
+
+shadowJar {
+    archiveFileName.set("${project.name}.jar")
+    dependsOn(relocateShadowJar)
+}
 
 dependencies {
     compileOnly 'org.spigotmc:spigot-api:1.16.5-R0.1-SNAPSHOT'
