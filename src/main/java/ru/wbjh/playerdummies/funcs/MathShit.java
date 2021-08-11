@@ -1,5 +1,6 @@
 package ru.wbjh.playerdummies.funcs;
 
+import lombok.experimental.UtilityClass;
 import org.apache.commons.math3.geometry.euclidean.threed.Rotation;
 import org.apache.commons.math3.geometry.euclidean.threed.RotationConvention;
 import org.apache.commons.math3.geometry.euclidean.threed.RotationOrder;
@@ -7,15 +8,16 @@ import org.bukkit.Location;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 
+@UtilityClass
 public class MathShit {
 
 	// найти точку на отрезке от x1 до x2 со значением value
-	public static double average(double x1, double x2, double value) {
+	public double average(double x1, double x2, double value) {
 		return x1 + (x2 - x1) * value;
 	}
 
 	// то же самое для углов
-	public static EulerAngle average(EulerAngle angle1, EulerAngle angle2, double value) {
+	public EulerAngle average(EulerAngle angle1, EulerAngle angle2, double value) {
 		double x = average(angle1.getX(), angle2.getX(), value);
 		double y = average(angle1.getY(), angle2.getY(), value);
 		double z = average(angle1.getZ(), angle2.getZ(), value);
@@ -23,7 +25,7 @@ public class MathShit {
 	}
 
 	// то же самое для векторов
-	public static Vector average(Vector vector1, Vector vector2, double value) {
+	public Vector average(Vector vector1, Vector vector2, double value) {
 		double x = average(vector1.getX(), vector2.getX(), value);
 		double y = average(vector1.getY(), vector2.getY(), value);
 		double z = average(vector1.getZ(), vector2.getZ(), value);
@@ -31,7 +33,7 @@ public class MathShit {
 	}
 
 	// найти координаты после вращения на rotate градусов
-	public static double[] polarRotate2D(double x, double y, double rotate) {
+	public double[] polarRotate2D(double x, double y, double rotate) {
 		if (rotate % (Math.PI * 2) != 0) {
 			double angle = Math.atan2(x, y) - rotate;
 			double radius = Math.sqrt(Math.pow(x, 2) + Math.pow(y, 2));
@@ -41,11 +43,11 @@ public class MathShit {
 		return new double[]{x, y};
 	}
 
-	public static Vector polarRotate3D(double x, double y, double z, EulerAngle angle) {
+	public Vector polarRotate3D(double x, double y, double z, EulerAngle angle) {
 		return polarRotate3D(new Vector(x, y, z), angle);
 	}
 
-	public static Vector polarRotate3D(Vector vector, EulerAngle angle) {
+	public Vector polarRotate3D(Vector vector, EulerAngle angle) {
 		double x = vector.getX();
 		double y = vector.getY();
 		double z = vector.getZ();
@@ -65,7 +67,7 @@ public class MathShit {
 		return new Vector(x, y, z);
 	}
 
-	public static Location getCameraLoc(Location vector, double yaw, double pitch, double radius) {
+	public Location getCameraLoc(Location vector, double yaw, double pitch, double radius) {
 		double x = Math.sin(Math.toRadians(yaw)) * radius * Math.cos(Math.toRadians(pitch)) + vector.getX();
 		double z = Math.cos(Math.toRadians(yaw)) * -radius * Math.cos(Math.toRadians(pitch)) + vector.getZ();
 		double y = Math.sin(Math.toRadians(pitch)) * radius + vector.getY();
@@ -73,19 +75,19 @@ public class MathShit {
 	}
 
 	// преобразователи разных систем координат
-	public static double[] convertXZYtoYZY(EulerAngle angle) {
+	public double[] convertXZYtoYZY(EulerAngle angle) {
 		Rotation rot = new Rotation(RotationOrder.XZY, RotationConvention.VECTOR_OPERATOR, angle.getX() + 0.0001, angle.getZ() + 0.0001, angle.getY() + 0.0001);
 		return rot.getAngles(RotationOrder.YZY, RotationConvention.VECTOR_OPERATOR);
 	}
 
-	public static EulerAngle convertZXYtoXZY(EulerAngle angle) {
+	public EulerAngle convertZXYtoXZY(EulerAngle angle) {
 		Rotation rot = new Rotation(RotationOrder.ZXY, RotationConvention.VECTOR_OPERATOR, angle.getZ() + 0.0001, angle.getX() + 0.0001, angle.getY() + 0.0001);
 		double[] angles = rot.getAngles(RotationOrder.XZY, RotationConvention.VECTOR_OPERATOR);
 		return new EulerAngle(angles[0], angles[2], angles[1]);
 	}
 
 	// повернуть хуйню сначала на angle1 а потом на angle2, крч, если просто сложить углы, будет хуйня. надо сначала повернуть, а потом повернуть ещё раз, это крч разные вещи, так надо
-	public static EulerAngle sum(EulerAngle angle1, EulerAngle angle2) {
+	public EulerAngle sum(EulerAngle angle1, EulerAngle angle2) {
 		if (angle1 == null || angle2 == null) return null;
 		Rotation rot1 = new Rotation(RotationOrder.XZY, RotationConvention.FRAME_TRANSFORM, angle1.getX() + 0.0001, angle1.getZ() + 0.0001, angle1.getY() + 0.0001);
 		Rotation rot2 = new Rotation(RotationOrder.XZY, RotationConvention.FRAME_TRANSFORM, angle2.getX() + 0.0001, angle2.getZ() + 0.0001, angle2.getY() + 0.0001);

@@ -20,11 +20,13 @@ public class SkinGenerator {
 
 	private final ISkinUploader skinUploader;
 	private final ConfigManager configManager;
+	private final DataConverter dataConverter;
+	private final TextureGenerator textureGenerator;
 
 	static List<String> generating = new ArrayList<>();
 
 	public void generateSkinFromMinecraftUrl(String url, Runnable callback) {
-		String skinFileName = DataConverter.minecraftUrlToName(url);
+		String skinFileName = dataConverter.minecraftUrlToName(url);
 		try {
 			BufferedImage sourceSkin = ImageIO.read(new URL(url));
 			generateSkin(skinFileName, sourceSkin, callback, true);
@@ -78,9 +80,9 @@ public class SkinGenerator {
 			for (int h = 0; h < bodyPart.getHeight(); h++) {
 				for (int d = 0; d < bodyPart.getDepth(); d++) {
 					BodyPartTextureMap bodyPartTextureMap = new BodyPartTextureMap(bodyPart, w, h, d);
-					BufferedImage image = TextureGenerator.generateSkinPart(sourceSkin, bodyPartTextureMap);
+					BufferedImage image = textureGenerator.generateSkinPart(sourceSkin, bodyPartTextureMap);
 					String path = bodyPart.getCamelName() + "." + w + "." + h + "." + d;
-					String partTextureName = DataConverter.minecraftUrlToName(DataConverter.textureToUrl(skinUploader.upload(image).getValue()));
+					String partTextureName = dataConverter.minecraftUrlToName(dataConverter.textureToUrl(skinUploader.upload(image).getValue()));
 					Bukkit.getLogger().info("Uploaded " + path);
 					fileConfiguration.set(path, partTextureName);
 				}

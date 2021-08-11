@@ -15,6 +15,7 @@ import java.util.Map;
 public class CameraManager implements Listener {
 
 	private final Plugin plugin;
+	private final Hider hider;
 	Map<Player, Camera> playerCameraMap = new HashMap<>();
 
 	public boolean isLocked(Player player) {
@@ -26,7 +27,7 @@ public class CameraManager implements Listener {
 			playerCameraMap.get(player).stop();
 			playerCameraMap.remove(player);
 		}
-		Camera camera = new Camera(player, center, player.getLocation(), plugin);
+		Camera camera = new Camera(player, center, player.getLocation(), plugin, hider);
 		playerCameraMap.put(player, camera);
 		camera.run();
 		return camera;

@@ -21,6 +21,7 @@ import java.util.List;
 public class Animation {
 
 	private final ConfigManager configManager;
+	private final Scheduler scheduler;
 	FileConfiguration fc;
 	String path;
 
@@ -39,8 +40,9 @@ public class Animation {
 	@Setter
 	boolean isPlaying = false;
 
-	public Animation(String animName, Dummy[] dummies, Location location, double yaw, ConfigManager configManager) {
+	public Animation(String animName, Dummy[] dummies, Location location, double yaw, ConfigManager configManager, Scheduler scheduler) {
 		this.configManager = configManager;
+		this.scheduler = scheduler;
 		load(animName, dummies, location, yaw);
 	}
 
@@ -60,7 +62,7 @@ public class Animation {
 			if (i < dummies.length) {
 				String animFcName = fc.getString("animations." + i);
 				FileConfiguration animFc = configManager.get(path, animFcName);
-				animationLoaders.add(new AnimationLoader(dummies[i], animFc, location, yaw));
+				animationLoaders.add(new AnimationLoader(dummies[i], animFc, location, yaw, scheduler));
 			}
 		}
 	}
@@ -87,7 +89,7 @@ public class Animation {
 	public void play() {
 		setPlaying(true);
 		for (int i = 0; i < times; i++) {
-			Scheduler.delayed(() -> {
+			scheduler.delayed(() -> {
 				if (isPlaying()) {
 					playAudio();
 					for (AnimationLoader animationLoader : animationLoaders) {
@@ -97,7 +99,7 @@ public class Animation {
 				}
 			}, i * duration);
 		}
-		Scheduler.delayed(() -> {
+		scheduler.delayed(() -> {
 			if (isPlaying()) {
 				setPlaying(false);
 				stopAudio();

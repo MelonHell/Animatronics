@@ -22,6 +22,7 @@ public class Camera {
 	private final Location centerLocation;
 	private final Location backLocation;
 	private final Plugin plugin;
+	private final Hider hider;
 
 	@Setter
 	private boolean stopOnShift = false;
@@ -60,7 +61,7 @@ public class Camera {
 		chairEntity = new SingleArmorStand(centerLocation, meta);
 		taskId = Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, this::lockCameraEventFunc, 0, 2);
 		chairEntity.setPassengers(new Player[]{player});
-		Hider.hide(player);
+		hider.hide(player);
 	}
 
 	public void stop() {
@@ -68,7 +69,7 @@ public class Camera {
 		isActive = false;
 		Bukkit.getScheduler().cancelTask(taskId);
 		chairEntity.remove();
-		Hider.show(player);
+		hider.show(player);
 		Bukkit.getScheduler().runTask(plugin, () -> player.teleport(backLocation));
 	}
 }

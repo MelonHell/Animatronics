@@ -22,10 +22,11 @@ import java.util.Set;
 @RequiredArgsConstructor
 public class AnimationLoader {
 
-	final Dummy dummy;
-	final FileConfiguration fc;
-	final Location location;
-	final double yaw;
+	private final Dummy dummy;
+	private final FileConfiguration fc;
+	private final Location location;
+	private final double yaw;
+	private final Scheduler scheduler;
 
 	Runnable callback = () -> {
 	};
@@ -36,11 +37,11 @@ public class AnimationLoader {
 		setPlaying(true);
 		for (int i = 0; i < duration; i += speed) {
 			int finalI = i;
-			Scheduler.delayed(() -> {
+			scheduler.delayed(() -> {
 				if (isPlaying()) loadFrame(finalI);
 			}, i * speed);
 		}
-		Scheduler.delayed(() -> {
+		scheduler.delayed(() -> {
 			if (isPlaying()) {
 				callback.run();
 				setPlaying(false);
@@ -57,11 +58,11 @@ public class AnimationLoader {
 		setPlaying(true);
 		for (int i = 0; i < duration; i += speed) {
 			int finalI = i % frames;
-			Scheduler.delayed(() -> {
+			scheduler.delayed(() -> {
 				if (isPlaying()) loadFrame(finalI);
 			}, i * speed);
 		}
-		Scheduler.delayed(() -> {
+		scheduler.delayed(() -> {
 			if (isPlaying()) {
 				callback.run();
 				setPlaying(false);

@@ -10,6 +10,7 @@ import ru.wbjh.library.api.CooldownAPI;
 import ru.wbjh.library.objects.ConfigManager;
 import ru.wbjh.playerdummies.animations.PlayerAnimation;
 import ru.wbjh.playerdummies.camera.CameraManager;
+import ru.wbjh.playerdummies.funcs.Scheduler;
 import ru.wbjh.playerdummies.skins.SkinLoader;
 
 @RequiredArgsConstructor
@@ -18,6 +19,7 @@ public class CommandPlayAnimation implements CommandExecutor {
 	private final SkinLoader skinLoader;
 	private final CameraManager cameraManager;
 	private final ConfigManager configManager;
+	private final Scheduler scheduler;
 
 	@Override
 	public boolean onCommand(CommandSender sender, Command command, String s, String[] args) {
@@ -26,7 +28,7 @@ public class CommandPlayAnimation implements CommandExecutor {
 		String animName = args[1];
 		if (cameraManager.isLocked(player)) return true;
 		if (CooldownAPI.cooldown(player, "dance", 30)) return true;
-		PlayerAnimation pa = new PlayerAnimation(animName, player, skinLoader, cameraManager, configManager);
+		PlayerAnimation pa = new PlayerAnimation(animName, player, skinLoader, cameraManager, configManager, scheduler);
 		pa.play();
 		return true;
 	}

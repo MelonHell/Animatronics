@@ -1,7 +1,7 @@
 package ru.wbjh.playerdummies.skins;
 
 public class BodyPartTextureMap {
-	static class ImgXY {
+	class ImgXY {
 		int x;
 		int y;
 
@@ -20,7 +20,7 @@ public class BodyPartTextureMap {
 		}
 	}
 
-	static class PartMap {
+	class PartMap {
 		ImgXY top;
 		ImgXY bottom;
 		ImgXY right;
@@ -60,15 +60,15 @@ public class BodyPartTextureMap {
 		this.overlay = overlay;
 	}
 
-	private static PartMap generatePartMap(int x_top, int y_top, int x_bottom, int y_bottom, int x_right, int y_right, int x_front, int y_front, int x_left, int y_left, int x_back, int y_back) {
+	private PartMap generatePartMap(int x_top, int y_top, int x_bottom, int y_bottom, int x_right, int y_right, int x_front, int y_front, int x_left, int y_left, int x_back, int y_back) {
 		return new PartMap(new ImgXY(x_top, y_top), new ImgXY(x_bottom, y_bottom), new ImgXY(x_right, y_right), new ImgXY(x_front, y_front), new ImgXY(x_left, y_left), new ImgXY(x_back, y_back));
 	}
 
-	private static PartMap generatePartMap(int x_long, int y_long, int x_top, int y_top, int x_bottom, int y_bottom) { // NOGI I RUKI
+	private PartMap generatePartMap(int x_long, int y_long, int x_top, int y_top, int x_bottom, int y_bottom) { // NOGI I RUKI
 		return new PartMap(new ImgXY(x_top, y_top), new ImgXY(x_bottom, y_bottom), new ImgXY(x_long, y_long), new ImgXY(x_long + 4, y_long), new ImgXY(x_long + 8, y_long), new ImgXY(x_long + 12, y_long));
 	}
 
-	public static PartMap generateMain(BodyPart bodyPart, int w, int h, int d) {
+	public PartMap generateMain(BodyPart bodyPart, int w, int h, int d) {
 		switch (bodyPart) {
 			case HEAD:
 				return generatePartMap((8 + w * 4) * h, (d * 4) * h, (16 + w * 4) * (1 - h), (d * 4) * (1 - h), (d * 4) * (1 - w), (12 - h * 4) * (1 - w), (8 + w * 4) * d, (12 - h * 4) * d, (20 - d * 4) * w, (12 - h * 4) * w, (28 - w * 4) * (1 - d), (12 - h * 4) * (1 - d));
@@ -86,7 +86,7 @@ public class BodyPartTextureMap {
 		return null;
 	}
 
-	public static PartMap generateOverlay(BodyPart bodyPart, int w, int h, int d) {
+	public PartMap generateOverlay(BodyPart bodyPart, int w, int h, int d) {
 		int add_x = 0;
 		int add_y = 0;
 		switch (bodyPart) {

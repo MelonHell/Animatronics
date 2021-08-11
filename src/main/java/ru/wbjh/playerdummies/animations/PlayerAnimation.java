@@ -8,6 +8,7 @@ import ru.wbjh.playerdummies.camera.Camera;
 import ru.wbjh.playerdummies.camera.CameraManager;
 import ru.wbjh.playerdummies.funcs.RayTrace;
 import ru.wbjh.playerdummies.dummy.Dummy;
+import ru.wbjh.playerdummies.funcs.Scheduler;
 import ru.wbjh.playerdummies.skins.SkinLoader;
 
 import java.util.ArrayList;
@@ -19,14 +20,16 @@ public class PlayerAnimation {
 	private final SkinLoader skinLoader;
 	private final CameraManager cameraManager;
 	private final ConfigManager configManager;
+	private final Scheduler scheduler;
 	List<Player> players = new ArrayList<>();
 	Animation animation;
 
-	public PlayerAnimation(String animName, Player player, SkinLoader skinLoader, CameraManager cameraManager, ConfigManager configManager) {
+	public PlayerAnimation(String animName, Player player, SkinLoader skinLoader, CameraManager cameraManager, ConfigManager configManager, Scheduler scheduler) {
 		this.animName = animName;
 		this.skinLoader = skinLoader;
 		this.cameraManager = cameraManager;
 		this.configManager = configManager;
+		this.scheduler = scheduler;
 		addPlayer(player);
 	}
 
@@ -58,7 +61,7 @@ public class PlayerAnimation {
 			camera.setRunOnShift(this::stop);
 		}
 		Dummy[] dummiesArr = dummies.toArray(new Dummy[0]);
-		animation = new Animation(animName, dummiesArr, location, Math.toRadians(location.getYaw()), configManager);
+		animation = new Animation(animName, dummiesArr, location, Math.toRadians(location.getYaw()), configManager, scheduler);
 		animation.setCallback(() -> {
 			for (Player player : players) {
 				cameraManager.unlock(player);

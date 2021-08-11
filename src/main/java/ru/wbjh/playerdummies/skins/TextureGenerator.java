@@ -1,7 +1,5 @@
 package ru.wbjh.playerdummies.skins;
 
-import ru.wbjh.playerdummies.skins.BodyPartTextureMap;
-
 import java.awt.*;
 import java.awt.geom.AffineTransform;
 import java.awt.image.AffineTransformOp;
@@ -9,7 +7,7 @@ import java.awt.image.BufferedImage;
 
 public class TextureGenerator {
 
-	private static BufferedImage transformArm(BufferedImage sourceSkin, int x, int y, int scale) {
+	private BufferedImage transformArm(BufferedImage sourceSkin, int x, int y, int scale) {
 
 		BufferedImage newArm = new BufferedImage(16 * scale, 16 * scale, BufferedImage.TYPE_INT_ARGB);
 		Graphics g = newArm.getGraphics();
@@ -26,7 +24,7 @@ public class TextureGenerator {
 		return newArm;
 	}
 
-	private static BufferedImage mirrorImage(BufferedImage image) {
+	private BufferedImage mirrorImage(BufferedImage image) {
 		AffineTransform tx = AffineTransform.getScaleInstance(-1, 1);
 		tx.translate(-image.getWidth(null), 0);
 		AffineTransformOp op = new AffineTransformOp(tx, AffineTransformOp.TYPE_NEAREST_NEIGHBOR);
@@ -34,7 +32,7 @@ public class TextureGenerator {
 		return image;
 	}
 
-	public static BufferedImage mirrorLimb(BufferedImage sourceSkin, int x, int y, int scale) {
+	public BufferedImage mirrorLimb(BufferedImage sourceSkin, int x, int y, int scale) {
 		BufferedImage newLimb = new BufferedImage((16 * scale), (16 * scale), BufferedImage.TYPE_INT_ARGB);
 		Graphics g = newLimb.getGraphics();
 
@@ -55,7 +53,7 @@ public class TextureGenerator {
 		return newLimb;
 	}
 
-	public static void alexToSteve(BufferedImage sourceSkin) {
+	public void alexToSteve(BufferedImage sourceSkin) {
 		int scale = sourceSkin.getWidth() / 64;
 
 		Color c = new Color(sourceSkin.getRGB(54 * scale, 20 * scale), true);
@@ -68,7 +66,7 @@ public class TextureGenerator {
 		}
 	}
 
-	public static BufferedImage old32ToNew64(BufferedImage sourceSkin) {
+	public BufferedImage old32ToNew64(BufferedImage sourceSkin) {
 		int scale = sourceSkin.getWidth() / 64;
 
 		BufferedImage newSkin = new BufferedImage(64 * scale, 64 * scale, BufferedImage.TYPE_INT_ARGB);
@@ -84,7 +82,7 @@ public class TextureGenerator {
 		return newSkin;
 	}
 
-	public static BufferedImage getSubImage(BufferedImage sourceSkin, int x, int y) {
+	public BufferedImage getSubImage(BufferedImage sourceSkin, int x, int y) {
 		if (x == 0 && y == 0) return new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB);
 
 		int resolution = sourceSkin.getWidth();
@@ -94,7 +92,7 @@ public class TextureGenerator {
 		return sourceSkin.getSubimage(x * scale, y * scale, 4 * scale, 4 * scale);
 	}
 
-	public static BufferedImage generateSkinPart(BufferedImage sourceSkin, BodyPartTextureMap bodyPartTextureMap) {
+	public BufferedImage generateSkinPart(BufferedImage sourceSkin, BodyPartTextureMap bodyPartTextureMap) {
 
 		// Различные фиксы
 		if (sourceSkin.getWidth() == sourceSkin.getHeight() * 2) sourceSkin = old32ToNew64(sourceSkin);

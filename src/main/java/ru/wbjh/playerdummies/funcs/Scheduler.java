@@ -1,22 +1,24 @@
 package ru.wbjh.playerdummies.funcs;
 
+import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
 import org.bukkit.scheduler.BukkitScheduler;
 import ru.wbjh.playerdummies.PlayerDummies;
 
+@RequiredArgsConstructor
 public class Scheduler {
-	static BukkitScheduler scheduler = Bukkit.getScheduler();
-	static PlayerDummies plugin = PlayerDummies.getPlugin(PlayerDummies.class);
+	private final BukkitScheduler scheduler = Bukkit.getScheduler();
+	private final PlayerDummies plugin;
 
-	public static int delayed(Runnable runnable, int delay) {
+	public int delayed(Runnable runnable, int delay) {
 		return scheduler.scheduleSyncDelayedTask(plugin, runnable, delay);
 	}
 
-	public static int repeating(Runnable runnable, int i, int j) {
+	public int repeating(Runnable runnable, int i, int j) {
 		return scheduler.scheduleSyncRepeatingTask(plugin, runnable, i, j);
 	}
 
-	public static void stop(int id) {
+	public void stop(int id) {
 		scheduler.cancelTask(id);
 	}
 }
