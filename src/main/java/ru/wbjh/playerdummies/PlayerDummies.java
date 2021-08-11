@@ -12,9 +12,11 @@ import ru.wbjh.playerdummies.skins.DataConverter;
 import ru.wbjh.playerdummies.skins.SkinGenerator;
 import ru.wbjh.playerdummies.skins.SkinLoader;
 import ru.wbjh.playerdummies.skins.TextureGenerator;
+import ru.wbjh.playerdummies.skins.uploaders.ISkinUploader;
 import ru.wbjh.playerdummies.skins.uploaders.MineskinUploader;
 
 
+@SuppressWarnings({"FieldCanBeLocal", "ConstantConditions"})
 public class PlayerDummies extends JavaPlugin {
 
 	private ConfigManager configManager;
@@ -25,22 +27,25 @@ public class PlayerDummies extends JavaPlugin {
 	private TextureGenerator textureGenerator;
 	private Hider hider;
 	private Scheduler scheduler;
+	private ISkinUploader skinUploader;
 
 	@Override
 	public void onEnable() {
-		// start
+		// Classes
+		skinUploader = new MineskinUploader();
 		dataConverter = new DataConverter();
 		textureGenerator = new TextureGenerator();
 		hider = new Hider(this);
 		scheduler = new Scheduler(this);
-		configManager = new ConfigManager(PlayerDummies.getPlugin(PlayerDummies.class));
+		configManager = new ConfigManager(this);
 		cameraManager = new CameraManager(this, hider);
-		skinGenerator = new SkinGenerator(new MineskinUploader(), configManager, dataConverter, textureGenerator);
+		skinGenerator = new SkinGenerator(skinUploader, configManager, dataConverter, textureGenerator);
 		skinLoader = new SkinLoader(configManager, skinGenerator, dataConverter);
 
+		// Events
 		getServer().getPluginManager().registerEvents(cameraManager, this);
 
-		// commands
+		// Commands
 		getCommand("generateskin").setExecutor(new CommandGenerateSkin(skinGenerator));
 		getCommand("playanim").setExecutor(new CommandPlayAnimation(skinLoader, cameraManager, configManager, scheduler));
 	}
