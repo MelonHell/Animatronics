@@ -1,12 +1,14 @@
 package ru.melonhell.playerdummies.dummy.bodyparts;
 
 import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.EulerAngle;
 import ru.wbjh.library.utils.HeadUtils;
-import ru.wbjh.packetarmorstandapi.armorstands.MultiArmorStand;
-import ru.wbjh.packetarmorstandapi.armorstands.SimpleArmorStand;
-import ru.wbjh.packetarmorstandapi.data.ArmorStandEquipment;
-import ru.wbjh.packetarmorstandapi.data.ArmorStandMetadata;
+import ru.melonhell.packetarmorstandapi.armorstands.MultiArmorStand;
+import ru.melonhell.packetarmorstandapi.armorstands.SimpleArmorStand;
+import ru.melonhell.packetarmorstandapi.data.ArmorStandEquipment;
+import ru.melonhell.packetarmorstandapi.data.ArmorStandMetadata;
 
 public class Head {
 
@@ -33,6 +35,10 @@ public class Head {
 		meta.setHeadPose(angle);
 
 		entity = new MultiArmorStand(spawn_pos, meta);
+
+		ArmorStandEquipment equipment = entity.getEquipment();
+		equipment.setHelmetItem(new ItemStack(Material.PLAYER_HEAD));
+		entity.setEquipment(equipment);
 	}
 
 	public void move(Location loc, EulerAngle angle) {

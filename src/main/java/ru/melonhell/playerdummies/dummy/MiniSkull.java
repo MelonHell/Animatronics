@@ -3,13 +3,15 @@ package ru.melonhell.playerdummies.dummy;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.EulerAngle;
 import ru.melonhell.playerdummies.funcs.MathShit;
 import ru.wbjh.library.utils.HeadUtils;
-import ru.wbjh.packetarmorstandapi.armorstands.MultiArmorStand;
-import ru.wbjh.packetarmorstandapi.armorstands.SimpleArmorStand;
-import ru.wbjh.packetarmorstandapi.data.ArmorStandEquipment;
-import ru.wbjh.packetarmorstandapi.data.ArmorStandMetadata;
+import ru.melonhell.packetarmorstandapi.armorstands.MultiArmorStand;
+import ru.melonhell.packetarmorstandapi.armorstands.SimpleArmorStand;
+import ru.melonhell.packetarmorstandapi.data.ArmorStandEquipment;
+import ru.melonhell.packetarmorstandapi.data.ArmorStandMetadata;
 
 public class MiniSkull {
 
@@ -34,7 +36,13 @@ public class MiniSkull {
 		meta.setInvisible(true);
 		meta.setRightArmPose(standPos.getRotation());
 
-		return new MultiArmorStand(standPos.getLocation(), meta);
+		SimpleArmorStand as = new MultiArmorStand(standPos.getLocation(), meta);
+
+		ArmorStandEquipment equipment = as.getEquipment();
+		equipment.setMainHandItem(new ItemStack(Material.PLAYER_HEAD));
+		as.setEquipment(equipment);
+
+		return as;
 	}
 
 	public void remove() {

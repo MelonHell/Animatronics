@@ -1,4 +1,3 @@
-import org.apache.tools.ant.filters.ReplaceTokens
 import com.github.jengelman.gradle.plugins.shadow.tasks.ConfigureShadowRelocation
 
 plugins {
@@ -9,9 +8,6 @@ plugins {
 
 group = 'ru.melonhell'
 version = 'SNAPSHOT'
-
-sourceCompatibility = '1.8'
-targetCompatibility = '1.8'
 
 repositories {
     mavenCentral()
@@ -49,14 +45,35 @@ dependencies {
     compileOnly fileTree(include: ['*.jar'], dir: 'libs')
 
     compileOnly 'com.github.koca2000:NoteBlockAPI:-SNAPSHOT'
-//    compileOnly 'net.skinsrestorer:skinsrestorer:14.1.1-SNAPSHOT'
+//    compileOnly 'net.skinsrestorer:skinsrestorer:14.1.6-SNAPSHOT'
 
     implementation 'org.apache.commons:commons-math3:3.6.1'
-    implementation 'org.apache.httpcomponents:httpclient:4.5'
-    implementation 'org.apache.httpcomponents:httpmime:4.5'
+    implementation 'org.apache.httpcomponents:httpclient:4.5.13'
+    implementation 'org.apache.httpcomponents:httpmime:4.5.13'
     implementation 'com.googlecode.json-simple:json-simple:1.1.1'
 }
 
+def targetJavaVersion = 8
+java {
+    def javaVersion = JavaVersion.toVersion(targetJavaVersion)
+    sourceCompatibility = javaVersion
+    targetCompatibility = javaVersion
+    if (JavaVersion.current() < javaVersion) {
+        toolchain.languageVersion = JavaLanguageVersion.of(targetJavaVersion)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    if (targetJavaVersion >= 10 || JavaVersion.current().isJava10Compatible()) {
+        options.release = targetJavaVersion
+    }
+}
+
 processResources {
-    filter ReplaceTokens, tokens: [version: version]
+    def props = [version: version]
+    inputs.properties props
+    filteringCharset 'UTF-8'
+    filesMatching('plugin.yml') {
+        expand props
+    }
 }

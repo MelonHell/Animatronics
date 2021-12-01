@@ -5,10 +5,10 @@ import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.EulerAngle;
 import ru.melonhell.playerdummies.funcs.MathShit;
-import ru.wbjh.packetarmorstandapi.armorstands.MultiArmorStand;
-import ru.wbjh.packetarmorstandapi.armorstands.SimpleArmorStand;
-import ru.wbjh.packetarmorstandapi.data.ArmorStandEquipment;
-import ru.wbjh.packetarmorstandapi.data.ArmorStandMetadata;
+import ru.melonhell.packetarmorstandapi.armorstands.MultiArmorStand;
+import ru.melonhell.packetarmorstandapi.armorstands.SimpleArmorStand;
+import ru.melonhell.packetarmorstandapi.data.ArmorStandEquipment;
+import ru.melonhell.packetarmorstandapi.data.ArmorStandMetadata;
 
 public class Dick {
 

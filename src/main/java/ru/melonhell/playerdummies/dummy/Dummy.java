@@ -7,7 +7,6 @@ import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 import ru.melonhell.playerdummies.dummy.bodyparts.*;
 import ru.melonhell.playerdummies.animations.Pose;
-import ru.wbjh.playerdummies.dummy.bodyparts.*;
 import ru.melonhell.playerdummies.funcs.MathShit;
 
 @Getter

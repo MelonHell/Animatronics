@@ -11,8 +11,8 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import ru.melonhell.playerdummies.funcs.MathShit;
 import ru.melonhell.playerdummies.funcs.RayTrace;
-import ru.wbjh.packetarmorstandapi.armorstands.SingleArmorStand;
-import ru.wbjh.packetarmorstandapi.data.ArmorStandMetadata;
+import ru.melonhell.packetarmorstandapi.armorstands.SingleArmorStand;
+import ru.melonhell.packetarmorstandapi.data.ArmorStandMetadata;
 
 @Getter
 @RequiredArgsConstructor

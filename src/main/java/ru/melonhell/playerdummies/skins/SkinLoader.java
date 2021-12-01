@@ -15,7 +15,8 @@ public class SkinLoader {
 	private final DataConverter dataConverter;
 
 	public boolean hasSkin(String name) {
-		return configManager.has("skins-player", name.toLowerCase());
+
+		return configManager.has("skins-player", name.toLowerCase()) || configManager.has("skins-custom", name.toLowerCase());
 	}
 
 	public void loadSkin(Dummy dummy, Player player) {
@@ -24,24 +25,27 @@ public class SkinLoader {
 
 	public void loadSkin(Dummy dummy, Player player, String defaultSkin) {
 		String texture = SkinUtils.getSkin(player);
-		if (texture == null) return;
-		String skinName = dataConverter.minecraftUrlToName(dataConverter.textureToUrl(texture));
+		String skinName = "steve"; // Steve skin
+		if (texture != null) skinName = dataConverter.minecraftUrlToName(dataConverter.textureToUrl(texture));
 
 		if (hasSkin(skinName)) {
 			loadSkin(dummy, skinName);
 		} else {
-			skinGenerator.generateSkinFromMinecraftUrl(dataConverter.textureToUrl(texture), () -> loadSkin(dummy, skinName));
-			loadSkin(dummy, defaultSkin, skinName);
+			String finalSkinName = skinName;
+			if (texture != null) skinGenerator.generateSkinFromMinecraftUrl(dataConverter.textureToUrl(texture), () -> loadSkin(dummy, finalSkinName));
+			loadSkin(dummy, defaultSkin, skinName, defaultSkin);
 		}
 	}
 
 	public void loadSkin(Dummy dummy, String name) {
-		loadSkin(dummy, name, null);
+		loadSkin(dummy, name, null, "steve");
 	}
 
-	public void loadSkin(Dummy dummy, String name, String customHead) {
+	public void loadSkin(Dummy dummy, String name, String customHead, String defaultSkin) {
 		FileConfiguration fileConfiguration = configManager.get("skins-player", name);
 		if (fileConfiguration.get("body") == null) fileConfiguration = configManager.get("skins-custom", name);
+		if (fileConfiguration.get("body") == null) fileConfiguration = configManager.get("skins-player", defaultSkin);
+		if (fileConfiguration.get("body") == null) fileConfiguration = configManager.get("skins-custom", defaultSkin);
 		if (fileConfiguration.get("body") == null) return;
 		String version = fileConfiguration.getString("version");
 		if (version == null) version = "legacy";

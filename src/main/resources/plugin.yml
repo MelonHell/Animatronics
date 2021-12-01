@@ -5,7 +5,7 @@ api-version: 1.16
 authors: [ MelonHell ]
 depend:
   - WBJH-Library
-  - WBJH-PacketArmorStandAPI
+  - PacketArmorStandAPI
   - NoteBlockAPI
   - SkinsRestorer
 commands:
