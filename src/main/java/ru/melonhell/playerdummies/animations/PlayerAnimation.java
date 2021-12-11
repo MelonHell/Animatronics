@@ -1,5 +1,6 @@
 package ru.melonhell.playerdummies.animations;
 
+import lombok.RequiredArgsConstructor;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
@@ -14,6 +15,7 @@ import ru.melonhell.playerdummies.camera.CameraManager;
 import java.util.ArrayList;
 import java.util.List;
 
+@RequiredArgsConstructor
 public class PlayerAnimation {
 
 	private final String animName;
@@ -21,22 +23,23 @@ public class PlayerAnimation {
 	private final CameraManager cameraManager;
 	private final ConfigManager configManager;
 	private final Scheduler scheduler;
+	private final Location location;
 	List<AnimationMember> members = new ArrayList<>();
 	Animation animation;
 
-	public PlayerAnimation(String animName, SkinLoader skinLoader, CameraManager cameraManager, ConfigManager configManager, Scheduler scheduler) {
-		this.animName = animName;
-		this.skinLoader = skinLoader;
-		this.cameraManager = cameraManager;
-		this.configManager = configManager;
-		this.scheduler = scheduler;
-	}
+//	public PlayerAnimation(String animName, SkinLoader skinLoader, CameraManager cameraManager, ConfigManager configManager, Scheduler scheduler) {
+//		this.animName = animName;
+//		this.skinLoader = skinLoader;
+//		this.cameraManager = cameraManager;
+//		this.configManager = configManager;
+//		this.scheduler = scheduler;
+//	}
 
 	public void addPlayer(Player player) {
 		members.add(new AnimationMember(player));
 	}
-	public void addBot(String skin, Location location) {
-		members.add(new AnimationMember(skin, location));
+	public void addBot(String skin) {
+		members.add(new AnimationMember(skin));
 	}
 
 	public void stop() {
@@ -44,22 +47,22 @@ public class PlayerAnimation {
 	}
 
 	public void play() {
-		Location location = members.get(0).getLocation();
+		Location newLocation = location.clone();
 		if (!members.get(0).isOnGround()) {
-			Double radius = RayTrace.worldRayTraceBlocks(members.get(0).getLocation(), new Vector(0, -1, 0), 32);
+			Double radius = RayTrace.worldRayTraceBlocks(location, new Vector(0, -1, 0), 32);
 			if (radius != null) {
-				location = RayTrace.getPosition(members.get(0).getLocation(), new Vector(0, -1, 0), radius);
-				location.setYaw(members.get(0).getLocation().getYaw());
-				location.setPitch(members.get(0).getLocation().getPitch());
+				newLocation = RayTrace.getPosition(location, new Vector(0, -1, 0), radius);
+				newLocation.setYaw(location.getYaw());
+				newLocation.setPitch(location.getPitch());
 			}
 		}
 		List<Dummy> dummies = new ArrayList<>();
 		for (AnimationMember member : members) {
-			Dummy dummy = new Dummy(location);
+			Dummy dummy = new Dummy(newLocation);
 			dummies.add(dummy);
 			if (member.isPlayer()) {
 				skinLoader.loadSkin(dummy, member.getPlayer());
-				Camera camera = cameraManager.lock(member.getPlayer(), location.clone().add(0, 1.5, 0));
+				Camera camera = cameraManager.lock(member.getPlayer(), newLocation.clone().add(0, 1.5, 0));
 				camera.setStopOnShift(true);
 				camera.setRunOnShift(this::stop);
 			} else {
@@ -67,7 +70,7 @@ public class PlayerAnimation {
 			}
 		}
 		Dummy[] dummiesArr = dummies.toArray(new Dummy[0]);
-		animation = new Animation(animName, dummiesArr, location, Math.toRadians(location.getYaw()), configManager, scheduler);
+		animation = new Animation(animName, dummiesArr, newLocation, Math.toRadians(newLocation.getYaw()), configManager, scheduler);
 		animation.setCallback(() -> {
 			for (AnimationMember member : members) {
 				if (member.isPlayer()) cameraManager.unlock(member.getPlayer());
