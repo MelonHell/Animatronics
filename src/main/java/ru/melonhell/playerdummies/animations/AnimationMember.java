@@ -8,23 +8,26 @@ import org.bukkit.entity.Player;
 public class AnimationMember {
 
     @Getter
-    Location location;
+    private final Location location;
     @Getter
-    boolean isOnGround = true;
+    private Player player = null;
     @Getter
-    Player player = null;
-    @Getter
-    boolean isPlayer = false;
-    @Getter
-    String skinName = "Steve";
+    private String botSkinName = "Steve";
 
     public AnimationMember(Player player) {
         this.player = player;
-        isPlayer = true;
         location = player.getLocation();
     }
     public AnimationMember(String skinName, Location location) {
-        this.skinName = skinName;
+        this.botSkinName = skinName;
         this.location = location;
+    }
+
+    public boolean isOnGround() {
+        if (isPlayer()) return player.isOnGround();
+        return true;
+    }
+    public boolean isPlayer() {
+        return (player != null);
     }
 }

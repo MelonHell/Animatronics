@@ -63,7 +63,7 @@ public class PlayerAnimation {
 				camera.setStopOnShift(true);
 				camera.setRunOnShift(this::stop);
 			} else {
-				skinLoader.loadSkin(dummy, member.getSkinName());
+				skinLoader.loadSkin(dummy, member.getBotSkinName());
 			}
 		}
 		Dummy[] dummiesArr = dummies.toArray(new Dummy[0]);
