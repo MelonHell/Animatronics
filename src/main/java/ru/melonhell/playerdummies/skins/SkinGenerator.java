@@ -48,7 +48,8 @@ public class SkinGenerator {
 			return;
 		}
 		new Thread(() -> {
-			FileConfiguration fileConfiguration = configManager.get("skins-player", skinFileName);
+			String folder = (skinFileName.length() == 64) ? "skins-player" : "skins-custom";
+			FileConfiguration fileConfiguration = configManager.get(folder, skinFileName);
 			fileConfiguration.set("format", "1");
 			if ((sourceSkin.getWidth() != sourceSkin.getHeight() * 2) && (sourceSkin.getWidth() != sourceSkin.getHeight())) {
 				Bukkit.getLogger().info("INVALID SKIN SIZE");
@@ -66,7 +67,7 @@ public class SkinGenerator {
 				generateBodyPart(sourceSkin, bodyPart, fileConfiguration);
 			}
 
-			configManager.save("skins-player", skinFileName, fileConfiguration);
+			configManager.save(folder, skinFileName, fileConfiguration);
 			generating.remove(skinFileName);
 			Bukkit.getLogger().info("SKIN UPLOADED IN " + (System.currentTimeMillis() - timeStarted) + " ms");
 			callback.run();
