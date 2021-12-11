@@ -33,7 +33,7 @@ public class PlayerAnimation {
 		addPlayer(player);
 	}
 
-	void addPlayer(Player player) {
+	public void addPlayer(Player player) {
 		players.add(player);
 	}
 

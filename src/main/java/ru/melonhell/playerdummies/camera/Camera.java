@@ -71,5 +71,6 @@ public class Camera {
 		chairEntity.remove();
 		hider.show(player);
 		Bukkit.getScheduler().runTask(plugin, () -> player.teleport(backLocation));
+		player.removePotionEffect(PotionEffectType.INVISIBILITY);
 	}
 }

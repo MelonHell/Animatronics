@@ -15,7 +15,7 @@ public class Hider {
 		for (Player other : Bukkit.getServer().getOnlinePlayers()) {
 			if (!other.getName().equalsIgnoreCase(player.getName())) {
 				other.hidePlayer(plugin, player);
-				NmsUtils.getInstance().showTab(other, player);
+//				NmsUtils.getInstance().showTab(other, player);
 			}
 		}
 	}
