@@ -28,25 +28,12 @@ public class AnimationLoader {
 	private final double yaw;
 	private final Scheduler scheduler;
 
-	Runnable callback = () -> {
-	};
+	Runnable callback = () -> {};
 
 	boolean isPlaying = false;
 
-	public void play(int duration, int speed) {
-		setPlaying(true);
-		for (int i = 0; i < duration; i += speed) {
-			int finalI = i;
-			scheduler.delayed(() -> {
-				if (isPlaying()) loadFrame(finalI);
-			}, i * speed);
-		}
-		scheduler.delayed(() -> {
-			if (isPlaying()) {
-				callback.run();
-				setPlaying(false);
-			}
-		}, duration * speed);
+	public void play(int frames, int speed) {
+	    playCycle(frames, frames, speed);
 	}
 
 	public void stop() {
