@@ -7,6 +7,7 @@ import lombok.Getter;
 import lombok.Setter;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.Sound;
 import org.bukkit.configuration.file.FileConfiguration;
 import ru.melonhell.playerdummies.PlayerDummies;
 import ru.melonhell.playerdummies.dummy.Dummy;
@@ -79,6 +80,16 @@ public class Animation {
             psp.setAutoDestroy(true);
             if (fc.get("sound.start") != null) psp.setTick((short) fc.getInt("sound.start"));
             psp.setPlaying(true);
+        }
+        if (soundType.equalsIgnoreCase("sex")) {
+            int inFrame = fc.getInt("sound.in_frame");
+            int outFrame = fc.getInt("sound.out_frame");
+
+            for (int i = 0; i < duration; i++) {
+                int finalI = i % frames;
+                if (finalI == inFrame) scheduler.delayed(() -> location.getWorld().playSound(location, Sound.valueOf("ENTITY_SALMON_HURT"), 0.2f, 0.8f), i);
+                if (finalI == outFrame) scheduler.delayed(() -> location.getWorld().playSound(location, Sound.valueOf("ENTITY_SLIME_HURT_SMALL"), 0.2f, 0.8f), i);
+            }
         }
     }
 

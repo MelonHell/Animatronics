@@ -48,7 +48,6 @@ public class LegacyAnimations {
 									} catch (Exception ignored1) {
 									}
 								}
-
 							}
 							//dummy.loadLegacyPose(new LegacyPose(legacyPose[j], legacyPose[j+1], (k / (double)frames)), location, rot);
 							new LegacyPose(legacyPose[j], legacyPose[j + 1], (k / (double) frames)).load(dummy, location, rot);
