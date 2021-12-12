@@ -47,7 +47,7 @@ public class Camera {
 		Location center = centerLocation.clone();
 		Double radius = RayTrace.worldRayTraceBlocks(center, player.getLocation().getDirection().multiply(-1), maxRadius);
 		if (radius == null) radius = this.maxRadius;
-		Location newLoc = MathShit.getCameraLoc(center, player.getLocation().getYaw(), player.getLocation().getPitch(), radius - 1).add(0, -2, 0);
+		Location newLoc = MathShit.getCameraLoc(center, player.getLocation().getYaw(), player.getLocation().getPitch(), radius - 1).add(0, -1.5, 0);
 		chairEntity.teleport(newLoc);
 		addEffects();
 	}
