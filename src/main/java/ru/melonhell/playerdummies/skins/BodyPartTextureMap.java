@@ -73,15 +73,15 @@ public class BodyPartTextureMap {
 			case HEAD:
 				return generatePartMap((8 + w * 4) * h, (d * 4) * h, (16 + w * 4) * (1 - h), (d * 4) * (1 - h), (d * 4) * (1 - w), (12 - h * 4) * (1 - w), (8 + w * 4) * d, (12 - h * 4) * d, (20 - d * 4) * w, (12 - h * 4) * w, (28 - w * 4) * (1 - d), (12 - h * 4) * (1 - d));
 			case BODY:
-				return generatePartMap((20 + w * 4) * (h == 2 ? 1 : 0), 16 * (h == 2 ? 1 : 0), (28 + w * 4) * (h == 0 ? 1 : 0), 16 * (h == 0 ? 1 : 0), 16 * (1 - w), (28 - h * 4) * (1 - w), 20 + w * 4, 28 - h * 4, 28 * w, (28 - h * 4) * w, 36 - w * 4, 28 - h * 4);
+				return generatePartMap(20 + w * 4, h == 2 ? 16 : 24, 28 + w * 4, h == 0 ? 16 : 24, 16 * (1 - w), (28 - h * 4) * (1 - w), 20 + w * 4, 28 - h * 4, 28 * w, (28 - h * 4) * w, 36 - w * 4, 28 - h * 4);
 			case LEFT_LEG:
-				return generatePartMap(16, 60 - h * 4, 20 * (h == 2 ? 1 : 0), 48 * (h == 2 ? 1 : 0), 24 * (h == 0 ? 1 : 0), 48 * (h == 0 ? 1 : 0));
+				return generatePartMap(16, 60 - h * 4, 20, h == 2 ? 48 : 56, h == 0 ? 24 : 20, h == 0 ? 48 : 56);
 			case RIGHT_LEG:
-				return generatePartMap(0, 28 - h * 4, 4 * (h == 2 ? 1 : 0), 16 * (h == 2 ? 1 : 0), 8 * (h == 0 ? 1 : 0), 16 * (h == 0 ? 1 : 0));
+				return generatePartMap(0, 28 - h * 4, 4, h == 2 ? 16 : 24, h == 0 ? 8 : 4, h == 0 ? 16 : 24);
 			case LEFT_ARM:
-				return generatePartMap(32, 60 - h * 4, 36 * (h == 2 ? 1 : 0), 48 * (h == 2 ? 1 : 0), 40 * (h == 0 ? 1 : 0), 48 * (h == 0 ? 1 : 0));
+				return generatePartMap(32, 60 - h * 4, 36, h == 2 ? 48 : 56, h == 0 ? 40 : 36, h == 0 ? 48 : 56);
 			case RIGHT_ARM:
-				return generatePartMap(40, 28 - h * 4, 44 * (h == 2 ? 1 : 0), 16 * (h == 2 ? 1 : 0), 48 * (h == 0 ? 1 : 0), 16 * (h == 0 ? 1 : 0));
+				return generatePartMap(40, 28 - h * 4, 44, h == 2 ? 16 : 24, h == 0 ? 48 : 44, h == 0 ? 16 : 24);
 		}
 		return null;
 	}
@@ -108,6 +108,16 @@ public class BodyPartTextureMap {
 		PartMap partMap = generateMain(bodyPart, w, h, d);
 		if (partMap == null) return null;
 		partMap.add(add_x, add_y);
+		switch (bodyPart) {
+			case BODY:
+			case RIGHT_ARM:
+			case RIGHT_LEG:
+			case LEFT_LEG:
+			case LEFT_ARM:
+				if (h != 2) partMap.top = new ImgXY(0, 0);
+				if (h != 0) partMap.bottom = new ImgXY(0, 0);
+				break;
+		}
 		return partMap;
 	}
 }
