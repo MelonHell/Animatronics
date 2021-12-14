@@ -46,7 +46,7 @@ public class PlayerAnimation {
 		animation.stop();
 	}
 
-	public void play() {
+	public Animation play() {
 		Location newLocation = location.clone();
 		if (!members.get(0).isOnGround()) {
 			Double radius = RayTrace.worldRayTraceBlocks(location, new Vector(0, -1, 0), 32);
@@ -80,5 +80,6 @@ public class PlayerAnimation {
 			}
 		});
 		animation.play();
+		return animation;
 	}
 }
