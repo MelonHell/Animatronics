@@ -122,7 +122,7 @@ public class AnimationLoader {
 		if (keyframes.size() >= 1 && frame > keyframes.get(keyframes.size() - 1))
 			return rawGetKeyframe(bodyPart, keyframes.get(keyframes.size() - 1), true);
 		for (int i = 0; i < keyframes.size(); i++) {
-			if (keyframes.get(i) > frame)
+			if (keyframes.get(i) >= frame)
 				return rawGetKeyframe(bodyPart, frame, keyframes.get(i), keyframes.get(i - 1));
 		}
 		return null;
