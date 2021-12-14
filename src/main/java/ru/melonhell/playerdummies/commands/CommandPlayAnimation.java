@@ -23,6 +23,7 @@ public class CommandPlayAnimation implements CommandExecutor {
 
 	@Override
 	public boolean onCommand(CommandSender sender, Command command, String s, String[] args) {
+		if (args.length < 2) return false;
 		Player player = Bukkit.getPlayer(args[0]);
 		if (player == null) return false;
 		String animName = args[1];
@@ -30,6 +31,11 @@ public class CommandPlayAnimation implements CommandExecutor {
 		if (CooldownAPI.cooldown(player, "dance", 30)) return true;
 		PlayerAnimation pa = new PlayerAnimation(animName, skinLoader, cameraManager, configManager, scheduler, player.getLocation());
 		pa.addPlayer(player);
+		if (args.length >= 3) {
+			if (args[2].equalsIgnoreCase("bot")) {
+				pa.addBot("steve");
+			}
+		}
 		pa.play();
 		return true;
 	}
