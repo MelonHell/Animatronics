@@ -48,7 +48,7 @@ public class SkinGenerator {
 			return;
 		}
 		new Thread(() -> {
-			String folder = (skinFileName.length() == 64) ? "skins-player" : "skins-custom";
+			String folder = isMinecraftTexture ? "skins-player" : "skins-custom";
 			FileConfiguration fileConfiguration = configManager.get(folder, skinFileName);
 			fileConfiguration.set("format", "1");
 			if ((sourceSkin.getWidth() != sourceSkin.getHeight() * 2) && (sourceSkin.getWidth() != sourceSkin.getHeight())) {
