@@ -12,6 +12,7 @@ public class AnimationMember {
     public AnimationMember(Player player) {
         this.player = player;
     }
+
     public AnimationMember(String skinName) {
         this.botSkinName = skinName;
     }
@@ -20,6 +21,7 @@ public class AnimationMember {
         if (isPlayer()) return player.isOnGround();
         return true;
     }
+
     public boolean isPlayer() {
         return (player != null);
     }

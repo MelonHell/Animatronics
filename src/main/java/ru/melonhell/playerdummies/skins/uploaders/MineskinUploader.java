@@ -44,10 +44,12 @@ public class MineskinUploader implements ISkinUploader {
 
                 return SkinsRestorer.getPlugin(SkinsRestorer.class).getMojangAPI().createProperty("textures", value, signature);
 
-            } catch (Exception ignored) {}
+            } catch (Exception ignored) {
+            }
             try {
                 Thread.sleep(5000);
-            } catch (InterruptedException ignored) {}
+            } catch (InterruptedException ignored) {
+            }
         }
         return null;
     }
@@ -58,8 +60,8 @@ public class MineskinUploader implements ISkinUploader {
             if (image == null) {
                 return "steve";
             } else {
-                for(int y = 0; y < image.getHeight(); ++y) {
-                    for(int x = 0; x < image.getWidth(); ++x) {
+                for (int y = 0; y < image.getHeight(); ++y) {
+                    for (int x = 0; x < image.getWidth(); ++x) {
                         int clr = image.getRGB(x, y);
                         int alpha = (clr & -16777216) >> 24;
                         int red = (clr & 16711680) >> 16;

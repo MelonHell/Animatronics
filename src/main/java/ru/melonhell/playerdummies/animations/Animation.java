@@ -87,8 +87,10 @@ public class Animation {
 
             for (int i = 0; i < duration; i++) {
                 int finalI = i % frames;
-                if (finalI == inFrame) scheduler.delayed(() -> location.getWorld().playSound(location, Sound.valueOf("ENTITY_SALMON_HURT"), 0.2f, 0.8f), i);
-                if (finalI == outFrame) scheduler.delayed(() -> location.getWorld().playSound(location, Sound.valueOf("ENTITY_SLIME_HURT_SMALL"), 0.2f, 0.8f), i);
+                if (finalI == inFrame)
+                    scheduler.delayed(() -> location.getWorld().playSound(location, Sound.valueOf("ENTITY_SALMON_HURT"), 0.2f, 0.8f), i);
+                if (finalI == outFrame)
+                    scheduler.delayed(() -> location.getWorld().playSound(location, Sound.valueOf("ENTITY_SLIME_HURT_SMALL"), 0.2f, 0.8f), i);
             }
         }
     }

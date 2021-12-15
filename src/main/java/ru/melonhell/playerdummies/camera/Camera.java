@@ -9,68 +9,68 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-import ru.melonhell.playerdummies.funcs.MathShit;
-import ru.melonhell.playerdummies.funcs.RayTrace;
 import ru.melonhell.packetarmorstandapi.armorstands.SingleArmorStand;
 import ru.melonhell.packetarmorstandapi.data.ArmorStandMetadata;
+import ru.melonhell.playerdummies.funcs.MathShit;
+import ru.melonhell.playerdummies.funcs.RayTrace;
 
 @Getter
 @RequiredArgsConstructor
 public class Camera {
 
-	private final Player player;
-	private final Location centerLocation;
-	private final Location backLocation;
-	private final Plugin plugin;
-	private final Hider hider;
+    private final Player player;
+    private final Location centerLocation;
+    private final Location backLocation;
+    private final Plugin plugin;
+    private final Hider hider;
 
-	@Setter
-	private boolean stopOnShift = false;
-	@Setter
-	private Runnable runOnShift = () -> {
-	};
-	private boolean isActive = false;
-	private SingleArmorStand chairEntity;
-	int taskId;
-	@Setter
-	double maxRadius = 5;
+    @Setter
+    private boolean stopOnShift = false;
+    @Setter
+    private Runnable runOnShift = () -> {
+    };
+    private boolean isActive = false;
+    private SingleArmorStand chairEntity;
+    int taskId;
+    @Setter
+    double maxRadius = 5;
 
 
-	public void addEffects() {
-		player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 20, 0, false, false));
-		player.addPotionEffect(new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, 20, 10, false, false));
-		player.addPotionEffect(new PotionEffect(PotionEffectType.WEAKNESS, 20, 10, false, false));
-		player.addPotionEffect(new PotionEffect(PotionEffectType.SLOW_DIGGING, 20, 10, false, false));
-	}
+    public void addEffects() {
+        player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 20, 0, false, false));
+        player.addPotionEffect(new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, 20, 10, false, false));
+        player.addPotionEffect(new PotionEffect(PotionEffectType.WEAKNESS, 20, 10, false, false));
+        player.addPotionEffect(new PotionEffect(PotionEffectType.SLOW_DIGGING, 20, 10, false, false));
+    }
 
-	public void lockCameraEventFunc() {
-		Location center = centerLocation.clone();
-		Double radius = RayTrace.worldRayTraceBlocks(center, player.getLocation().getDirection().multiply(-1), maxRadius);
-		if (radius == null) radius = this.maxRadius;
-		Location newLoc = MathShit.getCameraLoc(center, player.getLocation().getYaw(), player.getLocation().getPitch(), radius - 1).add(0, -1.5, 0);
-		chairEntity.teleport(newLoc);
-		addEffects();
-	}
+    public void lockCameraEventFunc() {
+        Location center = centerLocation.clone();
+        Double radius = RayTrace.worldRayTraceBlocks(center, player.getLocation().getDirection().multiply(-1), maxRadius);
+        if (radius == null) radius = this.maxRadius;
+        Location newLoc = MathShit.getCameraLoc(center, player.getLocation().getYaw(), player.getLocation().getPitch(), radius - 1).add(0, -1.5, 0);
+        chairEntity.teleport(newLoc);
+        addEffects();
+    }
 
-	public void run() {
-		if (isActive) return;
-		isActive = true;
-		ArmorStandMetadata meta = new ArmorStandMetadata();
-		meta.setSmall(true);
-		meta.setInvisible(true);
-		chairEntity = new SingleArmorStand(centerLocation, meta);
-		taskId = Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, this::lockCameraEventFunc, 0, 2);
-		chairEntity.setPassengers(new Player[]{player});
-		hider.hide(player);
-	}
+    public void run() {
+        if (isActive) return;
+        isActive = true;
+        ArmorStandMetadata meta = new ArmorStandMetadata();
+        meta.setSmall(true);
+        meta.setInvisible(true);
+        chairEntity = new SingleArmorStand(centerLocation, meta);
+        taskId = Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, this::lockCameraEventFunc, 0, 2);
+        chairEntity.setPassengers(new Player[]{player});
+        hider.hide(player);
+    }
 
-	public void stop() {
-		if (!isActive) return;
-		isActive = false;
-		Bukkit.getScheduler().cancelTask(taskId);
-		chairEntity.remove();
-		hider.show(player);
-		Bukkit.getScheduler().runTask(plugin, () -> player.teleport(backLocation));
-		player.removePotionEffect(PotionEffectType.INVISIBILITY);
-	}
+    public void stop() {
+        if (!isActive) return;
+        isActive = false;
+        Bukkit.getScheduler().cancelTask(taskId);
+        chairEntity.remove();
+        hider.show(player);
+        Bukkit.getScheduler().runTask(plugin, () -> player.teleport(backLocation));
+        player.removePotionEffect(PotionEffectType.INVISIBILITY);
+    }
 }

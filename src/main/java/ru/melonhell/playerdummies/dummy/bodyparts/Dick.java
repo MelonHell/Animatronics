@@ -4,61 +4,61 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.EulerAngle;
-import ru.melonhell.playerdummies.funcs.MathShit;
 import ru.melonhell.packetarmorstandapi.armorstands.MultiArmorStand;
 import ru.melonhell.packetarmorstandapi.armorstands.SimpleArmorStand;
 import ru.melonhell.packetarmorstandapi.data.ArmorStandEquipment;
 import ru.melonhell.packetarmorstandapi.data.ArmorStandMetadata;
+import ru.melonhell.playerdummies.funcs.MathShit;
 
 public class Dick {
 
-	SimpleArmorStand entity;
-	Location location;
-	EulerAngle eulerAngle;
+    SimpleArmorStand entity;
+    Location location;
+    EulerAngle eulerAngle;
 
-	public Dick(Location loc) {
-		construct(loc, new EulerAngle(0, 0, 0));
-	}
+    public Dick(Location loc) {
+        construct(loc, new EulerAngle(0, 0, 0));
+    }
 
-	public Dick(Location loc, EulerAngle angle) {
-		construct(loc, angle);
-	}
+    public Dick(Location loc, EulerAngle angle) {
+        construct(loc, angle);
+    }
 
-	void construct(Location loc, EulerAngle angle) {
-		angle = angle.add(Math.toRadians(90), 0, 0);
-		location = loc;
-		eulerAngle = angle;
+    void construct(Location loc, EulerAngle angle) {
+        angle = angle.add(Math.toRadians(90), 0, 0);
+        location = loc;
+        eulerAngle = angle;
 
-		EulerAngle head_angle = new EulerAngle(angle.getX() + Math.toRadians(-60), angle.getY(), angle.getZ());
-		Location spawn_pos = loc.clone().add(MathShit.polarRotate3D(0, (-6.88 + 3) / 32f, 4.72 / 32f, angle)).add(0, -0.703125, 0);
+        EulerAngle head_angle = new EulerAngle(angle.getX() + Math.toRadians(-60), angle.getY(), angle.getZ());
+        Location spawn_pos = loc.clone().add(MathShit.polarRotate3D(0, (-6.88 + 3) / 32f, 4.72 / 32f, angle)).add(0, -0.703125, 0);
 
-		ArmorStandMetadata meta = new ArmorStandMetadata();
-		meta.setSmall(true);
-		meta.setHeadPose(head_angle);
-		meta.setInvisible(true);
+        ArmorStandMetadata meta = new ArmorStandMetadata();
+        meta.setSmall(true);
+        meta.setHeadPose(head_angle);
+        meta.setInvisible(true);
 
-		entity = new MultiArmorStand(spawn_pos, meta);
-		ArmorStandEquipment equipment = entity.getEquipment();
-		equipment.setHelmetItem(new ItemStack(Material.END_ROD));
-		entity.setEquipment(equipment);
-	}
+        entity = new MultiArmorStand(spawn_pos, meta);
+        ArmorStandEquipment equipment = entity.getEquipment();
+        equipment.setHelmetItem(new ItemStack(Material.END_ROD));
+        entity.setEquipment(equipment);
+    }
 
-	public void move(Location loc, EulerAngle angle) {
-		angle = angle.add(Math.toRadians(90), 0, 0);
-		location = loc;
-		eulerAngle = angle;
+    public void move(Location loc, EulerAngle angle) {
+        angle = angle.add(Math.toRadians(90), 0, 0);
+        location = loc;
+        eulerAngle = angle;
 
-		Location spawnLoc = loc.clone().add(MathShit.polarRotate3D(0, (-6.88 + 3) / 32f, 4.72 / 32f, angle)).add(0, -0.703125, 0);
-		EulerAngle head_angle = new EulerAngle(angle.getX() + Math.toRadians(-60), angle.getY(), angle.getZ());
+        Location spawnLoc = loc.clone().add(MathShit.polarRotate3D(0, (-6.88 + 3) / 32f, 4.72 / 32f, angle)).add(0, -0.703125, 0);
+        EulerAngle head_angle = new EulerAngle(angle.getX() + Math.toRadians(-60), angle.getY(), angle.getZ());
 
-		ArmorStandMetadata meta = entity.getMetadata();
-		meta.setHeadPose(head_angle);
-		entity.setMetadata(meta);
+        ArmorStandMetadata meta = entity.getMetadata();
+        meta.setHeadPose(head_angle);
+        entity.setMetadata(meta);
 
-		entity.teleport(spawnLoc);
-	}
+        entity.teleport(spawnLoc);
+    }
 
-	public void remove() {
-		entity.remove();
-	}
+    public void remove() {
+        entity.remove();
+    }
 }

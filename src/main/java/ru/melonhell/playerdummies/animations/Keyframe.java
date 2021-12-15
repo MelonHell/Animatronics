@@ -12,8 +12,8 @@ import org.bukkit.util.Vector;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Keyframe {
-	private Vector pos;
-	private EulerAngle rot;
-	private double bend;
-	private String transition;
+    private Vector pos;
+    private EulerAngle rot;
+    private double bend;
+    private String transition;
 }
