@@ -9,9 +9,9 @@ import org.bukkit.entity.Player;
 import ru.melonhell.playerdummies.animations.PlayerAnimation;
 import ru.melonhell.playerdummies.camera.CameraManager;
 import ru.melonhell.playerdummies.funcs.Scheduler;
+import ru.melonhell.playerdummies.legacy.wbjhlib.ConfigManager;
+import ru.melonhell.playerdummies.legacy.wbjhlib.CooldownAPI;
 import ru.melonhell.playerdummies.skins.SkinLoader;
-import ru.wbjh.library.api.CooldownAPI;
-import ru.wbjh.library.objects.ConfigManager;
 
 @RequiredArgsConstructor
 public class CommandPlayAnimation implements CommandExecutor {

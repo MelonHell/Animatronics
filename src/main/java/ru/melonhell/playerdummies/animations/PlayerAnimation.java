@@ -9,8 +9,8 @@ import ru.melonhell.playerdummies.camera.CameraManager;
 import ru.melonhell.playerdummies.dummy.Dummy;
 import ru.melonhell.playerdummies.funcs.RayTrace;
 import ru.melonhell.playerdummies.funcs.Scheduler;
+import ru.melonhell.playerdummies.legacy.wbjhlib.ConfigManager;
 import ru.melonhell.playerdummies.skins.SkinLoader;
-import ru.wbjh.library.objects.ConfigManager;
 
 import java.util.ArrayList;
 import java.util.List;

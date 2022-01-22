@@ -12,7 +12,7 @@ import org.bukkit.configuration.file.FileConfiguration;
 import ru.melonhell.playerdummies.PlayerDummies;
 import ru.melonhell.playerdummies.dummy.Dummy;
 import ru.melonhell.playerdummies.funcs.Scheduler;
-import ru.wbjh.library.objects.ConfigManager;
+import ru.melonhell.playerdummies.legacy.wbjhlib.ConfigManager;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -35,7 +35,7 @@ public class Animation {
     @Setter
     Runnable callback = () -> {
     };
-    PositionSongPlayer psp;
+    Object positionSongPlayerObject;
 
     @Setter
     boolean isPlaying = false;
@@ -66,22 +66,27 @@ public class Animation {
         }
     }
 
+    boolean hasNBS() {
+        return PlayerDummies.getPlugin(PlayerDummies.class).getServer().getPluginManager().getPlugin("NoteBlockAPI") != null;
+    }
+
     void playAudio() {
         String soundType = fc.getString("sound.type");
         if (soundType == null) return;
         if (soundType.equalsIgnoreCase("nbs")) {
-            if (psp != null) psp.setPlaying(false);
+            if (!hasNBS()) return;
+            PositionSongPlayer positionSongPlayer = (PositionSongPlayer) positionSongPlayerObject;
+            if (positionSongPlayer != null) positionSongPlayer.setPlaying(false);
             String songFileName = fc.getString("sound.file");
             Song song = NBSDecoder.parse(new File(PlayerDummies.getPlugin(PlayerDummies.class).getDataFolder() + File.separator + path + File.separator + songFileName));
-            psp = new PositionSongPlayer(song);
-            psp.setTargetLocation(location);
-            psp.setDistance(16);
-            Bukkit.getOnlinePlayers().forEach(psp::addPlayer);
-            psp.setAutoDestroy(true);
-            if (fc.get("sound.start") != null) psp.setTick((short) fc.getInt("sound.start"));
-            psp.setPlaying(true);
-        }
-        if (soundType.equalsIgnoreCase("sex")) {
+            positionSongPlayer = new PositionSongPlayer(song);
+            positionSongPlayer.setTargetLocation(location);
+            positionSongPlayer.setDistance(16);
+            Bukkit.getOnlinePlayers().forEach(positionSongPlayer::addPlayer);
+            positionSongPlayer.setAutoDestroy(true);
+            if (fc.get("sound.start") != null) positionSongPlayer.setTick((short) fc.getInt("sound.start"));
+            positionSongPlayer.setPlaying(true);
+        } else if (soundType.equalsIgnoreCase("sex")) {
             int inFrame = fc.getInt("sound.in_frame");
             int outFrame = fc.getInt("sound.out_frame");
 
@@ -96,7 +101,12 @@ public class Animation {
     }
 
     void stopAudio() {
-        if (psp != null) psp.setPlaying(false);
+        if (positionSongPlayerObject != null) {
+            if (!hasNBS()) return;
+            PositionSongPlayer positionSongPlayer = (PositionSongPlayer) positionSongPlayerObject;
+            positionSongPlayer.setPlaying(false);
+            positionSongPlayerObject = null;
+        }
     }
 
     public void play() {

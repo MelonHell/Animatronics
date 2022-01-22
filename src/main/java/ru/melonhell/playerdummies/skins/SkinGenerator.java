@@ -3,8 +3,8 @@ package ru.melonhell.playerdummies.skins;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.FileConfiguration;
+import ru.melonhell.playerdummies.legacy.wbjhlib.ConfigManager;
 import ru.melonhell.playerdummies.skins.uploaders.ISkinUploader;
-import ru.wbjh.library.objects.ConfigManager;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;

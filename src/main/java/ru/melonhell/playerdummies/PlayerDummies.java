@@ -7,13 +7,13 @@ import ru.melonhell.playerdummies.camera.Hider;
 import ru.melonhell.playerdummies.commands.CommandGenerateSkin;
 import ru.melonhell.playerdummies.commands.CommandPlayAnimation;
 import ru.melonhell.playerdummies.funcs.Scheduler;
+import ru.melonhell.playerdummies.legacy.wbjhlib.ConfigManager;
 import ru.melonhell.playerdummies.skins.DataConverter;
 import ru.melonhell.playerdummies.skins.SkinGenerator;
 import ru.melonhell.playerdummies.skins.SkinLoader;
 import ru.melonhell.playerdummies.skins.TextureGenerator;
 import ru.melonhell.playerdummies.skins.uploaders.ISkinUploader;
 import ru.melonhell.playerdummies.skins.uploaders.MineskinUploader;
-import ru.wbjh.library.objects.ConfigManager;
 
 
 @SuppressWarnings({"FieldCanBeLocal", "ConstantConditions"})

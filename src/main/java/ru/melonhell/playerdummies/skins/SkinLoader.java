@@ -4,8 +4,8 @@ import lombok.RequiredArgsConstructor;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 import ru.melonhell.playerdummies.dummy.Dummy;
-import ru.wbjh.library.objects.ConfigManager;
-import ru.wbjh.library.utils.SkinUtils;
+import ru.melonhell.playerdummies.legacy.wbjhlib.ConfigManager;
+import ru.melonhell.playerdummies.legacy.wbjhlib.SkinUtils;
 
 @RequiredArgsConstructor
 public class SkinLoader {

@@ -8,7 +8,7 @@ import ru.melonhell.packetarmorstandapi.armorstands.MultiArmorStand;
 import ru.melonhell.packetarmorstandapi.armorstands.SimpleArmorStand;
 import ru.melonhell.packetarmorstandapi.data.ArmorStandEquipment;
 import ru.melonhell.packetarmorstandapi.data.ArmorStandMetadata;
-import ru.wbjh.library.utils.HeadUtils;
+import ru.melonhell.playerdummies.legacy.wbjhlib.HeadUtils;
 
 public class Head {
 

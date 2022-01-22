@@ -4,10 +4,9 @@ main: ru.melonhell.playerdummies.PlayerDummies
 api-version: 1.16
 authors: [ MelonHell ]
 depend:
-  - WBJH-Library
   - PacketArmorStandAPI
+softdepend:
   - NoteBlockAPI
-  - SkinsRestorer
 commands:
   generateskin:
     description: generateskin
