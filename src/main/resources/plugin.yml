@@ -1,10 +1,10 @@
 name: PlayerDummies
 version: '${version}'
 main: ru.melonhell.playerdummies.PlayerDummies
-api-version: 1.16
+api-version: 1.13
 authors: [ MelonHell ]
 depend:
-  - PacketArmorStandAPI
+  - PacketStandLib
 softdepend:
   - NoteBlockAPI
 commands:

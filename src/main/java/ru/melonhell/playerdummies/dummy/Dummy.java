@@ -5,6 +5,7 @@ import lombok.Setter;
 import org.bukkit.Location;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
+import ru.melonhell.packetstandlib.model.Model;
 import ru.melonhell.playerdummies.animations.Pose;
 import ru.melonhell.playerdummies.dummy.bodyparts.*;
 import ru.melonhell.playerdummies.funcs.MathShit;
@@ -13,22 +14,24 @@ import ru.melonhell.playerdummies.funcs.MathShit;
 @Setter
 public class Dummy {
 
-    boolean hasDick = false;
+    private boolean hasDick = false;
 
-    Location location;
-    double yaw;
+    private Location location;
+    private double yaw;
 
-    Head head;
-    Body body;
-    Limb lLeg;
-    Limb rLeg;
-    Limb lArm;
-    Limb rArm;
-    Dick dick;
+    private Head head;
+    private Body body;
+    private Limb lLeg;
+    private Limb rLeg;
+    private Limb lArm;
+    private Limb rArm;
+    private Dick dick;
 
-    LegacyBodyPart tits;
+    private LegacyBodyPart tits;
 
-    Pose pose;
+    private Pose pose;
+
+    private final Model model = new Model();
 
     public Dummy(Location location) {
         construct(location);
@@ -37,12 +40,12 @@ public class Dummy {
     private void construct(Location location) {
         this.location = location;
 
-        head = new Head(location.clone().add(0, 1.5, 0));
-        body = new Body(location.clone().add(0, 0.75, 0), new Vector(0, -0.375, 0));
-        lLeg = new Limb(location.clone().add(0.125, 0.75, 0), new Vector(0, 0.375, 0), false);
-        rLeg = new Limb(location.clone().add(-0.125, 0.75, 0), new Vector(0, 0.375, 0), true);
-        lArm = new Limb(location.clone().add(0.375, 1.375, 0), new Vector(0, 0.25, 0), false);
-        rArm = new Limb(location.clone().add(-0.375, 1.375, 0), new Vector(0, 0.25, 0), true);
+        head = new Head(model, location.clone().add(0, 1.5, 0));
+        body = new Body(model, location.clone().add(0, 0.75, 0), new Vector(0, -0.375, 0));
+        lLeg = new Limb(model, location.clone().add(0.125, 0.75, 0), new Vector(0, 0.375, 0), false);
+        rLeg = new Limb(model, location.clone().add(-0.125, 0.75, 0), new Vector(0, 0.375, 0), true);
+        lArm = new Limb(model, location.clone().add(0.375, 1.375, 0), new Vector(0, 0.25, 0), false);
+        rArm = new Limb(model, location.clone().add(-0.375, 1.375, 0), new Vector(0, 0.25, 0), true);
     }
 
     public void setHasDick(boolean hasDick) {
@@ -50,7 +53,7 @@ public class Dummy {
         try {
             this.hasDick = hasDick;
             if (hasDick) {
-                dick = new Dick(location.clone().add(0, 0.75, 0));
+                dick = new Dick(model, location.clone().add(0, 0.75, 0));
             } else {
                 dick.remove();
             }
@@ -66,6 +69,7 @@ public class Dummy {
         lArm.remove();
         rArm.remove();
         if (dick != null) dick.remove();
+        model.remove();
     }
 
     static Location pr3d(Location location, Vector pos, EulerAngle rotation, double x, double y, double z) {

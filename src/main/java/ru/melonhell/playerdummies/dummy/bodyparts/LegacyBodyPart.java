@@ -3,6 +3,7 @@ package ru.melonhell.playerdummies.dummy.bodyparts;
 import org.bukkit.Location;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
+import ru.melonhell.packetstandlib.model.Model;
 import ru.melonhell.playerdummies.dummy.MiniSkull;
 import ru.melonhell.playerdummies.funcs.MathShit;
 
@@ -18,15 +19,15 @@ public class LegacyBodyPart {
     int height;
     int depth;
 
-    public LegacyBodyPart(Location location, Vector axis, int width, int height, int depth) {
-        construct(location, axis, new EulerAngle(0, 0, 0), width, height, depth);
+    public LegacyBodyPart(Model model, Location location, Vector axis, int width, int height, int depth) {
+        construct(model, location, axis, new EulerAngle(0, 0, 0), width, height, depth);
     }
 
-    public LegacyBodyPart(Location location, Vector axis, EulerAngle angle, int width, int height, int depth) {
-        construct(location, axis, angle, width, height, depth);
+    public LegacyBodyPart(Model model, Location location, Vector axis, EulerAngle angle, int width, int height, int depth) {
+        construct(model, location, axis, angle, width, height, depth);
     }
 
-    void construct(Location location, Vector axis, EulerAngle rotation, int width, int height, int depth) {
+    void construct(Model model, Location location, Vector axis, EulerAngle rotation, int width, int height, int depth) {
         this.location = location;
         this.axis = axis;
         this.rotation = rotation;
@@ -42,7 +43,7 @@ public class LegacyBodyPart {
                     double pos_y = h / 4f - height / 8f + 0.125f - axis.getY();
                     double pos_z = d / 4f - depth / 8f + 0.125f - axis.getZ();
                     Location skull_loc = location.clone().add(MathShit.polarRotate3D(pos_x, pos_y, pos_z, rotation));
-                    miniSkulls[w][h][d] = new MiniSkull(skull_loc, rotation);
+                    miniSkulls[w][h][d] = new MiniSkull(model, skull_loc, rotation);
                 }
             }
         }

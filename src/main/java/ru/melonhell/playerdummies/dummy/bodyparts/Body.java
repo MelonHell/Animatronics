@@ -4,6 +4,7 @@ import lombok.Getter;
 import org.bukkit.Location;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
+import ru.melonhell.packetstandlib.model.Model;
 import ru.melonhell.playerdummies.dummy.MiniSkull;
 import ru.melonhell.playerdummies.funcs.MathShit;
 
@@ -17,15 +18,15 @@ public class Body {
     Vector attachAxis;
     double bendAngle = 0;
 
-    public Body(Location location, Vector axis) {
-        construct(location, axis, new EulerAngle(0, 0, 0));
+    public Body(Model model, Location location, Vector axis) {
+        construct(model, location, axis, new EulerAngle(0, 0, 0));
     }
 
-    public Body(Location location, Vector axis, EulerAngle angle) {
-        construct(location, axis, angle);
+    public Body(Model model, Location location, Vector axis, EulerAngle angle) {
+        construct(model, location, axis, angle);
     }
 
-    private void construct(Location location, Vector axis, EulerAngle rotation) {
+    private void construct(Model model, Location location, Vector axis, EulerAngle rotation) {
         miniSkulls = new MiniSkull[2][4];
         this.location = location;
         this.rotation = rotation;
@@ -55,7 +56,7 @@ public class Body {
                     pos_z = -axis.getZ();
                 }
                 skull_loc = location.clone().add(MathShit.polarRotate3D(pos_x, pos_y, pos_z, rotation));
-                miniSkulls[w][h] = new MiniSkull(skull_loc, rotation.add(h < 2 ? bendAngle : 0, 0, 0));
+                miniSkulls[w][h] = new MiniSkull(model, skull_loc, rotation.add(h < 2 ? bendAngle : 0, 0, 0));
             }
         }
     }

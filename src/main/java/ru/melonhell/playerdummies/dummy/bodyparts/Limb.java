@@ -3,6 +3,7 @@ package ru.melonhell.playerdummies.dummy.bodyparts;
 import org.bukkit.Location;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
+import ru.melonhell.packetstandlib.model.Model;
 import ru.melonhell.playerdummies.dummy.MiniSkull;
 import ru.melonhell.playerdummies.funcs.MathShit;
 
@@ -15,15 +16,15 @@ public class Limb {
     boolean isRight;
     double bendAngle = 0;
 
-    public Limb(Location location, Vector axis, boolean isRight) {
-        construct(location, axis, new EulerAngle(0, 0, 0), isRight);
+    public Limb(Model model, Location location, Vector axis, boolean isRight) {
+        construct(model, location, axis, new EulerAngle(0, 0, 0), isRight);
     }
 
-    public Limb(Location location, Vector axis, EulerAngle rotation, boolean isRight) {
-        construct(location, axis, rotation, isRight);
+    public Limb(Model model, Location location, Vector axis, EulerAngle rotation, boolean isRight) {
+        construct(model, location, axis, rotation, isRight);
     }
 
-    private void construct(Location location, Vector axis, EulerAngle rotation, boolean isRight) {
+    private void construct(Model model, Location location, Vector axis, EulerAngle rotation, boolean isRight) {
         miniSkulls = new MiniSkull[4];
         this.location = location;
         this.rotation = rotation;
@@ -46,7 +47,7 @@ public class Limb {
                 pos_z = -axis.getZ();
             }
             skull_loc = location.clone().add(MathShit.polarRotate3D(pos_x, pos_y, pos_z, rotation));
-            miniSkulls[h] = new MiniSkull(skull_loc, rotation.add(h < 2 ? bendAngle : 0, 0, 0));
+            miniSkulls[h] = new MiniSkull(model, skull_loc, rotation.add(h < 2 ? bendAngle : 0, 0, 0));
         }
     }
 

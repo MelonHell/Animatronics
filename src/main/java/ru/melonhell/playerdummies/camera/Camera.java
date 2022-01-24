@@ -9,8 +9,9 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-import ru.melonhell.packetarmorstandapi.armorstands.SingleArmorStand;
-import ru.melonhell.packetarmorstandapi.data.ArmorStandMetadata;
+import ru.melonhell.packetstandlib.armorstands.SingleArmorStand;
+import ru.melonhell.packetstandlib.data.ArmorStandMetadata;
+import ru.melonhell.packetstandlib.model.Model;
 import ru.melonhell.playerdummies.funcs.MathShit;
 import ru.melonhell.playerdummies.funcs.RayTrace;
 
@@ -30,6 +31,7 @@ public class Camera {
     private Runnable runOnShift = () -> {
     };
     private boolean isActive = false;
+    private Model chairEntityModel;
     private SingleArmorStand chairEntity;
     int taskId;
     @Setter
@@ -48,6 +50,7 @@ public class Camera {
         Double radius = RayTrace.worldRayTraceBlocks(center, player.getLocation().getDirection().multiply(-1), maxRadius);
         if (radius == null) radius = this.maxRadius;
         Location newLoc = MathShit.getCameraLoc(center, player.getLocation().getYaw(), player.getLocation().getPitch(), radius - 1).add(0, -1.5, 0);
+        chairEntity.setPassengers(new Player[]{player});
         chairEntity.teleport(newLoc);
         addEffects();
     }
@@ -58,9 +61,9 @@ public class Camera {
         ArmorStandMetadata meta = new ArmorStandMetadata();
         meta.setSmall(true);
         meta.setInvisible(true);
-        chairEntity = new SingleArmorStand(centerLocation, meta);
+        chairEntityModel = new Model();
+        chairEntity = new SingleArmorStand(chairEntityModel, centerLocation, meta);
         taskId = Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, this::lockCameraEventFunc, 0, 2);
-        chairEntity.setPassengers(new Player[]{player});
         hider.hide(player);
     }
 
@@ -68,7 +71,7 @@ public class Camera {
         if (!isActive) return;
         isActive = false;
         Bukkit.getScheduler().cancelTask(taskId);
-        chairEntity.remove();
+        chairEntityModel.remove();
         hider.show(player);
         Bukkit.getScheduler().runTask(plugin, () -> player.teleport(backLocation));
         player.removePotionEffect(PotionEffectType.INVISIBILITY);

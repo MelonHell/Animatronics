@@ -4,10 +4,11 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.EulerAngle;
-import ru.melonhell.packetarmorstandapi.armorstands.MultiArmorStand;
-import ru.melonhell.packetarmorstandapi.armorstands.SimpleArmorStand;
-import ru.melonhell.packetarmorstandapi.data.ArmorStandEquipment;
-import ru.melonhell.packetarmorstandapi.data.ArmorStandMetadata;
+import ru.melonhell.packetstandlib.armorstands.MultiArmorStand;
+import ru.melonhell.packetstandlib.armorstands.SimpleArmorStand;
+import ru.melonhell.packetstandlib.data.ArmorStandEquipment;
+import ru.melonhell.packetstandlib.data.ArmorStandMetadata;
+import ru.melonhell.packetstandlib.model.Model;
 import ru.melonhell.playerdummies.legacy.wbjhlib.HeadUtils;
 
 public class Head {
@@ -16,15 +17,15 @@ public class Head {
     Location location;
     EulerAngle eulerAngle;
 
-    public Head(Location loc) {
-        construct(loc, new EulerAngle(0, 0, 0));
+    public Head(Model model, Location loc) {
+        construct(model, loc, new EulerAngle(0, 0, 0));
     }
 
-    public Head(Location loc, EulerAngle angle) {
-        construct(loc, angle);
+    public Head(Model model, Location loc, EulerAngle angle) {
+        construct(model, loc, angle);
     }
 
-    void construct(Location loc, EulerAngle angle) {
+    void construct(Model model, Location loc, EulerAngle angle) {
         location = loc;
         eulerAngle = angle;
 
@@ -34,7 +35,7 @@ public class Head {
         meta.setInvisible(true);
         meta.setHeadPose(angle);
 
-        entity = new MultiArmorStand(spawn_pos, meta);
+        entity = new MultiArmorStand(model, spawn_pos, meta);
 
         ArmorStandEquipment equipment = entity.getEquipment();
         equipment.setHelmetItem(new ItemStack(Material.PLAYER_HEAD));

@@ -6,10 +6,11 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.EulerAngle;
-import ru.melonhell.packetarmorstandapi.armorstands.MultiArmorStand;
-import ru.melonhell.packetarmorstandapi.armorstands.SimpleArmorStand;
-import ru.melonhell.packetarmorstandapi.data.ArmorStandEquipment;
-import ru.melonhell.packetarmorstandapi.data.ArmorStandMetadata;
+import ru.melonhell.packetstandlib.armorstands.MultiArmorStand;
+import ru.melonhell.packetstandlib.armorstands.SimpleArmorStand;
+import ru.melonhell.packetstandlib.data.ArmorStandEquipment;
+import ru.melonhell.packetstandlib.data.ArmorStandMetadata;
+import ru.melonhell.packetstandlib.model.Model;
 import ru.melonhell.playerdummies.funcs.MathShit;
 import ru.melonhell.playerdummies.legacy.wbjhlib.HeadUtils;
 
@@ -25,18 +26,18 @@ public class MiniSkull {
     SimpleArmorStand armorStand;
     boolean isActive = true;
 
-    public MiniSkull(Location loc, EulerAngle angle) {
-        armorStand = summon(loc, angle);
+    public MiniSkull(Model model, Location loc, EulerAngle angle) {
+        armorStand = summon(model, loc, angle);
     }
 
-    public SimpleArmorStand summon(Location loc, EulerAngle angle) {
+    public SimpleArmorStand summon(Model model, Location loc, EulerAngle angle) {
         StandPos standPos = generatePos(loc, angle);
 
         ArmorStandMetadata meta = new ArmorStandMetadata();
         meta.setInvisible(true);
         meta.setRightArmPose(standPos.getRotation());
 
-        SimpleArmorStand as = new MultiArmorStand(standPos.getLocation(), meta);
+        SimpleArmorStand as = new MultiArmorStand(model, standPos.getLocation(), meta);
 
         ArmorStandEquipment equipment = as.getEquipment();
         equipment.setMainHandItem(new ItemStack(Material.PLAYER_HEAD));
