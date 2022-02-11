@@ -2,12 +2,11 @@ package ru.melonhell.playerdummies.dummy.bodyparts;
 
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.EulerAngle;
 import ru.melonhell.packetstandlib.armorstands.MultiArmorStand;
 import ru.melonhell.packetstandlib.armorstands.SimpleArmorStand;
-import ru.melonhell.packetstandlib.data.ArmorStandEquipment;
-import ru.melonhell.packetstandlib.data.ArmorStandMetadata;
 import ru.melonhell.packetstandlib.model.Model;
 import ru.melonhell.playerdummies.legacy.wbjhlib.HeadUtils;
 
@@ -31,15 +30,13 @@ public class Head {
 
         Location spawn_pos = new Location(loc.getWorld(), 0, -1.5, 0).add(loc);
 
-        ArmorStandMetadata meta = new ArmorStandMetadata();
-        meta.setInvisible(true);
-        meta.setHeadPose(angle);
-
-        entity = new MultiArmorStand(model, spawn_pos, meta);
-
-        ArmorStandEquipment equipment = entity.getEquipment();
-        equipment.setHelmetItem(new ItemStack(Material.PLAYER_HEAD));
-        entity.setEquipment(equipment);
+        entity = new MultiArmorStand(model, spawn_pos);
+        entity.getMetadata().setInvisible(true);
+        entity.getMetadata().setHeadPose(angle);
+        entity.getEquipment().setItemWithoutPacket(EquipmentSlot.HEAD, new ItemStack(Material.PLAYER_HEAD));
+        entity.setMetadata();
+        entity.setEquipment();
+        entity.spawn();
     }
 
     public void move(Location loc, EulerAngle angle) {
@@ -48,10 +45,8 @@ public class Head {
 
         Location spawnLoc = new Location(loc.getWorld(), 0, -1.435, 0, (float) Math.toDegrees(angle.getY()), 0).add(loc);
 
-//		entity.setHeadPose(angle.setY(0));
-        ArmorStandMetadata meta = entity.getMetadata();
-        meta.setHeadPose(angle.setY(0));
-        entity.setMetadata(meta);
+        entity.getMetadata().setHeadPose(angle.setY(0));
+        entity.setMetadata();
         entity.teleport(spawnLoc);
     }
 
@@ -60,8 +55,7 @@ public class Head {
     }
 
     public void setTexture(String texture) {
-        ArmorStandEquipment equipment = entity.getEquipment();
-        equipment.setHelmetItem(HeadUtils.getHead(texture));
-        entity.setEquipment(equipment);
+        entity.getEquipment().setItemWithoutPacket(EquipmentSlot.HEAD, HeadUtils.getHead(texture));
+        entity.setEquipment();
     }
 }

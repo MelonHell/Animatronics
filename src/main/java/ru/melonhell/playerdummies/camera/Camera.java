@@ -10,7 +10,6 @@ import org.bukkit.plugin.Plugin;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import ru.melonhell.packetstandlib.armorstands.SingleArmorStand;
-import ru.melonhell.packetstandlib.data.ArmorStandMetadata;
 import ru.melonhell.packetstandlib.model.Model;
 import ru.melonhell.playerdummies.funcs.MathShit;
 import ru.melonhell.playerdummies.funcs.RayTrace;
@@ -58,11 +57,12 @@ public class Camera {
     public void run() {
         if (isActive) return;
         isActive = true;
-        ArmorStandMetadata meta = new ArmorStandMetadata();
-        meta.setSmall(true);
-        meta.setInvisible(true);
         chairEntityModel = new Model();
-        chairEntity = new SingleArmorStand(chairEntityModel, centerLocation, meta);
+        chairEntity = new SingleArmorStand(chairEntityModel, centerLocation);
+        chairEntity.getMetadata().setSmall(true);
+        chairEntity.getMetadata().setInvisible(true);
+        chairEntity.setMetadata();
+        chairEntity.spawn();
         taskId = Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, this::lockCameraEventFunc, 0, 2);
         hider.hide(player);
     }

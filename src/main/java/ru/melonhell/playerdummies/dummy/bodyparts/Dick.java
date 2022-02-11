@@ -2,12 +2,11 @@ package ru.melonhell.playerdummies.dummy.bodyparts;
 
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.EulerAngle;
 import ru.melonhell.packetstandlib.armorstands.MultiArmorStand;
 import ru.melonhell.packetstandlib.armorstands.SimpleArmorStand;
-import ru.melonhell.packetstandlib.data.ArmorStandEquipment;
-import ru.melonhell.packetstandlib.data.ArmorStandMetadata;
 import ru.melonhell.packetstandlib.model.Model;
 import ru.melonhell.playerdummies.funcs.MathShit;
 
@@ -34,15 +33,14 @@ public class Dick {
         EulerAngle head_angle = new EulerAngle(angle.getX() + Math.toRadians(-60), angle.getY(), angle.getZ());
         Location spawn_pos = loc.clone().add(MathShit.polarRotate3D(0, (-6.88 + 3) / 32f, 4.72 / 32f, angle)).add(0, -0.703125, 0);
 
-        ArmorStandMetadata meta = new ArmorStandMetadata();
-        meta.setSmall(true);
-        meta.setHeadPose(head_angle);
-        meta.setInvisible(true);
-
-        entity = new MultiArmorStand(model, spawn_pos, meta);
-        ArmorStandEquipment equipment = entity.getEquipment();
-        equipment.setHelmetItem(new ItemStack(Material.END_ROD));
-        entity.setEquipment(equipment);
+        entity = new MultiArmorStand(model, spawn_pos);
+        entity.getMetadata().setSmall(true);
+        entity.getMetadata().setHeadPose(head_angle);
+        entity.getMetadata().setInvisible(true);
+        entity.getEquipment().setItemWithoutPacket(EquipmentSlot.HEAD, new ItemStack(Material.END_ROD));
+        entity.setMetadata();
+        entity.setEquipment();
+        entity.spawn();
     }
 
     public void move(Location loc, EulerAngle angle) {
@@ -53,9 +51,8 @@ public class Dick {
         Location spawnLoc = loc.clone().add(MathShit.polarRotate3D(0, (-6.88 + 3) / 32f, 4.72 / 32f, angle)).add(0, -0.703125, 0);
         EulerAngle head_angle = new EulerAngle(angle.getX() + Math.toRadians(-60), angle.getY(), angle.getZ());
 
-        ArmorStandMetadata meta = entity.getMetadata();
-        meta.setHeadPose(head_angle);
-        entity.setMetadata(meta);
+        entity.getMetadata().setHeadPose(head_angle);
+        entity.setMetadata();
 
         entity.teleport(spawnLoc);
     }

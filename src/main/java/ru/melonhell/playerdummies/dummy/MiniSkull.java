@@ -3,45 +3,40 @@ package ru.melonhell.playerdummies.dummy;
 import lombok.Getter;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 import ru.melonhell.packetstandlib.armorstands.MultiArmorStand;
 import ru.melonhell.packetstandlib.armorstands.SimpleArmorStand;
-import ru.melonhell.packetstandlib.data.ArmorStandEquipment;
-import ru.melonhell.packetstandlib.data.ArmorStandMetadata;
 import ru.melonhell.packetstandlib.model.Model;
 import ru.melonhell.playerdummies.funcs.MathShit;
 import ru.melonhell.playerdummies.legacy.wbjhlib.HeadUtils;
 
 public class MiniSkull {
 
-    private final SimpleArmorStand armorStand;
+    private SimpleArmorStand entity;
     @Getter
     private boolean isActive = true;
 
     public MiniSkull(Model model, Location loc, EulerAngle angle) {
-        armorStand = summon(model, loc, angle);
+        construct(model, loc, angle);
     }
 
-    public SimpleArmorStand summon(Model model, Location loc, EulerAngle angle) {
+    public void construct(Model model, Location loc, EulerAngle angle) {
         StandPos standPos = generatePos(angle);
 
-        ArmorStandMetadata meta = new ArmorStandMetadata();
-        meta.setInvisible(true);
-        meta.setRightArmPose(standPos.getRotation());
-
-        SimpleArmorStand as = new MultiArmorStand(model, standPos.getLocation(loc), meta);
-
-        ArmorStandEquipment equipment = as.getEquipment();
-        equipment.setMainHandItem(new ItemStack(Material.PLAYER_HEAD));
-        as.setEquipment(equipment);
-
-        return as;
+        entity = new MultiArmorStand(model, standPos.getLocation(loc));
+        entity.getMetadata().setInvisible(true);
+        entity.getMetadata().setRightArmPose(standPos.getRotation());
+        entity.getEquipment().setItemWithoutPacket(EquipmentSlot.HAND, new ItemStack(Material.PLAYER_HEAD));
+        entity.setMetadata();
+        entity.setEquipment();
+        entity.spawn();
     }
 
     public void remove() {
-        armorStand.remove();
+        entity.remove();
     }
 
     public StandPos generatePos(EulerAngle angle) {
@@ -83,16 +78,14 @@ public class MiniSkull {
     public void move(Location loc, EulerAngle angle) {
         if (!isActive) return;
         StandPos standPos = generatePos(angle);
-        ArmorStandMetadata meta = armorStand.getMetadata();
-        meta.setRightArmPose(standPos.getRotation());
-        armorStand.setMetadata(meta);
-        armorStand.teleport(standPos.getLocation(loc));
+        entity.getMetadata().setRightArmPose(standPos.getRotation());
+        entity.setMetadata();
+        entity.teleport(standPos.getLocation(loc));
     }
 
     public void setTexture(String texture) {
-        ArmorStandEquipment equipment = armorStand.getEquipment();
-        equipment.setMainHandItem(HeadUtils.getHead(texture));
-        armorStand.setEquipment(equipment);
+        entity.getEquipment().setItemWithoutPacket(EquipmentSlot.HAND, HeadUtils.getHead(texture));
+        entity.setEquipment();
     }
 
     public void setActive(boolean active) {
