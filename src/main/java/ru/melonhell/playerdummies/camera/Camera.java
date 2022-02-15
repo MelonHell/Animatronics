@@ -10,7 +10,6 @@ import org.bukkit.plugin.Plugin;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import ru.melonhell.packetstandlib.armorstands.BukkitPacketStand;
-import ru.melonhell.packetstandlib.model.Model;
 import ru.melonhell.playerdummies.funcs.MathShit;
 import ru.melonhell.playerdummies.funcs.RayTrace;
 

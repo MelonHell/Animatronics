@@ -3,11 +3,13 @@ package ru.melonhell.playerdummies.skins;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
+import org.springframework.stereotype.Component;
 import ru.melonhell.playerdummies.dummy.Dummy;
 import ru.melonhell.playerdummies.legacy.wbjhlib.ConfigManager;
 import ru.melonhell.playerdummies.legacy.wbjhlib.SkinUtils;
 
 @RequiredArgsConstructor
+@Component
 public class SkinLoader {
 
     private final ConfigManager configManager;

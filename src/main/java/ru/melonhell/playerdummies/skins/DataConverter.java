@@ -2,11 +2,13 @@ package ru.melonhell.playerdummies.skins;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import org.springframework.stereotype.Component;
 
 import java.io.UnsupportedEncodingException;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 
+@Component
 public class DataConverter {
     public String nameToTexture(String name) {
         String textureRaw = "{\"textures\" : {\"SKIN\" : {\"url\" : \"http://textures.minecraft.net/texture/" + name + "\"}}}";

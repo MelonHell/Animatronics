@@ -1,7 +1,7 @@
 package ru.melonhell.playerdummies.skins;
 
 public class BodyPartTextureMap {
-    class ImgXY {
+    static class ImgXY {
         int x;
         int y;
 
@@ -20,7 +20,7 @@ public class BodyPartTextureMap {
         }
     }
 
-    class PartMap {
+    static class PartMap {
         ImgXY top;
         ImgXY bottom;
         ImgXY right;

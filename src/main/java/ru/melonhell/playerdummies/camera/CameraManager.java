@@ -1,19 +1,20 @@
 package ru.melonhell.playerdummies.camera;
 
 import lombok.RequiredArgsConstructor;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.*;
 import org.bukkit.plugin.Plugin;
+import org.springframework.stereotype.Component;
 import ru.melonhell.packetstandlib.events.input.PacketStandInputEvent;
 
 import java.util.HashMap;
 import java.util.Map;
 
 @RequiredArgsConstructor
+@Component
 public class CameraManager implements Listener {
 
     private final Plugin plugin;

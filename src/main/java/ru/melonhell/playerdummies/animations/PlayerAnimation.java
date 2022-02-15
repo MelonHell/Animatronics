@@ -8,9 +8,9 @@ import ru.melonhell.playerdummies.camera.Camera;
 import ru.melonhell.playerdummies.camera.CameraManager;
 import ru.melonhell.playerdummies.dummy.Dummy;
 import ru.melonhell.playerdummies.funcs.RayTrace;
-import ru.melonhell.playerdummies.funcs.Scheduler;
 import ru.melonhell.playerdummies.legacy.wbjhlib.ConfigManager;
 import ru.melonhell.playerdummies.skins.SkinLoader;
+import ru.spliterash.springspigot.schedule.ScheduleService;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,7 +22,7 @@ public class PlayerAnimation {
     private final SkinLoader skinLoader;
     private final CameraManager cameraManager;
     private final ConfigManager configManager;
-    private final Scheduler scheduler;
+    private final ScheduleService scheduleService;
     private final Location location;
     List<AnimationMember> members = new ArrayList<>();
     Animation animation;
@@ -71,7 +71,7 @@ public class PlayerAnimation {
             }
         }
         Dummy[] dummiesArr = dummies.toArray(new Dummy[0]);
-        animation = new Animation(animName, dummiesArr, newLocation, Math.toRadians(newLocation.getYaw()), configManager, scheduler);
+        animation = new Animation(animName, dummiesArr, newLocation, Math.toRadians(newLocation.getYaw()), configManager, scheduleService);
         animation.setCallback(() -> {
             for (AnimationMember member : members) {
                 if (member.isPlayer()) cameraManager.unlock(member.getPlayer());

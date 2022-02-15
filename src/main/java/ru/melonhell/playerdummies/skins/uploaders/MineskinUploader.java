@@ -8,11 +8,13 @@ import org.apache.http.impl.client.HttpClients;
 import org.apache.http.util.EntityUtils;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
+import org.springframework.stereotype.Component;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 
+@Component
 public class MineskinUploader implements ISkinUploader {
 
     static String url_format = "https://api.mineskin.org/generate/upload?name=&model=%s&visibility=0";

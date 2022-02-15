@@ -1,30 +1,28 @@
 package ru.melonhell.playerdummies.legacy.wbjhlib;
 
+import lombok.RequiredArgsConstructor;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.Plugin;
+import org.springframework.stereotype.Component;
 
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 
 @Deprecated
+@Component
+@RequiredArgsConstructor
 public class ConfigManager {
 
-    Plugin plugin;
-    File dataFolder;
-
-    public ConfigManager(Plugin plugin) {
-        this.plugin = plugin;
-        dataFolder = plugin.getDataFolder();
-    }
+    private final Plugin plugin;
 
     public File getFile(String folder, String name) {
         File file;
         if (folder == null || folder.equals("")) {
-            file = new File(dataFolder, name.toLowerCase() + ".yml");
+            file = new File(plugin.getDataFolder(), name.toLowerCase() + ".yml");
         } else {
-            file = new File(dataFolder + File.separator + folder, name.toLowerCase() + ".yml");
+            file = new File(plugin.getDataFolder() + File.separator + folder, name.toLowerCase() + ".yml");
         }
         return file;
     }
@@ -35,7 +33,7 @@ public class ConfigManager {
     }
 
     public ArrayList<FileConfiguration> getList(String folder) {
-        File path = new File(dataFolder + File.separator + folder);
+        File path = new File(plugin.getDataFolder() + File.separator + folder);
         String[] fileNames = path.list();
         if (fileNames == null) return null;
         ArrayList<FileConfiguration> fc_list = new ArrayList<>();

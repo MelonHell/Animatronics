@@ -1,10 +1,13 @@
 package ru.melonhell.playerdummies.skins;
 
+import org.springframework.stereotype.Component;
+
 import java.awt.*;
 import java.awt.geom.AffineTransform;
 import java.awt.image.AffineTransformOp;
 import java.awt.image.BufferedImage;
 
+@Component
 public class TextureGenerator {
 
     private BufferedImage transformArm(BufferedImage sourceSkin, int x, int y, int scale) {

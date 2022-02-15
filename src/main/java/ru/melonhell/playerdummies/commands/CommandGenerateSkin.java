@@ -5,8 +5,10 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import ru.melonhell.playerdummies.skins.SkinGenerator;
+import ru.spliterash.springspigot.commands.SpigotCommand;
 
 @RequiredArgsConstructor
+@SpigotCommand(command = "generateskin")
 public class CommandGenerateSkin implements CommandExecutor {
 
     private final SkinGenerator skinGenerator;

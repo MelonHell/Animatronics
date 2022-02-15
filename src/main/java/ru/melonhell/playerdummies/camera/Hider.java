@@ -3,9 +3,11 @@ package ru.melonhell.playerdummies.camera;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import org.springframework.stereotype.Component;
 import ru.melonhell.playerdummies.PlayerDummies;
 
 @RequiredArgsConstructor
+@Component
 public class Hider {
 
     private final PlayerDummies plugin;

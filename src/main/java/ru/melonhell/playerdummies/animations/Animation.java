@@ -11,8 +11,8 @@ import org.bukkit.Sound;
 import org.bukkit.configuration.file.FileConfiguration;
 import ru.melonhell.playerdummies.PlayerDummies;
 import ru.melonhell.playerdummies.dummy.Dummy;
-import ru.melonhell.playerdummies.funcs.Scheduler;
 import ru.melonhell.playerdummies.legacy.wbjhlib.ConfigManager;
+import ru.spliterash.springspigot.schedule.ScheduleService;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -22,7 +22,7 @@ import java.util.List;
 public class Animation {
 
     private final ConfigManager configManager;
-    private final Scheduler scheduler;
+    private final ScheduleService scheduleService;
     FileConfiguration fc;
     String path;
 
@@ -40,9 +40,9 @@ public class Animation {
     @Setter
     boolean isPlaying = false;
 
-    public Animation(String animName, Dummy[] dummies, Location location, double yaw, ConfigManager configManager, Scheduler scheduler) {
+    public Animation(String animName, Dummy[] dummies, Location location, double yaw, ConfigManager configManager, ScheduleService scheduleService) {
         this.configManager = configManager;
-        this.scheduler = scheduler;
+        this.scheduleService = scheduleService;
         load(animName, dummies, location, yaw);
     }
 
@@ -61,7 +61,7 @@ public class Animation {
             if (i < dummies.length) {
                 String animFcName = fc.getString("animations." + i);
                 FileConfiguration animFc = configManager.get(path, animFcName);
-                animationLoaders.add(new AnimationLoader(dummies[i], animFc, location, yaw, scheduler));
+                animationLoaders.add(new AnimationLoader(dummies[i], animFc, location, yaw, scheduleService));
             }
         }
     }
@@ -94,9 +94,9 @@ public class Animation {
             for (int i = 0; i < duration; i++) {
                 int finalI = i % frames;
                 if (finalI == inFrame)
-                    scheduler.delayed(() -> location.getWorld().playSound(location, Sound.valueOf("ENTITY_SALMON_HURT"), 0.2f, 0.8f), i);
+                    scheduleService.runSyncTask(() -> location.getWorld().playSound(location, Sound.valueOf("ENTITY_SALMON_HURT"), 0.2f, 0.8f), i);
                 if (finalI == outFrame)
-                    scheduler.delayed(() -> location.getWorld().playSound(location, Sound.valueOf("ENTITY_SLIME_HURT_SMALL"), 0.2f, 0.8f), i);
+                    scheduleService.runSyncTask(() -> location.getWorld().playSound(location, Sound.valueOf("ENTITY_SLIME_HURT_SMALL"), 0.2f, 0.8f), i);
             }
         }
     }
@@ -119,7 +119,7 @@ public class Animation {
                 else animationLoader.play(duration, 1);
             }
         }
-        scheduler.delayed(() -> {
+        scheduleService.runSyncTask(() -> {
             if (isPlaying()) {
                 setPlaying(false);
                 stopAudio();

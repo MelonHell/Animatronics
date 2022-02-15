@@ -3,6 +3,7 @@ package ru.melonhell.playerdummies.skins;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.FileConfiguration;
+import org.springframework.stereotype.Component;
 import ru.melonhell.playerdummies.legacy.wbjhlib.ConfigManager;
 import ru.melonhell.playerdummies.skins.uploaders.ISkinUploader;
 
@@ -14,6 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @RequiredArgsConstructor
+@Component
 public class SkinGenerator {
 
     private final ISkinUploader skinUploader;

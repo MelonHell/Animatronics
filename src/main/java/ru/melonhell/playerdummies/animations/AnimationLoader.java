@@ -10,7 +10,7 @@ import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 import ru.melonhell.playerdummies.dummy.Dummy;
 import ru.melonhell.playerdummies.funcs.MathShit;
-import ru.melonhell.playerdummies.funcs.Scheduler;
+import ru.spliterash.springspigot.schedule.ScheduleService;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -26,7 +26,7 @@ public class AnimationLoader {
     private final FileConfiguration fc;
     private final Location location;
     private final double yaw;
-    private final Scheduler scheduler;
+    private final ScheduleService scheduleService;
 
     Runnable callback = () -> {
     };
@@ -46,16 +46,16 @@ public class AnimationLoader {
         setPlaying(true);
         for (int i = 0; i < duration; i += speed) {
             int finalI = i % frames;
-            scheduler.delayed(() -> {
+            scheduleService.runSyncTask(() -> {
                 if (isPlaying()) loadFrame(finalI);
-            }, i * speed);
+            }, (long) i * speed);
         }
-        scheduler.delayed(() -> {
+        scheduleService.runSyncTask(() -> {
             if (isPlaying()) {
                 callback.run();
                 setPlaying(false);
             }
-        }, duration * speed);
+        }, (long) duration * speed);
     }
 
     public void loadFrame(int frame) {
