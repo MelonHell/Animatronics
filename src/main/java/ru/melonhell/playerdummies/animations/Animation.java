@@ -80,6 +80,7 @@ public class Animation {
             String songFileName = fc.getString("sound.file");
             Song song = NBSDecoder.parse(new File(PlayerDummies.getPlugin(PlayerDummies.class).getDataFolder() + File.separator + path + File.separator + songFileName));
             positionSongPlayer = new PositionSongPlayer(song);
+            positionSongPlayerObject = positionSongPlayer;
             positionSongPlayer.setTargetLocation(location);
             positionSongPlayer.setDistance(16);
             Bukkit.getOnlinePlayers().forEach(positionSongPlayer::addPlayer);

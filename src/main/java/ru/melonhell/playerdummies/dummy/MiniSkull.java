@@ -7,15 +7,15 @@ import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
+import ru.melonhell.packetstandlib.armorstands.IPacketStand;
 import ru.melonhell.packetstandlib.armorstands.MultiArmorStand;
-import ru.melonhell.packetstandlib.armorstands.SimpleArmorStand;
 import ru.melonhell.packetstandlib.model.Model;
 import ru.melonhell.playerdummies.funcs.MathShit;
 import ru.melonhell.playerdummies.legacy.wbjhlib.HeadUtils;
 
 public class MiniSkull {
 
-    private SimpleArmorStand entity;
+    private IPacketStand entity;
     @Getter
     private boolean isActive = true;
 
@@ -29,9 +29,9 @@ public class MiniSkull {
         entity = new MultiArmorStand(model, standPos.getLocation(loc));
         entity.getMetadata().setInvisible(true);
         entity.getMetadata().setRightArmPose(standPos.getRotation());
+        entity.getMetadata().setMarker(true);
+        entity.getMetadata().setBasePlate(false);
         entity.getEquipment().setItemWithoutPacket(EquipmentSlot.HAND, new ItemStack(Material.PLAYER_HEAD));
-        entity.setMetadata();
-        entity.setEquipment();
         entity.spawn();
     }
 

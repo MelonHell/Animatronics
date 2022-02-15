@@ -1,12 +1,14 @@
 package ru.melonhell.playerdummies.camera;
 
 import lombok.RequiredArgsConstructor;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.*;
 import org.bukkit.plugin.Plugin;
+import ru.melonhell.packetstandlib.events.input.PacketStandInputEvent;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -47,6 +49,17 @@ public class CameraManager implements Listener {
 //		if (cameraData.stopOnShift) return;
 //		cameraData.chairEntity.setPassengers(new Player[]{event.getPlayer()});
 //	}
+
+    @EventHandler
+    public void onInput(PacketStandInputEvent event) {
+        if (isLocked(event.getPlayer())) {
+            if (event.getMovementInput().isSneak()) {
+                Camera camera = playerCameraMap.get(event.getPlayer());
+                camera.getRunOnShift().run();
+                if (camera.isStopOnShift()) camera.stop();
+            }
+        }
+    }
 
     @EventHandler
     public void onPlayerQuit(PlayerQuitEvent event) {

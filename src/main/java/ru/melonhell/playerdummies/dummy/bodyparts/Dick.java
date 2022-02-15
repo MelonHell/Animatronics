@@ -5,15 +5,15 @@ import org.bukkit.Material;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.EulerAngle;
+import ru.melonhell.packetstandlib.armorstands.IPacketStand;
 import ru.melonhell.packetstandlib.armorstands.MultiArmorStand;
-import ru.melonhell.packetstandlib.armorstands.SimpleArmorStand;
 import ru.melonhell.packetstandlib.model.Model;
 import ru.melonhell.playerdummies.funcs.MathShit;
 
 @Deprecated
 public class Dick {
 
-    SimpleArmorStand entity;
+    IPacketStand entity;
     Location location;
     EulerAngle eulerAngle;
 
@@ -37,9 +37,9 @@ public class Dick {
         entity.getMetadata().setSmall(true);
         entity.getMetadata().setHeadPose(head_angle);
         entity.getMetadata().setInvisible(true);
+        entity.getMetadata().setMarker(true);
+        entity.getMetadata().setBasePlate(false);
         entity.getEquipment().setItemWithoutPacket(EquipmentSlot.HEAD, new ItemStack(Material.END_ROD));
-        entity.setMetadata();
-        entity.setEquipment();
         entity.spawn();
     }
 

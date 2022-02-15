@@ -31,7 +31,7 @@ public class Dummy {
 
     private Pose pose;
 
-    private final Model model = new Model();
+    private final Model model = new Model(location);
 
     public Dummy(Location location) {
         construct(location);
