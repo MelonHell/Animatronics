@@ -27,14 +27,6 @@ public class PlayerAnimation {
     List<AnimationMember> members = new ArrayList<>();
     Animation animation;
 
-//	public PlayerAnimation(String animName, SkinLoader skinLoader, CameraManager cameraManager, ConfigManager configManager, Scheduler scheduler) {
-//		this.animName = animName;
-//		this.skinLoader = skinLoader;
-//		this.cameraManager = cameraManager;
-//		this.configManager = configManager;
-//		this.scheduler = scheduler;
-//	}
-
     public void addPlayer(Player player) {
         members.add(new AnimationMember(player));
     }
