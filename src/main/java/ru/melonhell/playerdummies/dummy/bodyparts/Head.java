@@ -5,10 +5,10 @@ import org.bukkit.Material;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.EulerAngle;
+import ru.melonhell.meloncore.utils.HeadUtils;
 import ru.melonhell.packetstandlib.armorstands.IPacketStand;
 import ru.melonhell.packetstandlib.armorstands.MultiArmorStand;
 import ru.melonhell.packetstandlib.model.Model;
-import ru.melonhell.playerdummies.legacy.wbjhlib.HeadUtils;
 
 public class Head {
 
@@ -55,7 +55,7 @@ public class Head {
     }
 
     public void setTexture(String texture) {
-        entity.getEquipment().setItemWithoutPacket(EquipmentSlot.HEAD, HeadUtils.getHead(texture));
+        entity.getEquipment().setItemWithoutPacket(EquipmentSlot.HEAD, HeadUtils.getHead(texture, null, null, null));
         entity.setEquipment();
     }
 }

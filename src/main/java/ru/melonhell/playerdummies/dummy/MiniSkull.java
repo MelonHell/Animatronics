@@ -7,11 +7,11 @@ import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
+import ru.melonhell.meloncore.utils.HeadUtils;
 import ru.melonhell.packetstandlib.armorstands.IPacketStand;
 import ru.melonhell.packetstandlib.armorstands.MultiArmorStand;
 import ru.melonhell.packetstandlib.model.Model;
 import ru.melonhell.playerdummies.funcs.MathShit;
-import ru.melonhell.playerdummies.legacy.wbjhlib.HeadUtils;
 
 public class MiniSkull {
 
@@ -84,7 +84,7 @@ public class MiniSkull {
     }
 
     public void setTexture(String texture) {
-        entity.getEquipment().setItemWithoutPacket(EquipmentSlot.HAND, HeadUtils.getHead(texture));
+        entity.getEquipment().setItemWithoutPacket(EquipmentSlot.HAND, HeadUtils.getHead(texture, null, null, null));
         entity.setEquipment();
     }
 

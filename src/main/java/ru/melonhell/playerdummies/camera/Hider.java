@@ -4,7 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.springframework.stereotype.Component;
-import ru.melonhell.playerdummies.PlayerDummies;
+import ru.melonhell.playerdummies.init.PlayerDummies;
 
 @RequiredArgsConstructor
 @Component

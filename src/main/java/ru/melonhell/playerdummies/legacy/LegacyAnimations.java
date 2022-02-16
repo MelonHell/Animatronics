@@ -1,18 +1,16 @@
 package ru.melonhell.playerdummies.legacy;
 
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
-import ru.melonhell.playerdummies.PlayerDummies;
 import ru.melonhell.playerdummies.dummy.Dummy;
 
 import java.util.List;
 
 @Deprecated
 public class LegacyAnimations {
-
-    static PlayerDummies plugin = PlayerDummies.getPlugin(PlayerDummies.class);
 
     public static void runAnimation(FileConfiguration fileConfiguration, int id, Dummy dummy, double rot, int repeats, Runnable callback) {
 
@@ -34,7 +32,7 @@ public class LegacyAnimations {
                         int delay = delaysList.get(j);
                         int frames = (int) Math.round(fps * delay / 1000.0);
                         for (int k = 0; k < frames; k++) {
-                            for (Player p : plugin.getServer().getOnlinePlayers()) {
+                            for (Player p : Bukkit.getOnlinePlayers()) {
                                 try {
                                     if (j == 0 & k == 2)
                                         p.playSound(location, Sound.valueOf("ENTITY_SLIME_HURT_SMALL"), 0.2f, 0.8f);
