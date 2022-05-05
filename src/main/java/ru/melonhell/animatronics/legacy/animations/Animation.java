@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics.animations;
+package ru.melonhell.animatronics.legacy.animations;
 
 import com.xxmicloxx.NoteBlockAPI.model.Song;
 import com.xxmicloxx.NoteBlockAPI.songplayer.PositionSongPlayer;
@@ -19,6 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Getter
+@Deprecated
 public class Animation {
 
 	private final ConfigManager configManager;

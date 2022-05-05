@@ -1,8 +1,9 @@
-package ru.melonhell.animatronics.animations;
+package ru.melonhell.animatronics.legacy.animations;
 
 import lombok.Getter;
 import org.bukkit.entity.Player;
 
+@Deprecated
 public class AnimationMember {
 	@Getter
 	private Player player = null;

@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics.commands;
+package ru.melonhell.animatronics.legacy.commands;
 
 import lombok.RequiredArgsConstructor;
 import org.bukkit.command.Command;
@@ -8,6 +8,7 @@ import ru.melonhell.animatronics.skins.SkinGenerator;
 import ru.spliterash.springspigot.commands.SpigotCommand;
 
 @RequiredArgsConstructor
+@Deprecated
 @SpigotCommand(command = "generateskin")
 public class CommandGenerateSkin implements CommandExecutor {
 

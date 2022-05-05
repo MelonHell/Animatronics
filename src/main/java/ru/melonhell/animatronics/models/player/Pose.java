@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics.animations;
+package ru.melonhell.animatronics.models.player;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

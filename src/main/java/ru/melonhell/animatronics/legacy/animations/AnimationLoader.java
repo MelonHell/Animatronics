@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics.animations;
+package ru.melonhell.animatronics.legacy.animations;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -10,6 +10,7 @@ import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 import ru.melonhell.animatronics.funcs.MathShit;
 import ru.melonhell.animatronics.models.player.Dummy;
+import ru.melonhell.animatronics.models.player.Pose;
 import ru.spliterash.springspigot.schedule.ScheduleService;
 
 import java.util.ArrayList;
@@ -20,6 +21,7 @@ import java.util.Set;
 @Getter
 @Setter
 @RequiredArgsConstructor
+@Deprecated
 public class AnimationLoader {
 
 	private final Dummy dummy;

@@ -1,9 +1,10 @@
-package ru.melonhell.animatronics.animations;
+package ru.melonhell.animatronics.legacy.animations;
 
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
+@Deprecated
 public class Ease {
 	public static final Map<String, Intrapolation> intrapolationMap;
 

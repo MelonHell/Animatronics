@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics.commands;
+package ru.melonhell.animatronics.legacy.commands;
 
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
@@ -7,7 +7,7 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import ru.melonhell.meloncore.utils.CooldownUtils;
-import ru.melonhell.animatronics.animations.PlayerAnimation;
+import ru.melonhell.animatronics.legacy.animations.PlayerAnimation;
 import ru.melonhell.animatronics.camera.CameraManager;
 import ru.melonhell.animatronics.legacy.wbjhlib.ConfigManager;
 import ru.melonhell.animatronics.skins.SkinLoader;
@@ -15,6 +15,7 @@ import ru.spliterash.springspigot.commands.SpigotCommand;
 import ru.spliterash.springspigot.schedule.ScheduleService;
 
 @RequiredArgsConstructor
+@Deprecated
 @SpigotCommand(command = "playanim")
 public class CommandPlayAnimation implements CommandExecutor {
 

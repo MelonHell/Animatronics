@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics.animations;
+package ru.melonhell.animatronics.legacy.animations;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -11,6 +11,7 @@ import org.bukkit.util.Vector;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@Deprecated
 public class Keyframe {
 	private Vector pos;
 	private EulerAngle rot;

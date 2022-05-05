@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics.animations;
+package ru.melonhell.animatronics.legacy.animations;
 
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Location;
@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @RequiredArgsConstructor
+@Deprecated
 public class PlayerAnimation {
 
 	private final String animName;

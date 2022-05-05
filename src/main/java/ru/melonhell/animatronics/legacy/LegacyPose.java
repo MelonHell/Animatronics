@@ -4,7 +4,7 @@ import org.bukkit.Location;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
-import ru.melonhell.animatronics.animations.Pose;
+import ru.melonhell.animatronics.models.player.Pose;
 import ru.melonhell.animatronics.funcs.MathShit;
 import ru.melonhell.animatronics.models.player.Dummy;
 

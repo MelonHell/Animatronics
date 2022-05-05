@@ -6,7 +6,6 @@ import org.bukkit.Location;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 import ru.melonhell.packetstandlib.model.Model;
-import ru.melonhell.animatronics.animations.Pose;
 import ru.melonhell.animatronics.funcs.MathShit;
 import ru.melonhell.animatronics.models.player.parts.Body;
 import ru.melonhell.animatronics.models.player.parts.Dick;
