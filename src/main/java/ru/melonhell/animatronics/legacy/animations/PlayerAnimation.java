@@ -8,7 +8,7 @@ import ru.melonhell.animatronics.camera.Camera;
 import ru.melonhell.animatronics.camera.CameraManager;
 import ru.melonhell.animatronics.funcs.RayTrace;
 import ru.melonhell.animatronics.legacy.wbjhlib.ConfigManager;
-import ru.melonhell.animatronics.models.player.Dummy;
+import ru.melonhell.animatronics.models.player.PlayerModel;
 import ru.melonhell.animatronics.skins.SkinLoader;
 import ru.spliterash.springspigot.schedule.ScheduleService;
 
@@ -50,27 +50,27 @@ public class PlayerAnimation {
 				newLocation.setPitch(location.getPitch());
 			}
 		}
-		List<Dummy> dummies = new ArrayList<>();
+		List<PlayerModel> dummies = new ArrayList<>();
 		for (AnimationMember member : members) {
-			Dummy dummy = new Dummy(newLocation);
-			dummies.add(dummy);
+			PlayerModel playerModel = new PlayerModel(newLocation);
+			dummies.add(playerModel);
 			if (member.isPlayer()) {
-				skinLoader.loadSkin(dummy, member.getPlayer());
+				skinLoader.loadSkin(playerModel, member.getPlayer());
 				Camera camera = cameraManager.lock(member.getPlayer(), newLocation.clone().add(0, 1.5, 0));
 				camera.setStopOnShift(true);
 				camera.setRunOnShift(this::stop);
 			} else {
-				skinLoader.loadSkin(dummy, member.getBotSkinName());
+				skinLoader.loadSkin(playerModel, member.getBotSkinName());
 			}
 		}
-		Dummy[] dummiesArr = dummies.toArray(new Dummy[0]);
+		PlayerModel[] dummiesArr = dummies.toArray(new PlayerModel[0]);
 		animation = new Animation(animName, dummiesArr, newLocation, Math.toRadians(newLocation.getYaw()), configManager, scheduleService);
 		animation.setCallback(() -> {
 			for (AnimationMember member : members) {
 				if (member.isPlayer()) cameraManager.unlock(member.getPlayer());
 			}
-			for (Dummy dummy : dummiesArr) {
-				dummy.remove();
+			for (PlayerModel playerModel : dummiesArr) {
+				playerModel.remove();
 			}
 		});
 		animation.play();

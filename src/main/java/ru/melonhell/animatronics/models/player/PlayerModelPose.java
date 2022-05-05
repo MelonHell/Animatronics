@@ -11,7 +11,7 @@ import org.bukkit.util.Vector;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class Pose {
+public class PlayerModelPose {
 	private Vector charPos = new Vector();
 	private Vector headPos = new Vector();
 	private Vector bodyPos = new Vector();

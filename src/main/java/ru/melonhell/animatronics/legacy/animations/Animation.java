@@ -11,7 +11,7 @@ import org.bukkit.Sound;
 import org.bukkit.configuration.file.FileConfiguration;
 import ru.melonhell.animatronics.init.Animatronics;
 import ru.melonhell.animatronics.legacy.wbjhlib.ConfigManager;
-import ru.melonhell.animatronics.models.player.Dummy;
+import ru.melonhell.animatronics.models.player.PlayerModel;
 import ru.spliterash.springspigot.schedule.ScheduleService;
 
 import java.io.File;
@@ -41,13 +41,13 @@ public class Animation {
 	@Setter
 	boolean isPlaying = false;
 
-	public Animation(String animName, Dummy[] dummies, Location location, double yaw, ConfigManager configManager, ScheduleService scheduleService) {
+	public Animation(String animName, PlayerModel[] dummies, Location location, double yaw, ConfigManager configManager, ScheduleService scheduleService) {
 		this.configManager = configManager;
 		this.scheduleService = scheduleService;
 		load(animName, dummies, location, yaw);
 	}
 
-	void load(String animName, Dummy[] dummies, Location location, double yaw) {
+	void load(String animName, PlayerModel[] dummies, Location location, double yaw) {
 		path = "animations" + File.separator + animName;
 		fc = configManager.get(path, "anim");
 

@@ -5,18 +5,18 @@ import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
-import ru.melonhell.animatronics.models.player.Dummy;
+import ru.melonhell.animatronics.models.player.PlayerModel;
 
 import java.util.List;
 
 @Deprecated
 public class LegacyAnimations {
 
-	public static void runAnimation(FileConfiguration fileConfiguration, int id, Dummy dummy, double rot, int repeats, Runnable callback) {
+	public static void runAnimation(FileConfiguration fileConfiguration, int id, PlayerModel playerModel, double rot, int repeats, Runnable callback) {
 
 		new Thread(() -> {
 			try {
-				Location location = dummy.getLocation();
+				Location location = playerModel.getLocation();
 				List<Integer> poseIdsList = fileConfiguration.getIntegerList("animations." + id + ".poses");
 				List<Integer> delaysList = fileConfiguration.getIntegerList("animations." + id + ".delays");
 				int posesCount = poseIdsList.size();
@@ -48,7 +48,7 @@ public class LegacyAnimations {
 								}
 							}
 							//dummy.loadLegacyPose(new LegacyPose(legacyPose[j], legacyPose[j+1], (k / (double)frames)), location, rot);
-							new LegacyPose(legacyPose[j], legacyPose[j + 1], (k / (double) frames)).load(dummy, location, rot);
+							new LegacyPose(legacyPose[j], legacyPose[j + 1], (k / (double) frames)).load(playerModel, location, rot);
 							Thread.sleep(delay / frames);
 						}
 					}

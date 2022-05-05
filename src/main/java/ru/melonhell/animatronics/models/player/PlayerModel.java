@@ -14,7 +14,7 @@ import ru.melonhell.animatronics.models.player.parts.Limb;
 
 @Getter
 @Setter
-public class Dummy {
+public class PlayerModel {
 
 	private boolean hasDick = false;
 
@@ -29,11 +29,11 @@ public class Dummy {
 	private Limb rArm;
 	private Dick dick;
 
-	private Pose pose;
+	private PlayerModelPose playerModelPose;
 
 	private final Model model = new Model(location);
 
-	public Dummy(Location location) {
+	public PlayerModel(Location location) {
 		construct(location);
 	}
 
@@ -80,63 +80,63 @@ public class Dummy {
 	public void updatePose() {
 
 		Location loc;
-		if (pose.getCharPos() != null) {
-			double[] result_rotate = MathShit.polarRotate2D(pose.getCharPos().getX(), pose.getCharPos().getZ(), yaw);
-			loc = new Location(location.getWorld(), result_rotate[0], pose.getCharPos().getY(), result_rotate[1]).add(location);
+		if (playerModelPose.getCharPos() != null) {
+			double[] result_rotate = MathShit.polarRotate2D(playerModelPose.getCharPos().getX(), playerModelPose.getCharPos().getZ(), yaw);
+			loc = new Location(location.getWorld(), result_rotate[0], playerModelPose.getCharPos().getY(), result_rotate[1]).add(location);
 		} else loc = location.clone();
 
-		EulerAngle rot = pose.getCharRot() != null ? pose.getCharRot().add(0, yaw, 0) : new EulerAngle(0, 0, 0);
+		EulerAngle rot = playerModelPose.getCharRot() != null ? playerModelPose.getCharRot().add(0, yaw, 0) : new EulerAngle(0, 0, 0);
 
-		if (pose.getBodyRot() == null) return;
+		if (playerModelPose.getBodyRot() == null) return;
 
 		Location charCenterLoc = loc.clone().add(MathShit.polarRotate3D(0, 0.75, 0, rot));
-		EulerAngle bodyCenterRot = MathShit.sum(pose.getBodyRot(), rot);
+		EulerAngle bodyCenterRot = MathShit.sum(playerModelPose.getBodyRot(), rot);
 		Location bodyCenterLoc = charCenterLoc.clone().add(MathShit.polarRotate3D(0, 0.375, 0, bodyCenterRot));
-		EulerAngle bodyTopRot = MathShit.sum(new EulerAngle(pose.getBodyBend(), 0, 0), bodyCenterRot);
+		EulerAngle bodyTopRot = MathShit.sum(new EulerAngle(playerModelPose.getBodyBend(), 0, 0), bodyCenterRot);
 		Location bodyTopLoc = bodyCenterLoc.clone().add(MathShit.polarRotate3D(0, 0.375, 0, bodyTopRot));
 
 		body.setLocation(charCenterLoc);
 		body.setRotation(bodyCenterRot);
-		body.setBendAngle(pose.getBodyBend());
+		body.setBendAngle(playerModelPose.getBodyBend());
 		body.update();
 
-		if (pose.getHeadRot() != null) {
-			head.setLocation(pr3d(bodyTopLoc, pose.getHeadPos(), bodyTopRot, 0, 0, 0));
-			head.setRotation(MathShit.sum(pose.getHeadRot(), bodyTopRot));
+		if (playerModelPose.getHeadRot() != null) {
+			head.setLocation(pr3d(bodyTopLoc, playerModelPose.getHeadPos(), bodyTopRot, 0, 0, 0));
+			head.setRotation(MathShit.sum(playerModelPose.getHeadRot(), bodyTopRot));
 			head.update();
 		}
-		if (pose.getLArmRot() != null) {
-			lArm.setLocation(pr3d(bodyTopLoc, pose.getLArmPos(), bodyTopRot, 0.375, -0.125, 0));
-			lArm.setRotation(MathShit.sum(pose.getLArmRot(), bodyTopRot));
-			lArm.setBendAngle(-Math.max(pose.getLArmBend(), 0));
+		if (playerModelPose.getLArmRot() != null) {
+			lArm.setLocation(pr3d(bodyTopLoc, playerModelPose.getLArmPos(), bodyTopRot, 0.375, -0.125, 0));
+			lArm.setRotation(MathShit.sum(playerModelPose.getLArmRot(), bodyTopRot));
+			lArm.setBendAngle(-Math.max(playerModelPose.getLArmBend(), 0));
 			lArm.update();
 		}
-		if (pose.getRArmRot() != null) {
-			rArm.setLocation(pr3d(bodyTopLoc, pose.getRArmPos(), bodyTopRot, -0.375, -0.125, 0));
-			rArm.setRotation(MathShit.sum(pose.getRArmRot(), bodyTopRot));
-			rArm.setBendAngle(-Math.max(pose.getRArmBend(), 0));
+		if (playerModelPose.getRArmRot() != null) {
+			rArm.setLocation(pr3d(bodyTopLoc, playerModelPose.getRArmPos(), bodyTopRot, -0.375, -0.125, 0));
+			rArm.setRotation(MathShit.sum(playerModelPose.getRArmRot(), bodyTopRot));
+			rArm.setBendAngle(-Math.max(playerModelPose.getRArmBend(), 0));
 			rArm.update();
 		}
-		if (pose.getLLegRot() != null) {
-			lLeg.setLocation(pr3d(loc, pose.getLLegPos(), rot, 0.125, 0.75, 0));
-			lLeg.setRotation(MathShit.sum(pose.getLLegRot(), rot));
-			lLeg.setBendAngle(Math.max(pose.getLLegBend(), 0));
+		if (playerModelPose.getLLegRot() != null) {
+			lLeg.setLocation(pr3d(loc, playerModelPose.getLLegPos(), rot, 0.125, 0.75, 0));
+			lLeg.setRotation(MathShit.sum(playerModelPose.getLLegRot(), rot));
+			lLeg.setBendAngle(Math.max(playerModelPose.getLLegBend(), 0));
 			lLeg.update();
 		}
-		if (pose.getRLegRot() != null) {
-			rLeg.setLocation(pr3d(loc, pose.getRLegPos(), rot, -0.125, 0.75, 0));
-			rLeg.setRotation(MathShit.sum(pose.getRLegRot(), rot));
-			rLeg.setBendAngle(Math.max(pose.getRLegBend(), 0));
+		if (playerModelPose.getRLegRot() != null) {
+			rLeg.setLocation(pr3d(loc, playerModelPose.getRLegPos(), rot, -0.125, 0.75, 0));
+			rLeg.setRotation(MathShit.sum(playerModelPose.getRLegRot(), rot));
+			rLeg.setBendAngle(Math.max(playerModelPose.getRLegBend(), 0));
 			rLeg.update();
 		}
-		if (dick != null && pose.getDickRot() != null) {
-			dick.move(location.clone().add(MathShit.polarRotate3D(0, 0.75, 0, rot)), MathShit.sum(pose.getDickRot(), rot));
+		if (dick != null && playerModelPose.getDickRot() != null) {
+			dick.move(location.clone().add(MathShit.polarRotate3D(0, 0.75, 0, rot)), MathShit.sum(playerModelPose.getDickRot(), rot));
 		}
 	}
 
-	public void loadPose(Pose pose, Location location, double yaw) {
+	public void loadPose(PlayerModelPose playerModelPose, Location location, double yaw) {
 		this.location = location;
-		this.pose = pose;
+		this.playerModelPose = playerModelPose;
 		this.yaw = yaw;
 		updatePose();
 	}
