@@ -4,7 +4,6 @@ import org.bukkit.Location;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
-import ru.melonhell.animatronics.models.player.PlayerModelPose;
 import ru.melonhell.animatronics.funcs.MathShit;
 import ru.melonhell.animatronics.models.player.PlayerModel;
 
@@ -80,16 +79,16 @@ public class LegacyPose {
 	}
 
 	public void load(PlayerModel playerModel, Location location, double yaw) {
-		PlayerModelPose playerModelPose = new PlayerModelPose();
-		playerModelPose.setCharPos(new Vector(pos_x, pos_y, pos_z));
-		playerModelPose.setCharRot(new EulerAngle(this.dummy.getX(), this.dummy.getY(), -this.dummy.getZ()));
-		playerModelPose.setHeadRot(new EulerAngle(head.getX(), head.getY(), -head.getZ()));
-		playerModelPose.setBodyRot(new EulerAngle(body.getX(), body.getY(), -body.getZ()));
-		playerModelPose.setLLegRot(new EulerAngle(leftLeg.getX(), leftLeg.getY(), -leftLeg.getZ()));
-		playerModelPose.setRLegRot(new EulerAngle(rightLeg.getX(), rightLeg.getY(), -rightLeg.getZ()));
-		playerModelPose.setLArmRot(new EulerAngle(leftArm.getX(), leftArm.getY(), -leftArm.getZ()));
-		playerModelPose.setRArmRot(new EulerAngle(rightArm.getX(), rightArm.getY(), -rightArm.getZ()));
-		playerModelPose.setDickRot(new EulerAngle(dick.getX(), dick.getY(), -dick.getZ()));
-		playerModel.loadPose(playerModelPose, location, yaw);
+		PlayerModel.Pose pose = new PlayerModel.Pose();
+		pose.setCharPos(new Vector(pos_x, pos_y, pos_z));
+		pose.setCharRot(new EulerAngle(this.dummy.getX(), this.dummy.getY(), -this.dummy.getZ()));
+		pose.setHeadRot(new EulerAngle(head.getX(), head.getY(), -head.getZ()));
+		pose.setBodyRot(new EulerAngle(body.getX(), body.getY(), -body.getZ()));
+		pose.setLLegRot(new EulerAngle(leftLeg.getX(), leftLeg.getY(), -leftLeg.getZ()));
+		pose.setRLegRot(new EulerAngle(rightLeg.getX(), rightLeg.getY(), -rightLeg.getZ()));
+		pose.setLArmRot(new EulerAngle(leftArm.getX(), leftArm.getY(), -leftArm.getZ()));
+		pose.setRArmRot(new EulerAngle(rightArm.getX(), rightArm.getY(), -rightArm.getZ()));
+		pose.setDickRot(new EulerAngle(dick.getX(), dick.getY(), -dick.getZ()));
+		playerModel.loadPose(pose, location, yaw);
 	}
 }

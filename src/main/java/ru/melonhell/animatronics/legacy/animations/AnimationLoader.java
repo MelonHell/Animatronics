@@ -10,7 +10,6 @@ import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 import ru.melonhell.animatronics.funcs.MathShit;
 import ru.melonhell.animatronics.models.player.PlayerModel;
-import ru.melonhell.animatronics.models.player.PlayerModelPose;
 import ru.spliterash.springspigot.schedule.ScheduleService;
 
 import java.util.ArrayList;
@@ -62,57 +61,57 @@ public class AnimationLoader {
 
 	public void loadFrame(int frame) {
 		double tempo = (fc.get("tempo") != null) ? fc.getDouble("tempo") : 20.0;
-		PlayerModelPose playerModelPose = getPose(frame * tempo / 20.0);
-		playerModel.loadPose(playerModelPose, location, yaw);
+		PlayerModel.Pose pose = getPose(frame * tempo / 20.0);
+		playerModel.loadPose(pose, location, yaw);
 	}
 
-	PlayerModelPose getPose(double frame) {
-		PlayerModelPose playerModelPose = new PlayerModelPose();
+	PlayerModel.Pose getPose(double frame) {
+		PlayerModel.Pose pose = new PlayerModel.Pose();
 		Keyframe keyframe;
 		keyframe = getKeyframe("char", frame);
 		if (keyframe != null) {
-			playerModelPose.setCharPos(keyframe.getPos());
-			playerModelPose.setCharRot(keyframe.getRot());
+			pose.setCharPos(keyframe.getPos());
+			pose.setCharRot(keyframe.getRot());
 		}
 		keyframe = getKeyframe("head", frame);
 		if (keyframe != null) {
-			playerModelPose.setHeadPos(keyframe.getPos());
-			playerModelPose.setHeadRot(keyframe.getRot());
+			pose.setHeadPos(keyframe.getPos());
+			pose.setHeadRot(keyframe.getRot());
 		}
 		keyframe = getKeyframe("body", frame);
 		if (keyframe != null) {
-			playerModelPose.setBodyPos(keyframe.getPos());
-			playerModelPose.setBodyRot(keyframe.getRot());
-			playerModelPose.setBodyBend(keyframe.getBend());
+			pose.setBodyPos(keyframe.getPos());
+			pose.setBodyRot(keyframe.getRot());
+			pose.setBodyBend(keyframe.getBend());
 		}
 		keyframe = getKeyframe("lLeg", frame);
 		if (keyframe != null) {
-			playerModelPose.setLLegPos(keyframe.getPos());
-			playerModelPose.setLLegRot(keyframe.getRot());
-			playerModelPose.setLLegBend(keyframe.getBend());
+			pose.setLLegPos(keyframe.getPos());
+			pose.setLLegRot(keyframe.getRot());
+			pose.setLLegBend(keyframe.getBend());
 		}
 		keyframe = getKeyframe("rLeg", frame);
 		if (keyframe != null) {
-			playerModelPose.setRLegPos(keyframe.getPos());
-			playerModelPose.setRLegRot(keyframe.getRot());
-			playerModelPose.setRLegBend(keyframe.getBend());
+			pose.setRLegPos(keyframe.getPos());
+			pose.setRLegRot(keyframe.getRot());
+			pose.setRLegBend(keyframe.getBend());
 		}
 		keyframe = getKeyframe("lArm", frame);
 		if (keyframe != null) {
-			playerModelPose.setLArmPos(keyframe.getPos());
-			playerModelPose.setLArmRot(keyframe.getRot());
-			playerModelPose.setLArmBend(keyframe.getBend());
+			pose.setLArmPos(keyframe.getPos());
+			pose.setLArmRot(keyframe.getRot());
+			pose.setLArmBend(keyframe.getBend());
 		}
 		keyframe = getKeyframe("rArm", frame);
 		if (keyframe != null) {
-			playerModelPose.setRArmPos(keyframe.getPos());
-			playerModelPose.setRArmRot(keyframe.getRot());
-			playerModelPose.setRArmBend(keyframe.getBend());
+			pose.setRArmPos(keyframe.getPos());
+			pose.setRArmRot(keyframe.getRot());
+			pose.setRArmBend(keyframe.getBend());
 		}
 		keyframe = getKeyframe("dick", frame);
 		if (keyframe != null)
-			playerModelPose.setDickRot(keyframe.getRot());
-		return playerModelPose;
+			pose.setDickRot(keyframe.getRot());
+		return pose;
 	}
 
 	Keyframe getKeyframe(String bodyPart, double frame) {
