@@ -31,7 +31,7 @@ repositories {
 
 task relocateShadowJar(type: ConfigureShadowRelocation) {
     target = tasks.shadowJar
-    prefix = "${project.group}.playerdummies.shadow"
+    prefix = "${project.group}.animatronics.shadow"
 }
 
 shadowJar {

@@ -1,6 +1,6 @@
-name: PlayerDummies
+name: Animatronics
 version: '${version}'
-main: ru.melonhell.playerdummies.init.PlayerDummies
+main: ru.melonhell.animatronics.init.Animatronics
 api-version: 1.13
 authors: [ MelonHell ]
 depend:
