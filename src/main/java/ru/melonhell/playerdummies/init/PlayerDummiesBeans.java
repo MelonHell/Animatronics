@@ -7,8 +7,8 @@ import ru.melonhell.meloncore.utils.CooldownUtils;
 
 @Configuration
 public class PlayerDummiesBeans {
-    @Bean
-    CooldownUtils cooldownUtils(Plugin plugin){
-        return new CooldownUtils(plugin);
-    }
+	@Bean
+	CooldownUtils cooldownUtils(Plugin plugin) {
+		return new CooldownUtils(plugin);
+	}
 }

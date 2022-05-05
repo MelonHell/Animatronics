@@ -10,23 +10,23 @@ import ru.melonhell.playerdummies.init.PlayerDummies;
 @Component
 public class Hider {
 
-    private final PlayerDummies plugin;
+	private final PlayerDummies plugin;
 
-    public void hide(Player player) {
-        for (Player other : Bukkit.getServer().getOnlinePlayers()) {
-            if (!other.getName().equalsIgnoreCase(player.getName())) {
-                other.hidePlayer(plugin, player);
+	public void hide(Player player) {
+		for (Player other : Bukkit.getServer().getOnlinePlayers()) {
+			if (!other.getName().equalsIgnoreCase(player.getName())) {
+				other.hidePlayer(plugin, player);
 //				NmsUtils.getInstance().showTab(other, player);
-            }
-        }
-    }
+			}
+		}
+	}
 
-    public void show(Player player) {
-        for (Player other : Bukkit.getServer().getOnlinePlayers()) {
-            try {
-                other.showPlayer(plugin, player);
-            } catch (IllegalStateException ignored) {
-            }
-        }
-    }
+	public void show(Player player) {
+		for (Player other : Bukkit.getServer().getOnlinePlayers()) {
+			try {
+				other.showPlayer(plugin, player);
+			} catch (IllegalStateException ignored) {
+			}
+		}
+	}
 }

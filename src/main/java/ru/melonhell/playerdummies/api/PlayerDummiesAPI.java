@@ -6,7 +6,7 @@ import ru.melonhell.playerdummies.init.PlayerDummies;
 
 @UtilityClass
 public class PlayerDummiesAPI {
-    public static <T> T getService(Class<T> serviceClass) {
-        return JavaPlugin.getPlugin(PlayerDummies.class).getService(serviceClass);
-    }
+	public static <T> T getService(Class<T> serviceClass) {
+		return JavaPlugin.getPlugin(PlayerDummies.class).getService(serviceClass);
+	}
 }

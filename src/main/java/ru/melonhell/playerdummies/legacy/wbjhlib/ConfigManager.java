@@ -15,55 +15,55 @@ import java.util.ArrayList;
 @RequiredArgsConstructor
 public class ConfigManager {
 
-    private final Plugin plugin;
+	private final Plugin plugin;
 
-    public File getFile(String folder, String name) {
-        File file;
-        if (folder == null || folder.equals("")) {
-            file = new File(plugin.getDataFolder(), name.toLowerCase() + ".yml");
-        } else {
-            file = new File(plugin.getDataFolder() + File.separator + folder, name.toLowerCase() + ".yml");
-        }
-        return file;
-    }
+	public File getFile(String folder, String name) {
+		File file;
+		if (folder == null || folder.equals("")) {
+			file = new File(plugin.getDataFolder(), name.toLowerCase() + ".yml");
+		} else {
+			file = new File(plugin.getDataFolder() + File.separator + folder, name.toLowerCase() + ".yml");
+		}
+		return file;
+	}
 
-    public FileConfiguration get(String folder, String name) {
-        File file = getFile(folder, name);
-        return YamlConfiguration.loadConfiguration(file);
-    }
+	public FileConfiguration get(String folder, String name) {
+		File file = getFile(folder, name);
+		return YamlConfiguration.loadConfiguration(file);
+	}
 
-    public ArrayList<FileConfiguration> getList(String folder) {
-        File path = new File(plugin.getDataFolder() + File.separator + folder);
-        String[] fileNames = path.list();
-        if (fileNames == null) return null;
-        ArrayList<FileConfiguration> fc_list = new ArrayList<>();
-        for (String fileName : fileNames) {
-            if (fileName.endsWith(".yml")) {
-                FileConfiguration fc = get(folder, fileName.substring(0, fileName.lastIndexOf('.')));
-                fc_list.add(fc);
-            }
-        }
+	public ArrayList<FileConfiguration> getList(String folder) {
+		File path = new File(plugin.getDataFolder() + File.separator + folder);
+		String[] fileNames = path.list();
+		if (fileNames == null) return null;
+		ArrayList<FileConfiguration> fc_list = new ArrayList<>();
+		for (String fileName : fileNames) {
+			if (fileName.endsWith(".yml")) {
+				FileConfiguration fc = get(folder, fileName.substring(0, fileName.lastIndexOf('.')));
+				fc_list.add(fc);
+			}
+		}
 
-        return fc_list;
-    }
+		return fc_list;
+	}
 
-    public void save(String folder, String name, FileConfiguration fc) {
-        File file = getFile(folder, name);
-        try {
-            fc.save(file);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
+	public void save(String folder, String name, FileConfiguration fc) {
+		File file = getFile(folder, name);
+		try {
+			fc.save(file);
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+	}
 
-    public void delete(String folder, String name) {
-        File file = getFile(folder, name);
-        //noinspection ResultOfMethodCallIgnored
-        file.delete();
-    }
+	public void delete(String folder, String name) {
+		File file = getFile(folder, name);
+		//noinspection ResultOfMethodCallIgnored
+		file.delete();
+	}
 
-    public boolean has(String folder, String name) {
-        File file = getFile(folder, name);
-        return file.exists();
-    }
+	public boolean has(String folder, String name) {
+		File file = getFile(folder, name);
+		return file.exists();
+	}
 }

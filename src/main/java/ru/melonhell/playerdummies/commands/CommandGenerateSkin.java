@@ -11,15 +11,15 @@ import ru.spliterash.springspigot.commands.SpigotCommand;
 @SpigotCommand(command = "generateskin")
 public class CommandGenerateSkin implements CommandExecutor {
 
-    private final SkinGenerator skinGenerator;
+	private final SkinGenerator skinGenerator;
 
-    @Override
-    public boolean onCommand(CommandSender sender, Command command, String s, String[] args) {
-        if (args.length != 2) return false;
-        String skinUrl = args[1];
-        skinGenerator.generateSkinFromUrl(skinUrl, args[0], () -> {
-            sender.sendMessage("skin " + args[0] + " generated");
-        });
-        return true;
-    }
+	@Override
+	public boolean onCommand(CommandSender sender, Command command, String s, String[] args) {
+		if (args.length != 2) return false;
+		String skinUrl = args[1];
+		skinGenerator.generateSkinFromUrl(skinUrl, args[0], () -> {
+			sender.sendMessage("skin " + args[0] + " generated");
+		});
+		return true;
+	}
 }

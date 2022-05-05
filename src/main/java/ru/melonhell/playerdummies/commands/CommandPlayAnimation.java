@@ -18,28 +18,28 @@ import ru.spliterash.springspigot.schedule.ScheduleService;
 @SpigotCommand(command = "playanim")
 public class CommandPlayAnimation implements CommandExecutor {
 
-    private final SkinLoader skinLoader;
-    private final CameraManager cameraManager;
-    private final ConfigManager configManager;
-    private final ScheduleService scheduleService;
-    private final CooldownUtils cooldownUtils;
+	private final SkinLoader skinLoader;
+	private final CameraManager cameraManager;
+	private final ConfigManager configManager;
+	private final ScheduleService scheduleService;
+	private final CooldownUtils cooldownUtils;
 
-    @Override
-    public boolean onCommand(CommandSender sender, Command command, String s, String[] args) {
-        if (args.length < 2) return false;
-        Player player = Bukkit.getPlayer(args[0]);
-        if (player == null) return false;
-        String animName = args[1];
-        if (cameraManager.isLocked(player)) return true;
-        if (cooldownUtils.cooldown(player, "dance", 30)) return true;
-        PlayerAnimation pa = new PlayerAnimation(animName, skinLoader, cameraManager, configManager, scheduleService, player.getLocation());
-        pa.addPlayer(player);
-        if (args.length >= 3) {
-            if (args[2].equalsIgnoreCase("bot")) {
-                pa.addBot("steve");
-            }
-        }
-        pa.play();
-        return true;
-    }
+	@Override
+	public boolean onCommand(CommandSender sender, Command command, String s, String[] args) {
+		if (args.length < 2) return false;
+		Player player = Bukkit.getPlayer(args[0]);
+		if (player == null) return false;
+		String animName = args[1];
+		if (cameraManager.isLocked(player)) return true;
+		if (cooldownUtils.cooldown(player, "dance", 30)) return true;
+		PlayerAnimation pa = new PlayerAnimation(animName, skinLoader, cameraManager, configManager, scheduleService, player.getLocation());
+		pa.addPlayer(player);
+		if (args.length >= 3) {
+			if (args[2].equalsIgnoreCase("bot")) {
+				pa.addBot("steve");
+			}
+		}
+		pa.play();
+		return true;
+	}
 }
