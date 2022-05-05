@@ -1,16 +1,16 @@
-package ru.melonhell.playerdummies.dummy.bodyparts;
+package ru.melonhell.playerdummies.models.player.parts;
 
 import org.bukkit.Location;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 import ru.melonhell.packetstandlib.model.Model;
-import ru.melonhell.playerdummies.dummy.MiniSkull;
 import ru.melonhell.playerdummies.funcs.MathShit;
+import ru.melonhell.playerdummies.models.simple.MiniSkullModel;
 
 @Deprecated
 public class LegacyBodyPart {
 
-    public MiniSkull[][][] miniSkulls;
+    public MiniSkullModel[][][] miniSkulls;
     Location location;
     EulerAngle rotation;
     Vector axis;
@@ -34,7 +34,7 @@ public class LegacyBodyPart {
         this.width = width;
         this.height = height;
         this.depth = depth;
-        miniSkulls = new MiniSkull[width][height][depth];
+        miniSkulls = new MiniSkullModel[width][height][depth];
 
         for (int w = 0; w < width; w++) {
             for (int h = 0; h < height; h++) {
@@ -43,7 +43,7 @@ public class LegacyBodyPart {
                     double pos_y = h / 4f - height / 8f + 0.125f - axis.getY();
                     double pos_z = d / 4f - depth / 8f + 0.125f - axis.getZ();
                     Location skull_loc = location.clone().add(MathShit.polarRotate3D(pos_x, pos_y, pos_z, rotation));
-                    miniSkulls[w][h][d] = new MiniSkull(model, skull_loc, rotation);
+                    miniSkulls[w][h][d] = new MiniSkullModel(model, skull_loc, rotation);
                 }
             }
         }
@@ -67,7 +67,7 @@ public class LegacyBodyPart {
                     double pos_y = h / 4f - height / 8f + 0.125f - axis.getY();
                     double pos_z = d / 4f - depth / 8f + 0.125f - axis.getZ();
                     Location skull_loc = loc.clone().add(MathShit.polarRotate3D(pos_x, pos_y, pos_z, angle));
-                    miniSkulls[w][h][d].move(skull_loc, angle);
+                    miniSkulls[w][h][d].teleport(skull_loc, angle);
                 }
             }
         }

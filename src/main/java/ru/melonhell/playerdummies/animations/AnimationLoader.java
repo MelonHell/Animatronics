@@ -8,8 +8,8 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
-import ru.melonhell.playerdummies.dummy.Dummy;
 import ru.melonhell.playerdummies.funcs.MathShit;
+import ru.melonhell.playerdummies.models.player.Dummy;
 import ru.spliterash.springspigot.schedule.ScheduleService;
 
 import java.util.ArrayList;
@@ -147,14 +147,14 @@ public class AnimationLoader {
         if (fc.get(path + "bend") != null) bend = Math.toRadians(fc.getDouble(path + "bend"));
         String transition = "linear";
         if (fc.get(path + "transition") != null) transition = fc.getString(path + "transition");
-        return new Keyframe(pos, rot, bend, transition);
+        return new Keyframe(pos, rot, bend, Ease.intrapolationMap.get(transition));
     }
 
     Keyframe rawGetKeyframe(String bodyPart, double frame, int prev, int next) {
         Keyframe keyframePrev = rawGetKeyframe(bodyPart, prev, false);
         Keyframe keyframeNext = rawGetKeyframe(bodyPart, next, false);
         double rawValue = (frame - prev) / (next - prev);
-        double value = Ease.ease(keyframePrev.getTransition(), rawValue);
+        double value = keyframePrev.getTransition().intrapolate(rawValue);
         Vector pos = MathShit.average(keyframePrev.getPos(), keyframeNext.getPos(), value);
         EulerAngle rot = MathShit.average(keyframePrev.getRot(), keyframeNext.getRot(), value);
         rot = MathShit.convertZXYtoXZY(rot);

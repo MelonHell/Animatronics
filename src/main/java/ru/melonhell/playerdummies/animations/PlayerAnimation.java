@@ -6,9 +6,9 @@ import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
 import ru.melonhell.playerdummies.camera.Camera;
 import ru.melonhell.playerdummies.camera.CameraManager;
-import ru.melonhell.playerdummies.dummy.Dummy;
 import ru.melonhell.playerdummies.funcs.RayTrace;
 import ru.melonhell.playerdummies.legacy.wbjhlib.ConfigManager;
+import ru.melonhell.playerdummies.models.player.Dummy;
 import ru.melonhell.playerdummies.skins.SkinLoader;
 import ru.spliterash.springspigot.schedule.ScheduleService;
 

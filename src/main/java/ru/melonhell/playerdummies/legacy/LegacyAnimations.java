@@ -5,7 +5,7 @@ import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
-import ru.melonhell.playerdummies.dummy.Dummy;
+import ru.melonhell.playerdummies.models.player.Dummy;
 
 import java.util.List;
 

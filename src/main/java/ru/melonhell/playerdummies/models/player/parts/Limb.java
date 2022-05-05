@@ -1,31 +1,32 @@
-package ru.melonhell.playerdummies.dummy.bodyparts;
+package ru.melonhell.playerdummies.models.player.parts;
 
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.Setter;
 import org.bukkit.Location;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 import ru.melonhell.packetstandlib.model.Model;
-import ru.melonhell.playerdummies.dummy.MiniSkull;
 import ru.melonhell.playerdummies.funcs.MathShit;
+import ru.melonhell.playerdummies.models.simple.MiniSkullModel;
 
-public class Limb {
-
-    MiniSkull[] miniSkulls;
-    Location location;
-    EulerAngle rotation;
-    Vector axis;
-    boolean isRight;
-    double bendAngle = 0;
+@Getter
+@Setter
+public class Limb implements IBodyPartWithBend {
+    @Getter(AccessLevel.NONE)
+    private final MiniSkullModel[] miniSkulls;
+    private Location location;
+    private EulerAngle rotation;
+    private Vector axis;
+    private boolean isRight;
+    private double bendAngle = 0;
 
     public Limb(Model model, Location location, Vector axis, boolean isRight) {
-        construct(model, location, axis, new EulerAngle(0, 0, 0), isRight);
+        this(model, location, axis, new EulerAngle(0, 0, 0), isRight);
     }
 
     public Limb(Model model, Location location, Vector axis, EulerAngle rotation, boolean isRight) {
-        construct(model, location, axis, rotation, isRight);
-    }
-
-    private void construct(Model model, Location location, Vector axis, EulerAngle rotation, boolean isRight) {
-        miniSkulls = new MiniSkull[4];
+        miniSkulls = new MiniSkullModel[4];
         this.location = location;
         this.rotation = rotation;
         this.axis = axis;
@@ -47,23 +48,19 @@ public class Limb {
                 pos_z = -axis.getZ();
             }
             skull_loc = location.clone().add(MathShit.polarRotate3D(pos_x, pos_y, pos_z, rotation));
-            miniSkulls[h] = new MiniSkull(model, skull_loc, rotation.add(h < 2 ? bendAngle : 0, 0, 0));
+            miniSkulls[h] = new MiniSkullModel(model, skull_loc, rotation.add(h < 2 ? bendAngle : 0, 0, 0));
         }
     }
 
+    @Override
     public void remove() {
         for (int h = 0; h < 4; h++) {
             miniSkulls[h].remove();
         }
     }
 
-    public void move(Location location, EulerAngle rotation, double bendAngle) {
-        this.location = location;
-        this.rotation = rotation;
-        this.bendAngle = bendAngle;
-
-        activeCheck();
-
+    @Override
+    public void update() {
         double pos_x;
         double pos_y;
         double pos_z;
@@ -80,7 +77,7 @@ public class Limb {
                 pos_z = -axis.getZ();
             }
             skull_loc = location.clone().add(MathShit.polarRotate3D(pos_x, pos_y, pos_z, rotation));
-            miniSkulls[h].move(skull_loc, rotation.add(h < 2 ? bendAngle : 0, 0, 0));
+            miniSkulls[h].teleport(skull_loc, rotation.add(h < 2 ? bendAngle : 0, 0, 0));
         }
 
     }
@@ -94,9 +91,5 @@ public class Limb {
         }
         if (h == 2)
             miniSkulls[3].setTexture(texture);
-    }
-
-    private void activeCheck() {
-        miniSkulls[2].setActive(bendAngle % Math.PI != 0);
     }
 }

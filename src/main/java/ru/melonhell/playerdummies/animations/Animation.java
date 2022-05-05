@@ -10,8 +10,8 @@ import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.configuration.file.FileConfiguration;
 import ru.melonhell.playerdummies.init.PlayerDummies;
-import ru.melonhell.playerdummies.dummy.Dummy;
 import ru.melonhell.playerdummies.legacy.wbjhlib.ConfigManager;
+import ru.melonhell.playerdummies.models.player.Dummy;
 import ru.spliterash.springspigot.schedule.ScheduleService;
 
 import java.io.File;

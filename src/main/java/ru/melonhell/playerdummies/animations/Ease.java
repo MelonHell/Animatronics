@@ -1,7 +1,32 @@
 package ru.melonhell.playerdummies.animations;
 
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+
 public class Ease {
+    public static final Map<String, Intrapolation> intrapolationMap;
+
+    public interface Intrapolation {
+        double intrapolate(double x);
+    }
+
+    static {
+        Map<String, Intrapolation> map = new HashMap<>();
+
+        map.put("linear", x -> x);
+        map.put("instant", x -> 0);
+        map.put("easeinquad", x -> x * x);
+
+
+        intrapolationMap = Collections.unmodifiableMap(map);
+    }
+
     public static double ease(String name, double x) {
+        return intrapolationMap.get(name).intrapolate(x);
+    }
+
+    public static double easeOld(String name, double x) {
         double x2 = x * 2;
         double xm1 = x - 1;
 

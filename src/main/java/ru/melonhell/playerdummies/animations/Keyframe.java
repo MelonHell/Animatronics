@@ -15,5 +15,5 @@ public class Keyframe {
     private Vector pos;
     private EulerAngle rot;
     private double bend;
-    private String transition;
+    private Ease.Intrapolation transition;
 }

@@ -1,4 +1,4 @@
-package ru.melonhell.playerdummies.dummy.bodyparts;
+package ru.melonhell.playerdummies.models.player.parts;
 
 import org.bukkit.Location;
 import org.bukkit.Material;

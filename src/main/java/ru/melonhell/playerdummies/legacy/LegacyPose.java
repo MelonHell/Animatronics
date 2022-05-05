@@ -5,8 +5,8 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 import ru.melonhell.playerdummies.animations.Pose;
-import ru.melonhell.playerdummies.dummy.Dummy;
 import ru.melonhell.playerdummies.funcs.MathShit;
+import ru.melonhell.playerdummies.models.player.Dummy;
 
 @Deprecated
 public class LegacyPose {
