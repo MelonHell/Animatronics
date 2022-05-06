@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
+import ru.melonhell.animatronics.animation_new.Ease;
 
 @Getter
 @Setter
@@ -16,5 +17,5 @@ public class Keyframe {
 	private Vector pos;
 	private EulerAngle rot;
 	private double bend;
-	private Ease.Intrapolation transition;
+	private Ease.Interpolation transition;
 }
