@@ -7,8 +7,10 @@ import org.bukkit.plugin.Plugin;
 import org.springframework.stereotype.Component;
 
 import java.io.File;
+import java.io.FileFilter;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.List;
 
 @Deprecated
 @Component
@@ -32,7 +34,25 @@ public class ConfigManager {
 		return YamlConfiguration.loadConfiguration(file);
 	}
 
-	public ArrayList<FileConfiguration> getList(String folder) {
+	public List<String> getFolders(String folder) {
+		File directory = new File(plugin.getDataFolder(), folder);
+
+		FileFilter directoryFileFilter = new FileFilter() {
+			public boolean accept(File file) {
+				return file.isDirectory();
+			}
+		};
+
+		File[] directoryListAsFile = directory.listFiles(directoryFileFilter);
+		List<String> foldersInDirectory = new ArrayList<String>(directoryListAsFile.length);
+		for (File directoryAsFile : directoryListAsFile) {
+			foldersInDirectory.add(directoryAsFile.getName());
+		}
+
+		return foldersInDirectory;
+	}
+
+	public List<FileConfiguration> getList(String folder) {
 		File path = new File(plugin.getDataFolder() + File.separator + folder);
 		String[] fileNames = path.list();
 		if (fileNames == null) return null;
