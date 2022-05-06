@@ -4,6 +4,7 @@ import org.bukkit.Location;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
+import ru.melonhell.animatronics.models.pose.PlayerModelPose;
 import ru.melonhell.animatronics.utils.MathShit;
 import ru.melonhell.animatronics.models.player.PlayerModel;
 
@@ -79,7 +80,7 @@ public class LegacyPose {
 	}
 
 	public void load(PlayerModel playerModel, Location location, double yaw) {
-		PlayerModel.Pose pose = new PlayerModel.Pose();
+		PlayerModelPose pose = new PlayerModelPose();
 		pose.setCharPos(new Vector(pos_x, pos_y, pos_z));
 		pose.setCharRot(new EulerAngle(this.dummy.getX(), this.dummy.getY(), -this.dummy.getZ()));
 		pose.setHeadRot(new EulerAngle(head.getX(), head.getY(), -head.getZ()));

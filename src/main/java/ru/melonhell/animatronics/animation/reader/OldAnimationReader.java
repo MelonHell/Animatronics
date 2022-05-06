@@ -1,17 +1,16 @@
-package ru.melonhell.animatronics.legacy.animations;
+package ru.melonhell.animatronics.animation.reader;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
-import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
-import ru.melonhell.animatronics.animation_new.Ease;
+import ru.melonhell.animatronics.animation.reader.useful_shit.Ease;
+import ru.melonhell.animatronics.animation.reader.useful_shit.Keyframe;
+import ru.melonhell.animatronics.models.pose.PlayerModelPose;
 import ru.melonhell.animatronics.utils.MathShit;
-import ru.melonhell.animatronics.models.player.PlayerModel;
-import ru.spliterash.springspigot.schedule.ScheduleService;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -22,97 +21,70 @@ import java.util.Set;
 @Setter
 @RequiredArgsConstructor
 @Deprecated
-public class AnimationLoader {
+public class OldAnimationReader implements IAnimationReader {
 
-	private final PlayerModel playerModel;
 	private final FileConfiguration fc;
-	private final Location location;
-	private final double yaw;
-	private final ScheduleService scheduleService;
 
-	Runnable callback = () -> {
-	};
-
-	boolean isPlaying = false;
-
-	public void play(int frames, int speed) {
-		playCycle(frames, frames, speed);
-	}
-
-	public void stop() {
-		setPlaying(false);
-		callback.run();
-	}
-
-	public void playCycle(int duration, int frames, int speed) {
-		setPlaying(true);
-		for (int i = 0; i < duration; i += speed) {
-			int finalI = i % frames;
-			scheduleService.runSyncTask(() -> {
-				if (isPlaying()) loadFrame(finalI);
-			}, (long) i * speed);
-		}
-		scheduleService.runSyncTask(() -> {
-			if (isPlaying()) {
-				callback.run();
-				setPlaying(false);
-			}
-		}, (long) duration * speed);
-	}
-
-	public void loadFrame(int frame) {
+	@Override
+	public PlayerModelPose getPose(int frame, int id) {
 		double tempo = (fc.get("tempo") != null) ? fc.getDouble("tempo") : 20.0;
-		PlayerModel.Pose pose = getPose(frame * tempo / 20.0);
-		playerModel.loadPose(pose, location, yaw);
-	}
-
-	PlayerModel.Pose getPose(double frame) {
-		PlayerModel.Pose pose = new PlayerModel.Pose();
+		double i = frame * tempo / 20.0;
+		PlayerModelPose pose = new PlayerModelPose();
 		Keyframe keyframe;
-		keyframe = getKeyframe("char", frame);
+		keyframe = getKeyframe("char", i);
 		if (keyframe != null) {
 			pose.setCharPos(keyframe.getPos());
 			pose.setCharRot(keyframe.getRot());
 		}
-		keyframe = getKeyframe("head", frame);
+		keyframe = getKeyframe("head", i);
 		if (keyframe != null) {
 			pose.setHeadPos(keyframe.getPos());
 			pose.setHeadRot(keyframe.getRot());
 		}
-		keyframe = getKeyframe("body", frame);
+		keyframe = getKeyframe("body", i);
 		if (keyframe != null) {
 			pose.setBodyPos(keyframe.getPos());
 			pose.setBodyRot(keyframe.getRot());
 			pose.setBodyBend(keyframe.getBend());
 		}
-		keyframe = getKeyframe("lLeg", frame);
+		keyframe = getKeyframe("lLeg", i);
 		if (keyframe != null) {
 			pose.setLLegPos(keyframe.getPos());
 			pose.setLLegRot(keyframe.getRot());
 			pose.setLLegBend(keyframe.getBend());
 		}
-		keyframe = getKeyframe("rLeg", frame);
+		keyframe = getKeyframe("rLeg", i);
 		if (keyframe != null) {
 			pose.setRLegPos(keyframe.getPos());
 			pose.setRLegRot(keyframe.getRot());
 			pose.setRLegBend(keyframe.getBend());
 		}
-		keyframe = getKeyframe("lArm", frame);
+		keyframe = getKeyframe("lArm", i);
 		if (keyframe != null) {
 			pose.setLArmPos(keyframe.getPos());
 			pose.setLArmRot(keyframe.getRot());
 			pose.setLArmBend(keyframe.getBend());
 		}
-		keyframe = getKeyframe("rArm", frame);
+		keyframe = getKeyframe("rArm", i);
 		if (keyframe != null) {
 			pose.setRArmPos(keyframe.getPos());
 			pose.setRArmRot(keyframe.getRot());
 			pose.setRArmBend(keyframe.getBend());
 		}
-		keyframe = getKeyframe("dick", frame);
+		keyframe = getKeyframe("dick", i);
 		if (keyframe != null)
 			pose.setDickRot(keyframe.getRot());
 		return pose;
+	}
+
+	@Override
+	public int getAnimationCount() {
+		return 0;
+	}
+
+	@Override
+	public int getFrameCount(int id) {
+		return 0;
 	}
 
 	Keyframe getKeyframe(String bodyPart, double frame) {
@@ -149,7 +121,7 @@ public class AnimationLoader {
 		if (fc.get(path + "bend") != null) bend = Math.toRadians(fc.getDouble(path + "bend"));
 		String transition = "linear";
 		if (fc.get(path + "transition") != null) transition = fc.getString(path + "transition");
-		return new Keyframe(pos, rot, bend, Ease.interpolationMap.get(transition));
+		return new Keyframe(pos, rot, bend, Ease.get(transition));
 	}
 
 	Keyframe rawGetKeyframe(String bodyPart, double frame, int prev, int next) {

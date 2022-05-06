@@ -9,6 +9,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.configuration.file.FileConfiguration;
+import ru.melonhell.animatronics.animation.reader.OldAnimationReader;
 import ru.melonhell.animatronics.init.Animatronics;
 import ru.melonhell.animatronics.legacy.wbjhlib.ConfigManager;
 import ru.melonhell.animatronics.models.player.PlayerModel;
@@ -24,10 +25,10 @@ public class Animation {
 
 	private final ConfigManager configManager;
 	private final ScheduleService scheduleService;
-	FileConfiguration fc;
-	String path;
+	private final FileConfiguration fc;
+	private final String path;
 
-	List<AnimationLoader> animationLoaders = new ArrayList<>();
+	List<AnimationPlayer> animationPlayers = new ArrayList<>();
 	int frames;
 	boolean cycle;
 	int duration;
@@ -44,12 +45,8 @@ public class Animation {
 	public Animation(String animName, PlayerModel[] dummies, Location location, double yaw, ConfigManager configManager, ScheduleService scheduleService) {
 		this.configManager = configManager;
 		this.scheduleService = scheduleService;
-		load(animName, dummies, location, yaw);
-	}
-
-	void load(String animName, PlayerModel[] dummies, Location location, double yaw) {
-		path = "animations" + File.separator + animName;
-		fc = configManager.get(path, "anim");
+		this.path = "animations" + File.separator + animName;
+		this.fc = configManager.get(path, "anim");
 
 		this.location = location;
 		this.yaw = yaw;
@@ -62,7 +59,8 @@ public class Animation {
 			if (i < dummies.length) {
 				String animFcName = fc.getString("animations." + i);
 				FileConfiguration animFc = configManager.get(path, animFcName);
-				animationLoaders.add(new AnimationLoader(dummies[i], animFc, location, yaw, scheduleService));
+				OldAnimationReader oldAnimationReader = new OldAnimationReader(animFc);
+				animationPlayers.add(new AnimationPlayer(dummies[i], location, yaw, scheduleService, oldAnimationReader));
 			}
 		}
 	}
@@ -115,9 +113,9 @@ public class Animation {
 		setPlaying(true);
 		if (isPlaying()) {
 			playAudio();
-			for (AnimationLoader animationLoader : animationLoaders) {
-				if (cycle) animationLoader.playCycle(duration, frames, 1);
-				else animationLoader.play(duration, 1);
+			for (AnimationPlayer animationPlayer : animationPlayers) {
+				if (cycle) animationPlayer.playCycle(duration, frames, 1);
+				else animationPlayer.play(duration, 1);
 			}
 		}
 		scheduleService.runSyncTask(() -> {
@@ -131,8 +129,8 @@ public class Animation {
 
 	public void stop() {
 		setPlaying(false);
-		for (AnimationLoader animationLoader : animationLoaders) {
-			animationLoader.stop();
+		for (AnimationPlayer animationPlayer : animationPlayers) {
+			animationPlayer.stop();
 		}
 		stopAudio();
 		callback.run();

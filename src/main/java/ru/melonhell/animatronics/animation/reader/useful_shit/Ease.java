@@ -1,18 +1,22 @@
-package ru.melonhell.animatronics.animation_new;
+package ru.melonhell.animatronics.animation.reader.useful_shit;
 
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
 public class Ease {
-	public static final Map<String, Interpolation> interpolationMap;
+	private static final Map<String, Transition> TRANSITION_MAP;
 
-	public interface Interpolation {
+	public interface Transition {
 		double interpolate(double x);
 	}
 
+	public static Transition get(String name) {
+		return TRANSITION_MAP.get(name);
+	}
+
 	static {
-		Map<String, Interpolation> map = new HashMap<>();
+		Map<String, Transition> map = new HashMap<>();
 
 		map.put("linear", x -> x);
 		map.put("instant", x -> 0);
@@ -47,7 +51,7 @@ public class Ease {
 		map.put("easeoutbounce", Ease::easeOutBounce);
 		map.put("easeinoutbounce", Ease::easeInOutBounce);
 
-		interpolationMap = Collections.unmodifiableMap(map);
+		TRANSITION_MAP = Collections.unmodifiableMap(map);
 	}
 
 
