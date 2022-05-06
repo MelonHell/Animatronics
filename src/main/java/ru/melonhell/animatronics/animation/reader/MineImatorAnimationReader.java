@@ -91,42 +91,50 @@ public class MineImatorAnimationReader implements IAnimationReader {
 		List<Integer> keys = timelineKeyframes.keySet().stream().map(Integer::parseInt).collect(Collectors.toList());
 		if (keys.size() == 0) return null;
 		Collections.sort(keys);
+		Keyframe keyframe = null;
 		if (frame == 0 || keys.size() == 1) // Если кадр первый или единственный
-			return rawGetKeyframe(timelineKeyframes, keys.get(0), false);
+			keyframe = rawGetKeyframe(timelineKeyframes, keys.get(0));
 		if (frame > keys.get(keys.size() - 1)) // Если кадр после последнего
-			return rawGetKeyframe(timelineKeyframes, keys.get(keys.size() - 1), true);
+			keyframe = rawGetKeyframe(timelineKeyframes, keys.get(keys.size() - 1));
 		for (int i = 0; i < keys.size(); i++) { // Остальные кадры
-			if (keys.get(i) > frame)
-				return rawGetKeyframe(timelineKeyframes, frame, keys.get(i), keys.get(i - 1));
+			if (keys.get(i) > frame) {
+				keyframe = rawGetKeyframe(timelineKeyframes, frame, keys.get(i), keys.get(i - 1));
+				break;
+			}
 		}
-		return null;
+		if (keyframe == null) return null;
+		return convertZXYtoXZY(keyframe);
 	}
 
-	Keyframe rawGetKeyframe(Map<String, TimelineKeyframe> timelineKeyframes, int frame, boolean convert) {
+	Keyframe convertZXYtoXZY(Keyframe keyframe) {
+		EulerAngle rot = MathShit.convertZXYtoXZY(keyframe.getRot());
+		keyframe.setRot(rot);
+		return keyframe;
+	}
+
+	Keyframe rawGetKeyframe(Map<String, TimelineKeyframe> timelineKeyframes, int frame) {
 		TimelineKeyframe timelineKeyframe = timelineKeyframes.get(String.valueOf(frame));
 		double posX = timelineKeyframe.getPosX();
-		double posY = timelineKeyframe.getPosY();
-		double posZ = timelineKeyframe.getPosZ();
+		double posY = timelineKeyframe.getPosZ();
+		double posZ = timelineKeyframe.getPosY();
 		org.bukkit.util.Vector pos = new Vector(posX / 16f, posY / 16f, posZ / 16f);
 		double rotX = timelineKeyframe.getRotX();
-		double rotY = timelineKeyframe.getRotY();
-		double rotZ = timelineKeyframe.getRotZ();
+		double rotY = timelineKeyframe.getRotZ();
+		double rotZ = timelineKeyframe.getRotY();
 		EulerAngle rot = new EulerAngle(Math.toRadians(rotX), -Math.toRadians(rotY), Math.toRadians(rotZ));
-		if (convert) rot = MathShit.convertZXYtoXZY(rot);
-		double bend = timelineKeyframe.getBendAngleX();
+		double bend = Math.toRadians(timelineKeyframe.getBendAngleX());
 		String transitionName = timelineKeyframe.getTransition();
 		if (transitionName == null) transitionName = "linear";
 		return new Keyframe(pos, rot, bend, Ease.get(transitionName));
 	}
 
 	Keyframe rawGetKeyframe(Map<String, TimelineKeyframe> timelineKeyframes, double frame, int prev, int next) {
-		Keyframe keyframePrev = rawGetKeyframe(timelineKeyframes, prev, false);
-		Keyframe keyframeNext = rawGetKeyframe(timelineKeyframes, next, false);
+		Keyframe keyframePrev = rawGetKeyframe(timelineKeyframes, prev);
+		Keyframe keyframeNext = rawGetKeyframe(timelineKeyframes, next);
 		double rawValue = (frame - prev) / (next - prev);
 		double value = keyframePrev.getTransition().interpolate(rawValue);
 		Vector pos = MathShit.average(keyframePrev.getPos(), keyframeNext.getPos(), value);
 		EulerAngle rot = MathShit.average(keyframePrev.getRot(), keyframeNext.getRot(), value);
-		rot = MathShit.convertZXYtoXZY(rot);
 		double bend = MathShit.average(keyframePrev.getBend(), keyframeNext.getBend(), value);
 		return new Keyframe(pos, rot, bend, keyframePrev.getTransition());
 	}

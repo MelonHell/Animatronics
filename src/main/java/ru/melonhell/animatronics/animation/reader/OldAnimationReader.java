@@ -3,6 +3,7 @@ package ru.melonhell.animatronics.animation.reader;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
+import org.bukkit.Bukkit;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.util.EulerAngle;
@@ -94,18 +95,28 @@ public class OldAnimationReader implements IAnimationReader {
 		keyframes_fc.forEach(keyframe -> keyframes.add(Integer.valueOf(keyframe)));
 		if (keyframes.size() == 0) return null;
 		Collections.sort(keyframes);
+		Keyframe keyframe = null;
 		if (frame == 0 || keyframes.size() == 1) // Если кадр первый или единственный
-			return rawGetKeyframe(bodyPart, keyframes.get(0), false);
+			keyframe = rawGetKeyframe(bodyPart, keyframes.get(0));
 		if (frame > keyframes.get(keyframes.size() - 1)) // Если кадр после последнего
-			return rawGetKeyframe(bodyPart, keyframes.get(keyframes.size() - 1), true);
+			keyframe = rawGetKeyframe(bodyPart, keyframes.get(keyframes.size() - 1));
 		for (int i = 0; i < keyframes.size(); i++) { // Остальные кадры
-			if (keyframes.get(i) > frame)
-				return rawGetKeyframe(bodyPart, frame, keyframes.get(i), keyframes.get(i - 1));
+			if (keyframes.get(i) > frame) {
+				keyframe = rawGetKeyframe(bodyPart, frame, keyframes.get(i), keyframes.get(i - 1));
+				break;
+			}
 		}
-		return null;
+		if (keyframe == null) return null;
+		return convertZXYtoXZY(keyframe);
 	}
 
-	Keyframe rawGetKeyframe(String bodyPart, int frame, boolean convert) {
+	Keyframe convertZXYtoXZY(Keyframe keyframe) {
+		EulerAngle rot = MathShit.convertZXYtoXZY(keyframe.getRot());
+		keyframe.setRot(rot);
+		return keyframe;
+	}
+
+	Keyframe rawGetKeyframe(String bodyPart, int frame) {
 		String path = String.format("%s.keyframes.%d.", bodyPart, frame);
 		double posX = fc.getDouble(path + "posX");
 		double posY = fc.getDouble(path + "posY");
@@ -115,22 +126,18 @@ public class OldAnimationReader implements IAnimationReader {
 		double rotY = fc.getDouble(path + "rotY");
 		double rotZ = fc.getDouble(path + "rotZ");
 		EulerAngle rot = new EulerAngle(Math.toRadians(rotX), -Math.toRadians(rotY), Math.toRadians(rotZ));
-		if (convert) rot = MathShit.convertZXYtoXZY(rot);
-		double bend = 0;
-		if (fc.get(path + "bend") != null) bend = Math.toRadians(fc.getDouble(path + "bend"));
-		String transition = "linear";
-		if (fc.get(path + "transition") != null) transition = fc.getString(path + "transition");
-		return new Keyframe(pos, rot, bend, Ease.get(transition));
+		double bend = Math.toRadians(fc.getDouble(path + "bend", 0));
+		String transitionName = fc.getString(path + "transition", "linear");
+		return new Keyframe(pos, rot, bend, Ease.get(transitionName));
 	}
 
 	Keyframe rawGetKeyframe(String bodyPart, double frame, int prev, int next) {
-		Keyframe keyframePrev = rawGetKeyframe(bodyPart, prev, false);
-		Keyframe keyframeNext = rawGetKeyframe(bodyPart, next, false);
+		Keyframe keyframePrev = rawGetKeyframe(bodyPart, prev);
+		Keyframe keyframeNext = rawGetKeyframe(bodyPart, next);
 		double rawValue = (frame - prev) / (next - prev);
 		double value = keyframePrev.getTransition().interpolate(rawValue);
 		Vector pos = MathShit.average(keyframePrev.getPos(), keyframeNext.getPos(), value);
 		EulerAngle rot = MathShit.average(keyframePrev.getRot(), keyframeNext.getRot(), value);
-		rot = MathShit.convertZXYtoXZY(rot);
 		double bend = MathShit.average(keyframePrev.getBend(), keyframeNext.getBend(), value);
 		return new Keyframe(pos, rot, bend, keyframePrev.getTransition());
 	}
