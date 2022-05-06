@@ -9,7 +9,6 @@ import ru.spliterash.springspigot.commands.SpigotCommand;
 
 @RequiredArgsConstructor
 @Deprecated
-@SpigotCommand(command = "generateskin")
 public class CommandGenerateSkin implements CommandExecutor {
 
 	private final SkinGenerator skinGenerator;

@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics.funcs;
+package ru.melonhell.animatronics.utils;
 
 import lombok.experimental.UtilityClass;
 import org.apache.commons.math3.geometry.euclidean.threed.Rotation;

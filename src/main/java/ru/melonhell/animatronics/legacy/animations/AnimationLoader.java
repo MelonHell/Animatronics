@@ -9,7 +9,7 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 import ru.melonhell.animatronics.animation_new.Ease;
-import ru.melonhell.animatronics.funcs.MathShit;
+import ru.melonhell.animatronics.utils.MathShit;
 import ru.melonhell.animatronics.models.player.PlayerModel;
 import ru.spliterash.springspigot.schedule.ScheduleService;
 

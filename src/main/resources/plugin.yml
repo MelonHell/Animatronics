@@ -6,15 +6,5 @@ authors: [ MelonHell ]
 depend:
   - PacketStandLib
   - SpringSpigot
-  - MelonCore
 softdepend:
   - NoteBlockAPI
-commands:
-  generateskin:
-    description: generateskin
-    usage: /generateskin <name> <url>
-    permission: wbjh.admin
-  playanim:
-    description: playanim
-    usage: /playanim <player> <name>
-    permission: wbjh.admin

@@ -7,11 +7,11 @@ import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
-import ru.melonhell.meloncore.utils.HeadUtils;
+import ru.melonhell.animatronics.utils.HeadUtils;
 import ru.melonhell.packetstandlib.armorstands.IPacketStand;
 import ru.melonhell.packetstandlib.armorstands.MultiArmorStand;
 import ru.melonhell.packetstandlib.model.Model;
-import ru.melonhell.animatronics.funcs.MathShit;
+import ru.melonhell.animatronics.utils.MathShit;
 
 public class MiniSkullModel implements ISkullModel {
 

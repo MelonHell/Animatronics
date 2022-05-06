@@ -1,5 +1,8 @@
 package ru.melonhell.animatronics.commands;
 
+import co.aikar.commands.BaseCommand;
+import co.aikar.commands.PaperCommandManager;
+import co.aikar.commands.annotation.*;
 import com.google.common.collect.ImmutableList;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
@@ -7,13 +10,10 @@ import org.bukkit.entity.Player;
 import org.springframework.stereotype.Component;
 import ru.melonhell.animatronics.camera.CameraManager;
 import ru.melonhell.animatronics.legacy.animations.PlayerAnimation;
+import ru.melonhell.animatronics.legacy.utils.CooldownUtils;
 import ru.melonhell.animatronics.legacy.wbjhlib.ConfigManager;
 import ru.melonhell.animatronics.skins.SkinGenerator;
 import ru.melonhell.animatronics.skins.SkinLoader;
-import ru.melonhell.meloncore.libs.co.aikar.commands.BaseCommand;
-import ru.melonhell.meloncore.libs.co.aikar.commands.PaperCommandManager;
-import ru.melonhell.meloncore.libs.co.aikar.commands.annotation.*;
-import ru.melonhell.meloncore.utils.CooldownUtils;
 import ru.spliterash.springspigot.schedule.ScheduleService;
 
 @Component

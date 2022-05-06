@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics.funcs;
+package ru.melonhell.animatronics.utils;
 
 import org.bukkit.Location;
 import org.bukkit.util.RayTraceResult;

@@ -6,7 +6,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
 import ru.melonhell.animatronics.camera.Camera;
 import ru.melonhell.animatronics.camera.CameraManager;
-import ru.melonhell.animatronics.funcs.RayTrace;
+import ru.melonhell.animatronics.utils.RayTrace;
 import ru.melonhell.animatronics.legacy.wbjhlib.ConfigManager;
 import ru.melonhell.animatronics.models.player.PlayerModel;
 import ru.melonhell.animatronics.skins.SkinLoader;

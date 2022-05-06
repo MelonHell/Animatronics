@@ -10,8 +10,8 @@ import org.bukkit.plugin.Plugin;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import ru.melonhell.packetstandlib.armorstands.BukkitPacketStand;
-import ru.melonhell.animatronics.funcs.MathShit;
-import ru.melonhell.animatronics.funcs.RayTrace;
+import ru.melonhell.animatronics.utils.MathShit;
+import ru.melonhell.animatronics.utils.RayTrace;
 
 @Getter
 @RequiredArgsConstructor

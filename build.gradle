@@ -20,13 +20,23 @@ repositories {
         name = 'sonatype'
         url = 'https://oss.sonatype.org/content/groups/public/'
     }
-    maven { // NoteBlockAPI
-        url 'https://jitpack.io'
-    }
-    maven { // SkinsRestorer
-        name = 'codemc-snapshots'
-        url = 'https://repo.codemc.org/repository/maven-snapshots/'
-    }
+    maven { url 'https://jitpack.io' } // NoteBlockAPI
+    maven { url "https://repo.aikar.co/content/groups/aikar/" } // ACF
+}
+
+dependencies {
+    compileOnly 'org.spigotmc:spigot:1.16.5-R0.1-SNAPSHOT'
+
+    compileOnly fileTree(include: ['*.jar'], dir: 'libs')
+
+    compileOnly 'com.github.koca2000:NoteBlockAPI:1.6.1'
+
+    implementation 'co.aikar:acf-paper:0.5.1-SNAPSHOT'
+
+    implementation 'org.apache.commons:commons-math3:3.6.1'
+    implementation 'org.apache.httpcomponents:httpclient:4.5.13'
+    implementation 'org.apache.httpcomponents:httpmime:4.5.13'
+    implementation 'com.googlecode.json-simple:json-simple:1.1.1'
 }
 
 task relocateShadowJar(type: ConfigureShadowRelocation) {
@@ -37,19 +47,6 @@ task relocateShadowJar(type: ConfigureShadowRelocation) {
 shadowJar {
     archiveFileName.set("${project.name}.jar")
     dependsOn(relocateShadowJar)
-}
-
-dependencies {
-    compileOnly 'org.spigotmc:spigot:1.16.5-R0.1-SNAPSHOT'
-
-    compileOnly fileTree(include: ['*.jar'], dir: 'libs')
-
-    compileOnly 'com.github.koca2000:NoteBlockAPI:1.6.1'
-
-    implementation 'org.apache.commons:commons-math3:3.6.1'
-    implementation 'org.apache.httpcomponents:httpclient:4.5.13'
-    implementation 'org.apache.httpcomponents:httpmime:4.5.13'
-    implementation 'com.googlecode.json-simple:json-simple:1.1.1'
 }
 
 def targetJavaVersion = 8

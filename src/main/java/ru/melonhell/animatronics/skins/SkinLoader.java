@@ -4,9 +4,9 @@ import lombok.RequiredArgsConstructor;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 import org.springframework.stereotype.Component;
-import ru.melonhell.meloncore.utils.SkinUtils;
 import ru.melonhell.animatronics.legacy.wbjhlib.ConfigManager;
 import ru.melonhell.animatronics.models.player.PlayerModel;
+import ru.melonhell.animatronics.utils.SkinUtils;
 
 @RequiredArgsConstructor
 @Component
