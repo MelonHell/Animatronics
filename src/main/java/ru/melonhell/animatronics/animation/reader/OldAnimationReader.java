@@ -20,7 +20,6 @@ import java.util.Set;
 @Getter
 @Setter
 @RequiredArgsConstructor
-@Deprecated
 public class OldAnimationReader implements IAnimationReader {
 
 	private final FileConfiguration fc;

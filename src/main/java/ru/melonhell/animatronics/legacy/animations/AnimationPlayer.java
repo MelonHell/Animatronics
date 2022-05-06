@@ -3,10 +3,13 @@ package ru.melonhell.animatronics.legacy.animations;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import ru.melonhell.animatronics.animation.reader.IAnimationReader;
 import ru.melonhell.animatronics.animation.reader.OldAnimationReader;
 import ru.melonhell.animatronics.models.player.PlayerModel;
 import ru.melonhell.animatronics.models.pose.PlayerModelPose;
+import ru.melonhell.animatronics.models.pose.Pose;
 import ru.spliterash.springspigot.schedule.ScheduleService;
 
 @Getter
@@ -19,7 +22,8 @@ public class AnimationPlayer {
 	private final Location location;
 	private final double yaw;
 	private final ScheduleService scheduleService;
-	private final OldAnimationReader animationReader;
+	private final IAnimationReader animationReader;
+	private final int poseId;
 
 	Runnable callback = () -> {
 	};
@@ -52,7 +56,9 @@ public class AnimationPlayer {
 	}
 
 	public void loadFrame(int frame) {
-		PlayerModelPose pose = animationReader.getPose(frame, 0);
-		playerModel.loadPose(pose, location, yaw);
+		Pose pose = animationReader.getPose(frame, poseId);
+		if (pose instanceof PlayerModelPose) {
+			playerModel.loadPose((PlayerModelPose) pose, location, yaw);
+		}
 	}
 }

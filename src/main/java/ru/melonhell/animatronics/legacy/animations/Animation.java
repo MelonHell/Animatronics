@@ -9,6 +9,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.configuration.file.FileConfiguration;
+import ru.melonhell.animatronics.animation.reader.MineImatorAnimationReader;
 import ru.melonhell.animatronics.animation.reader.OldAnimationReader;
 import ru.melonhell.animatronics.init.Animatronics;
 import ru.melonhell.animatronics.legacy.wbjhlib.ConfigManager;
@@ -16,6 +17,7 @@ import ru.melonhell.animatronics.models.player.PlayerModel;
 import ru.spliterash.springspigot.schedule.ScheduleService;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -57,10 +59,21 @@ public class Animation {
 		int charsCount = fc.getInt("charsCount");
 		for (int i = 0; i < charsCount; i++) {
 			if (i < dummies.length) {
-				String animFcName = fc.getString("animations." + i);
-				FileConfiguration animFc = configManager.get(path, animFcName);
-				OldAnimationReader oldAnimationReader = new OldAnimationReader(animFc);
-				animationPlayers.add(new AnimationPlayer(dummies[i], location, yaw, scheduleService, oldAnimationReader));
+				String mineimatorFile = fc.getString("mineimator_file");
+				if (mineimatorFile != null) {
+					try {
+						MineImatorAnimationReader mineImatorAnimationReader = new MineImatorAnimationReader(Animatronics.getPlugin(Animatronics.class).getDataFolder().getAbsolutePath() + "/" + path + "/" + mineimatorFile);
+						animationPlayers.add(new AnimationPlayer(dummies[i], location, yaw, scheduleService, mineImatorAnimationReader, i));
+					} catch (IOException e) {
+						e.printStackTrace();
+					}
+				}
+				else {
+					String animFcName = fc.getString("animations." + i);
+					FileConfiguration animFc = configManager.get(path, animFcName);
+					OldAnimationReader oldAnimationReader = new OldAnimationReader(animFc);
+					animationPlayers.add(new AnimationPlayer(dummies[i], location, yaw, scheduleService, oldAnimationReader, 0));
+				}
 			}
 		}
 	}
