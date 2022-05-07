@@ -10,7 +10,7 @@ import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.configuration.file.FileConfiguration;
 import ru.melonhell.animatronics.animation.reader.MineImatorAnimationReader;
-import ru.melonhell.animatronics.animation.reader.OldAnimationReader;
+import ru.melonhell.animatronics.animation.reader.PlayerDummiesAnimationReader;
 import ru.melonhell.animatronics.init.Animatronics;
 import ru.melonhell.animatronics.legacy.wbjhlib.ConfigManager;
 import ru.melonhell.animatronics.models.player.PlayerModel;
@@ -57,23 +57,27 @@ public class Animation {
 		duration = fc.getInt("duration");
 
 		int charsCount = fc.getInt("charsCount");
-		for (int i = 0; i < charsCount; i++) {
-			if (i < dummies.length) {
-				String mineimatorFile = fc.getString("mineimator_file");
-				if (mineimatorFile != null) {
-					try {
-						MineImatorAnimationReader mineImatorAnimationReader = new MineImatorAnimationReader(Animatronics.getPlugin(Animatronics.class).getDataFolder().getAbsolutePath() + "/" + path + "/" + mineimatorFile);
-						animationPlayers.add(new AnimationPlayer(dummies[i], location, yaw, scheduleService, mineImatorAnimationReader, i));
-					} catch (IOException e) {
-						e.printStackTrace();
-					}
+
+		String mineimatorFile = fc.getString("mineimator_file");
+		if (mineimatorFile != null) {
+			try {
+				MineImatorAnimationReader mineImatorAnimationReader = new MineImatorAnimationReader(Animatronics.getPlugin(Animatronics.class).getDataFolder().getAbsolutePath() + "/" + path + "/" + mineimatorFile);
+				for (int i = 0; i < charsCount; i++) {
+					animationPlayers.add(new AnimationPlayer(dummies[i], location, yaw, scheduleService, mineImatorAnimationReader, i));
 				}
-				else {
-					String animFcName = fc.getString("animations." + i);
-					FileConfiguration animFc = configManager.get(path, animFcName);
-					OldAnimationReader oldAnimationReader = new OldAnimationReader(animFc);
-					animationPlayers.add(new AnimationPlayer(dummies[i], location, yaw, scheduleService, oldAnimationReader, 0));
-				}
+			} catch (IOException e) {
+				e.printStackTrace();
+			}
+		} else {
+			List<FileConfiguration> fcList = new ArrayList<>();
+			for (int i = 0; i < charsCount; i++) {
+				String animFcName = fc.getString("animations." + i);
+				FileConfiguration animFc = configManager.get(path, animFcName);
+				fcList.add(animFc);
+			}
+			PlayerDummiesAnimationReader playerDummiesAnimationReader = new PlayerDummiesAnimationReader(fcList);
+			for (int i = 0; i < charsCount; i++) {
+				animationPlayers.add(new AnimationPlayer(dummies[i], location, yaw, scheduleService, playerDummiesAnimationReader, i));
 			}
 		}
 	}

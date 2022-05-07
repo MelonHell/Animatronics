@@ -1,7 +1,6 @@
 package ru.melonhell.animatronics.animation.reader;
 
 import com.google.gson.Gson;
-import org.bukkit.Bukkit;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 import ru.melonhell.animatronics.animation.reader.useful_shit.Ease;
@@ -10,7 +9,6 @@ import ru.melonhell.animatronics.animation.reader.useful_shit.miproject.MiProjec
 import ru.melonhell.animatronics.animation.reader.useful_shit.miproject.timeline.Timeline;
 import ru.melonhell.animatronics.animation.reader.useful_shit.miproject.timeline.TimelineKeyframe;
 import ru.melonhell.animatronics.models.pose.PlayerModelPose;
-import ru.melonhell.animatronics.models.pose.Pose;
 import ru.melonhell.animatronics.utils.MathShit;
 
 import java.io.IOException;
@@ -142,10 +140,5 @@ public class MineImatorAnimationReader implements IAnimationReader {
 	@Override
 	public int getAnimationCount() {
 		return charIds.size();
-	}
-
-	@Override
-	public int getFrameCount(int id) {
-		return 0;
 	}
 }
