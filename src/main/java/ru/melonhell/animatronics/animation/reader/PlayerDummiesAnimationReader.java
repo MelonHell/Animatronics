@@ -80,7 +80,7 @@ public class PlayerDummiesAnimationReader implements IAnimationReader {
 
 	@Override
 	public int getAnimationCount() {
-		return 1;
+		return fcList.size();
 	}
 
 	Keyframe getKeyframe(String bodyPart, double frame, int id) {

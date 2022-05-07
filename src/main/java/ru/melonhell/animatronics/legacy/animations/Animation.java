@@ -8,16 +8,17 @@ import lombok.Setter;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Sound;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
-import ru.melonhell.animatronics.animation.reader.MineImatorAnimationReader;
-import ru.melonhell.animatronics.animation.reader.PlayerDummiesAnimationReader;
+import org.bukkit.plugin.java.JavaPlugin;
+import ru.melonhell.animatronics.animation.reader.AnimationReaderFactory;
+import ru.melonhell.animatronics.animation.reader.IAnimationReader;
 import ru.melonhell.animatronics.init.Animatronics;
 import ru.melonhell.animatronics.legacy.wbjhlib.ConfigManager;
 import ru.melonhell.animatronics.models.player.PlayerModel;
 import ru.spliterash.springspigot.schedule.ScheduleService;
 
 import java.io.File;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -29,6 +30,8 @@ public class Animation {
 	private final ScheduleService scheduleService;
 	private final FileConfiguration fc;
 	private final String path;
+	private final AnimationReaderFactory animationReaderFactory;
+	private final JavaPlugin javaPlugin;
 
 	List<AnimationPlayer> animationPlayers = new ArrayList<>();
 	int frames;
@@ -44,42 +47,54 @@ public class Animation {
 	@Setter
 	boolean isPlaying = false;
 
-	public Animation(String animName, PlayerModel[] dummies, Location location, double yaw, ConfigManager configManager, ScheduleService scheduleService) {
+	public Animation(String animName, PlayerModel[] dummies, Location location, double yaw, ConfigManager configManager, ScheduleService scheduleService, AnimationReaderFactory animationReaderFactory, JavaPlugin javaPlugin) {
 		this.configManager = configManager;
 		this.scheduleService = scheduleService;
 		this.path = "animations" + File.separator + animName;
-		this.fc = configManager.get(path, "anim");
+		this.fc = configManager.get(path, "animation");
 
 		this.location = location;
 		this.yaw = yaw;
+		this.animationReaderFactory = animationReaderFactory;
+		this.javaPlugin = javaPlugin;
 		frames = fc.getInt("frames");
 		cycle = fc.getBoolean("cycle");
 		duration = fc.getInt("duration");
 
 		int charsCount = fc.getInt("charsCount");
 
-		String mineimatorFile = fc.getString("mineimator_file");
-		if (mineimatorFile != null) {
-			try {
-				MineImatorAnimationReader mineImatorAnimationReader = new MineImatorAnimationReader(Animatronics.getPlugin(Animatronics.class).getDataFolder().getAbsolutePath() + "/" + path + "/" + mineimatorFile);
-				for (int i = 0; i < charsCount; i++) {
-					animationPlayers.add(new AnimationPlayer(dummies[i], location, yaw, scheduleService, mineImatorAnimationReader, i));
-				}
-			} catch (IOException e) {
-				e.printStackTrace();
-			}
-		} else {
-			List<FileConfiguration> fcList = new ArrayList<>();
-			for (int i = 0; i < charsCount; i++) {
-				String animFcName = fc.getString("animations." + i);
-				FileConfiguration animFc = configManager.get(path, animFcName);
-				fcList.add(animFc);
-			}
-			PlayerDummiesAnimationReader playerDummiesAnimationReader = new PlayerDummiesAnimationReader(fcList);
-			for (int i = 0; i < charsCount; i++) {
-				animationPlayers.add(new AnimationPlayer(dummies[i], location, yaw, scheduleService, playerDummiesAnimationReader, i));
-			}
+		String loaderName = fc.getString("animation.loader");
+		ConfigurationSection argsSection = fc.getConfigurationSection("animation.args");
+
+		IAnimationReader animationReader = this.animationReaderFactory.getAnimationReader(loaderName, new File(this.javaPlugin.getDataFolder() + File.separator + path), argsSection.getValues(true));
+		Bukkit.broadcastMessage("anims: " + animationReader.getAnimationCount() + " dummies: " + dummies.length);
+		for (int i = 0; i < Math.min(animationReader.getAnimationCount(), dummies.length); i++) {
+			animationPlayers.add(new AnimationPlayer(dummies[i], location, yaw, scheduleService, animationReader, i));
 		}
+
+
+//		String mineimatorFile = fc.getString("mineimator_file");
+//		if (mineimatorFile != null) {
+//			try {
+//				MineImatorAnimationReader mineImatorAnimationReader = new MineImatorAnimationReader(Animatronics.getPlugin(Animatronics.class).getDataFolder().getAbsolutePath() + "/" + path + "/" + mineimatorFile);
+//				for (int i = 0; i < charsCount; i++) {
+//					animationPlayers.add(new AnimationPlayer(dummies[i], location, yaw, scheduleService, mineImatorAnimationReader, i));
+//				}
+//			} catch (IOException e) {
+//				e.printStackTrace();
+//			}
+//		} else {
+//			List<FileConfiguration> fcList = new ArrayList<>();
+//			for (int i = 0; i < charsCount; i++) {
+//				String animFcName = fc.getString("animations." + i);
+//				FileConfiguration animFc = configManager.get(path, animFcName);
+//				fcList.add(animFc);
+//			}
+//			PlayerDummiesAnimationReader playerDummiesAnimationReader = new PlayerDummiesAnimationReader(fcList);
+//			for (int i = 0; i < charsCount; i++) {
+//				animationPlayers.add(new AnimationPlayer(dummies[i], location, yaw, scheduleService, playerDummiesAnimationReader, i));
+//			}
+//		}
 	}
 
 	boolean hasNBS() {

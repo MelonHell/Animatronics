@@ -7,7 +7,9 @@ import com.google.common.collect.ImmutableList;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.java.JavaPlugin;
 import org.springframework.stereotype.Component;
+import ru.melonhell.animatronics.animation.reader.AnimationReaderFactory;
 import ru.melonhell.animatronics.camera.CameraManager;
 import ru.melonhell.animatronics.legacy.animations.PlayerAnimation;
 import ru.melonhell.animatronics.legacy.utils.CooldownUtils;
@@ -26,14 +28,18 @@ public class AnimatronicsCommand extends BaseCommand {
 	private final ScheduleService scheduleService;
 	private final CooldownUtils cooldownUtils;
 	private final SkinGenerator skinGenerator;
+	private final AnimationReaderFactory animationReaderFactory;
+	private final JavaPlugin javaPlugin;
 
-	public AnimatronicsCommand(PaperCommandManager paperCommandManager, SkinLoader skinLoader, CameraManager cameraManager, ConfigManager configManager, ScheduleService scheduleService, CooldownUtils cooldownUtils, SkinGenerator skinGenerator) {
+	public AnimatronicsCommand(PaperCommandManager paperCommandManager, SkinLoader skinLoader, CameraManager cameraManager, ConfigManager configManager, ScheduleService scheduleService, CooldownUtils cooldownUtils, SkinGenerator skinGenerator, AnimationReaderFactory animationReaderFactory, JavaPlugin javaPlugin) {
 		this.skinLoader = skinLoader;
 		this.cameraManager = cameraManager;
 		this.configManager = configManager;
 		this.scheduleService = scheduleService;
 		this.cooldownUtils = cooldownUtils;
 		this.skinGenerator = skinGenerator;
+		this.animationReaderFactory = animationReaderFactory;
+		this.javaPlugin = javaPlugin;
 		paperCommandManager.registerCommand(this);
 		paperCommandManager.getCommandCompletions().registerCompletion("animation", context -> configManager.getFolders("animations"));
 		paperCommandManager.getCommandCompletions().registerCompletion("boolean", context -> ImmutableList.of("true", "false"));
@@ -53,7 +59,7 @@ public class AnimatronicsCommand extends BaseCommand {
 		if (player == null) return;
 		if (cameraManager.isLocked(player)) return;
 		if (cooldownUtils.cooldown(player, "animation", 30)) return;
-		PlayerAnimation animation = new PlayerAnimation(anim, skinLoader, cameraManager, configManager, scheduleService, player.getLocation());
+		PlayerAnimation animation = new PlayerAnimation(anim, skinLoader, cameraManager, configManager, scheduleService, player.getLocation(), animationReaderFactory, javaPlugin);
 		animation.addPlayer(player);
 		if (bot) animation.addBot("steve");
 		animation.play();

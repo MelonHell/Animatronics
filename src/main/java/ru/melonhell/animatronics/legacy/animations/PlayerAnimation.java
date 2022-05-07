@@ -3,7 +3,9 @@ package ru.melonhell.animatronics.legacy.animations;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.util.Vector;
+import ru.melonhell.animatronics.animation.reader.AnimationReaderFactory;
 import ru.melonhell.animatronics.camera.Camera;
 import ru.melonhell.animatronics.camera.CameraManager;
 import ru.melonhell.animatronics.utils.RayTrace;
@@ -25,6 +27,8 @@ public class PlayerAnimation {
 	private final ConfigManager configManager;
 	private final ScheduleService scheduleService;
 	private final Location location;
+	private final AnimationReaderFactory animationReaderFactory;
+	private final JavaPlugin javaPlugin;
 	List<AnimationMember> members = new ArrayList<>();
 	Animation animation;
 
@@ -64,7 +68,7 @@ public class PlayerAnimation {
 			}
 		}
 		PlayerModel[] dummiesArr = dummies.toArray(new PlayerModel[0]);
-		animation = new Animation(animName, dummiesArr, newLocation, Math.toRadians(newLocation.getYaw()), configManager, scheduleService);
+		animation = new Animation(animName, dummiesArr, newLocation, Math.toRadians(newLocation.getYaw()), configManager, scheduleService, animationReaderFactory, javaPlugin);
 		animation.setCallback(() -> {
 			for (AnimationMember member : members) {
 				if (member.isPlayer()) cameraManager.unlock(member.getPlayer());
