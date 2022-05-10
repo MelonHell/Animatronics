@@ -9,10 +9,10 @@ import org.bukkit.util.EulerAngle;
 @Setter
 @NoArgsConstructor
 public class StandPose extends Pose {
-	protected EulerAngle headRot = new EulerAngle(0, 0, 0);
-	protected EulerAngle bodyRot = new EulerAngle(0, 0, 0);
-	protected EulerAngle lLegRot = new EulerAngle(0, 0, 0);
-	protected EulerAngle rLegRot = new EulerAngle(0, 0, 0);
-	protected EulerAngle lArmRot = new EulerAngle(0, 0, 0);
-	protected EulerAngle rArmRot = new EulerAngle(0, 0, 0);
+    protected EulerAngle headRot = new EulerAngle(0, 0, 0);
+    protected EulerAngle bodyRot = new EulerAngle(0, 0, 0);
+    protected EulerAngle lLegRot = new EulerAngle(0, 0, 0);
+    protected EulerAngle rLegRot = new EulerAngle(0, 0, 0);
+    protected EulerAngle lArmRot = new EulerAngle(0, 0, 0);
+    protected EulerAngle rArmRot = new EulerAngle(0, 0, 0);
 }

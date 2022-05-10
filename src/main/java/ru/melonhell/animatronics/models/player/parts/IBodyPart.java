@@ -5,19 +5,19 @@ import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 
 public interface IBodyPart {
-	Location getLocation();
+    Location getLocation();
 
-	void setLocation(Location location);
+    void setLocation(Location location);
 
-	EulerAngle getRotation();
+    EulerAngle getRotation();
 
-	void setRotation(EulerAngle rotation);
+    void setRotation(EulerAngle rotation);
 
-	Vector getAxis();
+    Vector getAxis();
 
-	void setAxis(Vector axis);
+    void setAxis(Vector axis);
 
-	void remove();
+    void remove();
 
-	void update();
+    void update();
 }

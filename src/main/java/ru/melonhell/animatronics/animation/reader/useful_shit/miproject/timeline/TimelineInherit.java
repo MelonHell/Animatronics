@@ -5,26 +5,26 @@ import lombok.Getter;
 
 @Getter
 public class TimelineInherit {
-	@SerializedName("rot_point")
-	private boolean rotPoint;
-	@SerializedName("select")
-	private boolean select;
-	@SerializedName("color")
-	private boolean color;
-	@SerializedName("visibility")
-	private boolean visibility;
-	@SerializedName("texture")
-	private boolean texture;
-	@SerializedName("rotation")
-	private boolean rotation;
-	@SerializedName("alpha")
-	private boolean alpha;
-	@SerializedName("bend")
-	private boolean bend;
-	@SerializedName("glow_color")
-	private boolean glowColor;
-	@SerializedName("scale")
-	private boolean scale;
-	@SerializedName("position")
-	private boolean position;
+    @SerializedName("rot_point")
+    private boolean rotPoint;
+    @SerializedName("select")
+    private boolean select;
+    @SerializedName("color")
+    private boolean color;
+    @SerializedName("visibility")
+    private boolean visibility;
+    @SerializedName("texture")
+    private boolean texture;
+    @SerializedName("rotation")
+    private boolean rotation;
+    @SerializedName("alpha")
+    private boolean alpha;
+    @SerializedName("bend")
+    private boolean bend;
+    @SerializedName("glow_color")
+    private boolean glowColor;
+    @SerializedName("scale")
+    private boolean scale;
+    @SerializedName("position")
+    private boolean position;
 }

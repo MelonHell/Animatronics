@@ -12,8 +12,8 @@ import org.bukkit.util.Vector;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Keyframe {
-	private Vector pos = new Vector();
-	private EulerAngle rot = new EulerAngle(0, 0, 0);
-	private double bend = 0;
-	private Ease.Transition transition = Ease.get("linear");
+    private Vector pos = new Vector();
+    private EulerAngle rot = new EulerAngle(0, 0, 0);
+    private double bend = 0;
+    private Ease.Transition transition = Ease.get("linear");
 }

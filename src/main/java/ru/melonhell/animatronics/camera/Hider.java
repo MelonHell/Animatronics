@@ -10,23 +10,23 @@ import ru.melonhell.animatronics.init.Animatronics;
 @Component
 public class Hider {
 
-	private final Animatronics plugin;
+    private final Animatronics plugin;
 
-	public void hide(Player player) {
-		for (Player other : Bukkit.getServer().getOnlinePlayers()) {
-			if (!other.getName().equalsIgnoreCase(player.getName())) {
-				other.hidePlayer(plugin, player);
+    public void hide(Player player) {
+        for (Player other : Bukkit.getServer().getOnlinePlayers()) {
+            if (!other.getName().equalsIgnoreCase(player.getName())) {
+                other.hidePlayer(plugin, player);
 //				NmsUtils.getInstance().showTab(other, player);
-			}
-		}
-	}
+            }
+        }
+    }
 
-	public void show(Player player) {
-		for (Player other : Bukkit.getServer().getOnlinePlayers()) {
-			try {
-				other.showPlayer(plugin, player);
-			} catch (IllegalStateException ignored) {
-			}
-		}
-	}
+    public void show(Player player) {
+        for (Player other : Bukkit.getServer().getOnlinePlayers()) {
+            try {
+                other.showPlayer(plugin, player);
+            } catch (IllegalStateException ignored) {
+            }
+        }
+    }
 }

@@ -5,10 +5,10 @@ import lombok.Getter;
 
 @Getter
 public class TemplateModel {
-	@SerializedName("model_version")
-	private int modelVersion;
-	@SerializedName("name")
-	private String name;
-	@SerializedName("state")
-	private TemplateModelState state;
+    @SerializedName("model_version")
+    private int modelVersion;
+    @SerializedName("name")
+    private String name;
+    @SerializedName("state")
+    private TemplateModelState state;
 }

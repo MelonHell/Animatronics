@@ -10,6 +10,6 @@ import org.bukkit.util.Vector;
 @Setter
 @NoArgsConstructor
 public class Pose {
-	protected Vector charPos = new Vector();
-	protected EulerAngle charRot = new EulerAngle(0, 0, 0);
+    protected Vector charPos = new Vector();
+    protected EulerAngle charRot = new EulerAngle(0, 0, 0);
 }

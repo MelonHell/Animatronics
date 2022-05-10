@@ -18,32 +18,32 @@ import java.util.Map;
 @Component
 public class CameraManager implements Listener {
 
-	private final Plugin plugin;
-	private final Hider hider;
-	private final PacketStandService packetStandService;
-	Map<Player, Camera> playerCameraMap = new HashMap<>();
+    private final Plugin plugin;
+    private final Hider hider;
+    private final PacketStandService packetStandService;
+    Map<Player, Camera> playerCameraMap = new HashMap<>();
 
-	public boolean isLocked(Player player) {
-		return playerCameraMap.containsKey(player);
-	}
+    public boolean isLocked(Player player) {
+        return playerCameraMap.containsKey(player);
+    }
 
-	public Camera lock(Player player, Location center) {
-		if (playerCameraMap.containsKey(player)) {
-			playerCameraMap.get(player).stop();
-			playerCameraMap.remove(player);
-		}
-		Camera camera = new Camera(player, center, player.getLocation(), plugin, hider, packetStandService.createGroup(player.getLocation(), new AllWhoSee()));
-		playerCameraMap.put(player, camera);
-		camera.run();
-		return camera;
-	}
+    public Camera lock(Player player, Location center) {
+        if (playerCameraMap.containsKey(player)) {
+            playerCameraMap.get(player).stop();
+            playerCameraMap.remove(player);
+        }
+        Camera camera = new Camera(player, center, player.getLocation(), plugin, hider, packetStandService.createGroup(player.getLocation(), new AllWhoSee()));
+        playerCameraMap.put(player, camera);
+        camera.run();
+        return camera;
+    }
 
-	public void unlock(Player player) {
-		if (playerCameraMap.containsKey(player)) {
-			playerCameraMap.get(player).stop();
-			playerCameraMap.remove(player);
-		}
-	}
+    public void unlock(Player player) {
+        if (playerCameraMap.containsKey(player)) {
+            playerCameraMap.get(player).stop();
+            playerCameraMap.remove(player);
+        }
+    }
 
 //	@EventHandler
 //	public void onPlayerMove(PlayerMoveEvent event) {
@@ -64,35 +64,35 @@ public class CameraManager implements Listener {
 //		}
 //	}
 
-	@EventHandler
-	public void onPlayerQuit(PlayerQuitEvent event) {
-		if (isLocked(event.getPlayer())) unlock(event.getPlayer());
-	}
+    @EventHandler
+    public void onPlayerQuit(PlayerQuitEvent event) {
+        if (isLocked(event.getPlayer())) unlock(event.getPlayer());
+    }
 
-	@EventHandler
-	public void onPlayerJoin(PlayerJoinEvent event) {
-		if (isLocked(event.getPlayer())) unlock(event.getPlayer());
-	}
+    @EventHandler
+    public void onPlayerJoin(PlayerJoinEvent event) {
+        if (isLocked(event.getPlayer())) unlock(event.getPlayer());
+    }
 
-	@EventHandler
-	public void onPlayerInteract(PlayerInteractEvent event) {
-		if (isLocked(event.getPlayer())) event.setCancelled(true);
-	}
+    @EventHandler
+    public void onPlayerInteract(PlayerInteractEvent event) {
+        if (isLocked(event.getPlayer())) event.setCancelled(true);
+    }
 
-	@EventHandler
-	public void onPlayerDropItem(PlayerDropItemEvent event) {
-		if (isLocked(event.getPlayer())) event.setCancelled(true);
-	}
+    @EventHandler
+    public void onPlayerDropItem(PlayerDropItemEvent event) {
+        if (isLocked(event.getPlayer())) event.setCancelled(true);
+    }
 
-	@EventHandler
-	public void onScroll(PlayerItemHeldEvent event) {
-		if (!isLocked(event.getPlayer())) return;
-		int oldSlot = event.getPreviousSlot();
-		int newSlot = event.getNewSlot();
-		int addSlot = newSlot - oldSlot;
-		if (addSlot > 4) addSlot -= 9;
-		else if (addSlot < -4) addSlot += 9;
-		Camera camera = playerCameraMap.get(event.getPlayer());
-		camera.setMaxRadius(Math.min(16, Math.max(2, camera.getMaxRadius() + addSlot)));
-	}
+    @EventHandler
+    public void onScroll(PlayerItemHeldEvent event) {
+        if (!isLocked(event.getPlayer())) return;
+        int oldSlot = event.getPreviousSlot();
+        int newSlot = event.getNewSlot();
+        int addSlot = newSlot - oldSlot;
+        if (addSlot > 4) addSlot -= 9;
+        else if (addSlot < -4) addSlot += 9;
+        Camera camera = playerCameraMap.get(event.getPlayer());
+        camera.setMaxRadius(Math.min(16, Math.max(2, camera.getMaxRadius() + addSlot)));
+    }
 }

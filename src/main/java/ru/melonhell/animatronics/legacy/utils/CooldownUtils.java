@@ -5,7 +5,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
-import org.springframework.stereotype.Component;
 
 import java.util.function.Function;
 

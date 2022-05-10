@@ -17,7 +17,8 @@ public class SkinUtils {
             for (Object o : textures) {
                 return o.getClass().getMethod("getValue").invoke(o).toString();
             }
-        } catch (Exception ignored) {}
+        } catch (Exception ignored) {
+        }
         return null;
     }
 }

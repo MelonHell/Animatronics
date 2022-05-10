@@ -14,8 +14,8 @@ import ru.melonhell.animatronics.animation.reader.useful_shit.Ease;
 @NoArgsConstructor
 @Deprecated
 public class Keyframe {
-	private Vector pos;
-	private EulerAngle rot;
-	private double bend;
-	private Ease.Transition transition;
+    private Vector pos;
+    private EulerAngle rot;
+    private double bend;
+    private Ease.Transition transition;
 }

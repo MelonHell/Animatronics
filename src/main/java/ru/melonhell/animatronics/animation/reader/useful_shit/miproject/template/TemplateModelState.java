@@ -5,6 +5,6 @@ import lombok.Getter;
 
 @Getter
 public class TemplateModelState {
-	@SerializedName("variant")
-	private String variant;
+    @SerializedName("variant")
+    private String variant;
 }

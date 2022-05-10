@@ -6,7 +6,7 @@ import ru.melonhell.animatronics.init.Animatronics;
 
 @UtilityClass
 public class AnimatronicsAPI {
-	public static <T> T getService(Class<T> serviceClass) {
-		return JavaPlugin.getPlugin(Animatronics.class).getService(serviceClass);
-	}
+    public static <T> T getService(Class<T> serviceClass) {
+        return JavaPlugin.getPlugin(Animatronics.class).getService(serviceClass);
+    }
 }
