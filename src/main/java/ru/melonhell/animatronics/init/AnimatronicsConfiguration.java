@@ -23,7 +23,9 @@ public class AnimatronicsConfiguration {
 
     @Bean
     public PacketStandService packetStandService(JavaPlugin plugin) {
-        return PacketStandServiceCreator.create(plugin);
+        PacketStandService packetStandService = PacketStandServiceCreator.create(plugin);
+        packetStandService.load();
+        return packetStandService;
     }
 
 }

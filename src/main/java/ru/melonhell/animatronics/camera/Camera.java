@@ -13,6 +13,7 @@ import ru.melonhell.animatronics.utils.MathShit;
 import ru.melonhell.animatronics.utils.RayTrace;
 import ru.spliterash.splib.packetStand.domain.PacketStand;
 import ru.spliterash.splib.packetStand.domain.PacketStandGroup;
+import ru.spliterash.splib.packetStand.domain.meta.StandMetadata;
 
 import java.util.Collections;
 
@@ -60,10 +61,12 @@ public class Camera {
         if (isActive) return;
         isActive = true;
         chairEntity = standGroup.createStand(centerLocation);
-        chairEntity.getMetadata().setSmall(true);
-        chairEntity.getMetadata().setInvisible(true);
-        chairEntity.getMetadata().setMarker(true);
-        chairEntity.getMetadata().setBasePlate(false);
+        StandMetadata metadata = chairEntity.getMetadata();
+        metadata.setSmall(true);
+        metadata.setInvisible(true);
+        metadata.setMarker(true);
+        metadata.setBasePlate(false);
+        chairEntity.setMetadata(metadata);
         chairEntity.spawn();
         taskId = Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, this::lockCameraEventFunc, 0, 2);
         hider.hide(player);
