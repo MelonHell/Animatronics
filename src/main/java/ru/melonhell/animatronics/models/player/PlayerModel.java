@@ -1,19 +1,16 @@
 package ru.melonhell.animatronics.models.player;
 
-import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.bukkit.Location;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
-import ru.melonhell.animatronics.models.pose.PlayerModelPose;
-import ru.melonhell.packetstandlib.model.Model;
-import ru.melonhell.animatronics.utils.MathShit;
 import ru.melonhell.animatronics.models.player.parts.Body;
-import ru.melonhell.animatronics.models.player.parts.Dick;
 import ru.melonhell.animatronics.models.player.parts.Head;
 import ru.melonhell.animatronics.models.player.parts.Limb;
+import ru.melonhell.animatronics.models.pose.PlayerModelPose;
+import ru.melonhell.animatronics.utils.MathShit;
+import ru.spliterash.splib.packetStand.domain.PacketStandGroup;
 
 @Getter
 @Setter
@@ -21,6 +18,7 @@ public class PlayerModel {
 
 	private boolean hasDick = false;
 
+	private PacketStandGroup standGroup;
 	private Location location;
 	private double yaw;
 
@@ -30,38 +28,18 @@ public class PlayerModel {
 	private Limb rLeg;
 	private Limb lArm;
 	private Limb rArm;
-	private Dick dick;
 
 	private PlayerModelPose pose;
 
-	private final Model model = new Model(location);
-
-	public PlayerModel(Location location) {
-		construct(location);
-	}
-
-	private void construct(Location location) {
+	public PlayerModel(PacketStandGroup standGroup, Location location) {
+		this.standGroup = standGroup;
 		this.location = location;
-
-		head = new Head(model, location.clone().add(0, 1.5, 0));
-		body = new Body(model, location.clone().add(0, 0.75, 0), new Vector(0, -0.375, 0));
-		lLeg = new Limb(model, location.clone().add(0.125, 0.75, 0), new Vector(0, 0.375, 0), false);
-		rLeg = new Limb(model, location.clone().add(-0.125, 0.75, 0), new Vector(0, 0.375, 0), true);
-		lArm = new Limb(model, location.clone().add(0.375, 1.375, 0), new Vector(0, 0.25, 0), false);
-		rArm = new Limb(model, location.clone().add(-0.375, 1.375, 0), new Vector(0, 0.25, 0), true);
-	}
-
-	public void setHasDick(boolean hasDick) {
-		if (this.hasDick == hasDick) return;
-		try {
-			this.hasDick = hasDick;
-			if (hasDick) {
-				dick = new Dick(model, location.clone().add(0, 0.75, 0));
-			} else {
-				dick.remove();
-			}
-		} catch (Exception ignored) {
-		}
+		head = new Head(standGroup, location.clone().add(0, 1.5, 0));
+		body = new Body(standGroup, location.clone().add(0, 0.75, 0), new Vector(0, -0.375, 0));
+		lLeg = new Limb(standGroup, location.clone().add(0.125, 0.75, 0), new Vector(0, 0.375, 0), false);
+		rLeg = new Limb(standGroup, location.clone().add(-0.125, 0.75, 0), new Vector(0, 0.375, 0), true);
+		lArm = new Limb(standGroup, location.clone().add(0.375, 1.375, 0), new Vector(0, 0.25, 0), false);
+		rArm = new Limb(standGroup, location.clone().add(-0.375, 1.375, 0), new Vector(0, 0.25, 0), true);
 	}
 
 	public void remove() {
@@ -71,8 +49,6 @@ public class PlayerModel {
 		rLeg.remove();
 		lArm.remove();
 		rArm.remove();
-		if (dick != null) dick.remove();
-		model.remove();
 	}
 
 	static Location pr3d(Location location, Vector pos, EulerAngle rotation, double x, double y, double z) {
@@ -131,9 +107,6 @@ public class PlayerModel {
 			rLeg.setRotation(MathShit.sum(pose.getRLegRot(), rot));
 			rLeg.setBendAngle(Math.max(pose.getRLegBend(), 0));
 			rLeg.update();
-		}
-		if (dick != null && pose.getDickRot() != null) {
-			dick.move(location.clone().add(MathShit.polarRotate3D(0, 0.75, 0, rot)), MathShit.sum(pose.getDickRot(), rot));
 		}
 	}
 

@@ -6,9 +6,9 @@ import lombok.Setter;
 import org.bukkit.Location;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
-import ru.melonhell.packetstandlib.model.Model;
 import ru.melonhell.animatronics.utils.MathShit;
 import ru.melonhell.animatronics.models.simple.MiniSkullModel;
+import ru.spliterash.splib.packetStand.domain.PacketStandGroup;
 
 @Getter
 @Setter
@@ -21,11 +21,11 @@ public class Limb implements IBodyPartWithBend {
 	private boolean isRight;
 	private double bendAngle = 0;
 
-	public Limb(Model model, Location location, Vector axis, boolean isRight) {
-		this(model, location, axis, new EulerAngle(0, 0, 0), isRight);
+	public Limb(PacketStandGroup standGroup, Location location, Vector axis, boolean isRight) {
+		this(standGroup, location, axis, new EulerAngle(0, 0, 0), isRight);
 	}
 
-	public Limb(Model model, Location location, Vector axis, EulerAngle rotation, boolean isRight) {
+	public Limb(PacketStandGroup standGroup, Location location, Vector axis, EulerAngle rotation, boolean isRight) {
 		miniSkulls = new MiniSkullModel[4];
 		this.location = location;
 		this.rotation = rotation;
@@ -48,7 +48,7 @@ public class Limb implements IBodyPartWithBend {
 				pos_z = -axis.getZ();
 			}
 			skull_loc = location.clone().add(MathShit.polarRotate3D(pos_x, pos_y, pos_z, rotation));
-			miniSkulls[h] = new MiniSkullModel(model, skull_loc, rotation.add(h < 2 ? bendAngle : 0, 0, 0));
+			miniSkulls[h] = new MiniSkullModel(standGroup, skull_loc, rotation.add(h < 2 ? bendAngle : 0, 0, 0));
 		}
 	}
 

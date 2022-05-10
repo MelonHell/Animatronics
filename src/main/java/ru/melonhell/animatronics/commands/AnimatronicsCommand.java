@@ -4,6 +4,7 @@ import co.aikar.commands.BaseCommand;
 import co.aikar.commands.PaperCommandManager;
 import co.aikar.commands.annotation.*;
 import com.google.common.collect.ImmutableList;
+import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -16,9 +17,13 @@ import ru.melonhell.animatronics.legacy.utils.CooldownUtils;
 import ru.melonhell.animatronics.legacy.wbjhlib.ConfigManager;
 import ru.melonhell.animatronics.skins.SkinGenerator;
 import ru.melonhell.animatronics.skins.SkinLoader;
+import ru.spliterash.splib.packetStand.domain.PacketStandService;
 import ru.spliterash.springspigot.schedule.ScheduleService;
 
+import javax.annotation.PostConstruct;
+
 @Component
+@RequiredArgsConstructor
 @CommandAlias("animatronics")
 public class AnimatronicsCommand extends BaseCommand {
 
@@ -30,16 +35,11 @@ public class AnimatronicsCommand extends BaseCommand {
 	private final SkinGenerator skinGenerator;
 	private final AnimationReaderFactory animationReaderFactory;
 	private final JavaPlugin javaPlugin;
+	private final PaperCommandManager paperCommandManager;
+	private final PacketStandService packetStandService;
 
-	public AnimatronicsCommand(PaperCommandManager paperCommandManager, SkinLoader skinLoader, CameraManager cameraManager, ConfigManager configManager, ScheduleService scheduleService, CooldownUtils cooldownUtils, SkinGenerator skinGenerator, AnimationReaderFactory animationReaderFactory, JavaPlugin javaPlugin) {
-		this.skinLoader = skinLoader;
-		this.cameraManager = cameraManager;
-		this.configManager = configManager;
-		this.scheduleService = scheduleService;
-		this.cooldownUtils = cooldownUtils;
-		this.skinGenerator = skinGenerator;
-		this.animationReaderFactory = animationReaderFactory;
-		this.javaPlugin = javaPlugin;
+	@PostConstruct
+	private void init() {
 		paperCommandManager.registerCommand(this);
 		paperCommandManager.getCommandCompletions().registerCompletion("animation", context -> configManager.getFolders("animations"));
 		paperCommandManager.getCommandCompletions().registerCompletion("boolean", context -> ImmutableList.of("true", "false"));
@@ -59,7 +59,7 @@ public class AnimatronicsCommand extends BaseCommand {
 		if (player == null) return;
 		if (cameraManager.isLocked(player)) return;
 		if (cooldownUtils.cooldown(player, "animation", 30)) return;
-		PlayerAnimation animation = new PlayerAnimation(anim, skinLoader, cameraManager, configManager, scheduleService, player.getLocation(), animationReaderFactory, javaPlugin);
+		PlayerAnimation animation = new PlayerAnimation(anim, skinLoader, cameraManager, configManager, scheduleService, player.getLocation(), animationReaderFactory, javaPlugin, packetStandService);
 		animation.addPlayer(player);
 		if (bot) animation.addBot("steve");
 		animation.play();

@@ -12,6 +12,9 @@ import ru.melonhell.animatronics.utils.RayTrace;
 import ru.melonhell.animatronics.legacy.wbjhlib.ConfigManager;
 import ru.melonhell.animatronics.models.player.PlayerModel;
 import ru.melonhell.animatronics.skins.SkinLoader;
+import ru.spliterash.splib.packetStand.domain.PacketStandGroup;
+import ru.spliterash.splib.packetStand.domain.PacketStandService;
+import ru.spliterash.splib.packetStand.domain.whoSee.AllWhoSee;
 import ru.spliterash.springspigot.schedule.ScheduleService;
 
 import java.util.ArrayList;
@@ -29,6 +32,7 @@ public class PlayerAnimation {
 	private final Location location;
 	private final AnimationReaderFactory animationReaderFactory;
 	private final JavaPlugin javaPlugin;
+	private final PacketStandService packetStandService;
 	List<AnimationMember> members = new ArrayList<>();
 	Animation animation;
 
@@ -45,6 +49,7 @@ public class PlayerAnimation {
 	}
 
 	public Animation play() {
+		PacketStandGroup group = packetStandService.createGroup(location, new AllWhoSee());
 		Location newLocation = location.clone();
 		if (!members.get(0).isOnGround()) {
 			Double radius = RayTrace.worldRayTraceBlocks(location, new Vector(0, -1, 0), 32);
@@ -56,7 +61,7 @@ public class PlayerAnimation {
 		}
 		List<PlayerModel> dummies = new ArrayList<>();
 		for (AnimationMember member : members) {
-			PlayerModel playerModel = new PlayerModel(newLocation);
+			PlayerModel playerModel = new PlayerModel(group, newLocation);
 			dummies.add(playerModel);
 			if (member.isPlayer()) {
 				skinLoader.loadSkin(playerModel, member.getPlayer());

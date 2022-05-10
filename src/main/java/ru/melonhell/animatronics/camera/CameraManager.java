@@ -8,7 +8,8 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.*;
 import org.bukkit.plugin.Plugin;
 import org.springframework.stereotype.Component;
-import ru.melonhell.packetstandlib.events.input.PacketStandInputEvent;
+import ru.spliterash.splib.packetStand.domain.PacketStandService;
+import ru.spliterash.splib.packetStand.domain.whoSee.AllWhoSee;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -19,6 +20,7 @@ public class CameraManager implements Listener {
 
 	private final Plugin plugin;
 	private final Hider hider;
+	private final PacketStandService packetStandService;
 	Map<Player, Camera> playerCameraMap = new HashMap<>();
 
 	public boolean isLocked(Player player) {
@@ -30,7 +32,7 @@ public class CameraManager implements Listener {
 			playerCameraMap.get(player).stop();
 			playerCameraMap.remove(player);
 		}
-		Camera camera = new Camera(player, center, player.getLocation(), plugin, hider);
+		Camera camera = new Camera(player, center, player.getLocation(), plugin, hider, packetStandService.createGroup(player.getLocation(), new AllWhoSee()));
 		playerCameraMap.put(player, camera);
 		camera.run();
 		return camera;
@@ -51,16 +53,16 @@ public class CameraManager implements Listener {
 //		cameraData.chairEntity.setPassengers(new Player[]{event.getPlayer()});
 //	}
 
-	@EventHandler
-	public void onInput(PacketStandInputEvent event) {
-		if (isLocked(event.getPlayer())) {
-			if (event.getMovementInput().isSneak()) {
-				Camera camera = playerCameraMap.get(event.getPlayer());
-				camera.getRunOnShift().run();
-				if (camera.isStopOnShift()) camera.stop();
-			}
-		}
-	}
+//	@EventHandler
+//	public void onInput(PacketStandInputEvent event) {
+//		if (isLocked(event.getPlayer())) {
+//			if (event.getMovementInput().isSneak()) {
+//				Camera camera = playerCameraMap.get(event.getPlayer());
+//				camera.getRunOnShift().run();
+//				if (camera.isStopOnShift()) camera.stop();
+//			}
+//		}
+//	}
 
 	@EventHandler
 	public void onPlayerQuit(PlayerQuitEvent event) {

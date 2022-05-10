@@ -22,6 +22,12 @@ repositories {
     }
     maven { url 'https://jitpack.io' } // NoteBlockAPI
     maven { url "https://repo.aikar.co/content/groups/aikar/" } // ACF
+
+    maven {
+        url = "https://nexus.spliterash.ru/repository/group-private/"
+        name = "spliterashPrivate"
+        credentials(PasswordCredentials)
+    }
 }
 
 dependencies {
@@ -30,6 +36,8 @@ dependencies {
     compileOnly fileTree(include: ['*.jar'], dir: 'libs')
 
     compileOnly 'com.github.koca2000:NoteBlockAPI:1.6.1'
+
+    implementation 'ru.spliterash:splib-packet-stand:1.0.0-SNAPSHOT'
 
     implementation 'co.aikar:acf-paper:0.5.1-SNAPSHOT'
 
