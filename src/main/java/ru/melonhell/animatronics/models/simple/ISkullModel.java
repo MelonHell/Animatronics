@@ -1,8 +1,11 @@
 package ru.melonhell.animatronics.models.simple;
 
-import ru.melonhell.animatronics.models.IModel;
+import org.bukkit.Location;
+import org.bukkit.util.EulerAngle;
 
-public interface ISkullModel extends IModel {
+public interface ISkullModel {
+    void teleport(Location location, EulerAngle eulerAngle);
+
     void setTexture(String texture);
 
     String getTexture();

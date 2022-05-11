@@ -7,26 +7,24 @@ import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
-import ru.melonhell.animatronics.legacy.packetstandlib.IPacketStand;
-import ru.melonhell.animatronics.legacy.packetstandlib.MultiArmorStand;
-import ru.melonhell.animatronics.legacy.packetstandlib.SingleArmorStand;
+import ru.melonhell.animatronics.models.stand.IModelStand;
+import ru.melonhell.animatronics.models.stand.MultiModelStand;
 import ru.melonhell.animatronics.utils.HeadUtils;
 import ru.melonhell.animatronics.utils.MathShit;
-import ru.spliterash.splib.packetStand.domain.PacketStand;
 import ru.spliterash.splib.packetStand.domain.PacketStandGroup;
 import ru.spliterash.splib.packetStand.domain.equipment.StandEquipment;
 import ru.spliterash.splib.packetStand.domain.meta.StandMetadata;
 
 public class MiniSkullModel implements ISkullModel {
 
-    private final IPacketStand stand;
+    private final IModelStand stand;
     @Getter
     private String texture;
 
     public MiniSkullModel(PacketStandGroup standGroup, Location location, EulerAngle eulerAngle) {
         StandPos standPos = generatePos(eulerAngle);
 //        stand = standGroup.createStand(standPos.getNewLocation(location));
-        stand = new SingleArmorStand(standGroup, standPos.getNewLocation(location));
+        stand = new MultiModelStand(standGroup, standPos.getNewLocation(location));
         StandMetadata metadata = stand.getMetadata();
         metadata.setInvisible(true);
         metadata.setRightArmPose(standPos.getRotation());

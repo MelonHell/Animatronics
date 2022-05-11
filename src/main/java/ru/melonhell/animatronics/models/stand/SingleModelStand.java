@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics.legacy.packetstandlib;
+package ru.melonhell.animatronics.models.stand;
 
 import org.bukkit.Location;
 import ru.spliterash.splib.packetStand.domain.PacketStand;
@@ -6,11 +6,11 @@ import ru.spliterash.splib.packetStand.domain.PacketStandGroup;
 import ru.spliterash.splib.packetStand.domain.equipment.StandEquipment;
 import ru.spliterash.splib.packetStand.domain.meta.StandMetadata;
 
-public class SingleArmorStand implements IPacketStand{
+public class SingleModelStand implements IModelStand {
 
     private final PacketStand packetStand;
 
-    public SingleArmorStand(PacketStandGroup standGroup, Location location) {
+    public SingleModelStand(PacketStandGroup standGroup, Location location) {
         packetStand = standGroup.createStand(location);
     }
 

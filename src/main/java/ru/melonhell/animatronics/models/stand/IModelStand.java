@@ -1,10 +1,10 @@
-package ru.melonhell.animatronics.legacy.packetstandlib;
+package ru.melonhell.animatronics.models.stand;
 
 import org.bukkit.Location;
 import ru.spliterash.splib.packetStand.domain.equipment.StandEquipment;
 import ru.spliterash.splib.packetStand.domain.meta.StandMetadata;
 
-public interface IPacketStand {
+public interface IModelStand {
 
     void setEquipment(StandEquipment equipment);
 
