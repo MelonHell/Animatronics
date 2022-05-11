@@ -3,7 +3,6 @@ package ru.melonhell.animatronics.animation.reader;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.plugin.java.JavaPlugin;
 import org.springframework.stereotype.Component;
 
 import java.io.File;

@@ -24,6 +24,10 @@ repositories {
     maven { url "https://repo.aikar.co/content/groups/aikar/" } // ACF
 
     maven {
+        url = "https://nexus.spliterash.ru/repository/group/"
+        name = "spliterashGroup"
+    }
+    maven {
         url = "https://nexus.spliterash.ru/repository/group-private/"
         name = "spliterashPrivate"
         credentials(PasswordCredentials)
@@ -38,12 +42,14 @@ dependencies {
     compileOnly 'com.github.koca2000:NoteBlockAPI:1.6.1'
 
     implementation 'ru.spliterash:splib-packet-stand:1.0.0-SNAPSHOT'
+    implementation 'ru.spliterash:splib-spring:1.0.0-SNAPSHOT'
 
     implementation 'co.aikar:acf-paper:0.5.1-SNAPSHOT'
 
     implementation 'org.apache.commons:commons-math3:3.6.1'
     implementation 'org.apache.httpcomponents:httpclient:4.5.13'
     implementation 'org.apache.httpcomponents:httpmime:4.5.13'
+    compileOnly 'ru.spliterash:spring-spigot:1.0.0'
 }
 
 task relocateShadowJar(type: ConfigureShadowRelocation) {
@@ -80,3 +86,5 @@ processResources {
         expand props
     }
 }
+
+tasks.assemble.dependsOn tasks.shadowJar

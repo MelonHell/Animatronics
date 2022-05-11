@@ -4,7 +4,6 @@ main: ru.melonhell.animatronics.init.Animatronics
 api-version: 1.13
 authors: [ MelonHell ]
 depend:
-  - PacketStandLib
   - SpringSpigot
 softdepend:
   - NoteBlockAPI
