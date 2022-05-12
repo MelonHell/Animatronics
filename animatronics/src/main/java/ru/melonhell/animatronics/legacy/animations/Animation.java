@@ -13,7 +13,6 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
 import ru.melonhell.animatronics.animation.reader.AnimationReaderFactory;
 import ru.melonhell.animatronics.animation.reader.IAnimationReader;
-import ru.melonhell.animatronics.init.AnimatronicsPlugin;
 import ru.melonhell.animatronics.legacy.wbjhlib.ConfigManager;
 import ru.melonhell.animatronics.models.player.PlayerModel;
 import ru.spliterash.springspigot.schedule.ScheduleService;
@@ -60,8 +59,6 @@ public class Animation {
         frames = fc.getInt("frames");
         cycle = fc.getBoolean("cycle");
         duration = fc.getInt("duration");
-
-        int charsCount = fc.getInt("charsCount");
 
         String loaderName = fc.getString("animation.loader");
         ConfigurationSection argsSection = fc.getConfigurationSection("animation.args");

@@ -15,7 +15,7 @@ import java.util.Objects;
 @Component
 @RequiredArgsConstructor
 public class AnimationReaderFactory {
-    public IAnimationReader getAnimationReader(String name, File animationFolder, Map<String, Object> args) {
+    public static IAnimationReader getAnimationReader(String name, File animationFolder, Map<String, Object> args) {
         if (Objects.equals(name, "MineImator")) {
             Object fileObj = args.get("file");
             if (!(fileObj instanceof String)) return null;

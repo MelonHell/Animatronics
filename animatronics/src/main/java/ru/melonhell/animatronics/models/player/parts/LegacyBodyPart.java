@@ -3,7 +3,7 @@
 //import org.bukkit.Location;
 //import org.bukkit.util.EulerAngle;
 //import org.bukkit.util.Vector;
-//import ru.melonhell.animatronics.utils.MathShit;
+//import MathShit;
 //import ru.melonhell.animatronics.models.simple.MiniSkullModel;
 //
 //@Deprecated

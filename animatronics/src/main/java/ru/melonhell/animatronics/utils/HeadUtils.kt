@@ -1,9 +1,7 @@
 package ru.melonhell.animatronics.utils
 
 import org.bukkit.OfflinePlayer
-import ru.melonhell.animatronics.utils.HeadUtils
 import org.bukkit.inventory.meta.SkullMeta
-import org.bukkit.inventory.meta.ItemMeta
 import com.mojang.authlib.GameProfile
 import com.mojang.authlib.properties.Property
 import org.bukkit.Material

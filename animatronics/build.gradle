@@ -1,38 +1,8 @@
 import com.github.jengelman.gradle.plugins.shadow.tasks.ConfigureShadowRelocation
 
 plugins {
-    id 'java'
-    id 'io.freefair.lombok' version '6.3.0'
-    id 'com.github.johnrengelman.shadow' version '7.1.2'
-    id 'org.jetbrains.kotlin.jvm' version '1.7.0-Beta'
-}
-
-group = 'ru.melonhell'
-version = 'SNAPSHOT'
-
-repositories {
-    mavenLocal()
-    mavenCentral()
-    maven {
-        name = 'spigotmc-repo'
-        url = 'https://hub.spigotmc.org/nexus/content/repositories/snapshots/'
-    }
-    maven {
-        name = 'sonatype'
-        url = 'https://oss.sonatype.org/content/groups/public/'
-    }
-    maven { url 'https://jitpack.io' } // NoteBlockAPI
-    maven { url "https://repo.aikar.co/content/groups/aikar/" } // ACF
-
-    maven {
-        url = "https://nexus.spliterash.ru/repository/group/"
-        name = "spliterashGroup"
-    }
-    maven {
-        url = "https://nexus.spliterash.ru/repository/group-private/"
-        name = "spliterashPrivate"
-        credentials(PasswordCredentials)
-    }
+    id 'com.github.johnrengelman.shadow'
+    id 'org.jetbrains.kotlin.jvm'
 }
 
 dependencies {
@@ -61,14 +31,15 @@ task relocateShadowJar(type: ConfigureShadowRelocation) {
 
 shadowJar {
     dependsOn(relocateShadowJar)
-    destinationDirectory.set(file("jar"))
-    archiveVersion.set('')
+//    destinationDirectory.set(file("${rootDir}/jar"))
+//    archiveVersion.set('')
     archiveClassifier.set(null)
 }
 
 jar {
     dependsOn(shadowJar)
-    enabled = false
+//    archiveVersion.set('')
+    archiveClassifier.set("default")
 }
 
 def targetJavaVersion = 8

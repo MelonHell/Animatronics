@@ -1,7 +1,6 @@
 package ru.melonhell.animatronics.utils
 
 import org.bukkit.Location
-import org.bukkit.util.RayTraceResult
 import org.bukkit.util.Vector
 
 object RayTrace {
