@@ -3,14 +3,14 @@ package ru.melonhell.animatronics.camera;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.java.JavaPlugin;
 import org.springframework.stereotype.Component;
-import ru.melonhell.animatronics.init.Animatronics;
 
 @RequiredArgsConstructor
 @Component
 public class Hider {
 
-    private final Animatronics plugin;
+    private final JavaPlugin plugin;
 
     public void hide(Player player) {
         for (Player other : Bukkit.getServer().getOnlinePlayers()) {

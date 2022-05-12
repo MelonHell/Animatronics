@@ -2,6 +2,7 @@ package ru.melonhell.animatronics.models.player;
 
 import lombok.Getter;
 import lombok.Setter;
+import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 import org.bukkit.Location;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
@@ -60,8 +61,8 @@ public class PlayerModel {
 
         Location loc;
         if (pose.getCharPos() != null) {
-            double[] result_rotate = MathShit.polarRotate2D(pose.getCharPos().getX(), pose.getCharPos().getZ(), yaw);
-            loc = new Location(location.getWorld(), result_rotate[0], pose.getCharPos().getY(), result_rotate[1]).add(location);
+            Vector2D result_rotate = MathShit.polarRotate2D(pose.getCharPos().getX(), pose.getCharPos().getZ(), yaw);
+            loc = new Location(location.getWorld(), result_rotate.getX(), pose.getCharPos().getY(), result_rotate.getY()).add(location);
         } else loc = location.clone();
 
         EulerAngle rot = pose.getCharRot() != null ? pose.getCharRot().add(0, yaw, 0) : new EulerAngle(0, 0, 0);

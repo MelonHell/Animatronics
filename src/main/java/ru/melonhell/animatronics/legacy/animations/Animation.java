@@ -13,7 +13,7 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
 import ru.melonhell.animatronics.animation.reader.AnimationReaderFactory;
 import ru.melonhell.animatronics.animation.reader.IAnimationReader;
-import ru.melonhell.animatronics.init.Animatronics;
+import ru.melonhell.animatronics.init.AnimatronicsPlugin;
 import ru.melonhell.animatronics.legacy.wbjhlib.ConfigManager;
 import ru.melonhell.animatronics.models.player.PlayerModel;
 import ru.spliterash.springspigot.schedule.ScheduleService;
@@ -71,34 +71,10 @@ public class Animation {
         for (int i = 0; i < Math.min(animationReader.getAnimationCount(), dummies.length); i++) {
             animationPlayers.add(new AnimationPlayer(dummies[i], location, yaw, scheduleService, animationReader, i));
         }
-
-
-//		String mineimatorFile = fc.getString("mineimator_file");
-//		if (mineimatorFile != null) {
-//			try {
-//				MineImatorAnimationReader mineImatorAnimationReader = new MineImatorAnimationReader(Animatronics.getPlugin(Animatronics.class).getDataFolder().getAbsolutePath() + "/" + path + "/" + mineimatorFile);
-//				for (int i = 0; i < charsCount; i++) {
-//					animationPlayers.add(new AnimationPlayer(dummies[i], location, yaw, scheduleService, mineImatorAnimationReader, i));
-//				}
-//			} catch (IOException e) {
-//				e.printStackTrace();
-//			}
-//		} else {
-//			List<FileConfiguration> fcList = new ArrayList<>();
-//			for (int i = 0; i < charsCount; i++) {
-//				String animFcName = fc.getString("animations." + i);
-//				FileConfiguration animFc = configManager.get(path, animFcName);
-//				fcList.add(animFc);
-//			}
-//			PlayerDummiesAnimationReader playerDummiesAnimationReader = new PlayerDummiesAnimationReader(fcList);
-//			for (int i = 0; i < charsCount; i++) {
-//				animationPlayers.add(new AnimationPlayer(dummies[i], location, yaw, scheduleService, playerDummiesAnimationReader, i));
-//			}
-//		}
     }
 
     boolean hasNBS() {
-        return Animatronics.getPlugin(Animatronics.class).getServer().getPluginManager().getPlugin("NoteBlockAPI") != null;
+        return javaPlugin.getServer().getPluginManager().getPlugin("NoteBlockAPI") != null;
     }
 
     void playAudio() {
@@ -109,7 +85,7 @@ public class Animation {
             PositionSongPlayer positionSongPlayer = (PositionSongPlayer) positionSongPlayerObject;
             if (positionSongPlayer != null) positionSongPlayer.setPlaying(false);
             String songFileName = fc.getString("sound.file");
-            Song song = NBSDecoder.parse(new File(Animatronics.getPlugin(Animatronics.class).getDataFolder() + File.separator + path + File.separator + songFileName));
+            Song song = NBSDecoder.parse(new File(javaPlugin.getDataFolder() + File.separator + path + File.separator + songFileName));
             positionSongPlayer = new PositionSongPlayer(song);
             positionSongPlayerObject = positionSongPlayer;
             positionSongPlayer.setTargetLocation(location);

@@ -1,6 +1,6 @@
 name: Animatronics
 version: '${version}'
-main: ru.melonhell.animatronics.init.Animatronics
+main: ru.melonhell.animatronics.init.AnimatronicsPlugin
 api-version: 1.13
 authors: [ MelonHell ]
 depend:

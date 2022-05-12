@@ -1,6 +1,7 @@
 package ru.melonhell.animatronics.models.simple;
 
 import lombok.Getter;
+import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.inventory.EquipmentSlot;
@@ -37,9 +38,13 @@ public class MiniSkullModel implements ISkullModel {
         stand.spawn();
     }
 
+    // это вроде положение руки относительно стенда (константа)
+    private final Vector def_arm_pos = new Vector(-0.5125, 0.345, 0.425);
+    // то же самое но с каким-то смещением, уже не ебу каким
+    private final Vector idk_shit = new Vector(-0.2, -1.03, 0.425);
+
     public StandPos generatePos(EulerAngle eulerAngle) {
-        // это вроде положение руки относительно стенда (константа)
-        Vector def_arm_pos = new Vector(-0.5125, 0.345, 0.425);
+
 
         // тут мы указываем положение руки, но уже не константа
         Vector arm_pos = def_arm_pos.clone();
@@ -50,24 +55,26 @@ public class MiniSkullModel implements ISkullModel {
         double arm_rot_z = angles[1];
         double arm_rot_s = angles[2];
 
+        Vector2D result_rotate;
+
         // поворачиваем по Y
-        double[] result_rotate_y = MathShit.polarRotate2D(arm_pos.getX(), arm_pos.getZ(), arm_rot_y);
-        arm_pos.setX(result_rotate_y[0]);
-        arm_pos.setZ(result_rotate_y[1]);
+        result_rotate = MathShit.polarRotate2D(arm_pos.getX(), arm_pos.getZ(), arm_rot_y);
+        arm_pos.setX(result_rotate.getX());
+        arm_pos.setZ(result_rotate.getY());
 
         // поворачиваем по Z
-        double[] result_rotate_z = MathShit.polarRotate2D(arm_pos.getX(), arm_pos.getY(), arm_rot_z);
-        arm_pos.setX(result_rotate_z[0]);
-        arm_pos.setY(result_rotate_z[1]);
+        result_rotate = MathShit.polarRotate2D(arm_pos.getX(), arm_pos.getY(), arm_rot_z);
+        arm_pos.setX(result_rotate.getX());
+        arm_pos.setY(result_rotate.getY());
 
         // преобразовываем коорды
         // поизция стенда = позиция руки минус хуйня из констант и ещё добавляем смещение которое означает что-то типа длины руки
-        Vector stand_pos = arm_pos.clone().subtract(def_arm_pos).add(new Vector(-0.2, -1.03, 0.425));
+        Vector stand_pos = arm_pos.clone().subtract(def_arm_pos).add(idk_shit);
 
         // поворачиваем по S (Y2) (по сути поворот самого стенда)
-        double[] result_rotate_s = MathShit.polarRotate2D(stand_pos.getX(), stand_pos.getZ(), arm_rot_s);
-        stand_pos.setX(result_rotate_s[0]);
-        stand_pos.setZ(result_rotate_s[1]);
+        result_rotate = MathShit.polarRotate2D(stand_pos.getX(), stand_pos.getZ(), arm_rot_s);
+        stand_pos.setX(result_rotate.getX());
+        stand_pos.setZ(result_rotate.getY());
 
         EulerAngle armPose = new EulerAngle(Math.toRadians(315), arm_rot_y + Math.toRadians(225), -arm_rot_z);
         return new StandPos(stand_pos, armPose, Math.toDegrees(arm_rot_s));
