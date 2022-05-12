@@ -7,15 +7,15 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.*;
 import org.bukkit.plugin.Plugin;
-import org.springframework.stereotype.Component;
 import ru.spliterash.splib.packetStand.domain.PacketStandService;
 import ru.spliterash.splib.packetStand.domain.whoSee.AllWhoSee;
+import ru.spliterash.springspigot.listener.SpigotListener;
 
 import java.util.HashMap;
 import java.util.Map;
 
 @RequiredArgsConstructor
-@Component
+@SpigotListener
 public class CameraManager implements Listener {
 
     private final Plugin plugin;
