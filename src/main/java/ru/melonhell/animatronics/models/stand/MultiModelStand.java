@@ -19,11 +19,11 @@ public class MultiModelStand implements IModelStand {
     private int index = 0;
 
     public MultiModelStand(PacketStandGroup standGroup, Location location) {
-        this(standGroup, location, 5);
+        this(standGroup, location, 6);
     }
 
     public MultiModelStand(PacketStandGroup standGroup, Location location, int size) {
-        this.armorStands = new PacketStand[5];
+        this.armorStands = new PacketStand[size];
         this.location = location;
         for (int i = 0; i < armorStands.length; i++) {
             armorStands[i] = standGroup.createStand(location);
@@ -54,7 +54,7 @@ public class MultiModelStand implements IModelStand {
         this.location = location;
         armorStands[index].teleport(location);
         armorStands[getIndex(index + 1)].setEquipment(emptyEquipment);
-        armorStands[getIndex(index + 2)].setEquipment(equipment);
+        armorStands[getIndex(index + 3)].setEquipment(equipment);
         index = getIndex(index + 1);
     }
 
