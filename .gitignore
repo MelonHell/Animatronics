@@ -118,4 +118,4 @@ run/
 !gradle-wrapper.jar
 
 # Custom jar output dir
-/jar/
+/jars/

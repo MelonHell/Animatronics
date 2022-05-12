@@ -30,6 +30,6 @@ public class LegacyAnimationFactory {
     }
 
     public PlayerAnimation newPlayerAnimation(String animName, Location location) {
-        return new PlayerAnimation(animName, skinLoader, cameraManager, configManager, scheduleService, location, animationReaderFactory, javaPlugin, packetStandService);
+        return new PlayerAnimation(animName, skinLoader, cameraManager, location, packetStandService, this);
     }
 }

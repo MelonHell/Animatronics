@@ -12,6 +12,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 import org.springframework.stereotype.Component;
 import ru.melonhell.animatronics.animation.reader.AnimationReaderFactory;
 import ru.melonhell.animatronics.camera.CameraManager;
+import ru.melonhell.animatronics.legacy.animations.LegacyAnimationFactory;
 import ru.melonhell.animatronics.legacy.animations.PlayerAnimation;
 import ru.melonhell.animatronics.legacy.utils.CooldownUtils;
 import ru.melonhell.animatronics.legacy.wbjhlib.ConfigManager;
@@ -27,16 +28,12 @@ import javax.annotation.PostConstruct;
 @CommandAlias("animatronics")
 public class AnimatronicsCommand extends BaseCommand {
 
-    private final SkinLoader skinLoader;
     private final CameraManager cameraManager;
     private final ConfigManager configManager;
-    private final ScheduleService scheduleService;
     private final CooldownUtils cooldownUtils;
     private final SkinGenerator skinGenerator;
-    private final AnimationReaderFactory animationReaderFactory;
-    private final JavaPlugin javaPlugin;
     private final PaperCommandManager paperCommandManager;
-    private final PacketStandService packetStandService;
+    private final LegacyAnimationFactory legacyAnimationFactory;
 
     @PostConstruct
     private void init() {
@@ -59,7 +56,7 @@ public class AnimatronicsCommand extends BaseCommand {
         if (player == null) return;
         if (cameraManager.isLocked(player)) return;
         if (cooldownUtils.cooldown(player, "animation", 30)) return;
-        PlayerAnimation animation = new PlayerAnimation(anim, skinLoader, cameraManager, configManager, scheduleService, player.getLocation(), animationReaderFactory, javaPlugin, packetStandService);
+        PlayerAnimation animation = legacyAnimationFactory.newPlayerAnimation(anim, player.getLocation());
         animation.addPlayer(player);
         if (bot) animation.addBot("steve");
         animation.play();

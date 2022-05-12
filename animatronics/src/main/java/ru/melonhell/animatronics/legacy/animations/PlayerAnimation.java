@@ -27,12 +27,9 @@ public class PlayerAnimation {
     private final String animName;
     private final SkinLoader skinLoader;
     private final CameraManager cameraManager;
-    private final ConfigManager configManager;
-    private final ScheduleService scheduleService;
     private final Location location;
-    private final AnimationReaderFactory animationReaderFactory;
-    private final JavaPlugin javaPlugin;
     private final PacketStandService packetStandService;
+    private final LegacyAnimationFactory legacyAnimationFactory;
     List<AnimationMember> members = new ArrayList<>();
     Animation animation;
 
@@ -73,7 +70,7 @@ public class PlayerAnimation {
             }
         }
         PlayerModel[] dummiesArr = dummies.toArray(new PlayerModel[0]);
-        animation = new Animation(animName, dummiesArr, newLocation, Math.toRadians(newLocation.getYaw()), configManager, scheduleService, animationReaderFactory, javaPlugin);
+        animation = legacyAnimationFactory.newAnimation(animName, dummiesArr, newLocation, Math.toRadians(newLocation.getYaw()));
         animation.setCallback(() -> {
             for (AnimationMember member : members) {
                 if (member.isPlayer()) cameraManager.unlock(member.getPlayer());

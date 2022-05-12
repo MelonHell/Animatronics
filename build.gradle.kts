@@ -1,5 +1,3 @@
-import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
-
 plugins {
     java
     id("io.freefair.lombok") version "6.3.0"
@@ -43,11 +41,20 @@ allprojects {
     }
 
     tasks.withType<Jar>().configureEach {
-        destinationDirectory.set(file("${rootDir}/jar"))
+        destinationDirectory.set(file("${rootDir}/jars"))
         archiveVersion.set("")
     }
 }
 
-tasks.withType<Jar>().configureEach {
-    enabled = false
+tasks {
+    jar {
+        enabled = false
+    }
+    clean {
+        file("${rootDir}/jars").deleteRecursively()
+    }
+}
+
+gradle.buildFinished {
+    project.buildDir.deleteRecursively()
 }

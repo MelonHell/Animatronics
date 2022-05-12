@@ -4,33 +4,31 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import org.bukkit.entity.Player;
-import org.bukkit.plugin.Plugin;
+import org.bukkit.metadata.FixedMetadataValue;
+import org.bukkit.metadata.MetadataValue;
+import org.bukkit.metadata.Metadatable;
+import org.bukkit.plugin.java.JavaPlugin;
+import org.springframework.stereotype.Component;
 
+import java.util.List;
+import java.util.Objects;
 import java.util.function.Function;
 
-@RequiredArgsConstructor
 @Deprecated
+@RequiredArgsConstructor
+@Component
 public class CooldownUtils {
-    private final MetadataUtils metadataUtils;
+    private final JavaPlugin javaPlugin;
     @Getter
     @Setter
-    private Function<Integer, String> message = (num) -> String.format("Повторное использование команды возможно через %d %s", num, RussianUtils.declineNumerals(num, "секунда", "секнуды", "секунд"));
-
-    public CooldownUtils(Plugin plugin, Function<Integer, String> message) {
-        this.metadataUtils = new MetadataUtils(plugin);
-        this.message = message;
-    }
-
-    public CooldownUtils(Plugin plugin) {
-        this.metadataUtils = new MetadataUtils(plugin);
-    }
+    private Function<Integer, String> message = (num) -> String.format("Повторное использование команды возможно через %d сек.", num);
 
     public void set(Player player, String name, int seconds) {
-        metadataUtils.set(player, "cooldown." + name, System.currentTimeMillis() + seconds * 1000L);
+        setMetadata(player, "cooldown." + name, System.currentTimeMillis() + seconds * 1000L);
     }
 
     public int getSeconds(Player player, String name) {
-        Long lastUse = metadataUtils.get(player, "cooldown." + name);
+        Long lastUse = getMetadata(player, "cooldown." + name);
         if (lastUse == null) return 0;
         if (lastUse <= System.currentTimeMillis()) {
             return 0;
@@ -40,8 +38,8 @@ public class CooldownUtils {
     }
 
     public boolean has(Player player, String name) {
-        if (metadataUtils.has(player, "cooldown." + name)) {
-            Long lastUse = metadataUtils.get(player, "cooldown." + name);
+        if (hasMetadata(player, "cooldown." + name)) {
+            Long lastUse = getMetadata(player, "cooldown." + name);
             if (lastUse == null) return false;
             return lastUse >= System.currentTimeMillis();
         }
@@ -61,4 +59,21 @@ public class CooldownUtils {
         }
     }
 
+    public <T> void setMetadata(Metadatable target, String key, T value) {
+        target.setMetadata(key, new FixedMetadataValue(javaPlugin, value));
+    }
+
+    public <T> T getMetadata(Metadatable target, String key) {
+        List<MetadataValue> list = target.getMetadata(key);
+        for (MetadataValue value : list) {
+            if (Objects.equals(value.getOwningPlugin(), javaPlugin)) {
+                return (T) value.value();
+            }
+        }
+        return null;
+    }
+
+    public boolean hasMetadata(Metadatable target, String key) {
+        return (getMetadata(target, key) != null);
+    }
 }

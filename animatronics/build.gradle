@@ -31,15 +31,12 @@ task relocateShadowJar(type: ConfigureShadowRelocation) {
 
 shadowJar {
     dependsOn(relocateShadowJar)
-//    destinationDirectory.set(file("${rootDir}/jar"))
-//    archiveVersion.set('')
     archiveClassifier.set(null)
 }
 
 jar {
     dependsOn(shadowJar)
-//    archiveVersion.set('')
-    archiveClassifier.set("default")
+    destinationDirectory.set(rootProject.buildDir)
 }
 
 def targetJavaVersion = 8
