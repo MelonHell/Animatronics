@@ -6,6 +6,7 @@ import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 import org.bukkit.Location;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
+import ru.melonhell.animatronics.models.Model;
 import ru.melonhell.animatronics.models.player.parts.Body;
 import ru.melonhell.animatronics.models.player.parts.Head;
 import ru.melonhell.animatronics.models.player.parts.Limb;
@@ -15,13 +16,12 @@ import ru.spliterash.splib.packetStand.domain.PacketStandGroup;
 
 @Getter
 @Setter
-public class PlayerModel {
+public class PlayerModel implements Model {
 
     private boolean hasDick = false;
 
     private PacketStandGroup standGroup;
     private Location location;
-    private double yaw;
 
     private Head head;
     private Body body;
@@ -61,11 +61,11 @@ public class PlayerModel {
 
         Location loc;
         if (pose.getCharPos() != null) {
-            Vector2D result_rotate = MathShit.polarRotate2D(pose.getCharPos().getX(), pose.getCharPos().getZ(), yaw);
+            Vector2D result_rotate = MathShit.polarRotate2D(pose.getCharPos().getX(), pose.getCharPos().getZ(), Math.toRadians(location.getYaw()));
             loc = new Location(location.getWorld(), result_rotate.getX(), pose.getCharPos().getY(), result_rotate.getY()).add(location);
         } else loc = location.clone();
 
-        EulerAngle rot = pose.getCharRot() != null ? pose.getCharRot().add(0, yaw, 0) : new EulerAngle(0, 0, 0);
+        EulerAngle rot = pose.getCharRot() != null ? pose.getCharRot().add(0, Math.toRadians(location.getYaw()), 0) : new EulerAngle(0, 0, 0);
 
         if (pose.getBodyRot() == null) return;
 
@@ -111,10 +111,9 @@ public class PlayerModel {
         }
     }
 
-    public void loadPose(PlayerModelPose pose, Location location, double yaw) {
+    public void loadPose(PlayerModelPose pose, Location location) {
         this.location = location;
         this.pose = pose;
-        this.yaw = yaw;
         updatePose();
     }
 }

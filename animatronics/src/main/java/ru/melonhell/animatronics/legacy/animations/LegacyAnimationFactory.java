@@ -25,8 +25,8 @@ public class LegacyAnimationFactory {
     private final PacketStandService packetStandService;
 
 
-    public Animation newAnimation(String animName, PlayerModel[] dummies, Location location, double yaw) {
-        return new Animation(animName, dummies, location, yaw, configManager, scheduleService, animationReaderFactory, javaPlugin);
+    public Animation newAnimation(String animName, PlayerModel[] dummies, Location location) {
+        return new Animation(animName, dummies, location, configManager, scheduleService, animationReaderFactory, javaPlugin);
     }
 
     public PlayerAnimation newPlayerAnimation(String animName, Location location) {

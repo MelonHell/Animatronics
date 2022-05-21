@@ -46,14 +46,13 @@ public class Animation {
     @Setter
     boolean isPlaying = false;
 
-    public Animation(String animName, PlayerModel[] dummies, Location location, double yaw, ConfigManager configManager, ScheduleService scheduleService, AnimationReaderFactory animationReaderFactory, JavaPlugin javaPlugin) {
+    public Animation(String animName, PlayerModel[] dummies, Location location, ConfigManager configManager, ScheduleService scheduleService, AnimationReaderFactory animationReaderFactory, JavaPlugin javaPlugin) {
         this.configManager = configManager;
         this.scheduleService = scheduleService;
         this.path = "animations" + File.separator + animName;
         this.fc = configManager.get(path, "animation");
 
         this.location = location;
-        this.yaw = yaw;
         this.animationReaderFactory = animationReaderFactory;
         this.javaPlugin = javaPlugin;
         frames = fc.getInt("frames");
@@ -63,10 +62,10 @@ public class Animation {
         String loaderName = fc.getString("animation.loader");
         ConfigurationSection argsSection = fc.getConfigurationSection("animation.args");
 
-        IAnimationReader animationReader = this.animationReaderFactory.getAnimationReader(loaderName, new File(this.javaPlugin.getDataFolder() + File.separator + path), argsSection.getValues(true));
+        IAnimationReader animationReader = animationReaderFactory.getAnimationReader(loaderName, new File(this.javaPlugin.getDataFolder() + File.separator + path), argsSection.getValues(true));
         Bukkit.broadcastMessage("anims: " + animationReader.getAnimationCount() + " dummies: " + dummies.length);
         for (int i = 0; i < Math.min(animationReader.getAnimationCount(), dummies.length); i++) {
-            animationPlayers.add(new AnimationPlayer(dummies[i], location, yaw, scheduleService, animationReader, i));
+            animationPlayers.add(new AnimationPlayer(dummies[i], location, animationReader, i, scheduleService));
         }
     }
 

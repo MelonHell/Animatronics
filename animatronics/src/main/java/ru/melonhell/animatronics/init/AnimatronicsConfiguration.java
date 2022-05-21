@@ -10,11 +10,6 @@ import ru.melonhell.animatronics.legacy.utils.CooldownUtils;
 @Configuration
 public class AnimatronicsConfiguration {
     @Bean
-    public CooldownUtils cooldownUtils(JavaPlugin plugin) {
-        return new CooldownUtils(plugin);
-    }
-
-    @Bean
     public PaperCommandManager paperCommandManager(JavaPlugin plugin) {
         return new PaperCommandManager(plugin);
     }

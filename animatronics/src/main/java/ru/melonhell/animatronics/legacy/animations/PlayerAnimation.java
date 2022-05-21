@@ -70,7 +70,7 @@ public class PlayerAnimation {
             }
         }
         PlayerModel[] dummiesArr = dummies.toArray(new PlayerModel[0]);
-        animation = legacyAnimationFactory.newAnimation(animName, dummiesArr, newLocation, Math.toRadians(newLocation.getYaw()));
+        animation = legacyAnimationFactory.newAnimation(animName, dummiesArr, newLocation);
         animation.setCallback(() -> {
             for (AnimationMember member : members) {
                 if (member.isPlayer()) cameraManager.unlock(member.getPlayer());

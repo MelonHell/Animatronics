@@ -5,58 +5,62 @@ import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import org.bukkit.Location;
 import ru.melonhell.animatronics.animation.reader.IAnimationReader;
+import ru.melonhell.animatronics.models.Model;
 import ru.melonhell.animatronics.models.player.PlayerModel;
 import ru.melonhell.animatronics.models.pose.PlayerModelPose;
 import ru.melonhell.animatronics.models.pose.Pose;
 import ru.spliterash.springspigot.schedule.ScheduleService;
+import ru.spliterash.springspigot.schedule.func.CancelRunnable;
 
 @Getter
-@Setter
-@Deprecated
 @RequiredArgsConstructor
 public class AnimationPlayer {
 
-    private final PlayerModel playerModel;
+    private final Model model;
     private final Location location;
-    private final double yaw;
-    private final ScheduleService scheduleService;
     private final IAnimationReader animationReader;
     private final int poseId;
+    private final ScheduleService scheduleService;
 
-    Runnable callback = () -> {
+    @Setter
+    private Runnable callback = () -> {
     };
 
-    boolean isPlaying = false;
+    private boolean isPlaying = false;
 
     public void play(int frames, int speed) {
         playCycle(frames, frames, speed);
     }
 
     public void stop() {
-        setPlaying(false);
+        isPlaying = false;
         callback.run();
     }
 
-    public void playCycle(int duration, int frames, int speed) {
-        setPlaying(true);
-        for (int i = 0; i < duration; i += speed) {
-            int finalI = i % frames;
-            scheduleService.runSyncTask(() -> {
-                if (isPlaying()) loadFrame(finalI);
-            }, (long) i * speed);
-        }
-        scheduleService.runSyncTask(() -> {
-            if (isPlaying()) {
+    public void playCycle(int duration, int frames, int period) {
+        if (isPlaying) throw new RuntimeException("еблан, нах ты пытаешься запустить то, что уже запущено");
+        isPlaying = true;
+        final int[] tick = {0};
+        CancelRunnable cancelRunnable = () -> {
+            if (tick[0] == duration || !isPlaying) {
                 callback.run();
-                setPlaying(false);
+                isPlaying = false;
+                return false;
             }
-        }, (long) duration * speed);
+            int frame = tick[0] % frames;
+            loadFrame(frame);
+            tick[0]+= period;
+            return true;
+        };
+        scheduleService.runTaskTimer(cancelRunnable, 0, period);
     }
 
     public void loadFrame(int frame) {
         Pose pose = animationReader.getPose(frame, poseId);
-        if (pose instanceof PlayerModelPose) {
-            playerModel.loadPose((PlayerModelPose) pose, location, yaw);
+        if (pose instanceof PlayerModelPose && model instanceof PlayerModel) {
+            ((PlayerModel) model).loadPose((PlayerModelPose) pose, location);
+        } else {
+            throw new RuntimeException("Крч еблан не ту позу не той модели ты пропихнул");
         }
     }
 }
