@@ -11,6 +11,10 @@ import org.bukkit.Sound;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
+import ru.melonhell.animatronics.animation.AnimationPlayer;
+import ru.melonhell.animatronics.animation.config.yaml.YamlAnimationInfo;
+import ru.melonhell.animatronics.animation.config.yaml.types.AnimationData;
+import ru.melonhell.animatronics.animation.config.yaml.types.SoundData;
 import ru.melonhell.animatronics.animation.reader.AnimationReaderFactory;
 import ru.melonhell.animatronics.animation.reader.IAnimationReader;
 import ru.melonhell.animatronics.legacy.wbjhlib.ConfigManager;
@@ -20,6 +24,7 @@ import ru.spliterash.springspigot.schedule.ScheduleService;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 @Getter
 @Deprecated
@@ -27,21 +32,18 @@ public class Animation {
 
     private final ConfigManager configManager;
     private final ScheduleService scheduleService;
-    private final FileConfiguration fc;
     private final String path;
     private final AnimationReaderFactory animationReaderFactory;
     private final JavaPlugin javaPlugin;
+    private final YamlAnimationInfo yamlAnimationInfo;
 
-    List<AnimationPlayer> animationPlayers = new ArrayList<>();
-    int frames;
-    boolean cycle;
-    int duration;
-    Location location;
+    private final List<AnimationPlayer> animationPlayers = new ArrayList<>();
+    private final Location location;
     double yaw;
     @Setter
-    Runnable callback = () -> {
+    private Runnable callback = () -> {
     };
-    Object positionSongPlayerObject;
+    private Object positionSongPlayerObject;
 
     @Setter
     boolean isPlaying = false;
@@ -49,38 +51,38 @@ public class Animation {
     public Animation(String animName, PlayerModel[] dummies, Location location, ConfigManager configManager, ScheduleService scheduleService, AnimationReaderFactory animationReaderFactory, JavaPlugin javaPlugin) {
         this.configManager = configManager;
         this.scheduleService = scheduleService;
-        this.path = "animations" + File.separator + animName;
-        this.fc = configManager.get(path, "animation");
-
-        this.location = location;
-        this.animationReaderFactory = animationReaderFactory;
         this.javaPlugin = javaPlugin;
-        frames = fc.getInt("frames");
-        cycle = fc.getBoolean("cycle");
-        duration = fc.getInt("duration");
+        this.animationReaderFactory = animationReaderFactory;
+        this.location = location;
+        this.path = "animations" + File.separator + animName;
 
-        String loaderName = fc.getString("animation.loader");
-        ConfigurationSection argsSection = fc.getConfigurationSection("animation.args");
+        this.yamlAnimationInfo = new YamlAnimationInfo(javaPlugin, animName);
+        yamlAnimationInfo.load();
 
-        IAnimationReader animationReader = animationReaderFactory.getAnimationReader(loaderName, new File(this.javaPlugin.getDataFolder() + File.separator + path), argsSection.getValues(true));
-        Bukkit.broadcastMessage("anims: " + animationReader.getAnimationCount() + " dummies: " + dummies.length);
-        for (int i = 0; i < Math.min(animationReader.getAnimationCount(), dummies.length); i++) {
-            animationPlayers.add(new AnimationPlayer(dummies[i], location, animationReader, i, scheduleService));
+        List<AnimationData> animationDataList = new ArrayList<>();
+        for (Map.Entry<String, AnimationData> stringAnimationDataEntry : yamlAnimationInfo.getAnimations().entrySet()) {
+            animationDataList.add(stringAnimationDataEntry.getValue());
+        }
+
+        for (int i = 0; i < Math.min(animationDataList.size(), dummies.length); i++) {
+            IAnimationReader animationReader = animationReaderFactory.getAnimationReader(animationDataList.get(i), new File(javaPlugin.getDataFolder(), path));
+            animationPlayers.add(new AnimationPlayer(dummies[i], location, animationReader, scheduleService));
         }
     }
 
-    boolean hasNBS() {
+    private boolean hasNBS() {
         return javaPlugin.getServer().getPluginManager().getPlugin("NoteBlockAPI") != null;
     }
 
-    void playAudio() {
-        String soundType = fc.getString("sound.type");
+    private void playAudio() {
+        SoundData soundData = yamlAnimationInfo.getSounds().get("main");
+        String soundType = soundData.getType();
         if (soundType == null) return;
         if (soundType.equalsIgnoreCase("nbs")) {
             if (!hasNBS()) return;
             PositionSongPlayer positionSongPlayer = (PositionSongPlayer) positionSongPlayerObject;
             if (positionSongPlayer != null) positionSongPlayer.setPlaying(false);
-            String songFileName = fc.getString("sound.file");
+            String songFileName = (String) soundData.getArgs().get("file");
             Song song = NBSDecoder.parse(new File(javaPlugin.getDataFolder() + File.separator + path + File.separator + songFileName));
             positionSongPlayer = new PositionSongPlayer(song);
             positionSongPlayerObject = positionSongPlayer;
@@ -88,13 +90,14 @@ public class Animation {
             positionSongPlayer.setDistance(16);
             Bukkit.getOnlinePlayers().forEach(positionSongPlayer::addPlayer);
             positionSongPlayer.setAutoDestroy(true);
-            if (fc.get("sound.start") != null) positionSongPlayer.setTick((short) fc.getInt("sound.start"));
+            if (soundData.getArgs().get("start") != null) positionSongPlayer.setTick((short) (int) soundData.getArgs().get("start"));
             positionSongPlayer.setPlaying(true);
         } else if (soundType.equalsIgnoreCase("sex")) {
-            int inFrame = fc.getInt("sound.in_frame");
-            int outFrame = fc.getInt("sound.out_frame");
+            int inFrame = (int) soundData.getArgs().get("in_frame");
+            int outFrame = (int) soundData.getArgs().get("out_frame");
+            int frames = (int) soundData.getArgs().get("frames");
 
-            for (int i = 0; i < duration; i++) {
+            for (int i = 0; i < yamlAnimationInfo.getDuration(); i++) {
                 int finalI = i % frames;
                 if (finalI == inFrame)
                     scheduleService.runSyncTask(() -> location.getWorld().playSound(location, Sound.valueOf("ENTITY_SALMON_HURT"), 0.2f, 0.8f), i);
@@ -104,7 +107,7 @@ public class Animation {
         }
     }
 
-    void stopAudio() {
+    private void stopAudio() {
         if (positionSongPlayerObject != null) {
             if (!hasNBS()) return;
             PositionSongPlayer positionSongPlayer = (PositionSongPlayer) positionSongPlayerObject;
@@ -115,11 +118,11 @@ public class Animation {
 
     public void play() {
         setPlaying(true);
+        int duration = yamlAnimationInfo.getDuration();
         if (isPlaying()) {
             playAudio();
             for (AnimationPlayer animationPlayer : animationPlayers) {
-                if (cycle) animationPlayer.playCycle(duration, frames, 1);
-                else animationPlayer.play(duration, 1);
+                animationPlayer.play(duration);
             }
         }
         scheduleService.runSyncTask(() -> {

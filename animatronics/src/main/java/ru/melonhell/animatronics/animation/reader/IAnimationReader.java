@@ -3,7 +3,7 @@ package ru.melonhell.animatronics.animation.reader;
 import ru.melonhell.animatronics.models.pose.Pose;
 
 public interface IAnimationReader {
-    Pose getPose(int frame, int id);
-
-    int getAnimationCount();
+    Pose getPose(int frame);
+    int getFrames();
+    boolean isCycle();
 }

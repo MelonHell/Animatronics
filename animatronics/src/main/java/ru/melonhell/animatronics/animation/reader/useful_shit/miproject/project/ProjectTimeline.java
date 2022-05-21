@@ -12,7 +12,7 @@ public class ProjectTimeline {
     @SerializedName("list_width")
     private int listWidth;
     @SerializedName("marker")
-    private int marker;
+    private double marker;
     @SerializedName("repeat")
     private boolean repeat;
     @SerializedName("show_seconds")

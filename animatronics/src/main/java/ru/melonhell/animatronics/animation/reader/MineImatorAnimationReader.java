@@ -1,6 +1,7 @@
 package ru.melonhell.animatronics.animation.reader;
 
 import com.google.gson.Gson;
+import lombok.Getter;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 import ru.melonhell.animatronics.animation.reader.useful_shit.Ease;
@@ -20,28 +21,29 @@ import java.util.stream.Collectors;
 
 public class MineImatorAnimationReader implements IAnimationReader {
 
-    private final List<String> charIds = new ArrayList<>();
+    private final String charId;
     private final MiProject miProject;
+    @Getter
+    private final int frames;
+    @Getter
+    private final boolean cycle;
 
-    public MineImatorAnimationReader(String path) throws IOException {
-        Gson gson = new Gson();
+    public MineImatorAnimationReader(String path, String charId, int frames, boolean cycle) throws IOException {
+        this.frames = frames;
+        this.cycle = cycle;
+        this.charId = charId;
         Reader reader = Files.newBufferedReader(Paths.get(path));
-        miProject = gson.fromJson(reader, MiProject.class);
-        for (Timeline timeline : miProject.getTimelines()) {
-            if (Objects.equals(timeline.getType(), "char")) {
-                charIds.add(timeline.getId());
-            }
-        }
+        this.miProject = new Gson().fromJson(reader, MiProject.class);
     }
 
     @Override
-    public PlayerModelPose getPose(int frame, int id) {
-        String charId = charIds.get(id);
+    public PlayerModelPose getPose(int frame) {
         List<Timeline> timelines = miProject.getTimelines();
         PlayerModelPose pose = new PlayerModelPose();
+        double i = frame * miProject.getProject().getTempo() / 20.0;
         for (Timeline timeline : timelines) {
-            Keyframe keyframe = getKeyframe(frame, timeline.getKeyframes());
-//			if (keyframe == null) continue;
+            Keyframe keyframe = getKeyframe(i, timeline.getKeyframes());
+			if (keyframe == null) continue;
             if (Objects.equals(timeline.getId(), charId)) {
                 pose.setCharPos(keyframe.getPos());
                 pose.setCharRot(keyframe.getRot());
@@ -92,14 +94,18 @@ public class MineImatorAnimationReader implements IAnimationReader {
         Keyframe keyframe = null;
         if (frame == 0 || keys.size() == 1) // Если кадр первый или единственный
             keyframe = rawGetKeyframe(timelineKeyframes, keys.get(0));
-        if (frame > keys.get(keys.size() - 1)) // Если кадр после последнего
+        else if (frame >= keys.get(keys.size() - 1)) // Если кадр после последнего
             keyframe = rawGetKeyframe(timelineKeyframes, keys.get(keys.size() - 1));
-        for (int i = 0; i < keys.size(); i++) { // Остальные кадры
-            if (keys.get(i) > frame) {
-                keyframe = rawGetKeyframe(timelineKeyframes, frame, keys.get(i), keys.get(i - 1));
-                break;
+        else
+            for (int i = 1; i < keys.size(); i++) { // Остальные кадры
+                if (keys.get(i) == frame) {
+                    keyframe = rawGetKeyframe(timelineKeyframes, keys.get(i));
+                    break;
+                } else if (keys.get(i) > frame) {
+                    keyframe = rawGetKeyframe(timelineKeyframes, frame, keys.get(i), keys.get(i - 1));
+                    break;
+                }
             }
-        }
         if (keyframe == null) return null;
         return convertZXYtoXZY(keyframe);
     }
@@ -135,10 +141,5 @@ public class MineImatorAnimationReader implements IAnimationReader {
         EulerAngle rot = MathShit.average(keyframePrev.getRot(), keyframeNext.getRot(), value);
         double bend = MathShit.average(keyframePrev.getBend(), keyframeNext.getBend(), value);
         return new Keyframe(pos, rot, bend, keyframePrev.getTransition());
-    }
-
-    @Override
-    public int getAnimationCount() {
-        return charIds.size();
     }
 }

@@ -1,8 +1,9 @@
-package ru.melonhell.animatronics.legacy.animations;
+package ru.melonhell.animatronics.animation;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import ru.melonhell.animatronics.animation.reader.IAnimationReader;
 import ru.melonhell.animatronics.models.Model;
@@ -19,7 +20,6 @@ public class AnimationPlayer {
     private final Model model;
     private final Location location;
     private final IAnimationReader animationReader;
-    private final int poseId;
     private final ScheduleService scheduleService;
 
     @Setter
@@ -28,17 +28,15 @@ public class AnimationPlayer {
 
     private boolean isPlaying = false;
 
-    public void play(int frames, int speed) {
-        playCycle(frames, frames, speed);
-    }
-
     public void stop() {
         isPlaying = false;
         callback.run();
     }
 
-    public void playCycle(int duration, int frames, int period) {
+    public void play(int duration) {
         if (isPlaying) throw new RuntimeException("еблан, нах ты пытаешься запустить то, что уже запущено");
+        int frames = animationReader.isCycle() ? animationReader.getFrames() : duration;
+        int period = 1;
         isPlaying = true;
         final int[] tick = {0};
         CancelRunnable cancelRunnable = () -> {
@@ -56,7 +54,7 @@ public class AnimationPlayer {
     }
 
     public void loadFrame(int frame) {
-        Pose pose = animationReader.getPose(frame, poseId);
+        Pose pose = animationReader.getPose(frame);
         if (pose instanceof PlayerModelPose && model instanceof PlayerModel) {
             ((PlayerModel) model).loadPose((PlayerModelPose) pose, location);
         } else {
