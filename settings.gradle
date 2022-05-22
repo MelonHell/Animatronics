@@ -1,3 +1,4 @@
 rootProject.name = 'Animatronics'
 include("hotcoffee")
 include("animatronics")
+include("stripper")

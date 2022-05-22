@@ -1,0 +1,5 @@
+dependencies {
+    compileOnly project(":animatronics")
+    compileOnly 'org.spigotmc:spigot-api:1.16.5-R0.1-SNAPSHOT'
+    compileOnly 'ru.spliterash:spring-spigot:1.0.0'
+}

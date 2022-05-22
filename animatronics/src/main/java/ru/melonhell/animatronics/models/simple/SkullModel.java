@@ -7,8 +7,10 @@ import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
+import ru.melonhell.animatronics.models.stand.DoubleModelStand;
 import ru.melonhell.animatronics.models.stand.IModelStand;
 import ru.melonhell.animatronics.models.stand.MultiModelStand;
+import ru.melonhell.animatronics.models.stand.SingleModelStand;
 import ru.melonhell.animatronics.utils.HeadUtils;
 import ru.spliterash.splib.packetStand.domain.PacketStandGroup;
 import ru.spliterash.splib.packetStand.domain.equipment.StandEquipment;
@@ -23,7 +25,7 @@ public class SkullModel implements ISkullModel {
     public SkullModel(PacketStandGroup standGroup, Location location, EulerAngle eulerAngle) {
         StandPos standPos = generatePos(eulerAngle);
 //        stand = standGroup.createStand(standPos.getNewLocation(location));
-        stand = new MultiModelStand(standGroup, standPos.getNewLocation(location));
+        stand = new DoubleModelStand(standGroup, standPos.getNewLocation(location));
         StandMetadata metadata = stand.getMetadata();
         metadata.setInvisible(true);
         metadata.setHeadPose(standPos.getRotation());

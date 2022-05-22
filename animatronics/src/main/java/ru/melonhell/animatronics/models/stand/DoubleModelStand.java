@@ -13,6 +13,7 @@ public class DoubleModelStand implements IModelStand {
     private final PacketStand armorStand2;
     @Getter
     private StandEquipment equipment = new StandEquipment();
+    private final StandEquipment emptyEquipment = new StandEquipment();
     @Getter
     private StandMetadata metadata = new StandMetadata();
     @Getter
@@ -37,8 +38,6 @@ public class DoubleModelStand implements IModelStand {
     @Override
     public void setMetadata(StandMetadata metadata) {
         this.metadata = metadata;
-        armorStand1.setMetadata(metadata);
-        armorStand2.setMetadata(metadata);
     }
 
     @Override
@@ -52,12 +51,10 @@ public class DoubleModelStand implements IModelStand {
         this.location = location;
         isFirst = !isFirst;
         if (isFirst) {
-            armorStand2.deSpawn();
-            armorStand2.spawn();
+            armorStand2.respawnTeleport(location, metadata);
             armorStand1.setEquipment(equipment);
         } else {
-            armorStand1.deSpawn();
-            armorStand1.spawn();
+            armorStand1.respawnTeleport(location, metadata);
             armorStand2.setEquipment(equipment);
         }
     }

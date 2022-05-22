@@ -30,12 +30,8 @@ allprojects {
             url = uri("https://repo.aikar.co/content/groups/aikar/")
         }
         maven {
-            name = "spliterashGroup"
-            url = uri("https://nexus.spliterash.ru/repository/group/")
-        }
-        maven {
             name = "spliterashPrivate"
-            url = uri("https://nexus.spliterash.ru/repository/group-private/")
+            url = uri("https://nexus.spliterash.ru/repository/all/")
             credentials(PasswordCredentials::class)
         }
     }

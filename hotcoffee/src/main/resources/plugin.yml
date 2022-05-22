@@ -1,4 +1,4 @@
-name: WBJH-HotCoffee
+name: HotCoffee
 version: SNAPSHOT
 main: ru.wbjh.hotcoffee.HotCoffee
 api-version: 1.13
@@ -11,10 +11,6 @@ commands:
     description: Sex
     usage: /sex <name>
     permission: hotcoffee.sex
-  shl:
-    description: call shlyuha
-    usage: /shl
-    permission: wbjh.admin
 permissions:
   hotcoffee.bypasscooldowns:
     description: Allows you to bypass cooldowns
