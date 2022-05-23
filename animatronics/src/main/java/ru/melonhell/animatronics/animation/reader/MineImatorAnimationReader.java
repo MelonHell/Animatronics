@@ -27,6 +27,8 @@ public class MineImatorAnimationReader implements IAnimationReader {
     private final int frames;
     @Getter
     private final boolean cycle;
+    @Getter
+    private final int tempo;
 
     public MineImatorAnimationReader(String path, String charId, int frames, boolean cycle) throws IOException {
         this.frames = frames;
@@ -34,6 +36,7 @@ public class MineImatorAnimationReader implements IAnimationReader {
         this.charId = charId;
         Reader reader = Files.newBufferedReader(Paths.get(path));
         this.miProject = new Gson().fromJson(reader, MiProject.class);
+        this.tempo = miProject.getProject().getTempo();
     }
 
     @Override

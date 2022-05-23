@@ -6,4 +6,5 @@ public interface IAnimationReader {
     Pose getPose(int frame);
     int getFrames();
     boolean isCycle();
+    int getTempo();
 }

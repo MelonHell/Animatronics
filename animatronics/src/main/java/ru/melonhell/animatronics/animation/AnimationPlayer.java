@@ -35,7 +35,7 @@ public class AnimationPlayer {
 
     public void play(int duration) {
         if (isPlaying) throw new RuntimeException("еблан, нах ты пытаешься запустить то, что уже запущено");
-        int frames = animationReader.isCycle() ? animationReader.getFrames() : duration;
+        int frames = animationReader.isCycle() ? getFrames() : duration;
         int period = 1;
         isPlaying = true;
         final int[] tick = {0};
@@ -60,5 +60,9 @@ public class AnimationPlayer {
         } else {
             throw new RuntimeException("Крч еблан не ту позу не той модели ты пропихнул");
         }
+    }
+
+    private int getFrames() {
+        return animationReader.getFrames() * 20 / animationReader.getTempo();
     }
 }

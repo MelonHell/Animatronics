@@ -1,7 +1,6 @@
 package ru.melonhell.animatronics.animation.reader;
 
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -19,7 +18,6 @@ import java.util.Set;
 
 @Getter
 @Setter
-@RequiredArgsConstructor
 public class PlayerDummiesAnimationReader implements IAnimationReader {
 
     private final FileConfiguration fc;
@@ -27,6 +25,16 @@ public class PlayerDummiesAnimationReader implements IAnimationReader {
     private final int frames;
     @Getter
     private final boolean cycle;
+    @Getter
+    private final int tempo;
+
+    public PlayerDummiesAnimationReader(FileConfiguration fc, int frames, boolean cycle) {
+        this.fc = fc;
+        this.frames = frames;
+        this.cycle = cycle;
+        this.tempo = fc.getInt("tempo");
+    }
+
 
     @Override
     public PlayerModelPose getPose(int frame) {
