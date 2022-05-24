@@ -1,0 +1,63 @@
+package ru.melonhell.animatronics.requests;
+
+import lombok.RequiredArgsConstructor;
+import net.md_5.bungee.api.ChatColor;
+import org.bukkit.Sound;
+import org.bukkit.entity.Player;
+import org.springframework.stereotype.Component;
+import ru.melonhell.animatronics.config.requests.Message;
+import ru.melonhell.animatronics.config.requests.RequestMessages;
+
+import java.util.HashMap;
+
+@Component
+@RequiredArgsConstructor
+public class AnimationRequestSender {
+
+	private final KeyRequest keyRequest;
+	private final TwoPlayerAnimation twoPlayerAnimation;
+
+	public void send(Player playerFrom, Player playerTo, String animName, RequestMessages requestMessages) {
+		sendMessage(playerTo, requestMessages.getNewRequest());
+		playerTo.playSound(playerTo.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 0.25f, 1f);
+
+		HashMap<Trigger, Runnable> actions = new HashMap<>();
+		actions.put(Trigger.SWAP_HAND, () -> {
+			stopTitle(playerTo);
+			playerTo.playSound(playerTo.getLocation(), Sound.UI_BUTTON_CLICK, 0.25f, 1f);
+			sendForce(playerFrom, playerTo, animName, requestMessages);
+		});
+		actions.put(Trigger.SNEAK, () -> {
+			stopTitle(playerTo);
+			playerTo.playSound(playerTo.getLocation(), Sound.UI_BUTTON_CLICK, 0.25f, 1f);
+			sendMessage(playerFrom, requestMessages.getDeny());
+		});
+		keyRequest.send(playerTo, actions, 220);
+	}
+
+	public void sendForce(Player playerFrom, Player playerTo, String animName, RequestMessages requestMessages) {
+		sendMessage(playerFrom, requestMessages.getSelect());
+
+		HashMap<Trigger, Runnable> actions = new HashMap<>();
+		actions.put(Trigger.SLOT_1, () -> {
+			stopTitle(playerFrom);
+			playerFrom.playSound(playerFrom.getLocation(), Sound.UI_BUTTON_CLICK, 0.25f, 1f);
+			twoPlayerAnimation.play(playerFrom, playerTo, playerFrom.getLocation(), animName);
+		});
+		actions.put(Trigger.SLOT_2, () -> {
+			stopTitle(playerFrom);
+			playerFrom.playSound(playerFrom.getLocation(), Sound.UI_BUTTON_CLICK, 0.25f, 1f);
+			twoPlayerAnimation.play(playerTo, playerFrom, playerFrom.getLocation(), animName);
+		});
+		keyRequest.send(playerFrom, actions, 220);
+	}
+
+	private void sendMessage(Player player, Message message) {
+		if (message.getTitle() != null && message.getSubtitle() != null) player.sendTitle(ChatColor.translateAlternateColorCodes('&', message.getTitle()), ChatColor.translateAlternateColorCodes('&', message.getSubtitle()), 10, 200, 10);
+		if (message.getChat() != null) player.sendMessage(ChatColor.translateAlternateColorCodes('&', message.getChat()));
+	}
+
+	private void stopTitle(Player player) {
+		player.sendTitle(null, null, 0, 0, 0);
+	}
+}

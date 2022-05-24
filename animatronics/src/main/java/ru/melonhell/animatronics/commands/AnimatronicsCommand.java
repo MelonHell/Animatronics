@@ -12,10 +12,12 @@ import org.bukkit.plugin.java.JavaPlugin;
 import org.springframework.stereotype.Component;
 import ru.melonhell.animatronics.animation.reader.AnimationReaderFactory;
 import ru.melonhell.animatronics.camera.CameraManager;
+import ru.melonhell.animatronics.config.RequestMessagesConfig;
 import ru.melonhell.animatronics.legacy.animations.LegacyAnimationFactory;
 import ru.melonhell.animatronics.legacy.animations.PlayerAnimation;
 import ru.melonhell.animatronics.legacy.utils.CooldownUtils;
 import ru.melonhell.animatronics.legacy.wbjhlib.ConfigManager;
+import ru.melonhell.animatronics.requests.AnimationRequestSender;
 import ru.melonhell.animatronics.skins.SkinGenerator;
 import ru.melonhell.animatronics.skins.SkinLoader;
 import ru.spliterash.splib.packetStand.domain.PacketStandService;
@@ -34,12 +36,15 @@ public class AnimatronicsCommand extends BaseCommand {
     private final SkinGenerator skinGenerator;
     private final PaperCommandManager paperCommandManager;
     private final LegacyAnimationFactory legacyAnimationFactory;
+    private final RequestMessagesConfig requestMessagesConfig;
+    private final AnimationRequestSender animationRequestSender;
 
     @PostConstruct
     private void init() {
         paperCommandManager.registerCommand(this);
         paperCommandManager.getCommandCompletions().registerCompletion("animation", context -> configManager.getFolders("animations"));
         paperCommandManager.getCommandCompletions().registerCompletion("boolean", context -> ImmutableList.of("true", "false"));
+        paperCommandManager.getCommandCompletions().registerCompletion("request_message", context -> requestMessagesConfig.getRequestMessagesMap().keySet());
     }
 
     @Default
@@ -67,5 +72,15 @@ public class AnimatronicsCommand extends BaseCommand {
     @Syntax("<name> <url>")
     public void generateSkin(CommandSender sender, String name, String url) {
         skinGenerator.generateSkinFromUrl(url, name, () -> sender.sendMessage("skin " + name + " generated"));
+    }
+
+    @Subcommand("sendrequest")
+    @CommandPermission("animatronics.sendrequest")
+    @Syntax("<name> <url>")
+    @CommandCompletion("@players @players @animation @request_message")
+    public void sendRequest(CommandSender sender, String playerFromName, String playerToName, String animName, String requestMessagesName) {
+        Player playerFrom = Bukkit.getPlayer(playerFromName);
+        Player playerTo = Bukkit.getPlayer(playerToName);
+        animationRequestSender.send(playerFrom, playerTo, animName, requestMessagesConfig.getRequestMessagesMap().get(requestMessagesName));
     }
 }
