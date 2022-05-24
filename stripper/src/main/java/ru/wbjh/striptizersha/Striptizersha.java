@@ -6,7 +6,7 @@ import org.bukkit.World;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import ru.melonhell.animatronics.api.AnimatronicsAPI;
-import ru.melonhell.animatronics.legacy.PlayerModelFactory;
+import ru.melonhell.animatronics.models.player.PlayerModelFactory;
 import ru.melonhell.animatronics.models.player.PlayerModel;
 import ru.melonhell.animatronics.skins.SkinLoader;
 

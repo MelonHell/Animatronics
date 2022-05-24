@@ -1,0 +1,15 @@
+package ru.melonhell.animatronics.animation.member;
+
+import org.bukkit.Location;
+
+public interface IAnimationMember {
+    default boolean canStart() {
+        return true;
+    }
+
+    default void onStart(Location location) {
+    }
+
+    default void onStop() {
+    }
+}

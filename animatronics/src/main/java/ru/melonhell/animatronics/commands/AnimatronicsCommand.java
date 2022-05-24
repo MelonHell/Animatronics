@@ -8,20 +8,17 @@ import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-import org.bukkit.plugin.java.JavaPlugin;
 import org.springframework.stereotype.Component;
-import ru.melonhell.animatronics.animation.reader.AnimationReaderFactory;
+import ru.melonhell.animatronics.animation.member.BotAnimationMember;
+import ru.melonhell.animatronics.animation.member.PlayerAnimationMember;
 import ru.melonhell.animatronics.camera.CameraManager;
 import ru.melonhell.animatronics.config.RequestMessagesConfig;
-import ru.melonhell.animatronics.legacy.animations.LegacyAnimationFactory;
-import ru.melonhell.animatronics.legacy.animations.PlayerAnimation;
-import ru.melonhell.animatronics.legacy.utils.CooldownUtils;
-import ru.melonhell.animatronics.legacy.wbjhlib.ConfigManager;
+import ru.melonhell.animatronics.animation.AnimationFactory;
+import ru.melonhell.animatronics.animation.MemberAnimationCreator;
+import ru.melonhell.animatronics.legacy.CooldownUtils;
+import ru.melonhell.animatronics.legacy.ConfigManager;
 import ru.melonhell.animatronics.requests.AnimationRequestSender;
 import ru.melonhell.animatronics.skins.SkinGenerator;
-import ru.melonhell.animatronics.skins.SkinLoader;
-import ru.spliterash.splib.packetStand.domain.PacketStandService;
-import ru.spliterash.springspigot.schedule.ScheduleService;
 
 import javax.annotation.PostConstruct;
 
@@ -35,7 +32,7 @@ public class AnimatronicsCommand extends BaseCommand {
     private final CooldownUtils cooldownUtils;
     private final SkinGenerator skinGenerator;
     private final PaperCommandManager paperCommandManager;
-    private final LegacyAnimationFactory legacyAnimationFactory;
+    private final AnimationFactory animationFactory;
     private final RequestMessagesConfig requestMessagesConfig;
     private final AnimationRequestSender animationRequestSender;
 
@@ -61,9 +58,9 @@ public class AnimatronicsCommand extends BaseCommand {
         if (player == null) return;
         if (cameraManager.isLocked(player)) return;
         if (cooldownUtils.cooldown(player, "animation", 30)) return;
-        PlayerAnimation animation = legacyAnimationFactory.newPlayerAnimation(anim, player.getLocation());
-        animation.addPlayer(player);
-        if (bot) animation.addBot("steve");
+        MemberAnimationCreator animation = animationFactory.newMemberAnimationCreator(anim, player.getLocation());
+        animation.addMember(new PlayerAnimationMember(player, "steve", cameraManager));
+        if (bot) animation.addMember(new BotAnimationMember("steve"));
         animation.play();
     }
 
@@ -81,6 +78,7 @@ public class AnimatronicsCommand extends BaseCommand {
     public void sendRequest(CommandSender sender, String playerFromName, String playerToName, String animName, String requestMessagesName) {
         Player playerFrom = Bukkit.getPlayer(playerFromName);
         Player playerTo = Bukkit.getPlayer(playerToName);
+        if (cooldownUtils.cooldown(playerFrom, "animation", 30)) return;
         animationRequestSender.send(playerFrom, playerTo, animName, requestMessagesConfig.getRequestMessagesMap().get(requestMessagesName));
     }
 }

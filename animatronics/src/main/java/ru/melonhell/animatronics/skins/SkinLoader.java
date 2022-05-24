@@ -4,7 +4,10 @@ import lombok.RequiredArgsConstructor;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 import org.springframework.stereotype.Component;
-import ru.melonhell.animatronics.legacy.wbjhlib.ConfigManager;
+import ru.melonhell.animatronics.animation.member.BotAnimationMember;
+import ru.melonhell.animatronics.animation.member.IHumanAnimationMember;
+import ru.melonhell.animatronics.animation.member.PlayerAnimationMember;
+import ru.melonhell.animatronics.legacy.ConfigManager;
 import ru.melonhell.animatronics.models.player.PlayerModel;
 import ru.melonhell.animatronics.utils.SkinUtils;
 
@@ -21,8 +24,15 @@ public class SkinLoader {
         return configManager.has("skins-player", name.toLowerCase()) || configManager.has("skins-custom", name.toLowerCase());
     }
 
-    public void loadSkin(PlayerModel playerModel, Player player) {
-        loadSkin(playerModel, player, "steve");
+    public void loadSkin(PlayerModel playerModel, IHumanAnimationMember animationMember) {
+        if (animationMember instanceof PlayerAnimationMember) {
+            PlayerAnimationMember playerAnimationMember = (PlayerAnimationMember) animationMember;
+            loadSkin(playerModel, playerAnimationMember.getPlayer(), playerAnimationMember.getAlternativeSkinName());
+        }
+        if (animationMember instanceof BotAnimationMember) {
+            BotAnimationMember botAnimationMember = (BotAnimationMember) animationMember;
+            loadSkin(playerModel, botAnimationMember.getSkinName());
+        }
     }
 
     public void loadSkin(PlayerModel playerModel, Player player, String defaultSkin) {

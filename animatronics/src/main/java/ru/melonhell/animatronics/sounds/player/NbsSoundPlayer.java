@@ -6,6 +6,7 @@ import com.xxmicloxx.NoteBlockAPI.utils.NBSDecoder;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import ru.spliterash.springspigot.schedule.ScheduleService;
 
 import java.io.File;
 
@@ -13,10 +14,11 @@ import java.io.File;
 public class NbsSoundPlayer implements ISoundPlayer {
     private final short start;
     private final File file;
+    private final ScheduleService scheduleService;
 
     private PositionSongPlayer positionSongPlayer;
     @Override
-    public void play(Location location) {
+    public void play(Location location, int maxDuration) {
         stop();
         Song song = NBSDecoder.parse(file);
         positionSongPlayer = new PositionSongPlayer(song);
@@ -26,11 +28,18 @@ public class NbsSoundPlayer implements ISoundPlayer {
         positionSongPlayer.setAutoDestroy(true);
         positionSongPlayer.setTick(start);
         positionSongPlayer.setPlaying(true);
+        if (maxDuration != 0) scheduleService.runSyncTask(this::stop, maxDuration);
+
     }
 
     @Override
     public void stop() {
         if (positionSongPlayer != null) positionSongPlayer.setPlaying(false);
         positionSongPlayer = null;
+    }
+
+    @Override
+    public boolean isPlaying() {
+        return positionSongPlayer != null;
     }
 }

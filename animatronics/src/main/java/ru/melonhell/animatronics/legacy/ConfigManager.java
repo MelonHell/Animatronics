@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics.legacy.wbjhlib;
+package ru.melonhell.animatronics.legacy;
 
 import lombok.RequiredArgsConstructor;
 import org.bukkit.configuration.file.FileConfiguration;

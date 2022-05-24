@@ -4,7 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.springframework.stereotype.Component;
-import ru.melonhell.animatronics.legacy.wbjhlib.ConfigManager;
+import ru.melonhell.animatronics.legacy.ConfigManager;
 import ru.melonhell.animatronics.skins.uploaders.ISkinUploader;
 
 import javax.imageio.ImageIO;

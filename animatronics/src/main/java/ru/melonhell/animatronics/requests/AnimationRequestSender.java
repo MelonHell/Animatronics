@@ -7,6 +7,7 @@ import org.bukkit.entity.Player;
 import org.springframework.stereotype.Component;
 import ru.melonhell.animatronics.config.requests.Message;
 import ru.melonhell.animatronics.config.requests.RequestMessages;
+import ru.melonhell.animatronics.legacy.TwoPlayerAnimation;
 
 import java.util.HashMap;
 

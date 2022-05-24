@@ -1,0 +1,71 @@
+package ru.melonhell.animatronics.animation;
+
+import lombok.RequiredArgsConstructor;
+import org.bukkit.Location;
+import org.bukkit.util.Vector;
+import ru.melonhell.animatronics.animation.member.IAnimationMember;
+import ru.melonhell.animatronics.animation.member.IHumanAnimationMember;
+import ru.melonhell.animatronics.models.player.PlayerModel;
+import ru.melonhell.animatronics.skins.SkinLoader;
+import ru.melonhell.animatronics.utils.RayTrace;
+import ru.spliterash.splib.packetStand.domain.PacketStandGroup;
+import ru.spliterash.splib.packetStand.domain.PacketStandService;
+import ru.spliterash.splib.packetStand.domain.whoSee.AllWhoSee;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@RequiredArgsConstructor
+public class MemberAnimationCreator {
+
+    private final String animName;
+    private final Location location;
+
+    private final SkinLoader skinLoader;
+    private final PacketStandService packetStandService;
+    private final AnimationFactory animationFactory;
+
+    private final List<IAnimationMember> members = new ArrayList<>();
+
+    private Animation animation;
+
+    public void addMember(IAnimationMember member) {
+        members.add(member);
+    }
+
+    public void stop() {
+        animation.stop();
+    }
+
+    public Animation play() {
+        PacketStandGroup group = packetStandService.createGroup(location, new AllWhoSee());
+        Location newLocation = location.clone();
+        Double radius = RayTrace.worldRayTraceBlocks(location, new Vector(0, -1, 0), 32);
+        if (radius != null) {
+            newLocation = RayTrace.getPosition(location, new Vector(0, -1, 0), radius);
+            newLocation.setYaw(location.getYaw());
+            newLocation.setPitch(location.getPitch());
+        }
+        List<PlayerModel> models = new ArrayList<>();
+        for (IAnimationMember member : members) {
+            PlayerModel playerModel = new PlayerModel(group, newLocation);
+            models.add(playerModel);
+            member.onStart(newLocation.clone().add(0, 1.5, 0));
+            if (member instanceof IHumanAnimationMember) {
+                skinLoader.loadSkin(playerModel, (IHumanAnimationMember) member);
+            }
+        }
+        PlayerModel[] modelsArray = models.toArray(new PlayerModel[0]);
+        animation = animationFactory.newAnimation(animName, modelsArray, newLocation);
+        animation.setCallback(() -> {
+            for (IAnimationMember member : members) {
+                member.onStop();
+            }
+            for (PlayerModel playerModel : modelsArray) {
+                playerModel.remove();
+            }
+        });
+        animation.play();
+        return animation;
+    }
+}

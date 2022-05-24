@@ -21,7 +21,7 @@ public class SoundPlayerFactory {
         if ("nbs".equalsIgnoreCase(type)) {
             String file = (String) args.get("file");
             short start = args.containsKey("start") ? (short) args.get("start") : 0;
-            return new NbsSoundPlayer(start, new File(animationFolder, file));
+            return new NbsSoundPlayer(start, new File(animationFolder, file), scheduleService);
         }
         if ("sex".equalsIgnoreCase(type)) {
             int inTick = (int) args.get("in_tick");

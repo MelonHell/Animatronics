@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics.legacy.utils;
+package ru.melonhell.animatronics.legacy;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
