@@ -8,8 +8,6 @@ import lombok.Setter;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Sound;
-import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
 import ru.melonhell.animatronics.animation.AnimationPlayer;
 import ru.melonhell.animatronics.animation.config.yaml.YamlAnimationInfo;
@@ -19,6 +17,8 @@ import ru.melonhell.animatronics.animation.reader.AnimationReaderFactory;
 import ru.melonhell.animatronics.animation.reader.IAnimationReader;
 import ru.melonhell.animatronics.legacy.wbjhlib.ConfigManager;
 import ru.melonhell.animatronics.models.player.PlayerModel;
+import ru.melonhell.animatronics.sounds.player.ISoundPlayer;
+import ru.melonhell.animatronics.sounds.player.SoundPlayerFactory;
 import ru.spliterash.springspigot.schedule.ScheduleService;
 
 import java.io.File;
@@ -34,25 +34,27 @@ public class Animation {
     private final ScheduleService scheduleService;
     private final String path;
     private final AnimationReaderFactory animationReaderFactory;
+    private final SoundPlayerFactory soundPlayerFactory;
     private final JavaPlugin javaPlugin;
     private final YamlAnimationInfo yamlAnimationInfo;
 
     private final List<AnimationPlayer> animationPlayers = new ArrayList<>();
+    private final List<ISoundPlayer> soundPlayers = new ArrayList<>();
     private final Location location;
     double yaw;
     @Setter
     private Runnable callback = () -> {
     };
-    private Object positionSongPlayerObject;
 
     @Setter
     boolean isPlaying = false;
 
-    public Animation(String animName, PlayerModel[] dummies, Location location, ConfigManager configManager, ScheduleService scheduleService, AnimationReaderFactory animationReaderFactory, JavaPlugin javaPlugin) {
+    public Animation(String animName, PlayerModel[] dummies, Location location, ConfigManager configManager, ScheduleService scheduleService, AnimationReaderFactory animationReaderFactory, SoundPlayerFactory soundPlayerFactory, JavaPlugin javaPlugin) {
         this.configManager = configManager;
         this.scheduleService = scheduleService;
         this.javaPlugin = javaPlugin;
         this.animationReaderFactory = animationReaderFactory;
+        this.soundPlayerFactory = soundPlayerFactory;
         this.location = location;
         this.path = "animations" + File.separator + animName;
 
@@ -65,8 +67,12 @@ public class Animation {
         }
 
         for (int i = 0; i < Math.min(animationDataList.size(), dummies.length); i++) {
-            IAnimationReader animationReader = animationReaderFactory.getAnimationReader(animationDataList.get(i), new File(javaPlugin.getDataFolder(), path));
+            IAnimationReader animationReader = animationReaderFactory.newAnimationReader(animationDataList.get(i), new File(javaPlugin.getDataFolder(), path));
             animationPlayers.add(new AnimationPlayer(dummies[i], location, animationReader, scheduleService));
+        }
+
+        for (Map.Entry<String, SoundData> stringSoundDataEntry : yamlAnimationInfo.getSounds().entrySet()) {
+            soundPlayers.add(soundPlayerFactory.newSoundPlayer(stringSoundDataEntry.getValue(), new File(javaPlugin.getDataFolder(), path)));
         }
     }
 
@@ -75,56 +81,26 @@ public class Animation {
     }
 
     private void playAudio() {
-        SoundData soundData = yamlAnimationInfo.getSounds().get("main");
-        String soundType = soundData.getType();
-        if (soundType == null) return;
-        if (soundType.equalsIgnoreCase("nbs")) {
-            if (!hasNBS()) return;
-            PositionSongPlayer positionSongPlayer = (PositionSongPlayer) positionSongPlayerObject;
-            if (positionSongPlayer != null) positionSongPlayer.setPlaying(false);
-            String songFileName = (String) soundData.getArgs().get("file");
-            Song song = NBSDecoder.parse(new File(javaPlugin.getDataFolder() + File.separator + path + File.separator + songFileName));
-            positionSongPlayer = new PositionSongPlayer(song);
-            positionSongPlayerObject = positionSongPlayer;
-            positionSongPlayer.setTargetLocation(location);
-            positionSongPlayer.setDistance(16);
-            Bukkit.getOnlinePlayers().forEach(positionSongPlayer::addPlayer);
-            positionSongPlayer.setAutoDestroy(true);
-            if (soundData.getArgs().get("start") != null) positionSongPlayer.setTick((short) (int) soundData.getArgs().get("start"));
-            positionSongPlayer.setPlaying(true);
-        } else if (soundType.equalsIgnoreCase("sex")) {
-            int inFrame = (int) soundData.getArgs().get("in_frame");
-            int outFrame = (int) soundData.getArgs().get("out_frame");
-            int frames = (int) soundData.getArgs().get("frames");
-
-            for (int i = 0; i < yamlAnimationInfo.getDuration(); i++) {
-                int finalI = i % frames;
-                if (finalI == inFrame)
-                    scheduleService.runSyncTask(() -> location.getWorld().playSound(location, Sound.valueOf("ENTITY_SALMON_HURT"), 0.2f, 0.8f), i);
-                if (finalI == outFrame)
-                    scheduleService.runSyncTask(() -> location.getWorld().playSound(location, Sound.valueOf("ENTITY_SLIME_HURT_SMALL"), 0.2f, 0.8f), i);
-            }
+        for (ISoundPlayer soundPlayer : soundPlayers) {
+            soundPlayer.play(location);
         }
     }
 
     private void stopAudio() {
-        if (positionSongPlayerObject != null) {
-            if (!hasNBS()) return;
-            PositionSongPlayer positionSongPlayer = (PositionSongPlayer) positionSongPlayerObject;
-            positionSongPlayer.setPlaying(false);
-            positionSongPlayerObject = null;
+        for (ISoundPlayer soundPlayer : soundPlayers) {
+            soundPlayer.stop();
         }
     }
 
     public void play() {
         setPlaying(true);
         int duration = yamlAnimationInfo.getDuration();
-        if (isPlaying()) {
-            playAudio();
-            for (AnimationPlayer animationPlayer : animationPlayers) {
-                animationPlayer.play(duration);
-            }
+
+        for (AnimationPlayer animationPlayer : animationPlayers) {
+            animationPlayer.play(duration);
         }
+        playAudio();
+
         scheduleService.runSyncTask(() -> {
             if (isPlaying()) {
                 setPlaying(false);

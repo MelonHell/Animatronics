@@ -7,19 +7,15 @@ import org.springframework.stereotype.Component;
 import ru.melonhell.animatronics.animation.config.yaml.types.AnimationData;
 
 import java.io.File;
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 
 @Component
 @RequiredArgsConstructor
 public class AnimationReaderFactory {
-    public IAnimationReader getAnimationReader(AnimationData animationData, File animationFolder) {
-        return getAnimationReader(animationData.getType(), animationFolder, animationData.getArgs());
+    public IAnimationReader newAnimationReader(AnimationData animationData, File animationFolder) {
+        return newAnimationReader(animationData.getType(), animationFolder, animationData.getArgs());
     }
-    public IAnimationReader getAnimationReader(String type, File animationFolder, Map<String, Object> args) {
+    public IAnimationReader newAnimationReader(String type, File animationFolder, Map<String, Object> args) {
         if ("MineImator".equalsIgnoreCase(type)) {
             String fileName = (String) args.get("file");
             String charId = (String) args.get("char");
@@ -38,6 +34,6 @@ public class AnimationReaderFactory {
             FileConfiguration animFc = YamlConfiguration.loadConfiguration(new File(animationFolder, fileName));
             return new PlayerDummiesAnimationReader(animFc, frames, cycle);
         }
-        throw  new RuntimeException("Неизвестный тип");
+        throw new RuntimeException("Неизвестный тип AnimationReader");
     }
 }
