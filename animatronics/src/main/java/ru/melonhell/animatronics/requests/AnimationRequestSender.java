@@ -18,7 +18,7 @@ public class AnimationRequestSender {
 	private final TwoPlayerAnimation twoPlayerAnimation;
 
 	public void send(Player playerFrom, Player playerTo, String animName, RequestMessages requestMessages) {
-		sendMessage(playerTo, requestMessages.getNewRequest());
+		sendMessage(playerTo, requestMessages.getNewRequest(), playerFrom.getName());
 		playerTo.playSound(playerTo.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 0.25f, 1f);
 
 		HashMap<Trigger, Runnable> actions = new HashMap<>();
@@ -30,13 +30,13 @@ public class AnimationRequestSender {
 		actions.put(Trigger.SNEAK, () -> {
 			stopTitle(playerTo);
 			playerTo.playSound(playerTo.getLocation(), Sound.UI_BUTTON_CLICK, 0.25f, 1f);
-			sendMessage(playerFrom, requestMessages.getDeny());
+			sendMessage(playerFrom, requestMessages.getDeny(), playerTo.getName());
 		});
 		keyRequest.send(playerTo, actions, 220);
 	}
 
 	public void sendForce(Player playerFrom, Player playerTo, String animName, RequestMessages requestMessages) {
-		sendMessage(playerFrom, requestMessages.getSelect());
+		sendMessage(playerFrom, requestMessages.getSelect(), playerFrom.getName());
 
 		HashMap<Trigger, Runnable> actions = new HashMap<>();
 		actions.put(Trigger.SLOT_1, () -> {
@@ -52,9 +52,9 @@ public class AnimationRequestSender {
 		keyRequest.send(playerFrom, actions, 220);
 	}
 
-	private void sendMessage(Player player, Message message) {
-		if (message.getTitle() != null && message.getSubtitle() != null) player.sendTitle(ChatColor.translateAlternateColorCodes('&', message.getTitle()), ChatColor.translateAlternateColorCodes('&', message.getSubtitle()), 10, 200, 10);
-		if (message.getChat() != null) player.sendMessage(ChatColor.translateAlternateColorCodes('&', message.getChat()));
+	private void sendMessage(Player player, Message message, String senderName) {
+		player.sendTitle(ChatColor.translateAlternateColorCodes('&', message.getTitle().replace("%sender%", senderName)), ChatColor.translateAlternateColorCodes('&', message.getSubtitle().replace("%sender%", senderName)), 10, 200, 10);
+		if (!message.getChat().isEmpty()) player.sendMessage(ChatColor.translateAlternateColorCodes('&', message.getChat().replace("%sender%", senderName)));
 	}
 
 	private void stopTitle(Player player) {
