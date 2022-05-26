@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics.animation.config.yaml.types;
+package ru.melonhell.animatronics.data.config.animation.types;
 
 import de.exlll.configlib.annotation.ConfigurationElement;
 import lombok.Getter;

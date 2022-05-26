@@ -37,13 +37,7 @@ public class ConfigManager {
     public List<String> getFolders(String folder) {
         File directory = new File(plugin.getDataFolder(), folder);
 
-        FileFilter directoryFileFilter = new FileFilter() {
-            public boolean accept(File file) {
-                return file.isDirectory();
-            }
-        };
-
-        File[] directoryListAsFile = directory.listFiles(directoryFileFilter);
+        File[] directoryListAsFile = directory.listFiles(File::isDirectory);
         List<String> foldersInDirectory = new ArrayList<String>(directoryListAsFile.length);
         for (File directoryAsFile : directoryListAsFile) {
             foldersInDirectory.add(directoryAsFile.getName());

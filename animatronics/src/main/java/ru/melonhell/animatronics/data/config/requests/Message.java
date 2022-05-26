@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics.config.requests;
+package ru.melonhell.animatronics.data.config.requests;
 
 import de.exlll.configlib.annotation.ConfigurationElement;
 import lombok.Getter;

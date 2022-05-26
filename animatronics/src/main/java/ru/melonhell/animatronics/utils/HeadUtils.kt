@@ -26,6 +26,7 @@ object HeadUtils {
         return try {
             ItemStack(Material.valueOf("PLAYER_HEAD"))
         } catch (e: IllegalArgumentException) {
+            @Suppress("DEPRECATION")
             ItemStack(Material.valueOf("SKULL_ITEM"), 1, 3.toByte().toShort())
         }
     }

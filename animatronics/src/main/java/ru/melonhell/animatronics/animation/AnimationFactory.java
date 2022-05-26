@@ -6,6 +6,8 @@ import org.bukkit.plugin.java.JavaPlugin;
 import org.springframework.stereotype.Component;
 import ru.melonhell.animatronics.animation.reader.AnimationReaderFactory;
 import ru.melonhell.animatronics.camera.CameraManager;
+import ru.melonhell.animatronics.data.config.animation.IAnimationData;
+import ru.melonhell.animatronics.data.folder.AnimationDataGetter;
 import ru.melonhell.animatronics.legacy.ConfigManager;
 import ru.melonhell.animatronics.models.player.PlayerModel;
 import ru.melonhell.animatronics.skins.SkinLoader;
@@ -16,21 +18,19 @@ import ru.spliterash.springspigot.schedule.ScheduleService;
 @Component
 @RequiredArgsConstructor
 public class AnimationFactory {
-    private final ConfigManager configManager;
     private final ScheduleService scheduleService;
     private final AnimationReaderFactory animationReaderFactory;
     private final JavaPlugin javaPlugin;
     private final SkinLoader skinLoader;
-    private final CameraManager cameraManager;
     private final PacketStandService packetStandService;
     private final SoundPlayerFactory soundPlayerFactory;
 
 
-    public Animation newAnimation(String animName, PlayerModel[] dummies, Location location) {
-        return new Animation(animName, dummies, location, scheduleService, animationReaderFactory, soundPlayerFactory, javaPlugin);
+    public Animation newAnimation(IAnimationData animationData, PlayerModel[] dummies, Location location) {
+        return new Animation(animationData, dummies, location, scheduleService, animationReaderFactory, soundPlayerFactory, javaPlugin);
     }
 
-    public MemberAnimationCreator newMemberAnimationCreator(String animName, Location location) {
-        return new MemberAnimationCreator(animName, location, skinLoader, packetStandService, this);
+    public MemberAnimationCreator newMemberAnimationCreator(IAnimationData animationData, Location location) {
+        return new MemberAnimationCreator(animationData, location, skinLoader, packetStandService, this);
     }
 }

@@ -5,8 +5,8 @@ import net.md_5.bungee.api.ChatColor;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.springframework.stereotype.Component;
-import ru.melonhell.animatronics.config.requests.Message;
-import ru.melonhell.animatronics.config.requests.RequestMessages;
+import ru.melonhell.animatronics.data.config.requests.Message;
+import ru.melonhell.animatronics.data.config.requests.RequestMessages;
 import ru.melonhell.animatronics.legacy.TwoPlayerAnimation;
 
 import java.util.HashMap;

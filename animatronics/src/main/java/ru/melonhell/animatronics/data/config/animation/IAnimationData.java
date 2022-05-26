@@ -1,0 +1,14 @@
+package ru.melonhell.animatronics.data.config.animation;
+
+import ru.melonhell.animatronics.data.config.animation.types.AnimationData;
+import ru.melonhell.animatronics.data.config.animation.types.SoundData;
+
+import java.io.File;
+import java.util.Map;
+
+public interface IAnimationData {
+    File getDirectory();
+    Map<String, AnimationData> getAnimations();
+    Map<String, SoundData> getSounds();
+    int getDuration();
+}

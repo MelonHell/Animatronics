@@ -4,7 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.springframework.stereotype.Component;
-import ru.melonhell.animatronics.animation.config.yaml.types.AnimationData;
+import ru.melonhell.animatronics.data.config.animation.types.AnimationData;
 
 import java.io.File;
 import java.util.Map;

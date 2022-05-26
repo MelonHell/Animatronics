@@ -12,11 +12,11 @@ import org.springframework.stereotype.Component;
 import ru.melonhell.animatronics.animation.member.BotAnimationMember;
 import ru.melonhell.animatronics.animation.member.PlayerAnimationMember;
 import ru.melonhell.animatronics.camera.CameraManager;
-import ru.melonhell.animatronics.config.RequestMessagesConfig;
+import ru.melonhell.animatronics.data.config.RequestMessagesConfig;
 import ru.melonhell.animatronics.animation.AnimationFactory;
 import ru.melonhell.animatronics.animation.MemberAnimationCreator;
+import ru.melonhell.animatronics.data.folder.AnimationDataGetter;
 import ru.melonhell.animatronics.legacy.CooldownUtils;
-import ru.melonhell.animatronics.legacy.ConfigManager;
 import ru.melonhell.animatronics.requests.AnimationRequestSender;
 import ru.melonhell.animatronics.skins.SkinGenerator;
 
@@ -28,20 +28,21 @@ import javax.annotation.PostConstruct;
 public class AnimatronicsCommand extends BaseCommand {
 
     private final CameraManager cameraManager;
-    private final ConfigManager configManager;
     private final CooldownUtils cooldownUtils;
     private final SkinGenerator skinGenerator;
     private final PaperCommandManager paperCommandManager;
     private final AnimationFactory animationFactory;
     private final RequestMessagesConfig requestMessagesConfig;
     private final AnimationRequestSender animationRequestSender;
+    private final AnimationDataGetter animationDataGetter;
 
     @PostConstruct
     private void init() {
         paperCommandManager.registerCommand(this);
-        paperCommandManager.getCommandCompletions().registerCompletion("animation", context -> configManager.getFolders("animations"));
-        paperCommandManager.getCommandCompletions().registerCompletion("boolean", context -> ImmutableList.of("true", "false"));
-        paperCommandManager.getCommandCompletions().registerCompletion("request_message", context -> requestMessagesConfig.getRequestMessagesMap().keySet());
+        paperCommandManager.getCommandCompletions().registerAsyncCompletion("animation", context -> animationDataGetter.getAnimationNames());
+        paperCommandManager.getCommandCompletions().registerAsyncCompletion("boolean", context -> ImmutableList.of("true", "false"));
+        paperCommandManager.getCommandCompletions().registerAsyncCompletion("request_message", context -> requestMessagesConfig.getRequestMessagesMap().keySet());
+        paperCommandManager.getCommandCompletions().registerAsyncCompletion("paramname", context -> ImmutableList.of("addbot", "addplayer", "setduration"));
     }
 
     @Default
@@ -58,7 +59,22 @@ public class AnimatronicsCommand extends BaseCommand {
         if (player == null) return;
         if (cameraManager.isLocked(player)) return;
         if (cooldownUtils.cooldown(player, "animation", 30)) return;
-        MemberAnimationCreator animation = animationFactory.newMemberAnimationCreator(anim, player.getLocation());
+        MemberAnimationCreator animation = animationFactory.newMemberAnimationCreator(animationDataGetter.getAnimationData(anim), player.getLocation());
+        animation.addMember(new PlayerAnimationMember(player, "steve", cameraManager));
+        if (bot) animation.addMember(new BotAnimationMember("steve"));
+        animation.play();
+    }
+
+    @Subcommand("playanimbeta")
+    @CommandPermission("animatronics.playanim")
+    @Syntax("<player> <pose> <enable bot>")
+    @CommandCompletion("@players @animation @boolean")
+    public void playAnimBeta(CommandSender sender, String playerName, String anim, @Default("false") boolean bot) {
+        Player player = Bukkit.getPlayer(playerName);
+        if (player == null) return;
+        if (cameraManager.isLocked(player)) return;
+        if (cooldownUtils.cooldown(player, "animation", 30)) return;
+        MemberAnimationCreator animation = animationFactory.newMemberAnimationCreator(animationDataGetter.getAnimationData(anim), player.getLocation());
         animation.addMember(new PlayerAnimationMember(player, "steve", cameraManager));
         if (bot) animation.addMember(new BotAnimationMember("steve"));
         animation.play();

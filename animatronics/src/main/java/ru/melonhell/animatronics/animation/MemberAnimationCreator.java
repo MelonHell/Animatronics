@@ -5,6 +5,7 @@ import org.bukkit.Location;
 import org.bukkit.util.Vector;
 import ru.melonhell.animatronics.animation.member.IAnimationMember;
 import ru.melonhell.animatronics.animation.member.IHumanAnimationMember;
+import ru.melonhell.animatronics.data.config.animation.IAnimationData;
 import ru.melonhell.animatronics.models.player.PlayerModel;
 import ru.melonhell.animatronics.skins.SkinLoader;
 import ru.melonhell.animatronics.utils.RayTrace;
@@ -18,7 +19,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class MemberAnimationCreator {
 
-    private final String animName;
+    private final IAnimationData animationData;
     private final Location location;
 
     private final SkinLoader skinLoader;
@@ -56,7 +57,7 @@ public class MemberAnimationCreator {
             }
         }
         PlayerModel[] modelsArray = models.toArray(new PlayerModel[0]);
-        animation = animationFactory.newAnimation(animName, modelsArray, newLocation);
+        animation = animationFactory.newAnimation(animationData, modelsArray, newLocation);
         animation.setCallback(() -> {
             for (IAnimationMember member : members) {
                 member.onStop();

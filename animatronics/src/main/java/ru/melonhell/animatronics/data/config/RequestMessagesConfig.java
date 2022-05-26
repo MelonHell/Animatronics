@@ -1,11 +1,11 @@
-package ru.melonhell.animatronics.config;
+package ru.melonhell.animatronics.data.config;
 
 import de.exlll.configlib.annotation.ElementType;
 import de.exlll.configlib.configs.yaml.YamlConfiguration;
 import lombok.Getter;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.springframework.stereotype.Component;
-import ru.melonhell.animatronics.config.requests.RequestMessages;
+import ru.melonhell.animatronics.data.config.requests.RequestMessages;
 
 import java.io.File;
 import java.util.HashMap;

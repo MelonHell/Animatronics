@@ -1,22 +1,25 @@
-package ru.melonhell.animatronics.animation.config.yaml;
+package ru.melonhell.animatronics.data.config.animation;
 
 import de.exlll.configlib.annotation.ElementType;
 import de.exlll.configlib.configs.yaml.YamlConfiguration;
 import lombok.Getter;
-import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
-import ru.melonhell.animatronics.animation.config.yaml.types.AnimationData;
-import ru.melonhell.animatronics.animation.config.yaml.types.SoundData;
+import ru.melonhell.animatronics.data.config.animation.types.AnimationData;
+import ru.melonhell.animatronics.data.config.animation.types.SoundData;
 
 import java.io.File;
+import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
 
 @SuppressWarnings("FieldMayBeFinal")
 @Getter
-public class YamlAnimationInfo extends YamlConfiguration {
-    public YamlAnimationInfo(JavaPlugin javaPlugin, String name) {
-        super(new File(javaPlugin.getDataFolder(), "animations/" + name + "/animation.yml").toPath());
+public class YamlAnimationData extends YamlConfiguration implements IAnimationData {
+    private final File directory;
+
+    public YamlAnimationData(File directory) {
+        super(new File(directory, "animation.yml").toPath());
+        this.directory = directory;
     }
 
     @ElementType(AnimationData.class)
