@@ -27,10 +27,10 @@ import javax.annotation.PostConstruct;
 @CommandAlias("animatronics")
 public class AnimatronicsCommand extends BaseCommand {
 
+    private final PaperCommandManager paperCommandManager;
     private final CameraManager cameraManager;
     private final CooldownUtils cooldownUtils;
     private final SkinGenerator skinGenerator;
-    private final PaperCommandManager paperCommandManager;
     private final AnimationFactory animationFactory;
     private final RequestMessagesConfig requestMessagesConfig;
     private final AnimationRequestSender animationRequestSender;
@@ -39,10 +39,6 @@ public class AnimatronicsCommand extends BaseCommand {
     @PostConstruct
     private void init() {
         paperCommandManager.registerCommand(this);
-        paperCommandManager.getCommandCompletions().registerAsyncCompletion("animation", context -> animationDataGetter.getAnimationNames());
-        paperCommandManager.getCommandCompletions().registerAsyncCompletion("boolean", context -> ImmutableList.of("true", "false"));
-        paperCommandManager.getCommandCompletions().registerAsyncCompletion("request_message", context -> requestMessagesConfig.getRequestMessagesMap().keySet());
-        paperCommandManager.getCommandCompletions().registerAsyncCompletion("paramname", context -> ImmutableList.of("addbot", "addplayer", "setduration"));
     }
 
     @Default
@@ -55,21 +51,6 @@ public class AnimatronicsCommand extends BaseCommand {
     @Syntax("<player> <pose> <enable bot>")
     @CommandCompletion("@players @animation @boolean")
     public void playAnim(CommandSender sender, String playerName, String anim, @Default("false") boolean bot) {
-        Player player = Bukkit.getPlayer(playerName);
-        if (player == null) return;
-        if (cameraManager.isLocked(player)) return;
-        if (cooldownUtils.cooldown(player, "animation", 30)) return;
-        MemberAnimationCreator animation = animationFactory.newMemberAnimationCreator(animationDataGetter.getAnimationData(anim), player.getLocation());
-        animation.addMember(new PlayerAnimationMember(player, "steve", cameraManager));
-        if (bot) animation.addMember(new BotAnimationMember("steve"));
-        animation.play();
-    }
-
-    @Subcommand("playanimbeta")
-    @CommandPermission("animatronics.playanim")
-    @Syntax("<player> <pose> <enable bot>")
-    @CommandCompletion("@players @animation @boolean")
-    public void playAnimBeta(CommandSender sender, String playerName, String anim, @Default("false") boolean bot) {
         Player player = Bukkit.getPlayer(playerName);
         if (player == null) return;
         if (cameraManager.isLocked(player)) return;

@@ -54,8 +54,11 @@ public class Animation {
     }
 
     public void play() {
+        play(animationData.getDuration());
+    }
+
+    public void play(int duration) {
         setPlaying(true);
-        int duration = animationData.getDuration();
 
         for (AnimationPlayer animationPlayer : animationPlayers) {
             animationPlayer.play(duration);

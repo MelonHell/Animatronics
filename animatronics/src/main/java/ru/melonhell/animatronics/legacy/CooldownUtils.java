@@ -46,12 +46,16 @@ public class CooldownUtils {
         return false;
     }
 
+    public void sendMessage(Player player, String name) {
+        if (message != null) {
+            player.sendMessage(message.apply(getSeconds(player, name)));
+        }
+    }
+
     public boolean cooldown(Player player, String name, int seconds) {
         if (player.hasPermission("op")) return false;
         if (has(player, name)) {
-            if (message != null) {
-                player.sendMessage(message.apply(getSeconds(player, name)));
-            }
+            sendMessage(player, name);
             return true;
         } else {
             set(player, name, seconds);

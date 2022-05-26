@@ -1,10 +1,13 @@
 package ru.melonhell.animatronics.animation;
 
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import lombok.Setter;
 import org.bukkit.Location;
 import org.bukkit.util.Vector;
 import ru.melonhell.animatronics.animation.member.IAnimationMember;
 import ru.melonhell.animatronics.animation.member.IHumanAnimationMember;
+import ru.melonhell.animatronics.animation.member.PlayerAnimationMember;
 import ru.melonhell.animatronics.data.config.animation.IAnimationData;
 import ru.melonhell.animatronics.models.player.PlayerModel;
 import ru.melonhell.animatronics.skins.SkinLoader;
@@ -26,9 +29,14 @@ public class MemberAnimationCreator {
     private final PacketStandService packetStandService;
     private final AnimationFactory animationFactory;
 
+    @Getter
     private final List<IAnimationMember> members = new ArrayList<>();
 
     private Animation animation;
+
+    @Setter
+    @Getter
+    private Integer duration = null;
 
     public void addMember(IAnimationMember member) {
         members.add(member);
@@ -39,6 +47,20 @@ public class MemberAnimationCreator {
     }
 
     public Animation play() {
+
+        Location location = this.location;
+
+        if (location == null) {
+            for (IAnimationMember member : members) {
+                if (member instanceof PlayerAnimationMember) {
+                    location = ((PlayerAnimationMember) member).getPlayer().getLocation();
+                    break;
+                }
+            }
+        }
+
+        if (location == null) throw new RuntimeException("location is null");
+
         PacketStandGroup group = packetStandService.createGroup(location, new AllWhoSee());
         Location newLocation = location.clone();
         Double radius = RayTrace.worldRayTraceBlocks(location, new Vector(0, -1, 0), 32);
@@ -66,7 +88,8 @@ public class MemberAnimationCreator {
                 playerModel.remove();
             }
         });
-        animation.play();
+        if (duration == null) animation.play();
+        else animation.play(duration);
         return animation;
     }
 }

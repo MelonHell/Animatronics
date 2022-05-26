@@ -7,4 +7,9 @@ import lombok.RequiredArgsConstructor;
 public class BotAnimationMember implements IHumanAnimationMember {
     @Getter
     private final String skinName;
+
+    @Override
+    public String getName() {
+        return skinName;
+    }
 }

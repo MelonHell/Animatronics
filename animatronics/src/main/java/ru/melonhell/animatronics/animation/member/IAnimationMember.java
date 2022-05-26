@@ -12,4 +12,6 @@ public interface IAnimationMember {
 
     default void onStop() {
     }
+
+    String getName();
 }

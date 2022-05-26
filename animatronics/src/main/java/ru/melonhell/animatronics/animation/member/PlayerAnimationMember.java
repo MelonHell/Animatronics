@@ -29,4 +29,9 @@ public class PlayerAnimationMember implements IHumanAnimationMember {
     public void onStop() {
         cameraManager.unlock(player);
     }
+
+    @Override
+    public String getName() {
+        return player.getName();
+    }
 }
