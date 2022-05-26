@@ -5,13 +5,13 @@ import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.scheduler.BukkitTask;
 import ru.melonhell.animatronics.animation.reader.IAnimationReader;
 import ru.melonhell.animatronics.models.Model;
 import ru.melonhell.animatronics.models.player.PlayerModel;
 import ru.melonhell.animatronics.models.pose.PlayerModelPose;
 import ru.melonhell.animatronics.models.pose.Pose;
-import ru.spliterash.springspigot.schedule.ScheduleService;
-import ru.spliterash.springspigot.schedule.func.CancelRunnable;
 
 @Getter
 @RequiredArgsConstructor
@@ -20,37 +20,38 @@ public class AnimationPlayer {
     private final Model model;
     private final Location location;
     private final IAnimationReader animationReader;
-    private final ScheduleService scheduleService;
+    private final JavaPlugin javaPlugin;
+
+    private BukkitTask bukkitTask;
 
     @Setter
     private Runnable callback = () -> {
     };
 
-    private boolean isPlaying = false;
-
     public void stop() {
-        isPlaying = false;
-        callback.run();
+        if (bukkitTask != null) {
+            bukkitTask.cancel();
+            bukkitTask = null;
+        }
     }
 
     public void play(int duration) {
-        if (isPlaying) throw new RuntimeException("еблан, нах ты пытаешься запустить то, что уже запущено");
+        if (bukkitTask != null) throw new RuntimeException("еблан, нах ты пытаешься запустить то, что уже запущено");
         int frames = animationReader.isCycle() ? getFrames() : duration;
         int period = 1;
-        isPlaying = true;
         final int[] tick = {0};
-        CancelRunnable cancelRunnable = () -> {
-            if (tick[0] == duration || !isPlaying) {
-                callback.run();
-                isPlaying = false;
-                return false;
-            }
-            int frame = tick[0] % frames;
-            loadFrame(frame);
-            tick[0]+= period;
-            return true;
+
+        Runnable runnable = () -> {
+                if (tick[0] == duration) {
+                    callback.run();
+                    stop();
+                }
+                int frame = tick[0] % frames;
+                loadFrame(frame);
+                tick[0]+= period;
         };
-        scheduleService.runTaskTimer(cancelRunnable, 0, period);
+
+        bukkitTask = Bukkit.getScheduler().runTaskTimer(javaPlugin, runnable, 0, 1);
     }
 
     public void loadFrame(int frame) {

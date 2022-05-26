@@ -23,7 +23,6 @@ import java.util.List;
 public class MemberAnimationCreator {
 
     private final IAnimationData animationData;
-    private final Location location;
 
     private final SkinLoader skinLoader;
     private final PacketStandService packetStandService;
@@ -37,6 +36,10 @@ public class MemberAnimationCreator {
     @Setter
     @Getter
     private Integer duration = null;
+
+    @Getter
+    @Setter
+    private Location location = null;
 
     public void addMember(IAnimationMember member) {
         members.add(member);

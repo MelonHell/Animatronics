@@ -5,6 +5,7 @@ import co.aikar.commands.PaperCommandManager;
 import co.aikar.commands.annotation.*;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.springframework.stereotype.Component;
@@ -43,7 +44,7 @@ public class AnimationBuilderCommand extends BaseCommand {
     @Syntax("<pose>")
     @CommandCompletion("@animation")
     public void newAnimation(CommandSender sender, String anim) {
-        MemberAnimationCreator animation = animationFactory.newMemberAnimationCreator(animationDataGetter.getAnimationData(anim), null);
+        MemberAnimationCreator animation = animationFactory.newMemberAnimationCreator(animationDataGetter.getAnimationData(anim));
         map.put(sender, animation);
         sender.sendMessage("[Animatronics] success");
     }
@@ -85,6 +86,20 @@ public class AnimationBuilderCommand extends BaseCommand {
             return;
         }
         animation.setDuration(duration);
+        sender.sendMessage("[Animatronics] success");
+    }
+
+    @Subcommand("setlocation")
+    @CommandPermission("animatronics.playanim")
+    @Syntax("<world> <x> <y> <z>")
+    @CommandCompletion("@worlds")
+    public void setLocation(CommandSender sender, String world, double x, double y, double z) {
+        MemberAnimationCreator animation = map.get(sender);
+        if (animation == null) {
+            sender.sendMessage("крч сначала создай анимку");
+            return;
+        }
+        animation.setLocation(new Location(Bukkit.getWorld(world), x, y, z));
         sender.sendMessage("[Animatronics] success");
     }
 

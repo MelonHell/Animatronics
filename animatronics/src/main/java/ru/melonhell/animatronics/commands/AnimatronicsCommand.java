@@ -55,7 +55,8 @@ public class AnimatronicsCommand extends BaseCommand {
         if (player == null) return;
         if (cameraManager.isLocked(player)) return;
         if (cooldownUtils.cooldown(player, "animation", 30)) return;
-        MemberAnimationCreator animation = animationFactory.newMemberAnimationCreator(animationDataGetter.getAnimationData(anim), player.getLocation());
+        MemberAnimationCreator animation = animationFactory.newMemberAnimationCreator(animationDataGetter.getAnimationData(anim));
+        animation.setLocation(player.getLocation());
         animation.addMember(new PlayerAnimationMember(player, "steve", cameraManager));
         if (bot) animation.addMember(new BotAnimationMember("steve"));
         animation.play();

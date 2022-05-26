@@ -24,7 +24,8 @@ public class TwoPlayerAnimation {
         if (cameraManager.isLocked(player1)) return;
         if (cameraManager.isLocked(player2)) return;
 
-        MemberAnimationCreator pa = animationFactory.newMemberAnimationCreator(animationDataGetter.getAnimationData(animName), location);
+        MemberAnimationCreator pa = animationFactory.newMemberAnimationCreator(animationDataGetter.getAnimationData(animName));
+        pa.setLocation(location);
         pa.addMember(new PlayerAnimationMember(player1, "steve", cameraManager));
         pa.addMember(new PlayerAnimationMember(player2, "steve", cameraManager));
         pa.play();
@@ -32,7 +33,8 @@ public class TwoPlayerAnimation {
 
     public void play(Player player, String botSkin, String animName, boolean isActive) {
         if (cameraManager.isLocked(player)) return;
-        MemberAnimationCreator pa = animationFactory.newMemberAnimationCreator(animationDataGetter.getAnimationData(animName), player.getLocation());
+        MemberAnimationCreator pa = animationFactory.newMemberAnimationCreator(animationDataGetter.getAnimationData(animName));
+        pa.setLocation(player.getLocation());
         if (isActive) {
             pa.addMember(new PlayerAnimationMember(player, "steve", cameraManager));
             pa.addMember(new BotAnimationMember(botSkin));

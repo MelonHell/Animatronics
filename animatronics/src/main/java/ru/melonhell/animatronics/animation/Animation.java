@@ -45,7 +45,7 @@ public class Animation {
 
         for (int i = 0; i < Math.min(animationDataList.size(), dummies.length); i++) {
             IAnimationReader animationReader = animationReaderFactory.newAnimationReader(animationDataList.get(i), animationData.getDirectory());
-            animationPlayers.add(new AnimationPlayer(dummies[i], location, animationReader, scheduleService));
+            animationPlayers.add(new AnimationPlayer(dummies[i], location, animationReader, javaPlugin));
         }
 
         for (Map.Entry<String, SoundData> stringSoundDataEntry : animationData.getSounds().entrySet()) {
