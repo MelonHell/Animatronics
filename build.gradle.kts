@@ -29,6 +29,9 @@ allprojects {
         maven { // ACF
             url = uri("https://repo.aikar.co/content/groups/aikar/")
         }
+        maven { // ProtocolLib
+            url = uri("https://repo.dmulloy2.net/repository/public/")
+        }
         maven {
             name = "spliterashPrivate"
             url = uri("https://nexus.spliterash.ru/repository/all/")
