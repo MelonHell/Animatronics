@@ -2,10 +2,12 @@ package ru.melonhell.animatronics.animation.reader;
 
 import com.google.gson.Gson;
 import lombok.Getter;
+import org.apache.commons.math3.geometry.euclidean.threed.Rotation;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 import ru.melonhell.animatronics.animation.reader.useful_shit.Ease;
 import ru.melonhell.animatronics.animation.reader.useful_shit.Keyframe;
+import ru.melonhell.animatronics.animation.reader.useful_shit.RawKeyframe;
 import ru.melonhell.animatronics.animation.reader.useful_shit.miproject.MiProject;
 import ru.melonhell.animatronics.animation.reader.useful_shit.miproject.timeline.Timeline;
 import ru.melonhell.animatronics.animation.reader.useful_shit.miproject.timeline.TimelineKeyframe;
@@ -94,32 +96,31 @@ public class MineImatorAnimReader implements IAnimReader {
         List<Integer> keys = timelineKeyframes.keySet().stream().map(Integer::parseInt).collect(Collectors.toList());
         if (keys.size() == 0) return null;
         Collections.sort(keys);
-        Keyframe keyframe = null;
+        RawKeyframe keyframe = null;
         if (frame == 0 || keys.size() == 1) // Если кадр первый или единственный
-            keyframe = rawGetKeyframe(timelineKeyframes, keys.get(0));
+            keyframe = getRawKeyframe(timelineKeyframes, keys.get(0));
         else if (frame >= keys.get(keys.size() - 1)) // Если кадр после последнего
-            keyframe = rawGetKeyframe(timelineKeyframes, keys.get(keys.size() - 1));
+            keyframe = getRawKeyframe(timelineKeyframes, keys.get(keys.size() - 1));
         else
             for (int i = 1; i < keys.size(); i++) { // Остальные кадры
                 if (keys.get(i) == frame) {
-                    keyframe = rawGetKeyframe(timelineKeyframes, keys.get(i));
+                    keyframe = getRawKeyframe(timelineKeyframes, keys.get(i));
                     break;
                 } else if (keys.get(i) > frame) {
-                    keyframe = rawGetKeyframe(timelineKeyframes, frame, keys.get(i), keys.get(i - 1));
+                    keyframe = getRawKeyframe(timelineKeyframes, frame, keys.get(i), keys.get(i - 1));
                     break;
                 }
             }
         if (keyframe == null) return null;
-        return convertZXYtoXZY(keyframe);
+        return convertZXYtoRotation(keyframe);
     }
 
-    Keyframe convertZXYtoXZY(Keyframe keyframe) {
-        EulerAngle rot = MathShit.convertZXYtoXZY(keyframe.getRot());
-        keyframe.setRot(rot);
-        return keyframe;
+    Keyframe convertZXYtoRotation(RawKeyframe keyframe) {
+        Rotation rot = MathShit.convertZXYtoRotation(keyframe.getRot());
+        return new Keyframe(keyframe.getPos(), rot, keyframe.getBend(), keyframe.getTransition());
     }
 
-    Keyframe rawGetKeyframe(Map<String, TimelineKeyframe> timelineKeyframes, int frame) {
+    RawKeyframe getRawKeyframe(Map<String, TimelineKeyframe> timelineKeyframes, int frame) {
         TimelineKeyframe timelineKeyframe = timelineKeyframes.get(String.valueOf(frame));
         double posX = timelineKeyframe.getPosX();
         double posY = timelineKeyframe.getPosZ();
@@ -132,17 +133,17 @@ public class MineImatorAnimReader implements IAnimReader {
         double bend = Math.toRadians(timelineKeyframe.getBendAngleX());
         String transitionName = timelineKeyframe.getTransition();
         if (transitionName == null) transitionName = "linear";
-        return new Keyframe(pos, rot, bend, Ease.get(transitionName));
+        return new RawKeyframe(pos, rot, bend, Ease.get(transitionName));
     }
 
-    Keyframe rawGetKeyframe(Map<String, TimelineKeyframe> timelineKeyframes, double frame, int prev, int next) {
-        Keyframe keyframePrev = rawGetKeyframe(timelineKeyframes, prev);
-        Keyframe keyframeNext = rawGetKeyframe(timelineKeyframes, next);
+    RawKeyframe getRawKeyframe(Map<String, TimelineKeyframe> timelineKeyframes, double frame, int prev, int next) {
+        RawKeyframe keyframePrev = getRawKeyframe(timelineKeyframes, prev);
+        RawKeyframe keyframeNext = getRawKeyframe(timelineKeyframes, next);
         double rawValue = (frame - prev) / (next - prev);
         double value = keyframePrev.getTransition().interpolate(rawValue);
         Vector pos = MathShit.average(keyframePrev.getPos(), keyframeNext.getPos(), value);
         EulerAngle rot = MathShit.average(keyframePrev.getRot(), keyframeNext.getRot(), value);
         double bend = MathShit.average(keyframePrev.getBend(), keyframeNext.getBend(), value);
-        return new Keyframe(pos, rot, bend, keyframePrev.getTransition());
+        return new RawKeyframe(pos, rot, bend, keyframePrev.getTransition());
     }
 }

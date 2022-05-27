@@ -53,8 +53,19 @@ object MathShit {
     }
 
     @JvmStatic
+    fun polarRotate3D(vector: Vector, angle: Rotation): Vector {
+        return polarRotate3D(vector.x, vector.y, vector.z, angle)
+    }
+
+    @JvmStatic
     fun polarRotate3D(vector: Vector, angle: EulerAngle): Vector {
         return polarRotate3D(vector.x, vector.y, vector.z, angle)
+    }
+
+    @JvmStatic
+    fun polarRotate3D(x: Double, y: Double, z: Double, rot: Rotation): Vector {
+        val angle = convertRotationToXZY(rot)
+        return polarRotate3D(x, y, z, angle)
     }
 
     @JvmStatic
@@ -99,16 +110,25 @@ object MathShit {
     }
 
     @JvmStatic
-    fun convertZXYtoXZY(angle: EulerAngle): EulerAngle {
-        val rot = Rotation(
+    fun convertZXYtoRotation(angle: EulerAngle): Rotation {
+        return Rotation(
             RotationOrder.ZXY,
             RotationConvention.VECTOR_OPERATOR,
             angle.z + 0.0001,
             angle.x + 0.0001,
             angle.y + 0.0001
         )
+    }
+
+    @JvmStatic
+    fun convertRotationToXZY(rot: Rotation): EulerAngle {
         val angles = rot.getAngles(RotationOrder.XZY, RotationConvention.VECTOR_OPERATOR)
         return EulerAngle(angles[0], angles[2], angles[1])
+    }
+
+    @JvmStatic
+    fun convertZXYtoXZY(angle: EulerAngle): EulerAngle {
+        return convertRotationToXZY(convertZXYtoRotation(angle))
     }
 
     // повернуть хуйню сначала на angle1 а потом на angle2, крч, если просто сложить углы, будет хуйня. надо сначала повернуть, а потом повернуть ещё раз, это крч разные вещи, так надо

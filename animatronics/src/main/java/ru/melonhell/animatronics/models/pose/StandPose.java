@@ -3,16 +3,17 @@ package ru.melonhell.animatronics.models.pose;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.apache.commons.math3.geometry.euclidean.threed.Rotation;
 import org.bukkit.util.EulerAngle;
 
 @Getter
 @Setter
 @NoArgsConstructor
 public class StandPose extends Pose {
-    protected EulerAngle headRot = new EulerAngle(0, 0, 0);
-    protected EulerAngle bodyRot = new EulerAngle(0, 0, 0);
-    protected EulerAngle lLegRot = new EulerAngle(0, 0, 0);
-    protected EulerAngle rLegRot = new EulerAngle(0, 0, 0);
-    protected EulerAngle lArmRot = new EulerAngle(0, 0, 0);
-    protected EulerAngle rArmRot = new EulerAngle(0, 0, 0);
+    protected Rotation headRot = Rotation.IDENTITY;
+    protected Rotation bodyRot = Rotation.IDENTITY;
+    protected Rotation lLegRot = Rotation.IDENTITY;
+    protected Rotation rLegRot = Rotation.IDENTITY;
+    protected Rotation lArmRot = Rotation.IDENTITY;
+    protected Rotation rArmRot = Rotation.IDENTITY;
 }

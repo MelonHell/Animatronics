@@ -16,8 +16,6 @@ public class PlayerModelPose extends StandPose {
     protected Vector rLegPos = new Vector();
     protected Vector lArmPos = new Vector();
     protected Vector rArmPos = new Vector();
-    @Deprecated
-    protected EulerAngle dickRot = new EulerAngle(0, 0, 0);
 
     protected double bodyBend = 0;
     protected double lLegBend = 0;

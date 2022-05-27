@@ -3,6 +3,7 @@ package ru.melonhell.animatronics.models.pose;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.apache.commons.math3.geometry.euclidean.threed.Rotation;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 
@@ -11,5 +12,5 @@ import org.bukkit.util.Vector;
 @NoArgsConstructor
 public class Pose {
     protected Vector charPos = new Vector();
-    protected EulerAngle charRot = new EulerAngle(0, 0, 0);
+    protected Rotation charRot = Rotation.IDENTITY;
 }
