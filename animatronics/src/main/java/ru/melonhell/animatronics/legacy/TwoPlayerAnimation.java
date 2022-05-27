@@ -8,7 +8,7 @@ import ru.melonhell.animatronics.animation.member.BotAnimationMember;
 import ru.melonhell.animatronics.animation.member.PlayerAnimationMember;
 import ru.melonhell.animatronics.camera.CameraManager;
 import ru.melonhell.animatronics.animation.AnimationFactory;
-import ru.melonhell.animatronics.animation.MemberAnimationCreator;
+import ru.melonhell.animatronics.animation.AnimationBuilder;
 import ru.melonhell.animatronics.data.folder.AnimationDataGetter;
 
 @Deprecated
@@ -24,24 +24,26 @@ public class TwoPlayerAnimation {
         if (cameraManager.isLocked(player1)) return;
         if (cameraManager.isLocked(player2)) return;
 
-        MemberAnimationCreator pa = animationFactory.newMemberAnimationCreator(animationDataGetter.getAnimationData(animName));
-        pa.setLocation(location);
-        pa.addMember(new PlayerAnimationMember(player1, "steve", cameraManager));
-        pa.addMember(new PlayerAnimationMember(player2, "steve", cameraManager));
-        pa.play();
+        AnimationBuilder animationBuilder = animationFactory.newAnimationBuilder();
+        animationBuilder.setAnimationData(animationDataGetter.getAnimationData(animName));
+        animationBuilder.setLocation(location);
+        animationBuilder.addMember(new PlayerAnimationMember(player1, "steve", cameraManager));
+        animationBuilder.addMember(new PlayerAnimationMember(player2, "steve", cameraManager));
+        animationBuilder.create().play();
     }
 
     public void play(Player player, String botSkin, String animName, boolean isActive) {
         if (cameraManager.isLocked(player)) return;
-        MemberAnimationCreator pa = animationFactory.newMemberAnimationCreator(animationDataGetter.getAnimationData(animName));
-        pa.setLocation(player.getLocation());
+        AnimationBuilder animationBuilder = animationFactory.newAnimationBuilder();
+        animationBuilder.setAnimationData(animationDataGetter.getAnimationData(animName));
+        animationBuilder.setLocation(player.getLocation());
         if (isActive) {
-            pa.addMember(new PlayerAnimationMember(player, "steve", cameraManager));
-            pa.addMember(new BotAnimationMember(botSkin));
+            animationBuilder.addMember(new PlayerAnimationMember(player, "steve", cameraManager));
+            animationBuilder.addMember(new BotAnimationMember(botSkin));
         } else {
-            pa.addMember(new BotAnimationMember(botSkin));
-            pa.addMember(new PlayerAnimationMember(player, "steve", cameraManager));
+            animationBuilder.addMember(new BotAnimationMember(botSkin));
+            animationBuilder.addMember(new PlayerAnimationMember(player, "steve", cameraManager));
         }
-        pa.play();
+        animationBuilder.create().play();
     }
 }

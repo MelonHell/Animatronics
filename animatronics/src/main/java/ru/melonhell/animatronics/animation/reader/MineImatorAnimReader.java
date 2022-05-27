@@ -19,7 +19,7 @@ import java.nio.file.Paths;
 import java.util.*;
 import java.util.stream.Collectors;
 
-public class MineImatorAnimationReader implements IAnimationReader {
+public class MineImatorAnimReader implements IAnimReader {
 
     private final String charId;
     private final MiProject miProject;
@@ -30,7 +30,7 @@ public class MineImatorAnimationReader implements IAnimationReader {
     @Getter
     private final int tempo;
 
-    public MineImatorAnimationReader(String path, String charId, int frames, boolean cycle) throws IOException {
+    public MineImatorAnimReader(String path, String charId, int frames, boolean cycle) throws IOException {
         this.frames = frames;
         this.cycle = cycle;
         this.charId = charId;

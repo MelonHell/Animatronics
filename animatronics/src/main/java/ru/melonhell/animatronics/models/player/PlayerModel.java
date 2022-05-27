@@ -13,7 +13,6 @@ import ru.melonhell.animatronics.models.player.parts.Limb;
 import ru.melonhell.animatronics.models.pose.PlayerModelPose;
 import ru.melonhell.animatronics.utils.MathShit;
 import ru.spliterash.splib.packetStand.domain.PacketStandGroup;
-import ru.spliterash.splib.packetStand.domain.whoSee.AllWhoSee;
 
 @Getter
 @Setter
@@ -44,6 +43,7 @@ public class PlayerModel implements Model {
         rArm = new Limb(standGroup, location.clone().add(-0.375, 1.375, 0), new Vector(0, 0.25, 0), true);
     }
 
+    @Override
     public void remove() {
         head.remove();
         body.remove();

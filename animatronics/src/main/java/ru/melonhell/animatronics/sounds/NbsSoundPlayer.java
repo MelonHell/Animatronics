@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics.sounds.player;
+package ru.melonhell.animatronics.sounds;
 
 import com.xxmicloxx.NoteBlockAPI.model.Song;
 import com.xxmicloxx.NoteBlockAPI.songplayer.PositionSongPlayer;

@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics.sounds.player;
+package ru.melonhell.animatronics.sounds;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

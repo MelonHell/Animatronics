@@ -1,5 +1,6 @@
 package ru.melonhell.animatronics.animation;
 
+import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
@@ -7,8 +8,8 @@ import org.bukkit.Location;
 import org.bukkit.util.Vector;
 import ru.melonhell.animatronics.animation.member.IAnimationMember;
 import ru.melonhell.animatronics.animation.member.IHumanAnimationMember;
-import ru.melonhell.animatronics.animation.member.PlayerAnimationMember;
 import ru.melonhell.animatronics.data.config.animation.IAnimationData;
+import ru.melonhell.animatronics.models.Model;
 import ru.melonhell.animatronics.models.player.PlayerModel;
 import ru.melonhell.animatronics.skins.SkinLoader;
 import ru.melonhell.animatronics.utils.RayTrace;
@@ -19,50 +20,30 @@ import ru.spliterash.splib.packetStand.domain.whoSee.AllWhoSee;
 import java.util.ArrayList;
 import java.util.List;
 
+@Getter
+@Setter
 @RequiredArgsConstructor
-public class MemberAnimationCreator {
+public class AnimationBuilder {
 
-    private final IAnimationData animationData;
+    private IAnimationData animationData = null;
+    private Location location = null;
+    private Integer duration = null;
+    @Setter(AccessLevel.NONE)
 
     private final SkinLoader skinLoader;
     private final PacketStandService packetStandService;
     private final AnimationFactory animationFactory;
 
-    @Getter
     private final List<IAnimationMember> members = new ArrayList<>();
-
-    private Animation animation;
-
-    @Setter
-    @Getter
-    private Integer duration = null;
-
-    @Getter
-    @Setter
-    private Location location = null;
 
     public void addMember(IAnimationMember member) {
         members.add(member);
     }
 
-    public void stop() {
-        animation.stop();
-    }
+    public AnimationPlayer create() {
 
-    public Animation play() {
-
-        Location location = this.location;
-
-        if (location == null) {
-            for (IAnimationMember member : members) {
-                if (member instanceof PlayerAnimationMember) {
-                    location = ((PlayerAnimationMember) member).getPlayer().getLocation();
-                    break;
-                }
-            }
-        }
-
-        if (location == null) throw new RuntimeException("location is null");
+        if (animationData == null) throw new RuntimeException("animationData null");
+        if (location == null) throw new RuntimeException("location null");
 
         PacketStandGroup group = packetStandService.createGroup(location, new AllWhoSee());
         Location newLocation = location.clone();
@@ -72,27 +53,23 @@ public class MemberAnimationCreator {
             newLocation.setYaw(location.getYaw());
             newLocation.setPitch(location.getPitch());
         }
-        List<PlayerModel> models = new ArrayList<>();
+        List<Model> models = new ArrayList<>();
         for (IAnimationMember member : members) {
-            PlayerModel playerModel = new PlayerModel(group, newLocation);
-            models.add(playerModel);
-            member.onStart(newLocation.clone().add(0, 1.5, 0));
             if (member instanceof IHumanAnimationMember) {
+                PlayerModel playerModel = new PlayerModel(group, newLocation);
                 skinLoader.loadSkin(playerModel, (IHumanAnimationMember) member);
+                models.add(playerModel);
+            } else {
+                throw new RuntimeException("Этот мембер ещё не реализован");
             }
+            member.onStart(newLocation.clone().add(0, 1.5, 0));
         }
-        PlayerModel[] modelsArray = models.toArray(new PlayerModel[0]);
-        animation = animationFactory.newAnimation(animationData, modelsArray, newLocation);
-        animation.setCallback(() -> {
-            for (IAnimationMember member : members) {
-                member.onStop();
-            }
-            for (PlayerModel playerModel : modelsArray) {
-                playerModel.remove();
-            }
+        AnimationPlayer animationPlayer = animationFactory.newAnimationPlayer(animationData, models, newLocation);
+        animationPlayer.setCallback(() -> {
+            members.forEach(IAnimationMember::onStop);
+            models.forEach(Model::remove);
         });
-        if (duration == null) animation.play();
-        else animation.play(duration);
-        return animation;
+        animationPlayer.setCustomDuration(duration);
+        return animationPlayer;
     }
 }

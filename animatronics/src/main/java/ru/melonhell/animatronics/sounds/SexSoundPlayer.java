@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics.sounds.player;
+package ru.melonhell.animatronics.sounds;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;

@@ -18,7 +18,7 @@ import java.util.Set;
 
 @Getter
 @Setter
-public class PlayerDummiesAnimationReader implements IAnimationReader {
+public class PlayerDummiesAnimReader implements IAnimReader {
 
     private final FileConfiguration fc;
     @Getter
@@ -28,7 +28,7 @@ public class PlayerDummiesAnimationReader implements IAnimationReader {
     @Getter
     private final int tempo;
 
-    public PlayerDummiesAnimationReader(FileConfiguration fc, int frames, boolean cycle) {
+    public PlayerDummiesAnimReader(FileConfiguration fc, int frames, boolean cycle) {
         this.fc = fc;
         this.frames = frames;
         this.cycle = cycle;

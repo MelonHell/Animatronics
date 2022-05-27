@@ -1,69 +1,88 @@
 package ru.melonhell.animatronics.animation;
 
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import lombok.Setter;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.bukkit.scheduler.BukkitTask;
-import ru.melonhell.animatronics.animation.reader.IAnimationReader;
+import ru.melonhell.animatronics.animation.reader.AnimReaderFactory;
+import ru.melonhell.animatronics.animation.reader.IAnimReader;
+import ru.melonhell.animatronics.data.config.animation.IAnimationData;
+import ru.melonhell.animatronics.data.config.animation.types.AnimationData;
+import ru.melonhell.animatronics.data.config.animation.types.SoundData;
 import ru.melonhell.animatronics.models.Model;
-import ru.melonhell.animatronics.models.player.PlayerModel;
-import ru.melonhell.animatronics.models.pose.PlayerModelPose;
-import ru.melonhell.animatronics.models.pose.Pose;
+import ru.melonhell.animatronics.sounds.ISoundPlayer;
+import ru.melonhell.animatronics.sounds.SoundPlayerFactory;
+import ru.spliterash.springspigot.schedule.ScheduleService;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 
 @Getter
-@RequiredArgsConstructor
 public class AnimationPlayer {
+    private final ScheduleService scheduleService;
+    private final IAnimationData animationData;
 
-    private final Model model;
+    private final List<AnimPlayer> animPlayers = new ArrayList<>();
+    private final List<ISoundPlayer> soundPlayers = new ArrayList<>();
     private final Location location;
-    private final IAnimationReader animationReader;
-    private final JavaPlugin javaPlugin;
 
-    private BukkitTask bukkitTask;
+    @Setter
+    private Integer customDuration = null;
 
     @Setter
     private Runnable callback = () -> {
     };
 
+    private boolean isPlaying = false;
+
+    public AnimationPlayer(IAnimationData animationData, List<Model> models, Location location, ScheduleService scheduleService, AnimReaderFactory animReaderFactory, SoundPlayerFactory soundPlayerFactory, JavaPlugin javaPlugin) {
+        this.scheduleService = scheduleService;
+        this.location = location;
+        this.animationData = animationData;
+
+        List<AnimationData> animationDataList = new ArrayList<>();
+        for (Map.Entry<String, AnimationData> stringAnimationDataEntry : animationData.getAnimations().entrySet()) {
+            animationDataList.add(stringAnimationDataEntry.getValue());
+        }
+
+        for (int i = 0; i < Math.min(animationDataList.size(), models.size()); i++) {
+            IAnimReader animationReader = animReaderFactory.newAnimationReader(animationDataList.get(i), animationData.getDirectory());
+            animPlayers.add(new AnimPlayer(models.get(i), location, animationReader, javaPlugin));
+        }
+
+        for (Map.Entry<String, SoundData> stringSoundDataEntry : animationData.getSounds().entrySet()) {
+            soundPlayers.add(soundPlayerFactory.newSoundPlayer(stringSoundDataEntry.getValue(), animationData.getDirectory()));
+        }
+    }
+
+    public void play() {
+        int duration = customDuration != null ? customDuration : animationData.getDuration();
+        isPlaying = true;
+
+        for (AnimPlayer animPlayer : animPlayers) {
+            animPlayer.play(duration);
+        }
+        for (ISoundPlayer soundPlayer : soundPlayers) {
+            soundPlayer.play(location, duration);
+        }
+
+        scheduleService.runSyncTask(() -> {
+            if (isPlaying()) {
+                isPlaying = false;
+                callback.run();
+            }
+        }, duration);
+    }
+
     public void stop() {
-        if (bukkitTask != null) {
-            bukkitTask.cancel();
-            bukkitTask = null;
+        isPlaying = false;
+        for (AnimPlayer animPlayer : animPlayers) {
+            animPlayer.stop();
         }
-    }
-
-    public void play(int duration) {
-        if (bukkitTask != null) throw new RuntimeException("еблан, нах ты пытаешься запустить то, что уже запущено");
-        int frames = animationReader.isCycle() ? getFrames() : duration;
-        int period = 1;
-        final int[] tick = {0};
-
-        Runnable runnable = () -> {
-                if (tick[0] == duration) {
-                    callback.run();
-                    stop();
-                }
-                int frame = tick[0] % frames;
-                loadFrame(frame);
-                tick[0]+= period;
-        };
-
-        bukkitTask = Bukkit.getScheduler().runTaskTimer(javaPlugin, runnable, 0, 1);
-    }
-
-    public void loadFrame(int frame) {
-        Pose pose = animationReader.getPose(frame);
-        if (pose instanceof PlayerModelPose && model instanceof PlayerModel) {
-            ((PlayerModel) model).loadPose((PlayerModelPose) pose, location);
-        } else {
-            throw new RuntimeException("Крч еблан не ту позу не той модели ты пропихнул");
+        for (ISoundPlayer soundPlayer : soundPlayers) {
+            soundPlayer.stop();
         }
-    }
-
-    private int getFrames() {
-        return animationReader.getFrames() * 20 / animationReader.getTempo();
+        callback.run();
     }
 }

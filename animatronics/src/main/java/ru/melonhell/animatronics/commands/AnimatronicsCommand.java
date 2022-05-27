@@ -3,7 +3,7 @@ package ru.melonhell.animatronics.commands;
 import co.aikar.commands.BaseCommand;
 import co.aikar.commands.PaperCommandManager;
 import co.aikar.commands.annotation.*;
-import com.google.common.collect.ImmutableList;
+import co.aikar.commands.bukkit.contexts.OnlinePlayer;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
@@ -14,7 +14,7 @@ import ru.melonhell.animatronics.animation.member.PlayerAnimationMember;
 import ru.melonhell.animatronics.camera.CameraManager;
 import ru.melonhell.animatronics.data.config.RequestMessagesConfig;
 import ru.melonhell.animatronics.animation.AnimationFactory;
-import ru.melonhell.animatronics.animation.MemberAnimationCreator;
+import ru.melonhell.animatronics.animation.AnimationBuilder;
 import ru.melonhell.animatronics.data.folder.AnimationDataGetter;
 import ru.melonhell.animatronics.legacy.CooldownUtils;
 import ru.melonhell.animatronics.requests.AnimationRequestSender;
@@ -48,18 +48,18 @@ public class AnimatronicsCommand extends BaseCommand {
 
     @Subcommand("playanim")
     @CommandPermission("animatronics.playanim")
-    @Syntax("<player> <pose> <enable bot>")
+    @Syntax("<player> <pose> [bot]")
     @CommandCompletion("@players @animation @boolean")
-    public void playAnim(CommandSender sender, String playerName, String anim, @Default("false") boolean bot) {
-        Player player = Bukkit.getPlayer(playerName);
-        if (player == null) return;
+    public void playAnim(CommandSender sender, OnlinePlayer onlinePlayer, String anim, @Default("false") boolean bot) {
+        Player player = onlinePlayer.getPlayer();
         if (cameraManager.isLocked(player)) return;
         if (cooldownUtils.cooldown(player, "animation", 30)) return;
-        MemberAnimationCreator animation = animationFactory.newMemberAnimationCreator(animationDataGetter.getAnimationData(anim));
-        animation.setLocation(player.getLocation());
-        animation.addMember(new PlayerAnimationMember(player, "steve", cameraManager));
-        if (bot) animation.addMember(new BotAnimationMember("steve"));
-        animation.play();
+        AnimationBuilder animationBuilder = animationFactory.newAnimationBuilder();
+        animationBuilder.setAnimationData(animationDataGetter.getAnimationData(anim));
+        animationBuilder.setLocation(player.getLocation());
+        animationBuilder.addMember(new PlayerAnimationMember(player, "steve", cameraManager));
+        if (bot) animationBuilder.addMember(new BotAnimationMember("steve"));
+        animationBuilder.create().play();
     }
 
     @Subcommand("generateskin")
@@ -73,10 +73,15 @@ public class AnimatronicsCommand extends BaseCommand {
     @CommandPermission("animatronics.sendrequest")
     @Syntax("<name> <url>")
     @CommandCompletion("@players @players @animation @request_message")
-    public void sendRequest(CommandSender sender, String playerFromName, String playerToName, String animName, String requestMessagesName) {
-        Player playerFrom = Bukkit.getPlayer(playerFromName);
-        Player playerTo = Bukkit.getPlayer(playerToName);
-        if (cooldownUtils.cooldown(playerFrom, "animation", 30)) return;
-        animationRequestSender.send(playerFrom, playerTo, animName, requestMessagesConfig.getRequestMessagesMap().get(requestMessagesName));
+    public void sendRequest(CommandSender sender, OnlinePlayer playerFrom, OnlinePlayer playerTo, String animName, String requestMessagesName) {
+        if (cooldownUtils.cooldown(playerFrom.getPlayer(), "animation", 30)) return;
+        animationRequestSender.send(playerFrom.getPlayer(), playerTo.getPlayer(), animName, requestMessagesConfig.getRequestMessagesMap().get(requestMessagesName));
+    }
+
+    @Subcommand("reload")
+    @CommandPermission("animatronics.reload")
+    public void reload(CommandSender sender) {
+        animationDataGetter.reload();
+        sender.sendMessage("[Animatronics] success");
     }
 }
