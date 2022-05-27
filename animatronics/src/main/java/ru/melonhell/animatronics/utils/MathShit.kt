@@ -101,24 +101,24 @@ object MathShit {
     fun convertXZYtoYZY(angle: EulerAngle): DoubleArray {
         val rot = Rotation(
             RotationOrder.XZY,
-            RotationConvention.FRAME_TRANSFORM,
+            RotationConvention.VECTOR_OPERATOR,
             angle.x + 0.0001,
             angle.z + 0.0001,
             angle.y + 0.0001
         )
-        return rot.getAngles(RotationOrder.YZY, RotationConvention.FRAME_TRANSFORM)
+        return rot.getAngles(RotationOrder.YZY, RotationConvention.VECTOR_OPERATOR)
     }
 
     @JvmStatic
     fun convertRotationToYZY(angle: Rotation): DoubleArray {
-        return TestMathShit.getAngles(angle, RotationOrder.YZY, RotationConvention.FRAME_TRANSFORM);
+        return TestMathShit.getAngles(angle, RotationOrder.YZY, RotationConvention.VECTOR_OPERATOR);
     }
 
     @JvmStatic
     fun convertZXYtoRotation(angle: EulerAngle): Rotation {
         return Rotation(
             RotationOrder.ZXY,
-            RotationConvention.FRAME_TRANSFORM,
+            RotationConvention.VECTOR_OPERATOR,
             angle.z + 0.0001,
             angle.x + 0.0001,
             angle.y + 0.0001
@@ -127,7 +127,7 @@ object MathShit {
 
     @JvmStatic
     fun convertRotationToXZY(rot: Rotation): EulerAngle {
-        val angles = rot.getAngles(RotationOrder.XZY, RotationConvention.FRAME_TRANSFORM)
+        val angles = rot.getAngles(RotationOrder.XZY, RotationConvention.VECTOR_OPERATOR)
         return EulerAngle(angles[0], angles[2], angles[1])
     }
 
@@ -141,20 +141,20 @@ object MathShit {
     fun sum(angle1: EulerAngle, angle2: EulerAngle): EulerAngle {
         val rot1 = Rotation(
             RotationOrder.XZY,
-            RotationConvention.FRAME_TRANSFORM,
+            RotationConvention.VECTOR_OPERATOR,
             angle1.x + 0.0001,
             angle1.z + 0.0001,
             angle1.y + 0.0001
         )
         val rot2 = Rotation(
             RotationOrder.XZY,
-            RotationConvention.FRAME_TRANSFORM,
+            RotationConvention.VECTOR_OPERATOR,
             angle2.x + 0.0001,
             angle2.z + 0.0001,
             angle2.y + 0.0001
         )
-        val rot3 = rot2.applyTo(rot1)
-        val angles = rot3.getAngles(RotationOrder.XZY, RotationConvention.FRAME_TRANSFORM)
+        val rot3 = rot1.applyTo(rot2)
+        val angles = rot3.getAngles(RotationOrder.XZY, RotationConvention.VECTOR_OPERATOR)
         return EulerAngle(angles[0], angles[2], angles[1])
     }
 }

@@ -4,6 +4,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 import org.apache.commons.math3.geometry.euclidean.threed.Rotation;
+import org.apache.commons.math3.geometry.euclidean.threed.RotationConvention;
 import org.apache.commons.math3.geometry.euclidean.threed.Vector3D;
 import org.bukkit.Location;
 import org.bukkit.util.EulerAngle;
@@ -53,7 +54,7 @@ public class Body implements IBodyPartWithBend {
                 }
                 skull_loc = location.clone().add(MathShit.polarRotate3D(pos_x, pos_y, pos_z, this.rotation));
                 double angle = h > 1 ? bendAngle : 0;
-                miniSkulls[w][h] = new MiniSkullModel(standGroup, skull_loc, rotation.applyTo(new Rotation(Vector3D.MINUS_I, angle)));
+                miniSkulls[w][h] = new MiniSkullModel(standGroup, skull_loc, new Rotation(Vector3D.PLUS_I, angle, RotationConvention.VECTOR_OPERATOR).applyTo(rotation));
             }
         }
     }
@@ -89,7 +90,7 @@ public class Body implements IBodyPartWithBend {
                 }
                 skull_loc = location.clone().add(MathShit.polarRotate3D(pos_x, pos_y, pos_z, rotation));
                 double angle = h > 1 ? bendAngle : 0;
-                miniSkulls[w][h].teleport(skull_loc, rotation.applyTo(new Rotation(Vector3D.MINUS_I, angle)));
+                miniSkulls[w][h].teleport(skull_loc, new Rotation(Vector3D.PLUS_I, angle, RotationConvention.VECTOR_OPERATOR).applyTo(rotation));
             }
         }
     }
