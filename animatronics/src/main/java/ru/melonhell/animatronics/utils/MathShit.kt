@@ -113,8 +113,7 @@ object MathShit {
 
     // повернуть хуйню сначала на angle1 а потом на angle2, крч, если просто сложить углы, будет хуйня. надо сначала повернуть, а потом повернуть ещё раз, это крч разные вещи, так надо
     @JvmStatic
-    fun sum(angle1: EulerAngle?, angle2: EulerAngle?): EulerAngle? {
-        if (angle1 == null || angle2 == null) return null
+    fun sum(angle1: EulerAngle, angle2: EulerAngle): EulerAngle {
         val rot1 = Rotation(
             RotationOrder.XZY,
             RotationConvention.FRAME_TRANSFORM,
