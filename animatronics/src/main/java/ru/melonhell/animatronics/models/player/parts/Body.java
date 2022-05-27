@@ -3,6 +3,8 @@ package ru.melonhell.animatronics.models.player.parts;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
+import org.apache.commons.math3.geometry.euclidean.threed.Rotation;
+import org.apache.commons.math3.geometry.euclidean.threed.Vector3D;
 import org.bukkit.Location;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
@@ -17,15 +19,15 @@ public class Body implements IBodyPartWithBend {
     @Getter(AccessLevel.NONE)
     private final MiniSkullModel[][] miniSkulls;
     private Location location;
-    private EulerAngle rotation;
+    private Rotation rotation;
     private Vector axis;
     private double bendAngle = 0;
 
     public Body(PacketStandGroup standGroup, Location location, Vector axis) {
-        this(standGroup, location, axis, new EulerAngle(0, 0, 0));
+        this(standGroup, location, axis, Rotation.IDENTITY);
     }
 
-    public Body(PacketStandGroup standGroup, Location location, Vector axis, EulerAngle rotation) {
+    public Body(PacketStandGroup standGroup, Location location, Vector axis, Rotation rotation) {
         miniSkulls = new MiniSkullModel[2][4];
         this.location = location;
         this.rotation = rotation;
@@ -50,7 +52,8 @@ public class Body implements IBodyPartWithBend {
                     pos_z = -axis.getZ();
                 }
                 skull_loc = location.clone().add(MathShit.polarRotate3D(pos_x, pos_y, pos_z, this.rotation));
-                miniSkulls[w][h] = new MiniSkullModel(standGroup, skull_loc, this.rotation.add(h < 2 ? bendAngle : 0, 0, 0));
+                double angle = h > 1 ? bendAngle : 0;
+                miniSkulls[w][h] = new MiniSkullModel(standGroup, skull_loc, rotation.applyTo(new Rotation(Vector3D.MINUS_I, angle)));
             }
         }
     }
@@ -85,7 +88,8 @@ public class Body implements IBodyPartWithBend {
                     pos_z = -axis.getZ();
                 }
                 skull_loc = location.clone().add(MathShit.polarRotate3D(pos_x, pos_y, pos_z, rotation));
-                miniSkulls[w][h].teleport(skull_loc, rotation.add(h > 1 ? bendAngle : 0, 0, 0));
+                double angle = h > 1 ? bendAngle : 0;
+                miniSkulls[w][h].teleport(skull_loc, rotation.applyTo(new Rotation(Vector3D.MINUS_I, angle)));
             }
         }
     }

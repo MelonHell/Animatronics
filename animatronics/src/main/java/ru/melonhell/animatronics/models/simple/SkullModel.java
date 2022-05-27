@@ -1,6 +1,7 @@
 package ru.melonhell.animatronics.models.simple;
 
 import lombok.Getter;
+import org.apache.commons.math3.geometry.euclidean.threed.Rotation;
 import org.apache.commons.math3.geometry.euclidean.threed.RotationOrder;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -25,7 +26,7 @@ public class SkullModel implements ISkullModel {
 	@Getter
     private String texture;
 
-    public SkullModel(PacketStandGroup standGroup, Location location, EulerAngle eulerAngle) {
+    public SkullModel(PacketStandGroup standGroup, Location location, Rotation eulerAngle) {
         StandPos standPos = generatePos(eulerAngle);
 //        stand = standGroup.createStand(standPos.getNewLocation(location));
         stand = new DoubleModelStand(standGroup, standPos.getNewLocation(location));
@@ -41,9 +42,13 @@ public class SkullModel implements ISkullModel {
         stand.spawn();
     }
 
-    public StandPos generatePos(EulerAngle eulerAngle) {
+    public StandPos generatePos(Rotation rotation) {
+        // TODO это пиздец костыль, надо пофиксить (он ещё и не работает, лол)
+        EulerAngle eulerAngle = MathShit.convertRotationToXZY(rotation);
         eulerAngle = eulerAngle.setX(-eulerAngle.getX()).setZ(-eulerAngle.getZ());
-        double[] angles = MathShit.convertXZYtoYZY(eulerAngle);
+        rotation = MathShit.convertZXYtoRotation(eulerAngle);
+
+        double[] angles = MathShit.convertRotationToYZY(rotation);
         eulerAngle = new EulerAngle(0, angles[0], angles[1]);
         float yaw = (float) Math.toDegrees(angles[2]);
         Vector position = new Vector(0, -1.435, 0);
@@ -51,7 +56,7 @@ public class SkullModel implements ISkullModel {
     }
 
     @Override
-    public void teleport(Location location, EulerAngle eulerAngle) {
+    public void teleport(Location location, Rotation eulerAngle) {
         StandPos standPos = generatePos(eulerAngle);
         StandMetadata metadata = stand.getMetadata();
         metadata.setHeadPose(standPos.getRotation());

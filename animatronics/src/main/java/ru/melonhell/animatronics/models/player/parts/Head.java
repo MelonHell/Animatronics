@@ -3,6 +3,7 @@ package ru.melonhell.animatronics.models.player.parts;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
+import org.apache.commons.math3.geometry.euclidean.threed.Rotation;
 import org.bukkit.Location;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
@@ -16,13 +17,13 @@ public class Head implements IBodyPart {
     @Getter(AccessLevel.NONE)
     private final SkullModel skullModel;
     private Location location;
-    private EulerAngle rotation;
+    private Rotation rotation;
 
     public Head(PacketStandGroup standGroup, Location loc) {
-        this(standGroup, loc, new EulerAngle(0, 0, 0));
+        this(standGroup, loc, Rotation.IDENTITY);
     }
 
-    public Head(PacketStandGroup standGroup, Location location, EulerAngle eulerAngle) {
+    public Head(PacketStandGroup standGroup, Location location, Rotation eulerAngle) {
         this.location = location;
         this.rotation = eulerAngle;
         skullModel = new SkullModel(standGroup, location, eulerAngle);

@@ -101,19 +101,24 @@ object MathShit {
     fun convertXZYtoYZY(angle: EulerAngle): DoubleArray {
         val rot = Rotation(
             RotationOrder.XZY,
-            RotationConvention.VECTOR_OPERATOR,
+            RotationConvention.FRAME_TRANSFORM,
             angle.x + 0.0001,
             angle.z + 0.0001,
             angle.y + 0.0001
         )
-        return rot.getAngles(RotationOrder.YZY, RotationConvention.VECTOR_OPERATOR)
+        return rot.getAngles(RotationOrder.YZY, RotationConvention.FRAME_TRANSFORM)
+    }
+
+    @JvmStatic
+    fun convertRotationToYZY(angle: Rotation): DoubleArray {
+        return TestMathShit.getAngles(angle, RotationOrder.YZY, RotationConvention.FRAME_TRANSFORM);
     }
 
     @JvmStatic
     fun convertZXYtoRotation(angle: EulerAngle): Rotation {
         return Rotation(
             RotationOrder.ZXY,
-            RotationConvention.VECTOR_OPERATOR,
+            RotationConvention.FRAME_TRANSFORM,
             angle.z + 0.0001,
             angle.x + 0.0001,
             angle.y + 0.0001
@@ -122,7 +127,7 @@ object MathShit {
 
     @JvmStatic
     fun convertRotationToXZY(rot: Rotation): EulerAngle {
-        val angles = rot.getAngles(RotationOrder.XZY, RotationConvention.VECTOR_OPERATOR)
+        val angles = rot.getAngles(RotationOrder.XZY, RotationConvention.FRAME_TRANSFORM)
         return EulerAngle(angles[0], angles[2], angles[1])
     }
 

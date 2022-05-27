@@ -1,6 +1,7 @@
 package ru.melonhell.animatronics.models.simple;
 
 import lombok.Getter;
+import org.apache.commons.math3.geometry.euclidean.threed.Rotation;
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -24,7 +25,7 @@ public class MiniSkullModel implements ISkullModel {
     @Getter
     private String texture;
 
-    public MiniSkullModel(PacketStandGroup standGroup, Location location, EulerAngle eulerAngle) {
+    public MiniSkullModel(PacketStandGroup standGroup, Location location, Rotation eulerAngle) {
         StandPos standPos = generatePos(eulerAngle);
 //        stand = standGroup.createStand(standPos.getNewLocation(location));
         stand = new DoubleModelStand(standGroup, standPos.getNewLocation(location));
@@ -45,14 +46,14 @@ public class MiniSkullModel implements ISkullModel {
     // то же самое но с каким-то смещением, уже не ебу каким
     private final Vector idk_shit = new Vector(-0.2, -1.03, 0.425);
 
-    public StandPos generatePos(EulerAngle eulerAngle) {
+    public StandPos generatePos(Rotation eulerAngle) {
 
 
         // тут мы указываем положение руки, но уже не константа
         Vector arm_pos = def_arm_pos.clone();
 
         // конвертируем майнкрафтовый угол в угол для арморстенда
-        double[] angles = MathShit.convertXZYtoYZY(eulerAngle);
+        double[] angles = MathShit.convertRotationToYZY(eulerAngle);
         double arm_rot_y = angles[0];
         double arm_rot_z = angles[1];
         double arm_rot_s = angles[2];
@@ -83,7 +84,7 @@ public class MiniSkullModel implements ISkullModel {
     }
 
     @Override
-    public void teleport(Location location, EulerAngle eulerAngle) {
+    public void teleport(Location location, Rotation eulerAngle) {
         StandPos standPos = generatePos(eulerAngle);
         StandMetadata metadata = stand.getMetadata();
         metadata.setRightArmPose(standPos.getRotation());
