@@ -107,9 +107,9 @@ object MathShit {
         return Rotation(
             RotationOrder.ZXY,
             RotationConvention.VECTOR_OPERATOR,
-            angle.z,
-            angle.x,
-            angle.y
+            angle.z + 0.001,
+            angle.x + 0.001,
+            angle.y + 0.001
         )
     }
 

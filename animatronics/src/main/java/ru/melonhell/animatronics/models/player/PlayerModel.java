@@ -20,9 +20,6 @@ import ru.spliterash.splib.packetStand.domain.PacketStandGroup;
 @Getter
 @Setter
 public class PlayerModel implements Model {
-
-    private boolean hasDick = false;
-
     private PacketStandGroup standGroup;
     private Location location;
 

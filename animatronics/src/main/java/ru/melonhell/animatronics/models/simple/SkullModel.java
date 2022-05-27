@@ -16,6 +16,7 @@ import ru.melonhell.animatronics.models.stand.MultiModelStand;
 import ru.melonhell.animatronics.models.stand.SingleModelStand;
 import ru.melonhell.animatronics.utils.HeadUtils;
 import ru.melonhell.animatronics.utils.MathShit;
+import ru.melonhell.animatronics.utils.TestMathShit;
 import ru.spliterash.splib.packetStand.domain.PacketStandGroup;
 import ru.spliterash.splib.packetStand.domain.equipment.StandEquipment;
 import ru.spliterash.splib.packetStand.domain.meta.StandMetadata;
@@ -43,13 +44,8 @@ public class SkullModel implements ISkullModel {
     }
 
     public StandPos generatePos(Rotation rotation) {
-        // TODO это пиздец костыль, надо пофиксить (он ещё и не работает, лол)
-        EulerAngle eulerAngle = MathShit.convertRotationToXZY(rotation);
-        eulerAngle = eulerAngle.setX(-eulerAngle.getX()).setZ(-eulerAngle.getZ());
-        rotation = MathShit.convertZXYtoRotation(eulerAngle);
-
-        double[] angles = MathShit.convertRotationToYZY(rotation);
-        eulerAngle = new EulerAngle(0, angles[0], angles[1]);
+        double[] angles = TestMathShit.getAngles(rotation, RotationOrder.XZY);
+        EulerAngle eulerAngle = new EulerAngle(angles[0], 0, -angles[1]);
         float yaw = (float) Math.toDegrees(angles[2]);
         Vector position = new Vector(0, -1.435, 0);
         return new StandPos(position, eulerAngle, yaw);
