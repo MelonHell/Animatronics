@@ -6,7 +6,6 @@ import org.bukkit.World;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import ru.melonhell.animatronics.api.AnimatronicsAPI;
-import ru.melonhell.animatronics.models.player.PlayerModelFactory;
 import ru.melonhell.animatronics.models.player.PlayerModel;
 import ru.melonhell.animatronics.skins.SkinLoader;
 
@@ -33,8 +32,7 @@ public class Striptizersha implements Runnable {
     Integer taskId;
 
     Striptizersha() {
-        PlayerModelFactory playerModelFactory = AnimatronicsAPI.getService(PlayerModelFactory.class);
-        dummy = playerModelFactory.newPlayerModel(loc);
+        dummy = AnimatronicsAPI.newPlayerModel(loc);
         SkinLoader skinLoader = AnimatronicsAPI.getService(SkinLoader.class);
         skinLoader.loadSkin(dummy, fc.getString("striptizersha.skin"));
 
