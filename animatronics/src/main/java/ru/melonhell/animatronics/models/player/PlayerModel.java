@@ -56,12 +56,7 @@ public class PlayerModel implements Model {
         rArm.remove();
     }
 
-    static Location pr3d(Location location, Vector pos, EulerAngle rotation, double x, double y, double z) {
-        if (pos == null) pos = new Vector(0, 0, 0);
-        return location.clone().add(MathShit.polarRotate3D(pos.add(new Vector(x, y, z)), rotation));
-    }
-
-    static Location pr3d(Location location, Vector pos, Rotation rotation, double x, double y, double z) {
+    private Location pr3d(Location location, Vector pos, EulerAngle rotation, double x, double y, double z) {
         if (pos == null) pos = new Vector(0, 0, 0);
         return location.clone().add(MathShit.polarRotate3D(pos.add(new Vector(x, y, z)), rotation));
     }
@@ -75,6 +70,7 @@ public class PlayerModel implements Model {
         } else loc = location.clone();
 
         Rotation rot = pose.getCharRot().applyTo(new Rotation(Vector3D.MINUS_J, Math.toRadians(location.getYaw()), RotationConvention.FRAME_TRANSFORM));
+        EulerAngle rotEuler = MathShit.convertRotationToXZY(rot);
 
         if (pose.getBodyRot() == null) return;
 
@@ -82,6 +78,7 @@ public class PlayerModel implements Model {
         Rotation bodyCenterRot = pose.getBodyRot().applyTo(rot);
         Location bodyCenterLoc = charCenterLoc.clone().add(MathShit.polarRotate3D(0, 0.375, 0, bodyCenterRot));
         Rotation bodyTopRot = new Rotation(Vector3D.MINUS_I, pose.getBodyBend(), RotationConvention.FRAME_TRANSFORM).applyTo(bodyCenterRot);
+        EulerAngle bodyTopRotEuler = MathShit.convertRotationToXZY(bodyTopRot);
         Location bodyTopLoc = bodyCenterLoc.clone().add(MathShit.polarRotate3D(0, 0.375, 0, bodyTopRot));
 
         body.setLocation(charCenterLoc);
@@ -90,31 +87,30 @@ public class PlayerModel implements Model {
         body.update();
 
         if (pose.getHeadRot() != null) {
-            head.setLocation(pr3d(bodyTopLoc, pose.getHeadPos(), bodyTopRot, 0, 0, 0));
-//            head.setRotation(MathShit.sum(MathShit.convertRotationToXZY(pose.getHeadRot()), bodyTopRot));
+            head.setLocation(pr3d(bodyTopLoc, pose.getHeadPos(), bodyTopRotEuler, 0, 0, 0));
             head.setRotation(pose.getHeadRot().applyTo(bodyTopRot));
             head.update();
         }
         if (pose.getLArmRot() != null) {
-            lArm.setLocation(pr3d(bodyTopLoc, pose.getLArmPos(), bodyTopRot, 0.375, -0.125, 0));
+            lArm.setLocation(pr3d(bodyTopLoc, pose.getLArmPos(), bodyTopRotEuler, 0.375, -0.125, 0));
             lArm.setRotation(pose.getLArmRot().applyTo(bodyTopRot));
             lArm.setBendAngle(-Math.max(pose.getLArmBend(), 0));
             lArm.update();
         }
         if (pose.getRArmRot() != null) {
-            rArm.setLocation(pr3d(bodyTopLoc, pose.getRArmPos(), bodyTopRot, -0.375, -0.125, 0));
+            rArm.setLocation(pr3d(bodyTopLoc, pose.getRArmPos(), bodyTopRotEuler, -0.375, -0.125, 0));
             rArm.setRotation(pose.getRArmRot().applyTo(bodyTopRot));
             rArm.setBendAngle(-Math.max(pose.getRArmBend(), 0));
             rArm.update();
         }
         if (pose.getLLegRot() != null) {
-            lLeg.setLocation(pr3d(loc, pose.getLLegPos(), rot, 0.125, 0.75, 0));
+            lLeg.setLocation(pr3d(loc, pose.getLLegPos(), rotEuler, 0.125, 0.75, 0));
             lLeg.setRotation(pose.getLLegRot().applyTo(rot));
             lLeg.setBendAngle(Math.max(pose.getLLegBend(), 0));
             lLeg.update();
         }
         if (pose.getRLegRot() != null) {
-            rLeg.setLocation(pr3d(loc, pose.getRLegPos(), rot, -0.125, 0.75, 0));
+            rLeg.setLocation(pr3d(loc, pose.getRLegPos(), rotEuler, -0.125, 0.75, 0));
             rLeg.setRotation(pose.getRLegRot().applyTo(rot));
             rLeg.setBendAngle(Math.max(pose.getRLegBend(), 0));
             rLeg.update();
