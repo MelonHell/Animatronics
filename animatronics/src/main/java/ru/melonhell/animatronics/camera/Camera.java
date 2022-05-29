@@ -29,15 +29,16 @@ public class Camera {
     private final PacketStandGroup standGroup;
 
     @Setter
-    private boolean stopOnShift = false;
-    @Setter
     private Runnable runOnShift = () -> {
+    };
+    @Setter
+    private Runnable runOnQuit = () -> {
     };
     private boolean isActive = false;
     private PacketStand chairEntity;
-    int taskId;
+    private int taskId;
     @Setter
-    double maxRadius = 5;
+    private double maxRadius = 5;
 
 
     public void addEffects() {

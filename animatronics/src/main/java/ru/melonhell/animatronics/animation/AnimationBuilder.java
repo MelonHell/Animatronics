@@ -8,6 +8,7 @@ import org.bukkit.Location;
 import org.bukkit.util.Vector;
 import ru.melonhell.animatronics.animation.member.IAnimationMember;
 import ru.melonhell.animatronics.animation.member.IHumanAnimationMember;
+import ru.melonhell.animatronics.animation.member.PlayerAnimationMember;
 import ru.melonhell.animatronics.data.config.animation.IAnimationData;
 import ru.melonhell.animatronics.models.Model;
 import ru.melonhell.animatronics.models.player.PlayerModel;
@@ -62,9 +63,16 @@ public class AnimationBuilder {
             } else {
                 throw new RuntimeException("Этот мембер ещё не реализован");
             }
-            member.onStart(newLocation.clone().add(0, 1.5, 0));
         }
         AnimationPlayer animationPlayer = animationFactory.newAnimationPlayer(animationData, models, newLocation);
+        for (IAnimationMember member : members) {
+            if (member instanceof PlayerAnimationMember) {
+                PlayerAnimationMember playerAnimationMember = (PlayerAnimationMember) member;
+                playerAnimationMember.setOnPlayerSneak(animationPlayer::stop);
+                playerAnimationMember.setOnPlayerQuit(animationPlayer::stop);
+            }
+            member.onStart(newLocation.clone().add(0, 1.5, 0));
+        }
         animationPlayer.setCallback(() -> {
             members.forEach(IAnimationMember::onStop);
             models.forEach(Model::remove);

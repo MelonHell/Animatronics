@@ -8,6 +8,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.*;
 import org.bukkit.plugin.Plugin;
 import ru.spliterash.splib.packetStand.domain.PacketStandService;
+import ru.spliterash.splib.packetStand.domain.input.PacketStandInputEvent;
 import ru.spliterash.splib.packetStand.domain.whoSee.AllWhoSee;
 import ru.spliterash.springspigot.listener.SpigotListener;
 
@@ -53,20 +54,22 @@ public class CameraManager implements Listener {
 //		cameraData.chairEntity.setPassengers(new Player[]{event.getPlayer()});
 //	}
 
-//	@EventHandler
-//	public void onInput(PacketStandInputEvent event) {
-//		if (isLocked(event.getPlayer())) {
-//			if (event.getMovementInput().isSneak()) {
-//				Camera camera = playerCameraMap.get(event.getPlayer());
-//				camera.getRunOnShift().run();
-//				if (camera.isStopOnShift()) camera.stop();
-//			}
-//		}
-//	}
+	@EventHandler
+	public void onInput(PacketStandInputEvent event) {
+		if (isLocked(event.getPlayer())) {
+			if (event.getMovementInput().isSneak()) {
+				Camera camera = playerCameraMap.get(event.getPlayer());
+				camera.getRunOnShift().run();
+			}
+		}
+	}
 
     @EventHandler
     public void onPlayerQuit(PlayerQuitEvent event) {
-        if (isLocked(event.getPlayer())) unlock(event.getPlayer());
+        if (isLocked(event.getPlayer())) {
+            playerCameraMap.get(event.getPlayer()).getRunOnQuit().run();
+            unlock(event.getPlayer());
+        };
     }
 
     @EventHandler

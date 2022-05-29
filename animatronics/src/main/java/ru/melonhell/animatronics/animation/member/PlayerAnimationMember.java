@@ -2,8 +2,10 @@ package ru.melonhell.animatronics.animation.member;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import lombok.Setter;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
+import ru.melonhell.animatronics.camera.Camera;
 import ru.melonhell.animatronics.camera.CameraManager;
 
 @RequiredArgsConstructor
@@ -12,6 +14,13 @@ public class PlayerAnimationMember implements IHumanAnimationMember {
     private final Player player;
     @Getter
     private final String alternativeSkinName;
+
+    @Getter
+    @Setter
+    private Runnable onPlayerQuit = () -> {};
+    @Getter
+    @Setter
+    private Runnable onPlayerSneak = () -> {};
 
     private final CameraManager cameraManager;
 
@@ -22,7 +31,9 @@ public class PlayerAnimationMember implements IHumanAnimationMember {
 
     @Override
     public void onStart(Location location) {
-        cameraManager.lock(player, location);
+        Camera camera = cameraManager.lock(player, location);
+        camera.setRunOnShift(onPlayerSneak);
+        camera.setRunOnQuit(onPlayerQuit);
     }
 
     @Override
