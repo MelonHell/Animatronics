@@ -50,7 +50,7 @@ public class Camera {
 
     public void lockCameraEventFunc() {
         Location center = centerLocation.clone();
-        Double radius = RayTrace.worldRayTraceBlocks(center, player.getLocation().getDirection().multiply(-1), maxRadius);
+        Double radius = RayTrace.worldRayTraceBlocks(center, player.getLocation().getDirection().multiply(-1), maxRadius, 1);
         if (radius == null) radius = this.maxRadius;
         Location newLoc = MathShit.getCameraLoc(center, player.getLocation().getYaw(), player.getLocation().getPitch(), radius - 1).add(0, -1.5, 0);
         chairEntity.setPassengers(Collections.singleton(player));

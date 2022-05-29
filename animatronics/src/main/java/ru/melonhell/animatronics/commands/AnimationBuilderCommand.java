@@ -110,14 +110,19 @@ public class AnimationBuilderCommand extends BaseCommand {
     @Subcommand("set_location_by_player")
     @CommandPermission("animatronics.playanim")
     @Syntax("<player>")
-    @CommandCompletion("@players")
-    public void setLocationByPlayer(CommandSender sender, OnlinePlayer player) {
+    @CommandCompletion("@players @boolean")
+    public void setLocationByPlayer(CommandSender sender, OnlinePlayer player, @Default("false") boolean blockCenter) {
         AnimationBuilder animationBuilder = map.get(sender);
         if (animationBuilder == null) {
             sender.sendMessage("крч сначала создай анимку");
             return;
         }
-        animationBuilder.setLocation(player.getPlayer().getLocation());
+        Location location = player.getPlayer().getLocation();
+        if (blockCenter) {
+            location.setX(location.getBlockX() + 0.5);
+            location.setZ(location.getBlockZ() + 0.5);
+        }
+        animationBuilder.setLocation(location);
         sender.sendMessage("[Animatronics] success");
     }
 

@@ -6,14 +6,16 @@ import org.bukkit.util.Vector
 object RayTrace {
     @JvmStatic
     fun getPosition(origin: Location, direction: Vector, blocksAway: Double): Location {
+        if (blocksAway == 0.0) return origin
         return origin.clone().add(direction.clone().multiply(blocksAway))
     }
 
     @JvmStatic
-    fun worldRayTraceBlocks(origin: Location, direction: Vector, max: Double): Double? {
+    fun worldRayTraceBlocks(origin: Location, direction: Vector, max: Double, skip: Double): Double? {
         try {
             val world = origin.world ?: return null
-            val rtr = world.rayTraceBlocks(origin, direction, max) ?: return null
+            val newOrigin = getPosition(origin, direction, skip)
+            val rtr = world.rayTraceBlocks(newOrigin, direction, max - skip) ?: return null
             return rtr.hitPosition.toLocation(world).distance(origin)
         } catch (e: NoSuchMethodError) {
             var i = 0

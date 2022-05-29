@@ -48,7 +48,7 @@ public class AnimationBuilder {
 
         PacketStandGroup group = packetStandService.createGroup(location, new AllWhoSee());
         Location newLocation = location.clone();
-        Double radius = RayTrace.worldRayTraceBlocks(location, new Vector(0, -1, 0), 32);
+        Double radius = RayTrace.worldRayTraceBlocks(location, new Vector(0, -1, 0), 32, 0);
         if (radius != null) {
             newLocation = RayTrace.getPosition(location, new Vector(0, -1, 0), radius);
             newLocation.setYaw(location.getYaw());
