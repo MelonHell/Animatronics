@@ -7,11 +7,10 @@ import org.apache.commons.math3.geometry.euclidean.threed.Rotation;
 import org.apache.commons.math3.geometry.euclidean.threed.RotationConvention;
 import org.apache.commons.math3.geometry.euclidean.threed.Vector3D;
 import org.bukkit.Location;
-import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 import ru.melonhell.animatronics.models.simple.MiniSkullModel;
 import ru.melonhell.animatronics.utils.MathShit;
-import ru.spliterash.splib.packetStand.domain.PacketStandGroup;
+import ru.spliterash.splib.packetStand.domain.PacketEntityGroup;
 
 @Getter
 @Setter
@@ -24,11 +23,11 @@ public class Limb implements IBodyPartWithBend {
     private boolean isRight;
     private double bendAngle = 0;
 
-    public Limb(PacketStandGroup standGroup, Location location, Vector axis, boolean isRight) {
-        this(standGroup, location, axis, Rotation.IDENTITY, isRight);
+    public Limb(PacketEntityGroup group, Location location, Vector axis, boolean isRight) {
+        this(group, location, axis, Rotation.IDENTITY, isRight);
     }
 
-    public Limb(PacketStandGroup standGroup, Location location, Vector axis, Rotation rotation, boolean isRight) {
+    public Limb(PacketEntityGroup group, Location location, Vector axis, Rotation rotation, boolean isRight) {
         miniSkulls = new MiniSkullModel[4];
         this.location = location;
         this.rotation = rotation;
@@ -52,7 +51,7 @@ public class Limb implements IBodyPartWithBend {
             }
             skull_loc = location.clone().add(MathShit.polarRotate3D(pos_x, pos_y, pos_z, rotation));
             double angle = h < 2 ? bendAngle : 0;
-            miniSkulls[h] = new MiniSkullModel(standGroup, skull_loc, new Rotation(Vector3D.PLUS_I, angle, RotationConvention.VECTOR_OPERATOR).applyTo(rotation));
+            miniSkulls[h] = new MiniSkullModel(group, skull_loc, new Rotation(Vector3D.PLUS_I, angle, RotationConvention.VECTOR_OPERATOR).applyTo(rotation));
         }
     }
 

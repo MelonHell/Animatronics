@@ -15,12 +15,12 @@ import ru.melonhell.animatronics.models.player.parts.Head;
 import ru.melonhell.animatronics.models.player.parts.Limb;
 import ru.melonhell.animatronics.models.pose.PlayerModelPose;
 import ru.melonhell.animatronics.utils.MathShit;
-import ru.spliterash.splib.packetStand.domain.PacketStandGroup;
+import ru.spliterash.splib.packetStand.domain.PacketEntityGroup;
 
 @Getter
 @Setter
 public class PlayerModel implements Model {
-    private PacketStandGroup standGroup;
+    private PacketEntityGroup standGroup;
     private Location location;
 
     private Head head;
@@ -32,15 +32,15 @@ public class PlayerModel implements Model {
 
     private PlayerModelPose pose;
 
-    public PlayerModel(PacketStandGroup standGroup, Location location) {
-        this.standGroup = standGroup;
+    public PlayerModel(PacketEntityGroup group, Location location) {
+        this.standGroup = group;
         this.location = location;
-        head = new Head(standGroup, location.clone().add(0, 1.5, 0));
-        body = new Body(standGroup, location.clone().add(0, 0.75, 0), new Vector(0, -0.375, 0));
-        lLeg = new Limb(standGroup, location.clone().add(0.125, 0.75, 0), new Vector(0, 0.375, 0), false);
-        rLeg = new Limb(standGroup, location.clone().add(-0.125, 0.75, 0), new Vector(0, 0.375, 0), true);
-        lArm = new Limb(standGroup, location.clone().add(0.375, 1.375, 0), new Vector(0, 0.25, 0), false);
-        rArm = new Limb(standGroup, location.clone().add(-0.375, 1.375, 0), new Vector(0, 0.25, 0), true);
+        head = new Head(group, location.clone().add(0, 1.5, 0));
+        body = new Body(group, location.clone().add(0, 0.75, 0), new Vector(0, -0.375, 0));
+        lLeg = new Limb(group, location.clone().add(0.125, 0.75, 0), new Vector(0, 0.375, 0), false);
+        rLeg = new Limb(group, location.clone().add(-0.125, 0.75, 0), new Vector(0, 0.375, 0), true);
+        lArm = new Limb(group, location.clone().add(0.375, 1.375, 0), new Vector(0, 0.25, 0), false);
+        rArm = new Limb(group, location.clone().add(-0.375, 1.375, 0), new Vector(0, 0.25, 0), true);
     }
 
     @Override

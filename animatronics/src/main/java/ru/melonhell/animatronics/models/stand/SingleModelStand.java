@@ -1,8 +1,8 @@
 package ru.melonhell.animatronics.models.stand;
 
 import org.bukkit.Location;
+import ru.spliterash.splib.packetStand.domain.PacketEntityGroup;
 import ru.spliterash.splib.packetStand.domain.PacketStand;
-import ru.spliterash.splib.packetStand.domain.PacketStandGroup;
 import ru.spliterash.splib.packetStand.domain.equipment.StandEquipment;
 import ru.spliterash.splib.packetStand.domain.meta.StandMetadata;
 
@@ -10,8 +10,8 @@ public class SingleModelStand implements IModelStand {
 
     private final PacketStand packetStand;
 
-    public SingleModelStand(PacketStandGroup standGroup, Location location) {
-        packetStand = standGroup.createStand(location);
+    public SingleModelStand(PacketEntityGroup group, Location location) {
+        packetStand = group.createStand(location);
     }
 
     @Override

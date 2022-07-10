@@ -11,8 +11,8 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import ru.melonhell.animatronics.utils.MathShit;
 import ru.melonhell.animatronics.utils.RayTrace;
+import ru.spliterash.splib.packetStand.domain.PacketEntityGroup;
 import ru.spliterash.splib.packetStand.domain.PacketStand;
-import ru.spliterash.splib.packetStand.domain.PacketStandGroup;
 import ru.spliterash.splib.packetStand.domain.meta.StandMetadata;
 
 import java.util.Collections;
@@ -26,7 +26,7 @@ public class Camera {
     private final Location backLocation;
     private final Plugin plugin;
     private final Hider hider;
-    private final PacketStandGroup standGroup;
+    private final PacketEntityGroup group;
 
     @Setter
     private Runnable runOnShift = () -> {
@@ -61,7 +61,7 @@ public class Camera {
     public void run() {
         if (isActive) return;
         isActive = true;
-        chairEntity = standGroup.createStand(centerLocation);
+        chairEntity = group.createStand(centerLocation);
         StandMetadata metadata = chairEntity.getMetadata();
         metadata.setSmall(true);
         metadata.setInvisible(true);

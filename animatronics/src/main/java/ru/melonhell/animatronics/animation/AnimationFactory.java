@@ -10,7 +10,7 @@ import ru.melonhell.animatronics.data.config.animation.IAnimationData;
 import ru.melonhell.animatronics.models.Model;
 import ru.melonhell.animatronics.skins.SkinLoader;
 import ru.melonhell.animatronics.sounds.SoundPlayerFactory;
-import ru.spliterash.splib.packetStand.domain.PacketStandService;
+import ru.spliterash.splib.packetStand.domain.PacketEntityService;
 import ru.spliterash.springspigot.schedule.ScheduleService;
 
 import java.util.List;
@@ -22,7 +22,7 @@ public class AnimationFactory {
     private final AnimReaderFactory animReaderFactory;
     private final JavaPlugin javaPlugin;
     private final SkinLoader skinLoader;
-    private final PacketStandService packetStandService;
+    private final PacketEntityService packetEntityService;
     private final SoundPlayerFactory soundPlayerFactory;
 
     public AnimPlayer newAnimPlayer(Model model, Location location, IAnimReader animationReader) {
@@ -34,6 +34,6 @@ public class AnimationFactory {
     }
 
     public AnimationBuilder newAnimationBuilder() {
-        return new AnimationBuilder(skinLoader, packetStandService, this);
+        return new AnimationBuilder(skinLoader, packetEntityService, this);
     }
 }

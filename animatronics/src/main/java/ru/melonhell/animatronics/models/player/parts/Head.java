@@ -5,10 +5,9 @@ import lombok.Getter;
 import lombok.Setter;
 import org.apache.commons.math3.geometry.euclidean.threed.Rotation;
 import org.bukkit.Location;
-import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 import ru.melonhell.animatronics.models.simple.SkullModel;
-import ru.spliterash.splib.packetStand.domain.PacketStandGroup;
+import ru.spliterash.splib.packetStand.domain.PacketEntityGroup;
 
 @Getter
 @Setter
@@ -19,14 +18,14 @@ public class Head implements IBodyPart {
     private Location location;
     private Rotation rotation;
 
-    public Head(PacketStandGroup standGroup, Location loc) {
+    public Head(PacketEntityGroup standGroup, Location loc) {
         this(standGroup, loc, Rotation.IDENTITY);
     }
 
-    public Head(PacketStandGroup standGroup, Location location, Rotation eulerAngle) {
+    public Head(PacketEntityGroup group, Location location, Rotation eulerAngle) {
         this.location = location;
         this.rotation = eulerAngle;
-        skullModel = new SkullModel(standGroup, location, eulerAngle);
+        skullModel = new SkullModel(group, location, eulerAngle);
     }
 
 

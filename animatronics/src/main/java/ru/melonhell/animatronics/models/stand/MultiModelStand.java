@@ -2,8 +2,8 @@ package ru.melonhell.animatronics.models.stand;
 
 import lombok.Getter;
 import org.bukkit.Location;
+import ru.spliterash.splib.packetStand.domain.PacketEntityGroup;
 import ru.spliterash.splib.packetStand.domain.PacketStand;
-import ru.spliterash.splib.packetStand.domain.PacketStandGroup;
 import ru.spliterash.splib.packetStand.domain.equipment.StandEquipment;
 import ru.spliterash.splib.packetStand.domain.meta.StandMetadata;
 
@@ -18,15 +18,15 @@ public class MultiModelStand implements IModelStand {
     private Location location;
     private int index = 0;
 
-    public MultiModelStand(PacketStandGroup standGroup, Location location) {
-        this(standGroup, location, 5);
+    public MultiModelStand(PacketEntityGroup group, Location location) {
+        this(group, location, 5);
     }
 
-    public MultiModelStand(PacketStandGroup standGroup, Location location, int size) {
+    public MultiModelStand(PacketEntityGroup group, Location location, int size) {
         this.armorStands = new PacketStand[size];
         this.location = location;
         for (int i = 0; i < armorStands.length; i++) {
-            armorStands[i] = standGroup.createStand(location);
+            armorStands[i] = group.createStand(location);
         }
     }
 

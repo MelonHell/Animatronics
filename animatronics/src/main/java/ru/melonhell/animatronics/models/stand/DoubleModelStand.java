@@ -2,8 +2,8 @@ package ru.melonhell.animatronics.models.stand;
 
 import lombok.Getter;
 import org.bukkit.Location;
+import ru.spliterash.splib.packetStand.domain.PacketEntityGroup;
 import ru.spliterash.splib.packetStand.domain.PacketStand;
-import ru.spliterash.splib.packetStand.domain.PacketStandGroup;
 import ru.spliterash.splib.packetStand.domain.equipment.StandEquipment;
 import ru.spliterash.splib.packetStand.domain.meta.StandMetadata;
 
@@ -19,10 +19,10 @@ public class DoubleModelStand implements IModelStand {
     @Getter
     private Location location;
 
-    public DoubleModelStand(PacketStandGroup standGroup, Location location) {
+    public DoubleModelStand(PacketEntityGroup group, Location location) {
         this.location = location;
-        armorStand1 = standGroup.createStand(location);
-        armorStand2 = standGroup.createStand(location);
+        armorStand1 = group.createStand(location);
+        armorStand2 = group.createStand(location);
     }
 
     @Override

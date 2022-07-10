@@ -3,7 +3,6 @@ package ru.melonhell.animatronics.models.simple;
 import lombok.Getter;
 import org.apache.commons.math3.geometry.euclidean.threed.Rotation;
 import org.apache.commons.math3.geometry.euclidean.threed.RotationOrder;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.inventory.EquipmentSlot;
@@ -12,12 +11,9 @@ import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 import ru.melonhell.animatronics.models.stand.DoubleModelStand;
 import ru.melonhell.animatronics.models.stand.IModelStand;
-import ru.melonhell.animatronics.models.stand.MultiModelStand;
-import ru.melonhell.animatronics.models.stand.SingleModelStand;
 import ru.melonhell.animatronics.utils.HeadUtils;
-import ru.melonhell.animatronics.utils.MathShit;
 import ru.melonhell.animatronics.utils.TestMathShit;
-import ru.spliterash.splib.packetStand.domain.PacketStandGroup;
+import ru.spliterash.splib.packetStand.domain.PacketEntityGroup;
 import ru.spliterash.splib.packetStand.domain.equipment.StandEquipment;
 import ru.spliterash.splib.packetStand.domain.meta.StandMetadata;
 
@@ -27,10 +23,9 @@ public class SkullModel implements ISkullModel {
 	@Getter
     private String texture;
 
-    public SkullModel(PacketStandGroup standGroup, Location location, Rotation eulerAngle) {
+    public SkullModel(PacketEntityGroup group, Location location, Rotation eulerAngle) {
         StandPos standPos = generatePos(eulerAngle);
-//        stand = standGroup.createStand(standPos.getNewLocation(location));
-        stand = new DoubleModelStand(standGroup, standPos.getNewLocation(location));
+        stand = new DoubleModelStand(group, standPos.getNewLocation(location));
         StandMetadata metadata = stand.getMetadata();
         metadata.setInvisible(true);
         metadata.setHeadPose(standPos.getRotation());
