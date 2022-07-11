@@ -72,7 +72,7 @@ public class AnimationPlayer {
                 isPlaying = false;
                 callback.run();
             }
-        }, duration);
+        }, duration + 1);
     }
 
     public void stop() {
