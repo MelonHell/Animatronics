@@ -10,7 +10,7 @@ import ru.melonhell.animatronics.data.config.animation.IAnimationData;
 import ru.melonhell.animatronics.models.Model;
 import ru.melonhell.animatronics.skins.SkinLoader;
 import ru.melonhell.animatronics.sounds.SoundPlayerFactory;
-import ru.spliterash.splib.packetStand.domain.PacketEntityService;
+import ru.melonhell.melonpacketlib.PacketEntityService;
 import ru.spliterash.springspigot.schedule.ScheduleService;
 
 import java.util.List;

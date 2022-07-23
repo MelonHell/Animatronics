@@ -5,6 +5,7 @@ api-version: 1.13
 authors: [ MelonHell ]
 depend:
   - SpringSpigot
+  - MelonPacketLib
   - ProtocolLib
 softdepend:
   - NoteBlockAPI

@@ -6,15 +6,14 @@ plugins {
 }
 
 dependencies {
-//    compileOnly fileTree(include: ['*.jar'], dir: 'libs')
+//    compileOnly fileTree(include: ['*.jar'], dir: '../libs')
 //    implementation fileTree(include: ['*.jar'], dir: 'impl')
     compileOnly 'org.spigotmc:spigot:1.16.5-R0.1-SNAPSHOT'
     compileOnly 'com.github.koca2000:NoteBlockAPI:1.6.1'
     compileOnly 'ru.spliterash:spring-spigot:1.0.0'
     compileOnly 'com.comphenix.protocol:ProtocolLib:4.7.0'
 
-    implementation 'ru.spliterash:splib-packet-stand:1.0.0-SNAPSHOT'
-    implementation 'ru.spliterash:splib-spring:1.0.0-SNAPSHOT'
+    compileOnly 'ru.melonhell:melon-packet-lib:1.0-SNAPSHOT'
 
     implementation 'co.aikar:acf-paper:0.5.1-SNAPSHOT'
     implementation "de.exlll:configlib-bukkit:2.2.0"

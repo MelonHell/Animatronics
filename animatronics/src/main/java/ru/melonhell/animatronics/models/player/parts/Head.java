@@ -7,7 +7,7 @@ import org.apache.commons.math3.geometry.euclidean.threed.Rotation;
 import org.bukkit.Location;
 import org.bukkit.util.Vector;
 import ru.melonhell.animatronics.models.simple.SkullModel;
-import ru.spliterash.splib.packetStand.domain.PacketEntityGroup;
+import ru.melonhell.melonpacketlib.PacketEntityGroup;
 
 @Getter
 @Setter

@@ -13,9 +13,9 @@ import ru.melonhell.animatronics.models.stand.DoubleModelStand;
 import ru.melonhell.animatronics.models.stand.IModelStand;
 import ru.melonhell.animatronics.utils.HeadUtils;
 import ru.melonhell.animatronics.utils.MathShit;
-import ru.spliterash.splib.packetStand.domain.PacketEntityGroup;
-import ru.spliterash.splib.packetStand.domain.equipment.StandEquipment;
-import ru.spliterash.splib.packetStand.domain.meta.StandMetadata;
+import ru.melonhell.melonpacketlib.PacketEntityGroup;
+import ru.melonhell.melonpacketlib.objects.PacketEntityEquipment;
+import ru.melonhell.melonpacketlib.objects.metadata.ArmorStandMetadata;
 
 public class MiniSkullModel implements ISkullModel {
 
@@ -26,13 +26,13 @@ public class MiniSkullModel implements ISkullModel {
     public MiniSkullModel(PacketEntityGroup group, Location location, Rotation eulerAngle) {
         StandPos standPos = generatePos(eulerAngle);
         stand = new DoubleModelStand(group, standPos.getNewLocation(location));
-        StandMetadata metadata = stand.getMetadata();
+        ArmorStandMetadata metadata = stand.getMetadata();
         metadata.setInvisible(true);
         metadata.setRightArmPose(standPos.getRotation());
         metadata.setMarker(true);
-        metadata.setBasePlate(false);
+        metadata.setNoBasePlate(true);
         stand.setMetadata(metadata);
-        StandEquipment equipment = stand.getEquipment();
+        PacketEntityEquipment equipment = stand.getEquipment();
         equipment.set(EquipmentSlot.HAND, new ItemStack(Material.PLAYER_HEAD));
         stand.setEquipment(equipment);
         stand.spawn();
@@ -83,7 +83,7 @@ public class MiniSkullModel implements ISkullModel {
     @Override
     public void teleport(Location location, Rotation eulerAngle) {
         StandPos standPos = generatePos(eulerAngle);
-        StandMetadata metadata = stand.getMetadata();
+        ArmorStandMetadata metadata = stand.getMetadata();
         metadata.setRightArmPose(standPos.getRotation());
         stand.setMetadata(metadata);
         stand.teleport(standPos.getNewLocation(location));
@@ -92,7 +92,7 @@ public class MiniSkullModel implements ISkullModel {
     @Override
     public void setTexture(String texture) {
         this.texture = texture;
-        StandEquipment equipment = stand.getEquipment();
+        PacketEntityEquipment equipment = stand.getEquipment();
         equipment.set(EquipmentSlot.HAND, HeadUtils.getHead(texture, null, null, null));
         stand.setEquipment(equipment);
     }

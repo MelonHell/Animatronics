@@ -15,7 +15,7 @@ import ru.melonhell.animatronics.models.player.parts.Head;
 import ru.melonhell.animatronics.models.player.parts.Limb;
 import ru.melonhell.animatronics.models.pose.PlayerModelPose;
 import ru.melonhell.animatronics.utils.MathShit;
-import ru.spliterash.splib.packetStand.domain.PacketEntityGroup;
+import ru.melonhell.melonpacketlib.PacketEntityGroup;
 
 @Getter
 @Setter

@@ -8,30 +8,22 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.springframework.stereotype.Component;
+import ru.melonhell.melonpacketlib.SenderContainer;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.Collections;
+import java.util.List;
+import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
 @Component
 public class Hider {
 
-    private final JavaPlugin plugin;
+    private final SenderContainer senderContainer;
 
-    // TODO поддержка других версий
     public void hide(Player player) {
-        PacketContainer packetContainer = new PacketContainer(PacketType.Play.Server.ENTITY_DESTROY);
-        packetContainer.getIntLists().writeSafely(0, Collections.singletonList(player.getEntityId()));
-        for (Player other : Bukkit.getServer().getOnlinePlayers()) {
-            if (!other.getName().equalsIgnoreCase(player.getName())) {
-                try {
-                    ProtocolLibrary.getProtocolManager().sendServerPacket(other, packetContainer);
-                } catch (InvocationTargetException e) {
-                    e.printStackTrace();
-                }
-//				NmsUtils.getInstance().showTab(other, player);
-            }
-        }
+        List<Player> other = Bukkit.getOnlinePlayers().stream().filter(p -> !p.equals(player)).collect(Collectors.toList());
+        senderContainer.destroySender().send(player.getEntityId(), other);
     }
 
     public void show(Player player) {

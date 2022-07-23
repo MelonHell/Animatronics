@@ -5,15 +5,16 @@ import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import ru.melonhell.animatronics.utils.MathShit;
 import ru.melonhell.animatronics.utils.RayTrace;
-import ru.spliterash.splib.packetStand.domain.PacketEntityGroup;
-import ru.spliterash.splib.packetStand.domain.PacketStand;
-import ru.spliterash.splib.packetStand.domain.meta.StandMetadata;
+import ru.melonhell.melonpacketlib.PacketEntityGroup;
+import ru.melonhell.melonpacketlib.entities.PacketEntity;
+import ru.melonhell.melonpacketlib.objects.metadata.ArmorStandMetadata;
 
 import java.util.Collections;
 
@@ -35,7 +36,7 @@ public class Camera {
     private Runnable runOnQuit = () -> {
     };
     private boolean isActive = false;
-    private PacketStand chairEntity;
+    private PacketEntity chairEntity;
     private int taskId;
     @Setter
     private double maxRadius = 5;
@@ -61,12 +62,12 @@ public class Camera {
     public void run() {
         if (isActive) return;
         isActive = true;
-        chairEntity = group.createStand(centerLocation);
-        StandMetadata metadata = chairEntity.getMetadata();
+        chairEntity = group.createEntity(centerLocation, EntityType.ARMOR_STAND);
+        ArmorStandMetadata metadata = (ArmorStandMetadata) chairEntity.getMetadata();
         metadata.setSmall(true);
         metadata.setInvisible(true);
         metadata.setMarker(true);
-        metadata.setBasePlate(false);
+        metadata.setNoBasePlate(true);
         chairEntity.setMetadata(metadata);
         chairEntity.spawn();
         taskId = Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, this::lockCameraEventFunc, 0, 2);

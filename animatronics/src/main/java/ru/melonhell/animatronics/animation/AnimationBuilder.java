@@ -14,9 +14,9 @@ import ru.melonhell.animatronics.models.Model;
 import ru.melonhell.animatronics.models.player.PlayerModel;
 import ru.melonhell.animatronics.skins.SkinLoader;
 import ru.melonhell.animatronics.utils.RayTrace;
-import ru.spliterash.splib.packetStand.domain.PacketEntityGroup;
-import ru.spliterash.splib.packetStand.domain.PacketEntityService;
-import ru.spliterash.splib.packetStand.domain.whoSee.AllWhoSee;
+import ru.melonhell.melonpacketlib.PacketEntityGroup;
+import ru.melonhell.melonpacketlib.PacketEntityService;
+import ru.melonhell.melonpacketlib.playerGroup.buildIn.AllPlayersGroup;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -46,7 +46,7 @@ public class AnimationBuilder {
         if (animationData == null) throw new RuntimeException("animationData null");
         if (location == null) throw new RuntimeException("location null");
 
-        PacketEntityGroup group = packetEntityService.createGroup(location, new AllWhoSee());
+        PacketEntityGroup group = packetEntityService.createGroup(location, AllPlayersGroup.INSTANCE);
         Location newLocation = location.clone();
         Double radius = RayTrace.worldRayTraceBlocks(location, new Vector(0, -1, 0), 32, 0);
         if (radius != null) {

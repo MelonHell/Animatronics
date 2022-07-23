@@ -23,7 +23,7 @@ public class StriptizershaNew {
         AnimationDataGetter animationDataGetter = AnimatronicsAPI.getService(AnimationDataGetter.class);
         AnimReaderFactory animReaderFactory = AnimatronicsAPI.getService(AnimReaderFactory.class);
 
-        Location location = new Location(Bukkit.getWorld("world_spawn"), 9.5, 82, 2.5);
+        Location location = new Location(Bukkit.getWorld("world_spawn"), 13.5, 75, 17.5);
         this.dummy = AnimatronicsAPI.newPlayerModel(location);
         SkinLoader skinLoader = AnimatronicsAPI.getService(SkinLoader.class);
         skinLoader.loadSkin(dummy, "striptizersha");

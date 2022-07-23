@@ -1,18 +1,18 @@
 package ru.melonhell.animatronics.models.stand;
 
 import org.bukkit.Location;
-import ru.spliterash.splib.packetStand.domain.equipment.StandEquipment;
-import ru.spliterash.splib.packetStand.domain.meta.StandMetadata;
+import ru.melonhell.melonpacketlib.objects.PacketEntityEquipment;
+import ru.melonhell.melonpacketlib.objects.metadata.ArmorStandMetadata;
 
 public interface IModelStand {
 
-    void setEquipment(StandEquipment equipment);
+    void setEquipment(PacketEntityEquipment equipment);
 
-    StandEquipment getEquipment();
+    PacketEntityEquipment getEquipment();
 
-    void setMetadata(StandMetadata metadata);
+    void setMetadata(ArmorStandMetadata metadata);
 
-    StandMetadata getMetadata();
+    ArmorStandMetadata getMetadata();
 
     void remove();
 

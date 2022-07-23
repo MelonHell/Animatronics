@@ -10,7 +10,7 @@ import org.bukkit.Location;
 import org.bukkit.util.Vector;
 import ru.melonhell.animatronics.models.simple.MiniSkullModel;
 import ru.melonhell.animatronics.utils.MathShit;
-import ru.spliterash.splib.packetStand.domain.PacketEntityGroup;
+import ru.melonhell.melonpacketlib.PacketEntityGroup;
 
 @Getter
 @Setter

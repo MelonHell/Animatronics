@@ -2,31 +2,33 @@ package ru.melonhell.animatronics.models.stand;
 
 import lombok.Getter;
 import org.bukkit.Location;
-import ru.spliterash.splib.packetStand.domain.PacketEntityGroup;
-import ru.spliterash.splib.packetStand.domain.PacketStand;
-import ru.spliterash.splib.packetStand.domain.equipment.StandEquipment;
-import ru.spliterash.splib.packetStand.domain.meta.StandMetadata;
+import org.bukkit.entity.EntityType;
+import ru.melonhell.melonpacketlib.PacketEntityGroup;
+import ru.melonhell.melonpacketlib.entities.PacketEntity;
+import ru.melonhell.melonpacketlib.objects.PacketEntityEquipment;
+import ru.melonhell.melonpacketlib.objects.metadata.ArmorStandMetadata;
 
 public class DoubleModelStand implements IModelStand {
     private boolean isFirst = true;
-    private final PacketStand armorStand1;
-    private final PacketStand armorStand2;
+    private final PacketEntity armorStand1;
+    private final PacketEntity armorStand2;
     @Getter
-    private StandEquipment equipment = new StandEquipment();
-    private final StandEquipment emptyEquipment = new StandEquipment();
+    private PacketEntityEquipment equipment = new PacketEntityEquipment();
+    private final PacketEntityEquipment emptyEquipment = new PacketEntityEquipment();
     @Getter
-    private StandMetadata metadata = new StandMetadata();
+    private ArmorStandMetadata metadata;
     @Getter
     private Location location;
 
     public DoubleModelStand(PacketEntityGroup group, Location location) {
         this.location = location;
-        armorStand1 = group.createStand(location);
-        armorStand2 = group.createStand(location);
+        armorStand1 = group.createEntity(location, EntityType.ARMOR_STAND);
+        armorStand2 = group.createEntity(location, EntityType.ARMOR_STAND);
+        metadata = (ArmorStandMetadata) armorStand1.getMetadata();
     }
 
     @Override
-    public void setEquipment(StandEquipment equipment) {
+    public void setEquipment(PacketEntityEquipment equipment) {
         this.equipment = equipment;
         if (isFirst) {
             armorStand1.setEquipment(equipment);
@@ -36,7 +38,7 @@ public class DoubleModelStand implements IModelStand {
     }
 
     @Override
-    public void setMetadata(StandMetadata metadata) {
+    public void setMetadata(ArmorStandMetadata metadata) {
         this.metadata = metadata;
     }
 
@@ -51,10 +53,10 @@ public class DoubleModelStand implements IModelStand {
         this.location = location;
         isFirst = !isFirst;
         if (isFirst) {
-            armorStand2.respawnTeleport(location, metadata);
+            armorStand2.spawn(location, metadata, emptyEquipment);
             armorStand1.setEquipment(equipment);
         } else {
-            armorStand1.respawnTeleport(location, metadata);
+            armorStand1.spawn(location, metadata, emptyEquipment);
             armorStand2.setEquipment(equipment);
         }
     }
