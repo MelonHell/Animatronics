@@ -12,4 +12,6 @@ public interface ISkullModel {
     String getTexture();
 
     void remove();
+
+    double getSize();
 }

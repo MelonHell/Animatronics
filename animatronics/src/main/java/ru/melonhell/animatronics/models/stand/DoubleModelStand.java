@@ -63,8 +63,8 @@ public class DoubleModelStand implements IModelStand {
 
     @Override
     public void spawn() {
-        armorStand1.spawn();
-        armorStand2.spawn();
+        armorStand1.spawn(location, metadata, equipment);
+//        armorStand2.spawn();
     }
 
     @Override

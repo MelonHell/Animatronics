@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.bukkit.util.Vector;
 import org.springframework.stereotype.Component;
 import ru.melonhell.animatronics.animation.member.BotAnimationMember;
 import ru.melonhell.animatronics.animation.member.PlayerAnimationMember;
@@ -17,8 +18,11 @@ import ru.melonhell.animatronics.animation.AnimationFactory;
 import ru.melonhell.animatronics.animation.AnimationBuilder;
 import ru.melonhell.animatronics.data.folder.AnimationDataGetter;
 import ru.melonhell.animatronics.legacy.CooldownUtils;
+import ru.melonhell.animatronics.models.player.TestPart;
 import ru.melonhell.animatronics.requests.AnimationRequestSender;
 import ru.melonhell.animatronics.skins.SkinGenerator;
+import ru.melonhell.melonpacketlib.PacketEntityService;
+import ru.melonhell.melonpacketlib.playerGroup.buildIn.AllPlayersGroup;
 
 import javax.annotation.PostConstruct;
 
@@ -35,6 +39,7 @@ public class AnimatronicsCommand extends BaseCommand {
     private final RequestMessagesConfig requestMessagesConfig;
     private final AnimationRequestSender animationRequestSender;
     private final AnimationDataGetter animationDataGetter;
+    private final PacketEntityService packetEntityService;
 
     @PostConstruct
     private void init() {
@@ -44,6 +49,12 @@ public class AnimatronicsCommand extends BaseCommand {
     @Default
     public void help(CommandSender sender) {
         sender.sendMessage("Бля чел ты тупой?");
+    }
+
+    @Subcommand("test")
+    @CommandPermission("op")
+    public void test(Player player) {
+//        new TestPart(packetEntityService.createGroup(player.getLocation(), AllPlayersGroup.INSTANCE), 3, 3, 3, player.getLocation(), new Vector());
     }
 
     @Subcommand("playanim")

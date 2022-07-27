@@ -67,4 +67,9 @@ public class SkullModel implements ISkullModel {
     public void remove() {
         stand.remove();
     }
+
+    @Override
+    public double getSize() {
+        return 0.5;
+    }
 }
