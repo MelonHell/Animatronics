@@ -9,8 +9,8 @@ import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
-import ru.melonhell.animatronics.models.stand.DoubleModelStand;
 import ru.melonhell.animatronics.models.stand.IModelStand;
+import ru.melonhell.animatronics.models.stand.MultiModelStand;
 import ru.melonhell.animatronics.utils.HeadUtils;
 import ru.melonhell.animatronics.utils.MathShit;
 import ru.melonhell.melonpacketlib.PacketEntityGroup;
@@ -25,7 +25,7 @@ public class MiniSkullModel implements ISkullModel {
 
     public MiniSkullModel(PacketEntityGroup group, Location location, Rotation eulerAngle) {
         StandPos standPos = generatePos(eulerAngle);
-        stand = new DoubleModelStand(group, standPos.getNewLocation(location));
+        stand = new MultiModelStand(group, standPos.getNewLocation(location));
         ArmorStandMetadata metadata = stand.getMetadata();
         metadata.setInvisible(true);
         metadata.setRightArmPose(standPos.getRotation());
