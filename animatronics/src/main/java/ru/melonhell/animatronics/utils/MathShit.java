@@ -84,12 +84,12 @@ public class MathShit {
 
     // преобразователи разных систем координат
     public double[] convertXZYtoYZY(EulerAngle angle) {
-        Rotation rot = new Rotation(RotationOrder.XZY, RotationConvention.VECTOR_OPERATOR, angle.getX() + 0.0001, angle.getZ() + 0.0001, angle.getY() + 0.0001);
+        Rotation rot = new Rotation(RotationOrder.XZY, RotationConvention.VECTOR_OPERATOR, angle.getX(), angle.getZ(), angle.getY());
         return rot.getAngles(RotationOrder.YZY, RotationConvention.VECTOR_OPERATOR);
     }
 
     public EulerAngle convertZXYtoXZY(EulerAngle angle) {
-        Rotation rot = new Rotation(RotationOrder.ZXY, RotationConvention.VECTOR_OPERATOR, angle.getZ() + 0.0001, angle.getX() + 0.0001, angle.getY() + 0.0001);
+        Rotation rot = new Rotation(RotationOrder.ZXY, RotationConvention.VECTOR_OPERATOR, angle.getZ(), angle.getX(), angle.getY());
         double[] angles = rot.getAngles(RotationOrder.XZY, RotationConvention.VECTOR_OPERATOR);
         return new EulerAngle(angles[0], angles[2], angles[1]);
     }
@@ -97,8 +97,8 @@ public class MathShit {
     // повернуть хуйню сначала на angle1 а потом на angle2, крч, если просто сложить углы, будет хуйня. надо сначала повернуть, а потом повернуть ещё раз, это крч разные вещи, так надо
     public EulerAngle sum(EulerAngle angle1, EulerAngle angle2) {
         if (angle1 == null || angle2 == null) return null;
-        Rotation rot1 = new Rotation(RotationOrder.XZY, RotationConvention.FRAME_TRANSFORM, angle1.getX() + 0.0001, angle1.getZ() + 0.0001, angle1.getY() + 0.0001);
-        Rotation rot2 = new Rotation(RotationOrder.XZY, RotationConvention.FRAME_TRANSFORM, angle2.getX() + 0.0001, angle2.getZ() + 0.0001, angle2.getY() + 0.0001);
+        Rotation rot1 = new Rotation(RotationOrder.XZY, RotationConvention.FRAME_TRANSFORM, angle1.getX(), angle1.getZ(), angle1.getY());
+        Rotation rot2 = new Rotation(RotationOrder.XZY, RotationConvention.FRAME_TRANSFORM, angle2.getX(), angle2.getZ(), angle2.getY());
         Rotation rot3 = rot2.applyTo(rot1);
         double[] angles = rot3.getAngles(RotationOrder.XZY, RotationConvention.FRAME_TRANSFORM);
         return new EulerAngle(angles[0], angles[2], angles[1]);
@@ -114,6 +114,6 @@ public class MathShit {
     }
 
     public static Rotation convertZXYtoRotation(EulerAngle angle) {
-        return new Rotation(RotationOrder.ZXY, RotationConvention.VECTOR_OPERATOR, angle.getZ() + 0.001D, angle.getX() + 0.001D, angle.getY() + 0.001D);
+        return new Rotation(RotationOrder.ZXY, RotationConvention.VECTOR_OPERATOR, angle.getZ(), angle.getX(), angle.getY());
     }
 }
