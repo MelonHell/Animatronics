@@ -3,7 +3,7 @@ package ru.melonhell.animatronics.models.player.parts;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
-import org.apache.commons.math3.geometry.euclidean.threed.Rotation;
+import ru.melonhell.animatronics.math.Rotation;
 import org.bukkit.Location;
 import org.bukkit.util.Vector;
 import ru.melonhell.animatronics.models.simple.SkullModel;

@@ -2,12 +2,12 @@ package ru.melonhell.animatronics.models.player;
 
 import lombok.Getter;
 import lombok.Setter;
-import org.apache.commons.math3.geometry.euclidean.threed.Rotation;
+import ru.melonhell.animatronics.math.Rotation;
 import org.bukkit.Location;
 import org.bukkit.util.Vector;
 import ru.melonhell.animatronics.models.simple.ISkullModel;
 import ru.melonhell.animatronics.models.simple.MiniSkullModel;
-import ru.melonhell.animatronics.utils.MathShit;
+import ru.melonhell.animatronics.math.MathShit;
 import ru.melonhell.melonpacketlib.PacketEntityGroup;
 
 import java.util.ArrayList;

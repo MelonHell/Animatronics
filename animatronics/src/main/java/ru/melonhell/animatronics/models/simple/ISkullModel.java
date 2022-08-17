@@ -1,8 +1,7 @@
 package ru.melonhell.animatronics.models.simple;
 
-import org.apache.commons.math3.geometry.euclidean.threed.Rotation;
 import org.bukkit.Location;
-import org.bukkit.util.EulerAngle;
+import ru.melonhell.animatronics.math.Rotation;
 
 public interface ISkullModel {
     void teleport(Location location, Rotation eulerAngle);

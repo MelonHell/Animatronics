@@ -3,7 +3,6 @@ package ru.melonhell.animatronics.models.pose;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 
 @Getter

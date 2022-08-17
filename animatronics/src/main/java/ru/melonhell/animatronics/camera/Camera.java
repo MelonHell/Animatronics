@@ -10,7 +10,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-import ru.melonhell.animatronics.utils.MathShit;
+import ru.melonhell.animatronics.math.MathShit;
 import ru.melonhell.animatronics.utils.RayTrace;
 import ru.melonhell.melonpacketlib.PacketEntityGroup;
 import ru.melonhell.melonpacketlib.entities.PacketEntity;
@@ -41,6 +41,12 @@ public class Camera {
     @Setter
     private double maxRadius = 5;
 
+    private static Location getCameraLoc(Location location, double yaw, double pitch, double radius) {
+        double x = Math.sin(Math.toRadians(yaw)) * radius * Math.cos(Math.toRadians(pitch)) + location.getX();
+        double z = Math.cos(Math.toRadians(yaw)) * -radius * Math.cos(Math.toRadians(pitch)) + location.getZ();
+        double y = Math.sin(Math.toRadians(pitch)) * radius + location.getY();
+        return new Location(location.getWorld(), x, y, z);
+    }
 
     public void addEffects() {
         player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 20, 0, false, false));
@@ -53,7 +59,7 @@ public class Camera {
         Location center = centerLocation.clone();
         Double radius = RayTrace.worldRayTraceBlocks(center, player.getLocation().getDirection().multiply(-1), maxRadius, 1);
         if (radius == null) radius = this.maxRadius;
-        Location newLoc = MathShit.getCameraLoc(center, player.getLocation().getYaw(), player.getLocation().getPitch(), radius - 1).add(0, -1.5, 0);
+        Location newLoc = getCameraLoc(center, player.getLocation().getYaw(), player.getLocation().getPitch(), radius - 1).add(0, -1.5, 0);
         chairEntity.setPassengers(Collections.singleton(player.getEntityId()));
         chairEntity.teleport(newLoc);
         addEffects();

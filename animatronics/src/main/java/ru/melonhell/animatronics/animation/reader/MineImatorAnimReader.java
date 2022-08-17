@@ -2,8 +2,6 @@ package ru.melonhell.animatronics.animation.reader;
 
 import com.google.gson.Gson;
 import lombok.Getter;
-import org.apache.commons.math3.geometry.euclidean.threed.Rotation;
-import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 import ru.melonhell.animatronics.animation.reader.useful_shit.Ease;
 import ru.melonhell.animatronics.animation.reader.useful_shit.Keyframe;
@@ -11,8 +9,9 @@ import ru.melonhell.animatronics.animation.reader.useful_shit.RawKeyframe;
 import ru.melonhell.animatronics.animation.reader.useful_shit.miproject.MiProject;
 import ru.melonhell.animatronics.animation.reader.useful_shit.miproject.timeline.Timeline;
 import ru.melonhell.animatronics.animation.reader.useful_shit.miproject.timeline.TimelineKeyframe;
+import ru.melonhell.animatronics.math.Rotation;
 import ru.melonhell.animatronics.models.pose.PlayerModelPose;
-import ru.melonhell.animatronics.utils.MathShit;
+import ru.melonhell.animatronics.math.MathShit;
 
 import java.io.IOException;
 import java.io.Reader;
@@ -129,7 +128,7 @@ public class MineImatorAnimReader implements IAnimReader {
         double rotX = timelineKeyframe.getRotX();
         double rotY = timelineKeyframe.getRotZ();
         double rotZ = timelineKeyframe.getRotY();
-        EulerAngle rot = new EulerAngle(Math.toRadians(rotX), -Math.toRadians(rotY), Math.toRadians(rotZ));
+        Vector rot = new Vector(Math.toRadians(rotX), -Math.toRadians(rotY), Math.toRadians(rotZ));
         double bend = Math.toRadians(timelineKeyframe.getBendAngleX());
         String transitionName = timelineKeyframe.getTransition();
         if (transitionName == null) transitionName = "linear";
@@ -142,7 +141,7 @@ public class MineImatorAnimReader implements IAnimReader {
         double rawValue = (frame - prev) / (next - prev);
         double value = keyframePrev.getTransition().interpolate(rawValue);
         Vector pos = MathShit.average(keyframePrev.getPos(), keyframeNext.getPos(), value);
-        EulerAngle rot = MathShit.average(keyframePrev.getRot(), keyframeNext.getRot(), value);
+        Vector rot = MathShit.average(keyframePrev.getRot(), keyframeNext.getRot(), value);
         double bend = MathShit.average(keyframePrev.getBend(), keyframeNext.getBend(), value);
         return new RawKeyframe(pos, rot, bend, keyframePrev.getTransition());
     }

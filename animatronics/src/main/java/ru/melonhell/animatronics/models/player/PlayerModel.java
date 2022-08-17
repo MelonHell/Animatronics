@@ -2,19 +2,19 @@ package ru.melonhell.animatronics.models.player;
 
 import lombok.Getter;
 import lombok.Setter;
-import org.apache.commons.math3.geometry.euclidean.threed.Rotation;
 import org.apache.commons.math3.geometry.euclidean.threed.RotationConvention;
 import org.apache.commons.math3.geometry.euclidean.threed.Vector3D;
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 import org.bukkit.Location;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
+import ru.melonhell.animatronics.math.Rotation;
 import ru.melonhell.animatronics.models.Model;
 import ru.melonhell.animatronics.models.player.parts.Body;
 import ru.melonhell.animatronics.models.player.parts.Head;
 import ru.melonhell.animatronics.models.player.parts.Limb;
 import ru.melonhell.animatronics.models.pose.PlayerModelPose;
-import ru.melonhell.animatronics.utils.MathShit;
+import ru.melonhell.animatronics.math.MathShit;
 import ru.melonhell.melonpacketlib.PacketEntityGroup;
 
 @Getter
@@ -67,7 +67,7 @@ public class PlayerModel implements Model {
         } else loc = location.clone();
 
         Rotation rot = pose.getCharRot().applyTo(new Rotation(Vector3D.MINUS_J, Math.toRadians(location.getYaw()), RotationConvention.FRAME_TRANSFORM));
-        EulerAngle rotEuler = MathShit.convertRotationToXZY(rot);
+        EulerAngle rotEuler = MathShit.toEulerAngle(rot);
 
         if (pose.getBodyRot() == null) return;
 
@@ -75,7 +75,7 @@ public class PlayerModel implements Model {
         Rotation bodyCenterRot = pose.getBodyRot().applyTo(rot);
         Location bodyCenterLoc = charCenterLoc.clone().add(MathShit.polarRotate3D(0, 0.375, 0, bodyCenterRot));
         Rotation bodyTopRot = new Rotation(Vector3D.MINUS_I, pose.getBodyBend(), RotationConvention.FRAME_TRANSFORM).applyTo(bodyCenterRot);
-        EulerAngle bodyTopRotEuler = MathShit.convertRotationToXZY(bodyTopRot);
+        EulerAngle bodyTopRotEuler = MathShit.toEulerAngle(bodyTopRot);
         Location bodyTopLoc = bodyCenterLoc.clone().add(MathShit.polarRotate3D(0, 0.375, 0, bodyTopRot));
 
         body.setLocation(charCenterLoc);

@@ -4,7 +4,6 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.apache.commons.math3.geometry.euclidean.threed.Rotation;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 
@@ -14,7 +13,7 @@ import org.bukkit.util.Vector;
 @NoArgsConstructor
 public class RawKeyframe {
     private Vector pos = new Vector();
-    private EulerAngle rot = EulerAngle.ZERO;
+    private Vector rot = new Vector();
     private double bend = 0;
     private Ease.Transition transition = Ease.get("linear");
 }

@@ -2,16 +2,15 @@ package ru.melonhell.animatronics.animation.reader;
 
 import lombok.Getter;
 import lombok.Setter;
-import org.apache.commons.math3.geometry.euclidean.threed.Rotation;
+import ru.melonhell.animatronics.math.Rotation;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
-import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 import ru.melonhell.animatronics.animation.reader.useful_shit.Ease;
 import ru.melonhell.animatronics.animation.reader.useful_shit.Keyframe;
 import ru.melonhell.animatronics.animation.reader.useful_shit.RawKeyframe;
 import ru.melonhell.animatronics.models.pose.PlayerModelPose;
-import ru.melonhell.animatronics.utils.MathShit;
+import ru.melonhell.animatronics.math.MathShit;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -124,7 +123,7 @@ public class PlayerDummiesAnimReader implements IAnimReader {
         double rotX = fc.getDouble(path + "rotX");
         double rotY = fc.getDouble(path + "rotY");
         double rotZ = fc.getDouble(path + "rotZ");
-        EulerAngle rot = new EulerAngle(Math.toRadians(rotX), -Math.toRadians(rotY), Math.toRadians(rotZ));
+        Vector rot = new Vector(Math.toRadians(rotX), -Math.toRadians(rotY), Math.toRadians(rotZ));
         double bend = Math.toRadians(fc.getDouble(path + "bend", 0));
         String transitionName = fc.getString(path + "transition", "linear");
         return new RawKeyframe(pos, rot, bend, Ease.get(transitionName));
@@ -136,7 +135,7 @@ public class PlayerDummiesAnimReader implements IAnimReader {
         double rawValue = (frame - prev) / (next - prev);
         double value = keyframePrev.getTransition().interpolate(rawValue);
         Vector pos = MathShit.average(keyframePrev.getPos(), keyframeNext.getPos(), value);
-        EulerAngle rot = MathShit.average(keyframePrev.getRot(), keyframeNext.getRot(), value);
+        Vector rot = MathShit.average(keyframePrev.getRot(), keyframeNext.getRot(), value);
         double bend = MathShit.average(keyframePrev.getBend(), keyframeNext.getBend(), value);
         return new RawKeyframe(pos, rot, bend, keyframePrev.getTransition());
     }

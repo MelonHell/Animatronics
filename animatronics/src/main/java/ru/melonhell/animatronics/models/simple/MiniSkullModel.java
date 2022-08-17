@@ -1,7 +1,7 @@
 package ru.melonhell.animatronics.models.simple;
 
 import lombok.Getter;
-import org.apache.commons.math3.geometry.euclidean.threed.Rotation;
+import org.apache.commons.math3.geometry.euclidean.threed.RotationOrder;
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -9,10 +9,11 @@ import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
+import ru.melonhell.animatronics.math.MathShit;
+import ru.melonhell.animatronics.math.Rotation;
 import ru.melonhell.animatronics.models.stand.IModelStand;
 import ru.melonhell.animatronics.models.stand.MultiModelStand;
 import ru.melonhell.animatronics.utils.HeadUtils;
-import ru.melonhell.animatronics.utils.MathShit;
 import ru.melonhell.melonpacketlib.PacketEntityGroup;
 import ru.melonhell.melonpacketlib.objects.PacketEntityEquipment;
 import ru.melonhell.melonpacketlib.objects.metadata.ArmorStandMetadata;
@@ -43,14 +44,12 @@ public class MiniSkullModel implements ISkullModel {
     // то же самое но с каким-то смещением, уже не ебу каким
     private final Vector idk_shit = new Vector(-0.2, -1.03, 0.425);
 
-    public StandPos generatePos(Rotation eulerAngle) {
-
-
+    public StandPos generatePos(Rotation rotation) {
         // тут мы указываем положение руки, но уже не константа
         Vector arm_pos = def_arm_pos.clone();
 
         // конвертируем майнкрафтовый угол в угол для арморстенда
-        double[] angles = MathShit.convertRotationToYZY(eulerAngle);
+        double[] angles = rotation.getAngles(RotationOrder.YZY);
         double arm_rot_y = angles[0];
         double arm_rot_z = angles[1];
         double arm_rot_s = angles[2];

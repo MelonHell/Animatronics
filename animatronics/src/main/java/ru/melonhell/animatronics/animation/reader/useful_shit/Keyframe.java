@@ -4,8 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.apache.commons.math3.geometry.euclidean.threed.Rotation;
-import org.bukkit.util.EulerAngle;
+import ru.melonhell.animatronics.math.Rotation;
 import org.bukkit.util.Vector;
 
 @Getter

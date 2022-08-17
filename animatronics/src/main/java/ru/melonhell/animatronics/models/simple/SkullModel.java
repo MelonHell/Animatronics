@@ -1,7 +1,6 @@
 package ru.melonhell.animatronics.models.simple;
 
 import lombok.Getter;
-import org.apache.commons.math3.geometry.euclidean.threed.Rotation;
 import org.apache.commons.math3.geometry.euclidean.threed.RotationOrder;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -9,10 +8,10 @@ import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
+import ru.melonhell.animatronics.math.Rotation;
 import ru.melonhell.animatronics.models.stand.IModelStand;
 import ru.melonhell.animatronics.models.stand.MultiModelStand;
 import ru.melonhell.animatronics.utils.HeadUtils;
-import ru.melonhell.animatronics.utils.TestMathShit;
 import ru.melonhell.melonpacketlib.PacketEntityGroup;
 import ru.melonhell.melonpacketlib.objects.PacketEntityEquipment;
 import ru.melonhell.melonpacketlib.objects.metadata.ArmorStandMetadata;
@@ -39,7 +38,7 @@ public class SkullModel implements ISkullModel {
     }
 
     public StandPos generatePos(Rotation rotation) {
-        double[] angles = TestMathShit.getAngles(rotation, RotationOrder.XZY);
+        double[] angles = rotation.getAngles(RotationOrder.XZY);
         EulerAngle eulerAngle = new EulerAngle(angles[0], 0, -angles[1]);
         float yaw = (float) Math.toDegrees(angles[2]);
         Vector position = new Vector(0, -1.435, 0);

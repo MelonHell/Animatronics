@@ -6,7 +6,7 @@
 //import org.bukkit.util.Vector;
 //import ru.melonhell.animatronics.models.player.PlayerModel;
 //import ru.melonhell.animatronics.models.pose.PlayerModelPose;
-//import ru.melonhell.animatronics.utils.MathShit;
+//import ru.melonhell.animatronics.math.MathShit;
 //
 //public class LegacyPose {
 //    public EulerAngle dummy;
