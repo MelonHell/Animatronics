@@ -51,7 +51,7 @@ public class AnimPlayer {
                 tick[0]+= period;
         };
 
-        bukkitTask = Bukkit.getScheduler().runTaskTimer(javaPlugin, runnable, 0, 1);
+        bukkitTask = Bukkit.getScheduler().runTaskTimerAsynchronously(javaPlugin, runnable, 0, 1);
     }
 
     public void loadFrame(int frame) {
