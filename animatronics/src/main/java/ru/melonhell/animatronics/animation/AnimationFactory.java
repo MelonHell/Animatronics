@@ -18,7 +18,6 @@ import java.util.List;
 @Component
 @RequiredArgsConstructor
 public class AnimationFactory {
-    private final ScheduleService scheduleService;
     private final AnimReaderFactory animReaderFactory;
     private final JavaPlugin javaPlugin;
     private final SkinLoader skinLoader;
@@ -30,7 +29,7 @@ public class AnimationFactory {
     }
 
     public AnimationPlayer newAnimationPlayer(IAnimationData animationData, List<Model> models, Location location) {
-        return new AnimationPlayer(animationData, models, location, scheduleService, animReaderFactory, soundPlayerFactory, javaPlugin);
+        return new AnimationPlayer(animationData, models, location, javaPlugin, animReaderFactory, soundPlayerFactory);
     }
 
     public AnimationBuilder newAnimationBuilder() {

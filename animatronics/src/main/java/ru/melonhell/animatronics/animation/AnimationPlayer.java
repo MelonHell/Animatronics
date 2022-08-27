@@ -2,6 +2,7 @@ package ru.melonhell.animatronics.animation;
 
 import lombok.Getter;
 import lombok.Setter;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.plugin.java.JavaPlugin;
 import ru.melonhell.animatronics.animation.reader.AnimReaderFactory;
@@ -12,7 +13,6 @@ import ru.melonhell.animatronics.data.config.animation.types.SoundData;
 import ru.melonhell.animatronics.models.Model;
 import ru.melonhell.animatronics.sounds.ISoundPlayer;
 import ru.melonhell.animatronics.sounds.SoundPlayerFactory;
-import ru.spliterash.springspigot.schedule.ScheduleService;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,7 +20,7 @@ import java.util.Map;
 
 @Getter
 public class AnimationPlayer {
-    private final ScheduleService scheduleService;
+    private final JavaPlugin javaPlugin;
     private final IAnimationData animationData;
 
     private final List<AnimPlayer> animPlayers = new ArrayList<>();
@@ -36,8 +36,8 @@ public class AnimationPlayer {
 
     private boolean isPlaying = false;
 
-    public AnimationPlayer(IAnimationData animationData, List<Model> models, Location location, ScheduleService scheduleService, AnimReaderFactory animReaderFactory, SoundPlayerFactory soundPlayerFactory, JavaPlugin javaPlugin) {
-        this.scheduleService = scheduleService;
+    public AnimationPlayer(IAnimationData animationData, List<Model> models, Location location, JavaPlugin javaPlugin, AnimReaderFactory animReaderFactory, SoundPlayerFactory soundPlayerFactory) {
+        this.javaPlugin = javaPlugin;
         this.location = location;
         this.animationData = animationData;
 
@@ -60,29 +60,17 @@ public class AnimationPlayer {
         int duration = customDuration != null ? customDuration : animationData.getDuration();
         isPlaying = true;
 
-        for (AnimPlayer animPlayer : animPlayers) {
-            animPlayer.play(duration);
-        }
-        for (ISoundPlayer soundPlayer : soundPlayers) {
-            soundPlayer.play(location, duration);
-        }
+        animPlayers.forEach(animPlayer -> animPlayer.play(duration));
+        soundPlayers.forEach(soundPlayer -> soundPlayer.play(location, duration));
 
-        scheduleService.runSyncTask(() -> {
-            if (isPlaying()) {
-                isPlaying = false;
-                callback.run();
-            }
-        }, duration + 1);
+        Bukkit.getScheduler().runTaskLaterAsynchronously(javaPlugin, this::stop, duration);
     }
 
     public void stop() {
+        if (!isPlaying) return;
         isPlaying = false;
-        for (AnimPlayer animPlayer : animPlayers) {
-            animPlayer.stop();
-        }
-        for (ISoundPlayer soundPlayer : soundPlayers) {
-            soundPlayer.stop();
-        }
-        callback.run();
+        animPlayers.forEach(AnimPlayer::stop);
+        soundPlayers.forEach(ISoundPlayer::stop);
+        Bukkit.getScheduler().runTaskLater(javaPlugin, callback, 1);
     }
 }
