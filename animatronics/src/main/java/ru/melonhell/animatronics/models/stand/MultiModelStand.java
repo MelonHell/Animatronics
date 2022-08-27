@@ -20,7 +20,7 @@ public class MultiModelStand implements IModelStand {
     private int index = 0;
 
     public MultiModelStand(PacketEntityGroup group, Location location) {
-        this(group, location, 5);
+        this(group, location, 6);
     }
 
     public MultiModelStand(PacketEntityGroup group, Location location, int size) {
