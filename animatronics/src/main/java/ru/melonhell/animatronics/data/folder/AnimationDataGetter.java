@@ -22,15 +22,10 @@ public class AnimationDataGetter {
     @PostConstruct
     public void postConstruct() {
         reload();
-        javaPlugin.getLogger().info("Count: " + animationNames.size());
-        for (String animationName : animationNames) {
-            javaPlugin.getLogger().info("" + animationName);
-        }
     }
 
     private void recursiveShit(File dir, String subDir) {
         File subDirFull = new File(dir, subDir);
-        javaPlugin.getLogger().info("recursiveShit" + subDirFull);
         if (new File(subDirFull, "animation.yml").exists()) {
             animationNames.add(subDir.replace(File.separator, "."));
             return;
