@@ -72,6 +72,7 @@ public class MathShit {
     }
 
     public static Rotation convertZXYtoRotation(Vector angle) {
-        return new Rotation(RotationOrder.ZXY, RotationConvention.VECTOR_OPERATOR, angle.getZ(), angle.getX(), angle.getY());
+        // хз нахуй эти 0.001, но с ними оно стабильнее, какие-то приколы в Rotation классе
+        return new Rotation(RotationOrder.ZXY, RotationConvention.VECTOR_OPERATOR, angle.getZ() + 0.001, angle.getX() + 0.001, angle.getY() + 0.001);
     }
 }

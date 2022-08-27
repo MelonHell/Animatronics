@@ -61,8 +61,8 @@ public class MultiModelStand implements IModelStand {
 
     @Override
     public void spawn() {
-        for (PacketEntity armorStand : armorStands) {
-            armorStand.spawn();
+        for (int i = 0; i < armorStands.length; i++) {
+            armorStands[i].spawn(location, metadata, (i == getIndex(index + 2)) ? equipment : emptyEquipment);
         }
     }
 

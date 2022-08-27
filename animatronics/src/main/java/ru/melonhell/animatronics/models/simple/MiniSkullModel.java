@@ -3,6 +3,7 @@ package ru.melonhell.animatronics.models.simple;
 import lombok.Getter;
 import org.apache.commons.math3.geometry.euclidean.threed.RotationOrder;
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.inventory.EquipmentSlot;
@@ -11,6 +12,7 @@ import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 import ru.melonhell.animatronics.math.MathShit;
 import ru.melonhell.animatronics.math.Rotation;
+import ru.melonhell.animatronics.models.stand.DoubleModelStand;
 import ru.melonhell.animatronics.models.stand.IModelStand;
 import ru.melonhell.animatronics.models.stand.MultiModelStand;
 import ru.melonhell.animatronics.utils.HeadUtils;
@@ -22,10 +24,17 @@ public class MiniSkullModel implements ISkullModel {
 
     private final IModelStand stand;
     @Getter
+    private Location location;
+    @Getter
+    private Rotation rotation;
+    private StandPos standPos;
+    @Getter
     private String texture;
 
-    public MiniSkullModel(PacketEntityGroup group, Location location, Rotation eulerAngle) {
-        StandPos standPos = generatePos(eulerAngle);
+    public MiniSkullModel(PacketEntityGroup group, Location location, Rotation rotation) {
+        this.location = location;
+        this.rotation = rotation;
+        this.standPos = generatePos(rotation);
         stand = new MultiModelStand(group, standPos.getNewLocation(location));
         ArmorStandMetadata metadata = stand.getMetadata();
         metadata.setInvisible(true);
@@ -80,8 +89,12 @@ public class MiniSkullModel implements ISkullModel {
     }
 
     @Override
-    public void teleport(Location location, Rotation eulerAngle) {
-        StandPos standPos = generatePos(eulerAngle);
+    public void teleport(Location location, Rotation rotation) {
+        if (!rotation.equals(this.rotation)) {
+            this.standPos = generatePos(rotation);
+        }
+        this.location = location;
+        this.rotation = rotation;
         ArmorStandMetadata metadata = stand.getMetadata();
         metadata.setRightArmPose(standPos.getRotation());
         stand.setMetadata(metadata);

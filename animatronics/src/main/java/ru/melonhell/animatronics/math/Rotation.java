@@ -18,6 +18,7 @@
 package ru.melonhell.animatronics.math;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 import lombok.Getter;
 import org.apache.commons.math3.exception.MathArithmeticException;
@@ -1318,4 +1319,16 @@ public class Rotation implements Serializable {
         return r1.composeInverseInternal(r2).getAngle();
     }
 
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Rotation rotation = (Rotation) o;
+        return Double.compare(rotation.q0, q0) == 0 && Double.compare(rotation.q1, q1) == 0 && Double.compare(rotation.q2, q2) == 0 && Double.compare(rotation.q3, q3) == 0;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(q0, q1, q2, q3);
+    }
 }
