@@ -30,6 +30,7 @@ task relocateShadowJar(type: ConfigureShadowRelocation) {
 shadowJar {
     dependsOn(relocateShadowJar)
     archiveClassifier.set(null)
+    minimize()
 }
 
 jar {
