@@ -2,15 +2,15 @@ package ru.melonhell.animatronics.init;
 
 import co.aikar.commands.PaperCommandManager;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
 import ru.melonhell.melonpacketlib.PacketEntityService;
 import ru.melonhell.melonpacketlib.SenderContainer;
 import ru.melonhell.melonpacketlib.init.MelonPacketLibPlugin;
 
 @SuppressWarnings("SpringJavaInjectionPointsAutowiringInspection")
-@Configuration
-public class AnimatronicsConfiguration {
+@SpringBootApplication(scanBasePackages = {"ru.melonhell.animatronics"})
+public class AnimatronicsApplication {
     @Bean
     public PaperCommandManager paperCommandManager(JavaPlugin plugin) {
         return new PaperCommandManager(plugin);

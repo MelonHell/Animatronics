@@ -1,8 +1,0 @@
-name: WBJH-Striptizersha
-version: 1.0
-main: ru.wbjh.striptizersha.Main
-api-version: 1.16
-authors: [ MelonHell ]
-depend:
-  - Animatronics
-  - SpringSpigot
