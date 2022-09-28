@@ -7,6 +7,7 @@ import java.io.File;
 import java.util.Map;
 
 public interface IAnimationData {
+    String getName();
     File getDirectory();
     Map<String, AnimationData> getAnimations();
     Map<String, SoundData> getSounds();

@@ -5,10 +5,8 @@ import co.aikar.commands.PaperCommandManager;
 import co.aikar.commands.annotation.*;
 import co.aikar.commands.bukkit.contexts.OnlinePlayer;
 import lombok.RequiredArgsConstructor;
-import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-import org.bukkit.util.Vector;
 import org.springframework.stereotype.Component;
 import ru.melonhell.animatronics.animation.member.BotAnimationMember;
 import ru.melonhell.animatronics.animation.member.PlayerAnimationMember;
@@ -18,11 +16,9 @@ import ru.melonhell.animatronics.animation.AnimationFactory;
 import ru.melonhell.animatronics.animation.AnimationBuilder;
 import ru.melonhell.animatronics.data.folder.AnimationDataGetter;
 import ru.melonhell.animatronics.legacy.CooldownUtils;
-import ru.melonhell.animatronics.models.player.TestPart;
 import ru.melonhell.animatronics.requests.AnimationRequestSender;
 import ru.melonhell.animatronics.skins.SkinGenerator;
 import ru.melonhell.melonpacketlib.PacketEntityService;
-import ru.melonhell.melonpacketlib.playerGroup.buildIn.AllPlayersGroup;
 
 import javax.annotation.PostConstruct;
 
@@ -61,16 +57,15 @@ public class AnimatronicsCommand extends BaseCommand {
     @CommandPermission("animatronics.playanim")
     @Syntax("<player> <pose> [bot]")
     @CommandCompletion("@players @animation @boolean")
-    public void playAnim(CommandSender sender, OnlinePlayer onlinePlayer, String anim, @Default("false") boolean bot) {
+    public void playAnim(CommandSender sender, OnlinePlayer onlinePlayer, String anim, @Default("false") boolean bot, @Default("30") int cooldownSeconds) {
         Player player = onlinePlayer.getPlayer();
         if (cameraManager.isLocked(player)) return;
-        if (cooldownUtils.cooldown(player, "animation", 30)) return;
-        AnimationBuilder animationBuilder = animationFactory.newAnimationBuilder();
-        animationBuilder.setAnimationData(animationDataGetter.getAnimationData(anim));
+        if (cooldownSeconds != 0 && cooldownUtils.cooldown(player, "animation", cooldownSeconds)) return;
+        AnimationBuilder animationBuilder = animationFactory.newAnimationBuilder(anim);
         animationBuilder.setLocation(player.getLocation());
         animationBuilder.addMember(new PlayerAnimationMember(player, "steve", cameraManager));
         if (bot) animationBuilder.addMember(new BotAnimationMember("steve"));
-        animationBuilder.create().play();
+        animationBuilder.build().play();
     }
 
     @Subcommand("generateskin")

@@ -42,7 +42,7 @@ public class AnimationDataGetter {
 
     public IAnimationData getAnimationData(String name) {
         File directory = new File(javaPlugin.getDataFolder(), "animations/" + name.replace(".", "/"));
-        YamlAnimationData yamlAnimationData = new YamlAnimationData(directory);
+        YamlAnimationData yamlAnimationData = new YamlAnimationData(directory, name);
         yamlAnimationData.load();
         return yamlAnimationData;
     }

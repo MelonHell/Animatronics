@@ -24,18 +24,16 @@ public class TwoPlayerAnimation {
         if (cameraManager.isLocked(player1)) return;
         if (cameraManager.isLocked(player2)) return;
 
-        AnimationBuilder animationBuilder = animationFactory.newAnimationBuilder();
-        animationBuilder.setAnimationData(animationDataGetter.getAnimationData(animName));
+        AnimationBuilder animationBuilder = animationFactory.newAnimationBuilder(animName);
         animationBuilder.setLocation(location);
         animationBuilder.addMember(new PlayerAnimationMember(player1, "steve", cameraManager));
         animationBuilder.addMember(new PlayerAnimationMember(player2, "steve", cameraManager));
-        animationBuilder.create().play();
+        animationBuilder.build().play();
     }
 
     public void play(Player player, String botSkin, String animName, boolean isActive) {
         if (cameraManager.isLocked(player)) return;
-        AnimationBuilder animationBuilder = animationFactory.newAnimationBuilder();
-        animationBuilder.setAnimationData(animationDataGetter.getAnimationData(animName));
+        AnimationBuilder animationBuilder = animationFactory.newAnimationBuilder(animName);
         animationBuilder.setLocation(player.getLocation());
         if (isActive) {
             animationBuilder.addMember(new PlayerAnimationMember(player, "steve", cameraManager));
@@ -44,6 +42,6 @@ public class TwoPlayerAnimation {
             animationBuilder.addMember(new BotAnimationMember(botSkin));
             animationBuilder.addMember(new PlayerAnimationMember(player, "steve", cameraManager));
         }
-        animationBuilder.create().play();
+        animationBuilder.build().play();
     }
 }

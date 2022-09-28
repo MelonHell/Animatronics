@@ -28,7 +28,7 @@ bukkit {
     apiVersion = "1.13"
     authors = listOf("MelonHell")
     depend = listOf("SpringSpigot", "MelonPacketLib", "ProtocolLib")
-    softDepend = listOf("NoteBlockAPI")
+    softDepend = listOf("NoteBlockAPI", "SyncEngine")
 }
 
 tasks {

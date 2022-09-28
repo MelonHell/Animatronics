@@ -8,7 +8,6 @@ import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.command.CommandSender;
-import org.bukkit.entity.Player;
 import org.springframework.stereotype.Component;
 import ru.melonhell.animatronics.animation.AnimationFactory;
 import ru.melonhell.animatronics.animation.AnimationBuilder;
@@ -28,7 +27,6 @@ import java.util.Map;
 @CommandAlias("animationbuilder")
 public class AnimationBuilderCommand extends BaseCommand {
     private final PaperCommandManager paperCommandManager;
-    private final AnimationDataGetter animationDataGetter;
     private final AnimationFactory animationFactory;
     private final CameraManager cameraManager;
     private final CooldownUtils cooldownUtils;
@@ -45,9 +43,7 @@ public class AnimationBuilderCommand extends BaseCommand {
     @Syntax("<pose>")
     @CommandCompletion("@animation")
     public void newAnimation(CommandSender sender, String anim) {
-        AnimationBuilder animationBuilder = animationFactory.newAnimationBuilder();
-        animationBuilder.setAnimationData(animationDataGetter.getAnimationData(anim));
-        map.put(sender, animationBuilder);
+        map.put(sender, animationFactory.newAnimationBuilder(anim));
         sender.sendMessage("[Animatronics] success");
     }
 
@@ -140,7 +136,7 @@ public class AnimationBuilderCommand extends BaseCommand {
                 return;
             }
         }
-        animationBuilder.create().play();
+        animationBuilder.build().play();
         map.remove(sender);
         sender.sendMessage("[Animatronics] success");
     }

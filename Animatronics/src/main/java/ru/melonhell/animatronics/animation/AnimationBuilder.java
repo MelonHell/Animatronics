@@ -1,6 +1,5 @@
 package ru.melonhell.animatronics.animation;
 
-import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
@@ -29,7 +28,6 @@ public class AnimationBuilder {
     private IAnimationData animationData = null;
     private Location location = null;
     private Integer duration = null;
-    @Setter(AccessLevel.NONE)
 
     private final SkinLoader skinLoader;
     private final PacketEntityService packetEntityService;
@@ -41,7 +39,7 @@ public class AnimationBuilder {
         members.add(member);
     }
 
-    public AnimationPlayer create() {
+    public AnimationPlayer build() {
 
         if (animationData == null) throw new RuntimeException("animationData null");
         if (location == null) throw new RuntimeException("location null");

@@ -10,6 +10,8 @@ import ru.melonhell.animatronics.animation.reader.IAnimReader;
 import ru.melonhell.animatronics.data.config.animation.IAnimationData;
 import ru.melonhell.animatronics.data.config.animation.types.AnimationData;
 import ru.melonhell.animatronics.data.config.animation.types.SoundData;
+import ru.melonhell.animatronics.events.AnimationPlayEvent;
+import ru.melonhell.animatronics.events.AnimationStopEvent;
 import ru.melonhell.animatronics.models.Model;
 import ru.melonhell.animatronics.sounds.ISoundPlayer;
 import ru.melonhell.animatronics.sounds.SoundPlayerFactory;
@@ -28,6 +30,8 @@ public class AnimationPlayer {
     private final Location location;
 
     @Setter
+    private boolean callEvents = true;
+    @Setter
     private Integer customDuration = null;
 
     @Setter
@@ -35,6 +39,7 @@ public class AnimationPlayer {
     };
 
     private boolean isPlaying = false;
+
 
     public AnimationPlayer(IAnimationData animationData, List<Model> models, Location location, JavaPlugin javaPlugin, AnimReaderFactory animReaderFactory, SoundPlayerFactory soundPlayerFactory) {
         this.javaPlugin = javaPlugin;
@@ -63,11 +68,18 @@ public class AnimationPlayer {
         animPlayers.forEach(animPlayer -> animPlayer.play(duration));
         soundPlayers.forEach(soundPlayer -> soundPlayer.play(location, duration));
 
+        if (callEvents)
+            Bukkit.getScheduler().runTask(javaPlugin, () -> Bukkit.getPluginManager().callEvent(new AnimationPlayEvent(this)));
+
         Bukkit.getScheduler().runTaskLaterAsynchronously(javaPlugin, this::stop, duration);
     }
 
     public void stop() {
         if (!isPlaying) return;
+
+        if (callEvents)
+            Bukkit.getScheduler().runTask(javaPlugin, () -> Bukkit.getPluginManager().callEvent(new AnimationStopEvent(this)));
+
         isPlaying = false;
         animPlayers.forEach(AnimPlayer::stop);
         soundPlayers.forEach(ISoundPlayer::stop);
