@@ -9,15 +9,18 @@ import ru.melonhell.animatronics.animation.reader.useful_shit.RawKeyframe;
 import ru.melonhell.animatronics.animation.reader.useful_shit.miproject.MiProject;
 import ru.melonhell.animatronics.animation.reader.useful_shit.miproject.timeline.Timeline;
 import ru.melonhell.animatronics.animation.reader.useful_shit.miproject.timeline.TimelineKeyframe;
+import ru.melonhell.animatronics.math.MathShit;
 import ru.melonhell.animatronics.math.Rotation;
 import ru.melonhell.animatronics.models.pose.PlayerModelPose;
-import ru.melonhell.animatronics.math.MathShit;
 
 import java.io.IOException;
 import java.io.Reader;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.util.*;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 public class MineImatorAnimReader implements IAnimReader {

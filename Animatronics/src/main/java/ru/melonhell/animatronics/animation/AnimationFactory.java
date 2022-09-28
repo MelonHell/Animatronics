@@ -9,10 +9,9 @@ import ru.melonhell.animatronics.animation.reader.IAnimReader;
 import ru.melonhell.animatronics.data.config.animation.IAnimationData;
 import ru.melonhell.animatronics.data.folder.AnimationDataGetter;
 import ru.melonhell.animatronics.models.Model;
+import ru.melonhell.animatronics.models.stand.factory.ModelStandFactory;
 import ru.melonhell.animatronics.skins.SkinLoader;
 import ru.melonhell.animatronics.sounds.SoundPlayerFactory;
-import ru.melonhell.melonpacketlib.PacketEntityService;
-import ru.spliterash.springspigot.schedule.ScheduleService;
 
 import java.util.List;
 
@@ -22,7 +21,7 @@ public class AnimationFactory {
     private final AnimReaderFactory animReaderFactory;
     private final JavaPlugin javaPlugin;
     private final SkinLoader skinLoader;
-    private final PacketEntityService packetEntityService;
+    private final ModelStandFactory modelStandFactory;
     private final SoundPlayerFactory soundPlayerFactory;
     private final AnimationDataGetter animationDataGetter;
 
@@ -36,7 +35,7 @@ public class AnimationFactory {
 
     public AnimationBuilder newAnimationBuilder(String animName) {
         IAnimationData animationData = animationDataGetter.getAnimationData(animName);
-        AnimationBuilder animationBuilder = new AnimationBuilder(skinLoader, packetEntityService, this);
+        AnimationBuilder animationBuilder = new AnimationBuilder(skinLoader, modelStandFactory, this);
         animationBuilder.setAnimationData(animationData);
         return animationBuilder;
     }

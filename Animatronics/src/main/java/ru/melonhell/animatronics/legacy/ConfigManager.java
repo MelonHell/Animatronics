@@ -7,7 +7,6 @@ import org.bukkit.plugin.Plugin;
 import org.springframework.stereotype.Component;
 
 import java.io.File;
-import java.io.FileFilter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;

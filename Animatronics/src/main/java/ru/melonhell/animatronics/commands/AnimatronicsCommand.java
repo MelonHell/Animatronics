@@ -8,17 +8,16 @@ import lombok.RequiredArgsConstructor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.springframework.stereotype.Component;
+import ru.melonhell.animatronics.animation.AnimationBuilder;
+import ru.melonhell.animatronics.animation.AnimationFactory;
 import ru.melonhell.animatronics.animation.member.BotAnimationMember;
 import ru.melonhell.animatronics.animation.member.PlayerAnimationMember;
 import ru.melonhell.animatronics.camera.CameraManager;
 import ru.melonhell.animatronics.data.config.RequestMessagesConfig;
-import ru.melonhell.animatronics.animation.AnimationFactory;
-import ru.melonhell.animatronics.animation.AnimationBuilder;
 import ru.melonhell.animatronics.data.folder.AnimationDataGetter;
 import ru.melonhell.animatronics.legacy.CooldownUtils;
 import ru.melonhell.animatronics.requests.AnimationRequestSender;
 import ru.melonhell.animatronics.skins.SkinGenerator;
-import ru.melonhell.melonpacketlib.PacketEntityService;
 
 import javax.annotation.PostConstruct;
 
@@ -35,7 +34,6 @@ public class AnimatronicsCommand extends BaseCommand {
     private final RequestMessagesConfig requestMessagesConfig;
     private final AnimationRequestSender animationRequestSender;
     private final AnimationDataGetter animationDataGetter;
-    private final PacketEntityService packetEntityService;
 
     @PostConstruct
     private void init() {

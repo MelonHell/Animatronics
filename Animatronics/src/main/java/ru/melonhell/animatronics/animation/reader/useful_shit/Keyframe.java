@@ -4,8 +4,8 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import ru.melonhell.animatronics.math.Rotation;
 import org.bukkit.util.Vector;
+import ru.melonhell.animatronics.math.Rotation;
 
 @Getter
 @Setter

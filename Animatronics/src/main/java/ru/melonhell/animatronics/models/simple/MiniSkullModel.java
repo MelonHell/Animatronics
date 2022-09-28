@@ -3,7 +3,6 @@ package ru.melonhell.animatronics.models.simple;
 import lombok.Getter;
 import org.apache.commons.math3.geometry.euclidean.threed.RotationOrder;
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.inventory.EquipmentSlot;
@@ -12,17 +11,15 @@ import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 import ru.melonhell.animatronics.math.MathShit;
 import ru.melonhell.animatronics.math.Rotation;
-import ru.melonhell.animatronics.models.stand.DoubleModelStand;
-import ru.melonhell.animatronics.models.stand.IModelStand;
-import ru.melonhell.animatronics.models.stand.MultiModelStand;
+import ru.melonhell.animatronics.models.stand.ModelStand;
+import ru.melonhell.animatronics.models.stand.factory.ModelStandFactory;
 import ru.melonhell.animatronics.utils.HeadUtils;
-import ru.melonhell.melonpacketlib.PacketEntityGroup;
-import ru.melonhell.melonpacketlib.objects.PacketEntityEquipment;
-import ru.melonhell.melonpacketlib.objects.metadata.ArmorStandMetadata;
+import ru.melonhell.meloncore.core.data.EntityEquipmentWrapper;
+import ru.melonhell.meloncore.core.data.metadata.ArmorStandMetadataWrapper;
 
 public class MiniSkullModel implements ISkullModel {
 
-    private final IModelStand stand;
+    private final ModelStand stand;
     @Getter
     private Location location;
     @Getter
@@ -31,21 +28,21 @@ public class MiniSkullModel implements ISkullModel {
     @Getter
     private String texture;
 
-    public MiniSkullModel(PacketEntityGroup group, Location location, Rotation rotation) {
+    public MiniSkullModel(ModelStandFactory modelStandFactory, Location location, Rotation rotation) {
         this.location = location;
         this.rotation = rotation;
         this.standPos = generatePos(rotation);
-        stand = new MultiModelStand(group, standPos.getNewLocation(location));
-        ArmorStandMetadata metadata = stand.getMetadata();
+        stand = modelStandFactory.create(standPos.getNewLocation(location));
+        ArmorStandMetadataWrapper metadata = stand.getMetadata();
+        metadata.setNoGravity(true);
         metadata.setInvisible(true);
         metadata.setRightArmPose(standPos.getRotation());
         metadata.setMarker(true);
         metadata.setNoBasePlate(true);
         stand.setMetadata(metadata);
-        PacketEntityEquipment equipment = stand.getEquipment();
+        EntityEquipmentWrapper equipment = stand.getEquipment();
         equipment.set(EquipmentSlot.HAND, new ItemStack(Material.PLAYER_HEAD));
         stand.setEquipment(equipment);
-        stand.spawn();
     }
 
     // это вроде положение руки относительно стенда (константа)
@@ -95,7 +92,7 @@ public class MiniSkullModel implements ISkullModel {
         }
         this.location = location;
         this.rotation = rotation;
-        ArmorStandMetadata metadata = stand.getMetadata();
+        ArmorStandMetadataWrapper metadata = stand.getMetadata();
         metadata.setRightArmPose(standPos.getRotation());
         stand.setMetadata(metadata);
         stand.teleport(standPos.getNewLocation(location));
@@ -104,7 +101,7 @@ public class MiniSkullModel implements ISkullModel {
     @Override
     public void setTexture(String texture) {
         this.texture = texture;
-        PacketEntityEquipment equipment = stand.getEquipment();
+        EntityEquipmentWrapper equipment = stand.getEquipment();
         equipment.set(EquipmentSlot.HAND, HeadUtils.getHead(texture, null, null, null));
         stand.setEquipment(equipment);
     }

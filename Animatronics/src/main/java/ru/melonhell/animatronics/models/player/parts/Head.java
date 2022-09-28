@@ -3,11 +3,11 @@ package ru.melonhell.animatronics.models.player.parts;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
-import ru.melonhell.animatronics.math.Rotation;
 import org.bukkit.Location;
 import org.bukkit.util.Vector;
+import ru.melonhell.animatronics.math.Rotation;
 import ru.melonhell.animatronics.models.simple.SkullModel;
-import ru.melonhell.melonpacketlib.PacketEntityGroup;
+import ru.melonhell.animatronics.models.stand.factory.ModelStandFactory;
 
 @Getter
 @Setter
@@ -18,14 +18,14 @@ public class Head implements IBodyPart {
     private Location location;
     private Rotation rotation;
 
-    public Head(PacketEntityGroup standGroup, Location loc) {
-        this(standGroup, loc, Rotation.IDENTITY);
+    public Head(ModelStandFactory modelStandFactory, Location loc) {
+        this(modelStandFactory, loc, Rotation.IDENTITY);
     }
 
-    public Head(PacketEntityGroup group, Location location, Rotation eulerAngle) {
+    public Head(ModelStandFactory modelStandFactory, Location location, Rotation eulerAngle) {
         this.location = location;
         this.rotation = eulerAngle;
-        skullModel = new SkullModel(group, location, eulerAngle);
+        skullModel = new SkullModel(modelStandFactory, location, eulerAngle);
     }
 
 

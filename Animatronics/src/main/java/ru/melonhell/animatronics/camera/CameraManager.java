@@ -1,16 +1,15 @@
 package ru.melonhell.animatronics.camera;
 
 import lombok.RequiredArgsConstructor;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.*;
 import org.bukkit.plugin.Plugin;
-import ru.melonhell.melonpacketlib.PacketEntityService;
-import ru.melonhell.melonpacketlib.events.PacketEntityInputEvent;
-import ru.melonhell.melonpacketlib.playerGroup.buildIn.AllPlayersGroup;
+import ru.melonhell.meloncore.entitylib.EntityLibService;
+import ru.melonhell.meloncore.entitylib.impl.citizens.CitizensEntityFactory;
+import ru.melonhell.meloncore.entitylib.input.PlayerSteerVehicleEvent;
 import ru.spliterash.springspigot.listener.SpigotListener;
 
 import java.util.HashMap;
@@ -22,7 +21,8 @@ public class CameraManager implements Listener {
 
     private final Plugin plugin;
     private final Hider hider;
-    private final PacketEntityService packetEntityService;
+    private final CitizensEntityFactory entityFactory;
+    private final EntityLibService entityLibService;
     Map<Player, Camera> playerCameraMap = new HashMap<>();
 
     public boolean isLocked(Player player) {
@@ -34,7 +34,7 @@ public class CameraManager implements Listener {
             playerCameraMap.get(player).stop();
             playerCameraMap.remove(player);
         }
-        Camera camera = new Camera(player, center, player.getLocation(), plugin, hider, packetEntityService.createGroup(player.getLocation(), AllPlayersGroup.INSTANCE));
+        Camera camera = new Camera(player, center, player.getLocation(), plugin, hider, entityFactory, entityLibService);
         playerCameraMap.put(player, camera);
         camera.run();
         return camera;
@@ -48,7 +48,7 @@ public class CameraManager implements Listener {
     }
 
     @EventHandler
-    public void onInput(PacketEntityInputEvent event) {
+    public void onInput(PlayerSteerVehicleEvent event) {
         if (isLocked(event.getPlayer())) {
             if (event.getMovementInput().isSneak()) {
                 Camera camera = playerCameraMap.get(event.getPlayer());

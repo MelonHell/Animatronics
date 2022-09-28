@@ -2,15 +2,15 @@ package ru.melonhell.animatronics.animation.reader;
 
 import lombok.Getter;
 import lombok.Setter;
-import ru.melonhell.animatronics.math.Rotation;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.util.Vector;
 import ru.melonhell.animatronics.animation.reader.useful_shit.Ease;
 import ru.melonhell.animatronics.animation.reader.useful_shit.Keyframe;
 import ru.melonhell.animatronics.animation.reader.useful_shit.RawKeyframe;
-import ru.melonhell.animatronics.models.pose.PlayerModelPose;
 import ru.melonhell.animatronics.math.MathShit;
+import ru.melonhell.animatronics.math.Rotation;
+import ru.melonhell.animatronics.models.pose.PlayerModelPose;
 
 import java.util.ArrayList;
 import java.util.Collections;

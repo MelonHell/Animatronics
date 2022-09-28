@@ -9,13 +9,12 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.command.CommandSender;
 import org.springframework.stereotype.Component;
-import ru.melonhell.animatronics.animation.AnimationFactory;
 import ru.melonhell.animatronics.animation.AnimationBuilder;
+import ru.melonhell.animatronics.animation.AnimationFactory;
 import ru.melonhell.animatronics.animation.member.BotAnimationMember;
 import ru.melonhell.animatronics.animation.member.IAnimationMember;
 import ru.melonhell.animatronics.animation.member.PlayerAnimationMember;
 import ru.melonhell.animatronics.camera.CameraManager;
-import ru.melonhell.animatronics.data.folder.AnimationDataGetter;
 import ru.melonhell.animatronics.legacy.CooldownUtils;
 
 import javax.annotation.PostConstruct;

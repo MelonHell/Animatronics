@@ -11,11 +11,9 @@ import ru.melonhell.animatronics.animation.member.PlayerAnimationMember;
 import ru.melonhell.animatronics.data.config.animation.IAnimationData;
 import ru.melonhell.animatronics.models.Model;
 import ru.melonhell.animatronics.models.player.PlayerModel;
+import ru.melonhell.animatronics.models.stand.factory.ModelStandFactory;
 import ru.melonhell.animatronics.skins.SkinLoader;
 import ru.melonhell.animatronics.utils.RayTrace;
-import ru.melonhell.melonpacketlib.PacketEntityGroup;
-import ru.melonhell.melonpacketlib.PacketEntityService;
-import ru.melonhell.melonpacketlib.playerGroup.buildIn.AllPlayersGroup;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,9 +28,8 @@ public class AnimationBuilder {
     private Integer duration = null;
 
     private final SkinLoader skinLoader;
-    private final PacketEntityService packetEntityService;
+    private final ModelStandFactory modelStandFactory;
     private final AnimationFactory animationFactory;
-
     private final List<IAnimationMember> members = new ArrayList<>();
 
     public void addMember(IAnimationMember member) {
@@ -44,7 +41,6 @@ public class AnimationBuilder {
         if (animationData == null) throw new RuntimeException("animationData null");
         if (location == null) throw new RuntimeException("location null");
 
-        PacketEntityGroup group = packetEntityService.createGroup(location, AllPlayersGroup.INSTANCE);
         Location newLocation = location.clone();
         Double radius = RayTrace.worldRayTraceBlocks(location, new Vector(0, -1, 0), 32, 0);
         if (radius != null) {
@@ -55,7 +51,7 @@ public class AnimationBuilder {
         List<Model> models = new ArrayList<>();
         for (IAnimationMember member : members) {
             if (member instanceof IHumanAnimationMember) {
-                PlayerModel playerModel = new PlayerModel(group, newLocation);
+                PlayerModel playerModel = new PlayerModel(modelStandFactory, newLocation);
                 skinLoader.loadSkin(playerModel, (IHumanAnimationMember) member);
                 models.add(playerModel);
             } else {

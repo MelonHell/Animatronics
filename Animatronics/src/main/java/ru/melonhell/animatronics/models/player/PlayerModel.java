@@ -8,19 +8,19 @@ import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 import org.bukkit.Location;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
+import ru.melonhell.animatronics.math.MathShit;
 import ru.melonhell.animatronics.math.Rotation;
 import ru.melonhell.animatronics.models.Model;
 import ru.melonhell.animatronics.models.player.parts.Body;
 import ru.melonhell.animatronics.models.player.parts.Head;
 import ru.melonhell.animatronics.models.player.parts.Limb;
 import ru.melonhell.animatronics.models.pose.PlayerModelPose;
-import ru.melonhell.animatronics.math.MathShit;
-import ru.melonhell.melonpacketlib.PacketEntityGroup;
+import ru.melonhell.animatronics.models.stand.factory.ModelStandFactory;
 
 @Getter
 @Setter
 public class PlayerModel implements Model {
-    private PacketEntityGroup standGroup;
+    private ModelStandFactory modelStandFactory;
     private Location location;
 
     private Head head;
@@ -32,15 +32,15 @@ public class PlayerModel implements Model {
 
     private PlayerModelPose pose;
 
-    public PlayerModel(PacketEntityGroup group, Location location) {
-        this.standGroup = group;
+    public PlayerModel(ModelStandFactory modelStandFactory, Location location) {
+        this.modelStandFactory = modelStandFactory;
         this.location = location;
-        head = new Head(group, location.clone().add(0, 1.5, 0));
-        body = new Body(group, location.clone().add(0, 0.75, 0), new Vector(0, -0.375, 0));
-        lLeg = new Limb(group, location.clone().add(0.125, 0.75, 0), new Vector(0, 0.375, 0), false);
-        rLeg = new Limb(group, location.clone().add(-0.125, 0.75, 0), new Vector(0, 0.375, 0), true);
-        lArm = new Limb(group, location.clone().add(0.375, 1.375, 0), new Vector(0, 0.25, 0), false);
-        rArm = new Limb(group, location.clone().add(-0.375, 1.375, 0), new Vector(0, 0.25, 0), true);
+        head = new Head(modelStandFactory, location.clone().add(0, 1.5, 0));
+        body = new Body(modelStandFactory, location.clone().add(0, 0.75, 0), new Vector(0, -0.375, 0));
+        lLeg = new Limb(modelStandFactory, location.clone().add(0.125, 0.75, 0), new Vector(0, 0.375, 0), false);
+        rLeg = new Limb(modelStandFactory, location.clone().add(-0.125, 0.75, 0), new Vector(0, 0.375, 0), true);
+        lArm = new Limb(modelStandFactory, location.clone().add(0.375, 1.375, 0), new Vector(0, 0.25, 0), false);
+        rArm = new Limb(modelStandFactory, location.clone().add(-0.375, 1.375, 0), new Vector(0, 0.25, 0), true);
     }
 
     @Override

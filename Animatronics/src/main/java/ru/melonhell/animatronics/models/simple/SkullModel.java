@@ -9,32 +9,31 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 import ru.melonhell.animatronics.math.Rotation;
-import ru.melonhell.animatronics.models.stand.IModelStand;
-import ru.melonhell.animatronics.models.stand.MultiModelStand;
+import ru.melonhell.animatronics.models.stand.ModelStand;
+import ru.melonhell.animatronics.models.stand.factory.ModelStandFactory;
 import ru.melonhell.animatronics.utils.HeadUtils;
-import ru.melonhell.melonpacketlib.PacketEntityGroup;
-import ru.melonhell.melonpacketlib.objects.PacketEntityEquipment;
-import ru.melonhell.melonpacketlib.objects.metadata.ArmorStandMetadata;
+import ru.melonhell.meloncore.core.data.EntityEquipmentWrapper;
+import ru.melonhell.meloncore.core.data.metadata.ArmorStandMetadataWrapper;
 
 public class SkullModel implements ISkullModel {
 
-    private final IModelStand stand;
+    private final ModelStand stand;
     @Getter
     private String texture;
 
-    public SkullModel(PacketEntityGroup group, Location location, Rotation eulerAngle) {
+    public SkullModel(ModelStandFactory modelStandFactory, Location location, Rotation eulerAngle) {
         StandPos standPos = generatePos(eulerAngle);
-        stand = new MultiModelStand(group, standPos.getNewLocation(location));
-        ArmorStandMetadata metadata = stand.getMetadata();
+        stand = modelStandFactory.create(standPos.getNewLocation(location));
+        ArmorStandMetadataWrapper metadata = stand.getMetadata();
+        metadata.setNoGravity(true);
         metadata.setInvisible(true);
         metadata.setHeadPose(standPos.getRotation());
         metadata.setMarker(true);
         metadata.setNoBasePlate(true);
         stand.setMetadata(metadata);
-        PacketEntityEquipment equipment = stand.getEquipment();
+        EntityEquipmentWrapper equipment = stand.getEquipment();
         equipment.set(EquipmentSlot.HEAD, new ItemStack(Material.PLAYER_HEAD));
         stand.setEquipment(equipment);
-        stand.spawn();
     }
 
     public StandPos generatePos(Rotation rotation) {
@@ -48,7 +47,7 @@ public class SkullModel implements ISkullModel {
     @Override
     public void teleport(Location location, Rotation eulerAngle) {
         StandPos standPos = generatePos(eulerAngle);
-        ArmorStandMetadata metadata = stand.getMetadata();
+        ArmorStandMetadataWrapper metadata = stand.getMetadata();
         metadata.setHeadPose(standPos.getRotation());
         stand.setMetadata(metadata);
         stand.teleport(standPos.getNewLocation(location));
@@ -57,7 +56,7 @@ public class SkullModel implements ISkullModel {
     @Override
     public void setTexture(String texture) {
         this.texture = texture;
-        PacketEntityEquipment equipment = stand.getEquipment();
+        EntityEquipmentWrapper equipment = stand.getEquipment();
         equipment.set(EquipmentSlot.HEAD, HeadUtils.getHead(texture, null, null, null));
         stand.setEquipment(equipment);
     }

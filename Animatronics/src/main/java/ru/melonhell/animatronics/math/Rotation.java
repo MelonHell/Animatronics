@@ -17,15 +17,15 @@
 
 package ru.melonhell.animatronics.math;
 
-import java.io.Serializable;
-import java.util.Objects;
-
 import lombok.Getter;
 import org.apache.commons.math3.exception.MathArithmeticException;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 import org.apache.commons.math3.geometry.euclidean.threed.*;
 import org.apache.commons.math3.util.FastMath;
+
+import java.io.Serializable;
+import java.util.Objects;
 
 /**
  * This class implements rotations in a three-dimensional space.

@@ -2,13 +2,13 @@ package ru.melonhell.animatronics.models.player;
 
 import lombok.Getter;
 import lombok.Setter;
-import ru.melonhell.animatronics.math.Rotation;
 import org.bukkit.Location;
 import org.bukkit.util.Vector;
+import ru.melonhell.animatronics.math.MathShit;
+import ru.melonhell.animatronics.math.Rotation;
 import ru.melonhell.animatronics.models.simple.ISkullModel;
 import ru.melonhell.animatronics.models.simple.MiniSkullModel;
-import ru.melonhell.animatronics.math.MathShit;
-import ru.melonhell.melonpacketlib.PacketEntityGroup;
+import ru.melonhell.animatronics.models.stand.factory.ModelStandFactory;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,7 +27,7 @@ public class TestPart {
     private Location location;
     private Rotation rotation;
 
-    public TestPart(PacketEntityGroup group, int sizeX, int sizeY, int sizeZ, Vector axis, Location location, Rotation rotation) {
+    public TestPart(ModelStandFactory modelStandFactory, int sizeX, int sizeY, int sizeZ, Vector axis, Location location, Rotation rotation) {
         this.sizeX = sizeX;
         this.sizeY = sizeY;
         this.sizeZ = sizeZ;
@@ -39,7 +39,7 @@ public class TestPart {
         for (int w = 0; w < sizeX; w++) {
             for (int h = 0; h < sizeY; h++) {
                 for (int d = 0; d < sizeZ; d++) {
-                    skullModels[w][h][d] = new MiniSkullModel(group, getLoc(w, h, d), rotation);
+                    skullModels[w][h][d] = new MiniSkullModel(modelStandFactory, getLoc(w, h, d), rotation);
                 }
             }
         }

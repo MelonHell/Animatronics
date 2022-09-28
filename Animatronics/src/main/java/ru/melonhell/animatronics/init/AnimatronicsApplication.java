@@ -4,25 +4,19 @@ import co.aikar.commands.PaperCommandManager;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
-import ru.melonhell.melonpacketlib.PacketEntityService;
-import ru.melonhell.melonpacketlib.SenderContainer;
-import ru.melonhell.melonpacketlib.init.MelonPacketLibPlugin;
+import ru.melonhell.meloncore.app.MelonCorePlugin;
+import ru.melonhell.meloncore.entitylib.EntityLibService;
+import ru.melonhell.meloncore.entitylib.impl.bukkit.BukkitEntityFactory;
+import ru.melonhell.meloncore.entitylib.impl.citizens.CitizensEntityFactory;
+import ru.melonhell.meloncore.entitylib.impl.packet.PacketEntityFactory;
+import ru.spliterash.springspigot.annotations.importSpringSpigotBeans.ImportSpringSpigotBeans;
 
 @SuppressWarnings("SpringJavaInjectionPointsAutowiringInspection")
 @SpringBootApplication(scanBasePackages = {"ru.melonhell.animatronics"})
+@ImportSpringSpigotBeans(plugin = MelonCorePlugin.class, beans = {EntityLibService.class, BukkitEntityFactory.class, CitizensEntityFactory.class, PacketEntityFactory.class})
 public class AnimatronicsApplication {
     @Bean
     public PaperCommandManager paperCommandManager(JavaPlugin plugin) {
         return new PaperCommandManager(plugin);
-    }
-
-    @Bean
-    public PacketEntityService packetEntityService() {
-        return JavaPlugin.getPlugin(MelonPacketLibPlugin.class).getService(PacketEntityService.class);
-    }
-
-    @Bean
-    public SenderContainer senderContainer() {
-        return JavaPlugin.getPlugin(MelonPacketLibPlugin.class).getService(SenderContainer.class);
     }
 }

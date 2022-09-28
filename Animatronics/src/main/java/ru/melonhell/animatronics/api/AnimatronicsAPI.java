@@ -5,9 +5,7 @@ import org.bukkit.Location;
 import org.bukkit.plugin.java.JavaPlugin;
 import ru.melonhell.animatronics.init.AnimatronicsPlugin;
 import ru.melonhell.animatronics.models.player.PlayerModel;
-import ru.melonhell.melonpacketlib.PacketEntityGroup;
-import ru.melonhell.melonpacketlib.PacketEntityService;
-import ru.melonhell.melonpacketlib.playerGroup.buildIn.AllPlayersGroup;
+import ru.melonhell.animatronics.models.stand.factory.ModelStandFactory;
 
 @UtilityClass
 public class AnimatronicsAPI {
@@ -16,7 +14,7 @@ public class AnimatronicsAPI {
     }
 
     public PlayerModel newPlayerModel(Location location) {
-        PacketEntityGroup packetStandGroup = getService(PacketEntityService.class).createGroup(location, AllPlayersGroup.INSTANCE);
-        return new PlayerModel(packetStandGroup, location);
+        ModelStandFactory modelStandFactory = getService(ModelStandFactory.class);
+        return new PlayerModel(modelStandFactory, location);
     }
 }

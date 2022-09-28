@@ -10,13 +10,11 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-import ru.melonhell.animatronics.math.MathShit;
 import ru.melonhell.animatronics.utils.RayTrace;
-import ru.melonhell.melonpacketlib.PacketEntityGroup;
-import ru.melonhell.melonpacketlib.entities.PacketEntity;
-import ru.melonhell.melonpacketlib.objects.metadata.ArmorStandMetadata;
-
-import java.util.Collections;
+import ru.melonhell.meloncore.core.data.metadata.ArmorStandMetadataWrapper;
+import ru.melonhell.meloncore.entitylib.EntityFactory;
+import ru.melonhell.meloncore.entitylib.EntityLibService;
+import ru.melonhell.meloncore.entitylib.entity.ElbArmorStand;
 
 @Getter
 @RequiredArgsConstructor
@@ -27,7 +25,8 @@ public class Camera {
     private final Location backLocation;
     private final Plugin plugin;
     private final Hider hider;
-    private final PacketEntityGroup group;
+    private final EntityFactory entityFactory;
+    private final EntityLibService entityLibService;
 
     @Setter
     private Runnable runOnShift = () -> {
@@ -36,7 +35,7 @@ public class Camera {
     private Runnable runOnQuit = () -> {
     };
     private boolean isActive = false;
-    private PacketEntity chairEntity;
+    private ElbArmorStand chairEntity;
     private int taskId;
     @Setter
     private double maxRadius = 5;
@@ -60,7 +59,7 @@ public class Camera {
         Double radius = RayTrace.worldRayTraceBlocks(center, player.getLocation().getDirection().multiply(-1), maxRadius, 1);
         if (radius == null) radius = this.maxRadius;
         Location newLoc = getCameraLoc(center, player.getLocation().getYaw(), player.getLocation().getPitch(), radius - 1).add(0, -1.5, 0);
-        chairEntity.setPassengers(Collections.singleton(player.getEntityId()));
+        chairEntity.addPassenger(entityLibService.wrap(player));
         chairEntity.teleport(newLoc);
         addEffects();
     }
@@ -68,14 +67,14 @@ public class Camera {
     public void run() {
         if (isActive) return;
         isActive = true;
-        chairEntity = group.createEntity(centerLocation, EntityType.ARMOR_STAND);
-        ArmorStandMetadata metadata = (ArmorStandMetadata) chairEntity.getMetadata();
+        chairEntity = (ElbArmorStand) entityFactory.spawnEntity(centerLocation, EntityType.ARMOR_STAND);
+        ArmorStandMetadataWrapper metadata = chairEntity.getMetadata();
+        metadata.setNoGravity(true);
         metadata.setSmall(true);
         metadata.setInvisible(true);
         metadata.setMarker(true);
         metadata.setNoBasePlate(true);
         chairEntity.setMetadata(metadata);
-        chairEntity.spawn();
         taskId = Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, this::lockCameraEventFunc, 0, 2);
         hider.hide(player);
     }
@@ -84,7 +83,7 @@ public class Camera {
         if (!isActive) return;
         isActive = false;
         Bukkit.getScheduler().cancelTask(taskId);
-        chairEntity.delete();
+        chairEntity.remove();
         hider.show(player);
         Bukkit.getScheduler().runTask(plugin, () -> player.teleport(backLocation));
         player.removePotionEffect(PotionEffectType.INVISIBILITY);

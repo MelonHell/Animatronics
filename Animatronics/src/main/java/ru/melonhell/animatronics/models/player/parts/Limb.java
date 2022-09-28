@@ -3,14 +3,14 @@ package ru.melonhell.animatronics.models.player.parts;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
-import ru.melonhell.animatronics.math.Rotation;
 import org.apache.commons.math3.geometry.euclidean.threed.RotationConvention;
 import org.apache.commons.math3.geometry.euclidean.threed.Vector3D;
 import org.bukkit.Location;
 import org.bukkit.util.Vector;
-import ru.melonhell.animatronics.models.simple.MiniSkullModel;
 import ru.melonhell.animatronics.math.MathShit;
-import ru.melonhell.melonpacketlib.PacketEntityGroup;
+import ru.melonhell.animatronics.math.Rotation;
+import ru.melonhell.animatronics.models.simple.MiniSkullModel;
+import ru.melonhell.animatronics.models.stand.factory.ModelStandFactory;
 
 @Getter
 @Setter
@@ -23,11 +23,11 @@ public class Limb implements IBodyPartWithBend {
     private boolean isRight;
     private double bendAngle = 0;
 
-    public Limb(PacketEntityGroup group, Location location, Vector axis, boolean isRight) {
-        this(group, location, axis, Rotation.IDENTITY, isRight);
+    public Limb(ModelStandFactory modelStandFactory, Location location, Vector axis, boolean isRight) {
+        this(modelStandFactory, location, axis, Rotation.IDENTITY, isRight);
     }
 
-    public Limb(PacketEntityGroup group, Location location, Vector axis, Rotation rotation, boolean isRight) {
+    public Limb(ModelStandFactory modelStandFactory, Location location, Vector axis, Rotation rotation, boolean isRight) {
         miniSkulls = new MiniSkullModel[4];
         this.location = location;
         this.rotation = rotation;
@@ -51,7 +51,7 @@ public class Limb implements IBodyPartWithBend {
             }
             skull_loc = location.clone().add(MathShit.polarRotate3D(pos_x, pos_y, pos_z, rotation));
             double angle = h < 2 ? bendAngle : 0;
-            miniSkulls[h] = new MiniSkullModel(group, skull_loc, new Rotation(Vector3D.PLUS_I, angle, RotationConvention.VECTOR_OPERATOR).applyTo(rotation));
+            miniSkulls[h] = new MiniSkullModel(modelStandFactory, skull_loc, new Rotation(Vector3D.PLUS_I, angle, RotationConvention.VECTOR_OPERATOR).applyTo(rotation));
         }
     }
 

@@ -3,50 +3,50 @@ package ru.melonhell.animatronics.models.stand;
 import lombok.Getter;
 import org.bukkit.Location;
 import org.bukkit.entity.EntityType;
-import ru.melonhell.melonpacketlib.PacketEntityGroup;
-import ru.melonhell.melonpacketlib.entities.PacketEntity;
-import ru.melonhell.melonpacketlib.objects.PacketEntityEquipment;
-import ru.melonhell.melonpacketlib.objects.metadata.ArmorStandMetadata;
+import ru.melonhell.meloncore.core.data.EntityEquipmentWrapper;
+import ru.melonhell.meloncore.core.data.metadata.ArmorStandMetadataWrapper;
+import ru.melonhell.meloncore.entitylib.EntityFactory;
+import ru.melonhell.meloncore.entitylib.entity.ElbArmorStand;
 
-public class MultiModelStand implements IModelStand {
-    private final PacketEntity[] armorStands;
-    private final PacketEntityEquipment emptyEquipment = new PacketEntityEquipment();
+public class MultiModelStand implements ModelStand {
+    private final ElbArmorStand[] armorStands;
+    private final EntityEquipmentWrapper emptyEquipment = new EntityEquipmentWrapper();
     @Getter
-    private PacketEntityEquipment equipment = new PacketEntityEquipment();
+    private EntityEquipmentWrapper equipment = new EntityEquipmentWrapper();
     @Getter
-    private ArmorStandMetadata metadata = new ArmorStandMetadata();
+    private ArmorStandMetadataWrapper metadata = new ArmorStandMetadataWrapper();
     @Getter
     private Location location;
     private int index = 0;
 
-    public MultiModelStand(PacketEntityGroup group, Location location) {
-        this(group, location, 6);
+    public MultiModelStand(EntityFactory entityFactory, Location location) {
+        this(entityFactory, location, 6);
     }
 
-    public MultiModelStand(PacketEntityGroup group, Location location, int size) {
-        this.armorStands = new PacketEntity[size];
+    public MultiModelStand(EntityFactory entityFactory, Location location, int size) {
+        this.armorStands = new ElbArmorStand[size];
         this.location = location;
         for (int i = 0; i < armorStands.length; i++) {
-            armorStands[i] = group.createEntity(location, EntityType.ARMOR_STAND);
+            armorStands[i] = (ElbArmorStand) entityFactory.spawnEntity(location, EntityType.ARMOR_STAND);
         }
     }
 
     @Override
-    public void setEquipment(PacketEntityEquipment equipment) {
+    public void setEquipment(EntityEquipmentWrapper equipment) {
         this.equipment = equipment;
         armorStands[getIndex(index + 2)].setEquipment(equipment);
     }
 
     @Override
-    public void setMetadata(ArmorStandMetadata metadata) {
+    public void setMetadata(ArmorStandMetadataWrapper metadata) {
         this.metadata = metadata;
         armorStands[index].setMetadata(metadata);
     }
 
     @Override
     public void remove() {
-        for (PacketEntity armorStand : armorStands) {
-            armorStand.delete();
+        for (ElbArmorStand armorStand : armorStands) {
+            armorStand.remove();
         }
     }
 
@@ -57,20 +57,6 @@ public class MultiModelStand implements IModelStand {
         armorStands[getIndex(index + 1)].setEquipment(emptyEquipment);
         armorStands[getIndex(index + 2)].setEquipment(equipment);
         index = getIndex(index + 1);
-    }
-
-    @Override
-    public void spawn() {
-        for (int i = 0; i < armorStands.length; i++) {
-            armorStands[i].spawn(location, metadata, (i == getIndex(index + 2)) ? equipment : emptyEquipment);
-        }
-    }
-
-    @Override
-    public void despawn() {
-        for (PacketEntity armorStand : armorStands) {
-            armorStand.deSpawn();
-        }
     }
 
     private int getIndex(int index) {

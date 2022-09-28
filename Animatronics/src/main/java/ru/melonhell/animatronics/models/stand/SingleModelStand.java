@@ -2,42 +2,47 @@ package ru.melonhell.animatronics.models.stand;
 
 import org.bukkit.Location;
 import org.bukkit.entity.EntityType;
-import ru.melonhell.melonpacketlib.PacketEntityGroup;
-import ru.melonhell.melonpacketlib.entities.PacketEntity;
-import ru.melonhell.melonpacketlib.objects.PacketEntityEquipment;
-import ru.melonhell.melonpacketlib.objects.metadata.ArmorStandMetadata;
+import ru.melonhell.meloncore.core.data.EntityEquipmentWrapper;
+import ru.melonhell.meloncore.core.data.metadata.ArmorStandMetadataWrapper;
+import ru.melonhell.meloncore.entitylib.EntityFactory;
+import ru.melonhell.meloncore.entitylib.entity.ElbArmorStand;
 
-public class SingleModelStand implements IModelStand {
+public class SingleModelStand implements ModelStand {
 
-    private final PacketEntity packetStand;
+    private final ElbArmorStand packetStand;
 
-    public SingleModelStand(PacketEntityGroup group, Location location) {
-        packetStand = group.createEntity(location, EntityType.ARMOR_STAND);
+    private EntityEquipmentWrapper equipment = new EntityEquipmentWrapper();
+    private ArmorStandMetadataWrapper metadata = new ArmorStandMetadataWrapper();
+
+    public SingleModelStand(EntityFactory entityFactory, Location location) {
+        packetStand = (ElbArmorStand) entityFactory.spawnEntity(location, EntityType.ARMOR_STAND);
     }
 
     @Override
-    public void setEquipment(PacketEntityEquipment equipment) {
+    public EntityEquipmentWrapper getEquipment() {
+        return equipment;
+    }
+
+    @Override
+    public void setEquipment(EntityEquipmentWrapper equipment) {
+        this.equipment = equipment;
         packetStand.setEquipment(equipment);
     }
 
     @Override
-    public PacketEntityEquipment getEquipment() {
-        return packetStand.getEquipment();
+    public ArmorStandMetadataWrapper getMetadata() {
+        return metadata;
     }
 
     @Override
-    public void setMetadata(ArmorStandMetadata metadata) {
+    public void setMetadata(ArmorStandMetadataWrapper metadata) {
+        this.metadata = metadata;
         packetStand.setMetadata(metadata);
     }
 
     @Override
-    public ArmorStandMetadata getMetadata() {
-        return (ArmorStandMetadata) packetStand.getMetadata();
-    }
-
-    @Override
     public void remove() {
-        packetStand.delete();
+        packetStand.remove();
     }
 
     @Override
@@ -48,15 +53,5 @@ public class SingleModelStand implements IModelStand {
     @Override
     public Location getLocation() {
         return packetStand.getLocation();
-    }
-
-    @Override
-    public void spawn() {
-        packetStand.spawn();
-    }
-
-    @Override
-    public void despawn() {
-        packetStand.deSpawn();
     }
 }

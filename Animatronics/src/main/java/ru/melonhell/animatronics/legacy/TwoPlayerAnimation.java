@@ -4,11 +4,11 @@ import lombok.RequiredArgsConstructor;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.springframework.stereotype.Component;
+import ru.melonhell.animatronics.animation.AnimationBuilder;
+import ru.melonhell.animatronics.animation.AnimationFactory;
 import ru.melonhell.animatronics.animation.member.BotAnimationMember;
 import ru.melonhell.animatronics.animation.member.PlayerAnimationMember;
 import ru.melonhell.animatronics.camera.CameraManager;
-import ru.melonhell.animatronics.animation.AnimationFactory;
-import ru.melonhell.animatronics.animation.AnimationBuilder;
 import ru.melonhell.animatronics.data.folder.AnimationDataGetter;
 
 @Deprecated
