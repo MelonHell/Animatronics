@@ -2,6 +2,7 @@ package ru.melonhell.animatronics.animation.reader;
 
 import com.google.gson.Gson;
 import lombok.Getter;
+import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation;
 import org.bukkit.util.Vector;
 import ru.melonhell.animatronics.animation.reader.useful_shit.Ease;
 import ru.melonhell.animatronics.animation.reader.useful_shit.Keyframe;
@@ -10,7 +11,6 @@ import ru.melonhell.animatronics.animation.reader.useful_shit.miproject.MiProjec
 import ru.melonhell.animatronics.animation.reader.useful_shit.miproject.timeline.Timeline;
 import ru.melonhell.animatronics.animation.reader.useful_shit.miproject.timeline.TimelineKeyframe;
 import ru.melonhell.animatronics.math.MathShit;
-import ru.melonhell.animatronics.math.Rotation;
 import ru.melonhell.animatronics.models.pose.PlayerModelPose;
 
 import java.io.IOException;
@@ -118,7 +118,7 @@ public class MineImatorAnimReader implements IAnimReader {
     }
 
     Keyframe convertZXYtoRotation(RawKeyframe keyframe) {
-        Rotation rot = MathShit.convertZXYtoRotation(keyframe.getRot());
+        QuaternionRotation rot = MathShit.convertZXYtoRotation(keyframe.getRot());
         return new Keyframe(keyframe.getPos(), rot, keyframe.getBend(), keyframe.getTransition());
     }
 

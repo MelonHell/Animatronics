@@ -1,9 +1,11 @@
 package ru.melonhell.animatronics.math;
 
 import lombok.experimental.UtilityClass;
-import org.apache.commons.math3.geometry.euclidean.threed.RotationConvention;
-import org.apache.commons.math3.geometry.euclidean.threed.RotationOrder;
-import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
+import org.apache.commons.geometry.euclidean.threed.rotation.AxisAngleSequence;
+import org.apache.commons.geometry.euclidean.threed.rotation.AxisReferenceFrame;
+import org.apache.commons.geometry.euclidean.threed.rotation.AxisSequence;
+import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation;
+import org.apache.commons.geometry.euclidean.twod.Vector2D;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 
@@ -31,10 +33,10 @@ public class MathShit {
             x = Math.sin(angle) * radius;
             y = Math.cos(angle) * radius;
         }
-        return new Vector2D(x, y);
+        return Vector2D.of(x, y);
     }
 
-    public Vector polarRotate3D(Vector vector, Rotation angle) {
+    public Vector polarRotate3D(Vector vector, QuaternionRotation angle) {
         return polarRotate3D(vector.getX(), vector.getY(), vector.getZ(), angle);
     }
 
@@ -42,7 +44,7 @@ public class MathShit {
         return polarRotate3D(vector.getX(), vector.getY(), vector.getZ(), angle);
     }
 
-    public Vector polarRotate3D(double x, double y, double z, Rotation rot) {
+    public Vector polarRotate3D(double x, double y, double z, QuaternionRotation rot) {
         EulerAngle angle = toEulerAngle(rot);
         return polarRotate3D(x, y, z, angle);
     }
@@ -65,13 +67,12 @@ public class MathShit {
     }
 
     // преобразователи разных систем координат
-    public EulerAngle toEulerAngle(Rotation rot) {
-        double[] angles = rot.getAngles(RotationOrder.XZY);
-        return new EulerAngle(angles[0], angles[2], angles[1]);
+    public EulerAngle toEulerAngle(QuaternionRotation rot) {
+        AxisAngleSequence axisAngleSequence = rot.toAxisAngleSequence(AxisReferenceFrame.RELATIVE, AxisSequence.XZY);
+        return new EulerAngle(axisAngleSequence.getAngle1(), axisAngleSequence.getAngle3(), axisAngleSequence.getAngle2());
     }
 
-    public static Rotation convertZXYtoRotation(Vector angle) {
-        // хз нахуй эти 0.001, но с ними оно стабильнее, какие-то приколы в Rotation классе
-        return new Rotation(RotationOrder.ZXY, RotationConvention.VECTOR_OPERATOR, angle.getZ() + 0.001, angle.getX() + 0.001, angle.getY() + 0.001);
+    public static QuaternionRotation convertZXYtoRotation(Vector angle) {
+        return QuaternionRotation.fromAxisAngleSequence(new AxisAngleSequence(AxisReferenceFrame.RELATIVE, AxisSequence.ZXY, angle.getZ(), angle.getX(), angle.getY()));
     }
 }

@@ -1,8 +1,11 @@
 package ru.melonhell.animatronics.models.simple;
 
 import lombok.Getter;
-import org.apache.commons.math3.geometry.euclidean.threed.RotationOrder;
-import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
+import org.apache.commons.geometry.euclidean.threed.rotation.AxisAngleSequence;
+import org.apache.commons.geometry.euclidean.threed.rotation.AxisReferenceFrame;
+import org.apache.commons.geometry.euclidean.threed.rotation.AxisSequence;
+import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation;
+import org.apache.commons.geometry.euclidean.twod.Vector2D;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.inventory.EquipmentSlot;
@@ -10,7 +13,6 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 import ru.melonhell.animatronics.math.MathShit;
-import ru.melonhell.animatronics.math.Rotation;
 import ru.melonhell.animatronics.models.stand.ModelStand;
 import ru.melonhell.animatronics.models.stand.factory.ModelStandFactory;
 import ru.melonhell.animatronics.utils.HeadUtils;
@@ -23,12 +25,12 @@ public class MiniSkullModel implements ISkullModel {
     @Getter
     private Location location;
     @Getter
-    private Rotation rotation;
+    private QuaternionRotation rotation;
     private StandPos standPos;
     @Getter
     private String texture;
 
-    public MiniSkullModel(ModelStandFactory modelStandFactory, Location location, Rotation rotation) {
+    public MiniSkullModel(ModelStandFactory modelStandFactory, Location location, QuaternionRotation rotation) {
         this.location = location;
         this.rotation = rotation;
         this.standPos = generatePos(rotation);
@@ -50,15 +52,15 @@ public class MiniSkullModel implements ISkullModel {
     // то же самое но с каким-то смещением, уже не ебу каким
     private final Vector idk_shit = new Vector(-0.2, -1.03, 0.425);
 
-    public StandPos generatePos(Rotation rotation) {
+    public StandPos generatePos(QuaternionRotation rotation) {
         // тут мы указываем положение руки, но уже не константа
         Vector arm_pos = def_arm_pos.clone();
 
         // конвертируем майнкрафтовый угол в угол для арморстенда
-        double[] angles = rotation.getAngles(RotationOrder.YZY);
-        double arm_rot_y = angles[0];
-        double arm_rot_z = angles[1];
-        double arm_rot_s = angles[2];
+        AxisAngleSequence axisAngleSequence = rotation.toAxisAngleSequence(AxisReferenceFrame.RELATIVE, AxisSequence.YZY);
+        double arm_rot_y = axisAngleSequence.getAngle1();
+        double arm_rot_z = axisAngleSequence.getAngle2();
+        double arm_rot_s = axisAngleSequence.getAngle3();
 
         Vector2D result_rotate;
 
@@ -86,7 +88,7 @@ public class MiniSkullModel implements ISkullModel {
     }
 
     @Override
-    public void teleport(Location location, Rotation rotation) {
+    public void teleport(Location location, QuaternionRotation rotation) {
         if (!rotation.equals(this.rotation)) {
             this.standPos = generatePos(rotation);
         }

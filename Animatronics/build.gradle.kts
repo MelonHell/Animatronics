@@ -16,7 +16,7 @@ dependencies {
     implementation("co.aikar:acf-paper:0.5.1-SNAPSHOT")
     implementation("de.exlll:configlib-bukkit:2.2.0")
 
-    implementation("org.apache.commons:commons-math3:3.6.1")
+    implementation("org.apache.commons:commons-geometry-euclidean:1.0")
     implementation("org.apache.httpcomponents:httpclient:4.5.13")
     implementation("org.apache.httpcomponents:httpmime:4.5.13")
 }

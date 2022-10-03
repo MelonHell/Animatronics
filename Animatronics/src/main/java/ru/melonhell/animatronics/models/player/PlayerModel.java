@@ -2,14 +2,13 @@ package ru.melonhell.animatronics.models.player;
 
 import lombok.Getter;
 import lombok.Setter;
-import org.apache.commons.math3.geometry.euclidean.threed.RotationConvention;
-import org.apache.commons.math3.geometry.euclidean.threed.Vector3D;
-import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
+import org.apache.commons.geometry.euclidean.threed.Vector3D;
+import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation;
+import org.apache.commons.geometry.euclidean.twod.Vector2D;
 import org.bukkit.Location;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 import ru.melonhell.animatronics.math.MathShit;
-import ru.melonhell.animatronics.math.Rotation;
 import ru.melonhell.animatronics.models.Model;
 import ru.melonhell.animatronics.models.player.parts.Body;
 import ru.melonhell.animatronics.models.player.parts.Head;
@@ -66,15 +65,16 @@ public class PlayerModel implements Model {
             loc = new Location(location.getWorld(), result_rotate.getX(), pose.getCharPos().getY(), result_rotate.getY()).add(location);
         } else loc = location.clone();
 
-        Rotation rot = pose.getCharRot().applyTo(new Rotation(Vector3D.MINUS_J, Math.toRadians(location.getYaw()), RotationConvention.FRAME_TRANSFORM));
+        QuaternionRotation rot = pose.getCharRot().multiply(QuaternionRotation.fromAxisAngle(Vector3D.of(0, 1, 0), Math.toRadians(location.getYaw())));
         EulerAngle rotEuler = MathShit.toEulerAngle(rot);
 
         if (pose.getBodyRot() == null) return;
 
         Location charCenterLoc = loc.clone().add(MathShit.polarRotate3D(0, 0.75, 0, rot));
-        Rotation bodyCenterRot = pose.getBodyRot().applyTo(rot);
+        QuaternionRotation bodyCenterRot = pose.getBodyRot().multiply(rot);
         Location bodyCenterLoc = charCenterLoc.clone().add(MathShit.polarRotate3D(0, 0.375, 0, bodyCenterRot));
-        Rotation bodyTopRot = new Rotation(Vector3D.MINUS_I, pose.getBodyBend(), RotationConvention.FRAME_TRANSFORM).applyTo(bodyCenterRot);
+
+        QuaternionRotation bodyTopRot = pose.getCharRot().multiply(QuaternionRotation.fromAxisAngle(Vector3D.of(-1, 0, 0), Math.toRadians(pose.getBodyBend()))).multiply(bodyCenterRot);
         EulerAngle bodyTopRotEuler = MathShit.toEulerAngle(bodyTopRot);
         Location bodyTopLoc = bodyCenterLoc.clone().add(MathShit.polarRotate3D(0, 0.375, 0, bodyTopRot));
 
@@ -85,30 +85,30 @@ public class PlayerModel implements Model {
 
         if (pose.getHeadRot() != null) {
             head.setLocation(pr3d(bodyTopLoc, pose.getHeadPos(), bodyTopRotEuler, 0, 0, 0));
-            head.setRotation(pose.getHeadRot().applyTo(bodyTopRot));
+            head.setRotation(pose.getHeadRot().multiply(bodyTopRot));
             head.update();
         }
         if (pose.getLArmRot() != null) {
             lArm.setLocation(pr3d(bodyTopLoc, pose.getLArmPos(), bodyTopRotEuler, 0.375, -0.125, 0));
-            lArm.setRotation(pose.getLArmRot().applyTo(bodyTopRot));
+            lArm.setRotation(pose.getLArmRot().multiply(bodyTopRot));
             lArm.setBendAngle(-Math.max(pose.getLArmBend(), 0));
             lArm.update();
         }
         if (pose.getRArmRot() != null) {
             rArm.setLocation(pr3d(bodyTopLoc, pose.getRArmPos(), bodyTopRotEuler, -0.375, -0.125, 0));
-            rArm.setRotation(pose.getRArmRot().applyTo(bodyTopRot));
+            rArm.setRotation(pose.getRArmRot().multiply(bodyTopRot));
             rArm.setBendAngle(-Math.max(pose.getRArmBend(), 0));
             rArm.update();
         }
         if (pose.getLLegRot() != null) {
             lLeg.setLocation(pr3d(loc, pose.getLLegPos(), rotEuler, 0.125, 0.75, 0));
-            lLeg.setRotation(pose.getLLegRot().applyTo(rot));
+            lLeg.setRotation(pose.getLLegRot().multiply(rot));
             lLeg.setBendAngle(Math.max(pose.getLLegBend(), 0));
             lLeg.update();
         }
         if (pose.getRLegRot() != null) {
             rLeg.setLocation(pr3d(loc, pose.getRLegPos(), rotEuler, -0.125, 0.75, 0));
-            rLeg.setRotation(pose.getRLegRot().applyTo(rot));
+            rLeg.setRotation(pose.getRLegRot().multiply(rot));
             rLeg.setBendAngle(Math.max(pose.getRLegBend(), 0));
             rLeg.update();
         }

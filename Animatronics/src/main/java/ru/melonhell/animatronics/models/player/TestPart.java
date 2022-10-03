@@ -2,10 +2,10 @@ package ru.melonhell.animatronics.models.player;
 
 import lombok.Getter;
 import lombok.Setter;
+import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation;
 import org.bukkit.Location;
 import org.bukkit.util.Vector;
 import ru.melonhell.animatronics.math.MathShit;
-import ru.melonhell.animatronics.math.Rotation;
 import ru.melonhell.animatronics.models.simple.ISkullModel;
 import ru.melonhell.animatronics.models.simple.MiniSkullModel;
 import ru.melonhell.animatronics.models.stand.factory.ModelStandFactory;
@@ -25,9 +25,9 @@ public class TestPart {
     private final List<TestPart> attachments = new ArrayList<>();
 
     private Location location;
-    private Rotation rotation;
+    private QuaternionRotation rotation;
 
-    public TestPart(ModelStandFactory modelStandFactory, int sizeX, int sizeY, int sizeZ, Vector axis, Location location, Rotation rotation) {
+    public TestPart(ModelStandFactory modelStandFactory, int sizeX, int sizeY, int sizeZ, Vector axis, Location location, QuaternionRotation rotation) {
         this.sizeX = sizeX;
         this.sizeY = sizeY;
         this.sizeZ = sizeZ;

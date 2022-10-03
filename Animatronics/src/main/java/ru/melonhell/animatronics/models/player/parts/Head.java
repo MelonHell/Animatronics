@@ -3,9 +3,9 @@ package ru.melonhell.animatronics.models.player.parts;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
+import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation;
 import org.bukkit.Location;
 import org.bukkit.util.Vector;
-import ru.melonhell.animatronics.math.Rotation;
 import ru.melonhell.animatronics.models.simple.SkullModel;
 import ru.melonhell.animatronics.models.stand.factory.ModelStandFactory;
 
@@ -16,13 +16,13 @@ public class Head implements IBodyPart {
     @Getter(AccessLevel.NONE)
     private final SkullModel skullModel;
     private Location location;
-    private Rotation rotation;
+    private QuaternionRotation rotation;
 
     public Head(ModelStandFactory modelStandFactory, Location loc) {
-        this(modelStandFactory, loc, Rotation.IDENTITY);
+        this(modelStandFactory, loc, QuaternionRotation.identity());
     }
 
-    public Head(ModelStandFactory modelStandFactory, Location location, Rotation eulerAngle) {
+    public Head(ModelStandFactory modelStandFactory, Location location, QuaternionRotation eulerAngle) {
         this.location = location;
         this.rotation = eulerAngle;
         skullModel = new SkullModel(modelStandFactory, location, eulerAngle);

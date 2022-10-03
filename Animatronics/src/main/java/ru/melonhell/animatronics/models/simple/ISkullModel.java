@@ -1,14 +1,14 @@
 package ru.melonhell.animatronics.models.simple;
 
+import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation;
 import org.bukkit.Location;
-import ru.melonhell.animatronics.math.Rotation;
 
 public interface ISkullModel {
-    void teleport(Location location, Rotation eulerAngle);
-
-    void setTexture(String texture);
+    void teleport(Location location, QuaternionRotation eulerAngle);
 
     String getTexture();
+
+    void setTexture(String texture);
 
     void remove();
 

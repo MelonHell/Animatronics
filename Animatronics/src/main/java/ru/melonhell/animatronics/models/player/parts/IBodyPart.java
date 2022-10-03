@@ -1,17 +1,17 @@
 package ru.melonhell.animatronics.models.player.parts;
 
+import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation;
 import org.bukkit.Location;
 import org.bukkit.util.Vector;
-import ru.melonhell.animatronics.math.Rotation;
 
 public interface IBodyPart {
     Location getLocation();
 
     void setLocation(Location location);
 
-    Rotation getRotation();
+    QuaternionRotation getRotation();
 
-    void setRotation(Rotation rotation);
+    void setRotation(QuaternionRotation rotation);
 
     Vector getAxis();
 

@@ -1,14 +1,16 @@
 package ru.melonhell.animatronics.models.simple;
 
 import lombok.Getter;
-import org.apache.commons.math3.geometry.euclidean.threed.RotationOrder;
+import org.apache.commons.geometry.euclidean.threed.rotation.AxisAngleSequence;
+import org.apache.commons.geometry.euclidean.threed.rotation.AxisReferenceFrame;
+import org.apache.commons.geometry.euclidean.threed.rotation.AxisSequence;
+import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
-import ru.melonhell.animatronics.math.Rotation;
 import ru.melonhell.animatronics.models.stand.ModelStand;
 import ru.melonhell.animatronics.models.stand.factory.ModelStandFactory;
 import ru.melonhell.animatronics.utils.HeadUtils;
@@ -21,7 +23,7 @@ public class SkullModel implements ISkullModel {
     @Getter
     private String texture;
 
-    public SkullModel(ModelStandFactory modelStandFactory, Location location, Rotation eulerAngle) {
+    public SkullModel(ModelStandFactory modelStandFactory, Location location, QuaternionRotation eulerAngle) {
         StandPos standPos = generatePos(eulerAngle);
         stand = modelStandFactory.create(standPos.getNewLocation(location));
         ArmorStandMetadataWrapper metadata = stand.getMetadata();
@@ -36,16 +38,16 @@ public class SkullModel implements ISkullModel {
         stand.setEquipment(equipment);
     }
 
-    public StandPos generatePos(Rotation rotation) {
-        double[] angles = rotation.getAngles(RotationOrder.XZY);
-        EulerAngle eulerAngle = new EulerAngle(angles[0], 0, -angles[1]);
-        float yaw = (float) Math.toDegrees(angles[2]);
+    public StandPos generatePos(QuaternionRotation rotation) {
+        AxisAngleSequence axisAngleSequence = rotation.toAxisAngleSequence(AxisReferenceFrame.RELATIVE, AxisSequence.XZY);
+        EulerAngle eulerAngle = new EulerAngle(axisAngleSequence.getAngle1(), 0, -axisAngleSequence.getAngle2());
+        float yaw = (float) Math.toDegrees(axisAngleSequence.getAngle3());
         Vector position = new Vector(0, -1.435, 0);
         return new StandPos(position, eulerAngle, yaw);
     }
 
     @Override
-    public void teleport(Location location, Rotation eulerAngle) {
+    public void teleport(Location location, QuaternionRotation eulerAngle) {
         StandPos standPos = generatePos(eulerAngle);
         ArmorStandMetadataWrapper metadata = stand.getMetadata();
         metadata.setHeadPose(standPos.getRotation());

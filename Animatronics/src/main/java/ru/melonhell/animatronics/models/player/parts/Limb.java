@@ -3,12 +3,11 @@ package ru.melonhell.animatronics.models.player.parts;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
-import org.apache.commons.math3.geometry.euclidean.threed.RotationConvention;
-import org.apache.commons.math3.geometry.euclidean.threed.Vector3D;
+import org.apache.commons.geometry.euclidean.threed.Vector3D;
+import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation;
 import org.bukkit.Location;
 import org.bukkit.util.Vector;
 import ru.melonhell.animatronics.math.MathShit;
-import ru.melonhell.animatronics.math.Rotation;
 import ru.melonhell.animatronics.models.simple.MiniSkullModel;
 import ru.melonhell.animatronics.models.stand.factory.ModelStandFactory;
 
@@ -18,16 +17,16 @@ public class Limb implements IBodyPartWithBend {
     @Getter(AccessLevel.NONE)
     private final MiniSkullModel[] miniSkulls;
     private Location location;
-    private Rotation rotation;
+    private QuaternionRotation rotation;
     private Vector axis;
     private boolean isRight;
     private double bendAngle = 0;
 
     public Limb(ModelStandFactory modelStandFactory, Location location, Vector axis, boolean isRight) {
-        this(modelStandFactory, location, axis, Rotation.IDENTITY, isRight);
+        this(modelStandFactory, location, axis, QuaternionRotation.identity(), isRight);
     }
 
-    public Limb(ModelStandFactory modelStandFactory, Location location, Vector axis, Rotation rotation, boolean isRight) {
+    public Limb(ModelStandFactory modelStandFactory, Location location, Vector axis, QuaternionRotation rotation, boolean isRight) {
         miniSkulls = new MiniSkullModel[4];
         this.location = location;
         this.rotation = rotation;
@@ -51,7 +50,7 @@ public class Limb implements IBodyPartWithBend {
             }
             skull_loc = location.clone().add(MathShit.polarRotate3D(pos_x, pos_y, pos_z, rotation));
             double angle = h < 2 ? bendAngle : 0;
-            miniSkulls[h] = new MiniSkullModel(modelStandFactory, skull_loc, new Rotation(Vector3D.PLUS_I, angle, RotationConvention.VECTOR_OPERATOR).applyTo(rotation));
+            miniSkulls[h] = new MiniSkullModel(modelStandFactory, skull_loc, QuaternionRotation.fromAxisAngle(Vector3D.of(1, 0, 0), angle).multiply(rotation));
         }
     }
 
@@ -81,7 +80,7 @@ public class Limb implements IBodyPartWithBend {
             }
             skull_loc = location.clone().add(MathShit.polarRotate3D(pos_x, pos_y, pos_z, rotation));
             double angle = h < 2 ? bendAngle : 0;
-            miniSkulls[h].teleport(skull_loc, new Rotation(Vector3D.PLUS_I, angle, RotationConvention.VECTOR_OPERATOR).applyTo(rotation));
+            miniSkulls[h].teleport(skull_loc, QuaternionRotation.fromAxisAngle(Vector3D.of(1, 0, 0), angle).multiply(rotation));
         }
 
     }
