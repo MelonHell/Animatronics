@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics.init;
+package ru.melonhell.animatronics.app;
 
 import ru.spliterash.springspigot.init.SpringSpigotPlugin;
 

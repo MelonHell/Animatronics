@@ -5,7 +5,10 @@ import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.springframework.stereotype.Component;
+import ru.melonhell.meloncore.packetwrapper.PacketWrapperService;
+import ru.melonhell.meloncore.packetwrapper.packets.clientbound.entityDestroy.EntityDestroyWrapper;
 
+import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
@@ -13,11 +16,12 @@ import java.util.List;
 @Component
 public class Hider {
 
+    private final PacketWrapperService packetWrapperService;
 //    private final SenderContainer senderContainer;
 
     public void hide(Player player) {
-        List<? extends Player> other = Bukkit.getOnlinePlayers().stream().filter(p -> !p.equals(player)).toList();
-//        senderContainer.destroySender().send(player.getEntityId(), other);
+        List<Player> other = Bukkit.getOnlinePlayers().stream().filter(p -> !p.equals(player)).map(p -> (Player) p).toList();
+        packetWrapperService.send(new EntityDestroyWrapper(player.getEntityId()), other);
     }
 
     public void show(Player player) {
