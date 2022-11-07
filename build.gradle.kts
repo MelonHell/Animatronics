@@ -1,4 +1,5 @@
 plugins {
+    kotlin("jvm") version "1.7.20"
     java
     id("io.freefair.lombok") version "6.5.0.3"
     id("com.github.johnrengelman.shadow") version "7.1.2"
@@ -6,7 +7,7 @@ plugins {
 }
 
 bukkit {
-    main = "ru.melonhell.animatronics.app.AnimatronicsPlugin"
+    main = "ru.melonhell.animatronics2.legacy.app.AnimatronicsPlugin"
     apiVersion = "1.13"
     authors = listOf("MelonHell")
     depend = listOf("SpringSpigot", "MelonCore", "ProtocolLib")
@@ -14,6 +15,7 @@ bukkit {
 }
 
 allprojects {
+    apply(plugin = "kotlin")
     apply(plugin = "java")
     apply(plugin = "io.freefair.lombok")
 
@@ -60,7 +62,7 @@ dependencies {
 tasks {
     register<com.github.jengelman.gradle.plugins.shadow.tasks.ConfigureShadowRelocation>("relocateShadowJar") {
         target = shadowJar.get()
-        prefix = "ru.melonhell.animatronics.libs"
+        prefix = "ru.melonhell.animatronics2.libs"
     }
 
     shadowJar {
