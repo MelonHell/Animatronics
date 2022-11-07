@@ -1,0 +1,145 @@
+package ru.melonhell.animatronics2.legacy.animation.reader
+
+import com.google.gson.Gson
+import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
+import org.bukkit.util.Vector
+import ru.melonhell.animatronics2.legacy.animation.reader.useful_shit.Ease
+import ru.melonhell.animatronics2.legacy.animation.reader.useful_shit.Keyframe
+import ru.melonhell.animatronics2.legacy.animation.reader.useful_shit.RawKeyframe
+import ru.melonhell.animatronics2.legacy.animation.reader.useful_shit.miproject.MiProject
+import ru.melonhell.animatronics2.legacy.animation.reader.useful_shit.miproject.timeline.TimelineKeyframe
+import ru.melonhell.animatronics2.legacy.math.MathShit
+import ru.melonhell.animatronics2.legacy.models.pose.PlayerModelPose
+import java.io.Reader
+import java.nio.file.Files
+import java.nio.file.Paths
+import java.util.stream.Collectors
+
+class MineImatorAnimReader(
+    path: String,
+    private val charId: String,
+    override val frames: Int,
+    override val isCycle: Boolean
+) : IAnimReader {
+    private val miProject: MiProject
+
+    override val tempo: Int
+
+    init {
+        val reader: Reader = Files.newBufferedReader(Paths.get(path))
+        miProject = Gson().fromJson(reader, MiProject::class.java)
+        tempo = miProject.project!!.tempo
+    }
+
+    override fun getPose(frame: Int): PlayerModelPose {
+        val timelines = miProject.timelines
+        val pose = PlayerModelPose()
+        val i = frame * miProject.project!!.tempo / 20.0
+        for (timeline in timelines!!) {
+            val keyframe = getKeyframe(i, timeline.keyframes!!) ?: continue
+            if (timeline.id == charId) {
+                pose.charPos = keyframe.pos
+                pose.charRot = keyframe.rot
+            }
+            if (timeline.type == "bodypart" && timeline.partOf == charId) {
+                val modelPartName = timeline.modelPartName
+                when (modelPartName) {
+                    "head" -> {
+                        pose.headPos = keyframe.pos
+                        pose.headRot = keyframe.rot
+                    }
+
+                    "body" -> {
+                        pose.bodyPos = keyframe.pos
+                        pose.bodyRot = keyframe.rot
+                        pose.bodyBend = keyframe.bend
+                    }
+
+                    "left_leg" -> {
+                        pose.lLegPos = keyframe.pos
+                        pose.lLegRot = keyframe.rot
+                        pose.lLegBend = keyframe.bend
+                    }
+
+                    "right_leg" -> {
+                        pose.rLegPos = keyframe.pos
+                        pose.rLegRot = keyframe.rot
+                        pose.rLegBend = keyframe.bend
+                    }
+
+                    "left_arm" -> {
+                        pose.lArmPos = keyframe.pos
+                        pose.lArmRot = keyframe.rot
+                        pose.lArmBend = keyframe.bend
+                    }
+
+                    "right_arm" -> {
+                        pose.rArmPos = keyframe.pos
+                        pose.rArmRot = keyframe.rot
+                        pose.rArmBend = keyframe.bend
+                    }
+                }
+            }
+        }
+        return pose
+    }
+
+    private fun getKeyframe(frame: Double, timelineKeyframes: Map<String, TimelineKeyframe>): Keyframe? {
+        val keys = timelineKeyframes.keys.stream().map { s: String? -> s!!.toInt() }.collect(Collectors.toList())
+        if (keys.size == 0) return null
+        keys.sort()
+        var keyframe: RawKeyframe? = null
+        if (frame == 0.0 || keys.size == 1) // Если кадр первый или единственный
+            keyframe = getRawKeyframe(
+                timelineKeyframes,
+                keys[0]
+            ) else if (frame >= keys[keys.size - 1]) // Если кадр после последнего
+            keyframe = getRawKeyframe(timelineKeyframes, keys[keys.size - 1]) else for (i in 1 until keys.size) {
+            // Остальные кадры
+            if (keys[i].toDouble() == frame) {
+                keyframe = getRawKeyframe(timelineKeyframes, keys[i])
+                break
+            } else if (keys[i] > frame) {
+                keyframe = getRawKeyframe(timelineKeyframes, frame, keys[i], keys[i - 1])
+                break
+            }
+        }
+        return keyframe?.let { convertZXYtoRotation(it) }
+    }
+
+    private fun convertZXYtoRotation(keyframe: RawKeyframe): Keyframe {
+        val rot: QuaternionRotation = MathShit.convertZXYtoRotation(keyframe.rot)
+        return Keyframe(keyframe.pos, rot, keyframe.bend, keyframe.transition)
+    }
+
+    private fun getRawKeyframe(timelineKeyframes: Map<String, TimelineKeyframe>, frame: Int): RawKeyframe {
+        val timelineKeyframe = timelineKeyframes[frame.toString()]!!
+        val posX = timelineKeyframe.posX
+        val posY = timelineKeyframe.posZ
+        val posZ = timelineKeyframe.posY
+        val pos = Vector(posX / 16.0f, posY / 16.0f, posZ / 16.0f)
+        val rotX = timelineKeyframe.rotX
+        val rotY = timelineKeyframe.rotZ
+        val rotZ = timelineKeyframe.rotY
+        val rot = Vector(Math.toRadians(rotX), -Math.toRadians(rotY), Math.toRadians(rotZ))
+        val bend = Math.toRadians(timelineKeyframe.bendAngleX)
+        val transitionName = timelineKeyframe.transition ?: "linear"
+        return RawKeyframe(pos, rot, bend, Ease[transitionName]!!)
+    }
+
+    private fun getRawKeyframe(
+        timelineKeyframes: Map<String, TimelineKeyframe>,
+        frame: Double,
+        prev: Int,
+        next: Int
+    ): RawKeyframe {
+        val keyframePrev = getRawKeyframe(timelineKeyframes, prev)
+        val keyframeNext = getRawKeyframe(timelineKeyframes, next)
+        val rawValue = (frame - prev) / (next - prev)
+        val value = keyframePrev.transition.interpolate(rawValue)
+        val pos: Vector = MathShit.average(keyframePrev.pos, keyframeNext.pos, value)
+        val rot: Vector = MathShit.average(keyframePrev.rot, keyframeNext.rot, value)
+        val bend: Double = MathShit.average(keyframePrev.bend, keyframeNext.bend, value)
+        return RawKeyframe(pos, rot, bend, keyframePrev.transition)
+    }
+}
