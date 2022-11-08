@@ -5,7 +5,7 @@ plugins {
 }
 
 bukkit {
-    main = "ru.melonhell.animatronics2.legacy.app.AnimatronicsPlugin"
+    main = "ru.melonhell.animatronics2.app.AnimatronicsPlugin"
     apiVersion = "1.13"
     authors = listOf("MelonHell")
     depend = listOf("SpringSpigot", "MelonCore", "ProtocolLib")
@@ -15,7 +15,7 @@ bukkit {
 allprojects {
     apply(plugin = "kotlin")
 
-    version = "SNAPSHOT"
+    version = "2.0.0-SNAPSHOT"
 
     java {
         sourceCompatibility = JavaVersion.VERSION_17
