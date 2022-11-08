@@ -1,6 +1,7 @@
 package ru.melonhell.animatronics2.animation.reader
 
 import com.google.gson.Gson
+import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
 import org.bukkit.util.Vector
 import ru.melonhell.animatronics2.animation.reader.useful_shit.Ease
@@ -9,7 +10,7 @@ import ru.melonhell.animatronics2.animation.reader.useful_shit.RawKeyframe
 import ru.melonhell.animatronics2.animation.reader.useful_shit.miproject.MiProject
 import ru.melonhell.animatronics2.animation.reader.useful_shit.miproject.timeline.TimelineKeyframe
 import ru.melonhell.animatronics2.math.MathShit
-import ru.melonhell.animatronics2.models.pose.PlayerModelPose
+import ru.melonhell.animatronics2.utils.PosRot
 import java.io.Reader
 import java.nio.file.Files
 import java.nio.file.Paths
@@ -31,52 +32,50 @@ class MineImatorAnimReader(
         tempo = miProject.project!!.tempo
     }
 
-    override fun getPose(frame: Int): PlayerModelPose {
+    override fun getPose(frame: Int): Map<String, PosRot> {
         val timelines = miProject.timelines
-        val pose = PlayerModelPose()
+        val pose = HashMap<String, PosRot>()
         val i = frame * miProject.project!!.tempo / 20.0
         for (timeline in timelines!!) {
             val keyframe = getKeyframe(i, timeline.keyframes!!) ?: continue
             if (timeline.id == charId) {
-                pose.charPos = keyframe.pos
-                pose.charRot = keyframe.rot
+                pose["char"] = PosRot(keyframe.pos, keyframe.rot)
             }
             if (timeline.type == "bodypart" && timeline.partOf == charId) {
                 val modelPartName = timeline.modelPartName
                 when (modelPartName) {
                     "head" -> {
-                        pose.headPos = keyframe.pos
-                        pose.headRot = keyframe.rot
+                        pose["head"] = PosRot(keyframe.pos, keyframe.rot)
                     }
 
                     "body" -> {
-                        pose.bodyPos = keyframe.pos
-                        pose.bodyRot = keyframe.rot
-                        pose.bodyBend = keyframe.bend
+                        pose["bodyBottom"] = PosRot(keyframe.pos, keyframe.rot)
+                        val bendRot = QuaternionRotation.fromAxisAngle(Vector3D.of(1.0, 0.0, 0.0), keyframe.bend)
+                        pose["bodyTop"] = PosRot(Vector(), bendRot)
                     }
 
                     "left_leg" -> {
-                        pose.lLegPos = keyframe.pos
-                        pose.lLegRot = keyframe.rot
-                        pose.lLegBend = keyframe.bend
+                        pose["leftLegTop"] = PosRot(keyframe.pos, keyframe.rot)
+                        val bendRot = QuaternionRotation.fromAxisAngle(Vector3D.of(1.0, 0.0, 0.0), keyframe.bend)
+                        pose["leftLegBottom"] = PosRot(Vector(), bendRot)
                     }
 
                     "right_leg" -> {
-                        pose.rLegPos = keyframe.pos
-                        pose.rLegRot = keyframe.rot
-                        pose.rLegBend = keyframe.bend
+                        pose["rightLegTop"] = PosRot(keyframe.pos, keyframe.rot)
+                        val bendRot = QuaternionRotation.fromAxisAngle(Vector3D.of(1.0, 0.0, 0.0), keyframe.bend)
+                        pose["rightLegBottom"] = PosRot(Vector(), bendRot)
                     }
 
                     "left_arm" -> {
-                        pose.lArmPos = keyframe.pos
-                        pose.lArmRot = keyframe.rot
-                        pose.lArmBend = keyframe.bend
+                        pose["leftArmTop"] = PosRot(keyframe.pos, keyframe.rot)
+                        val bendRot = QuaternionRotation.fromAxisAngle(Vector3D.of(-1.0, 0.0, 0.0), keyframe.bend)
+                        pose["leftArmBottom"] = PosRot(Vector(), bendRot)
                     }
 
                     "right_arm" -> {
-                        pose.rArmPos = keyframe.pos
-                        pose.rArmRot = keyframe.rot
-                        pose.rArmBend = keyframe.bend
+                        pose["rightArmTop"] = PosRot(keyframe.pos, keyframe.rot)
+                        val bendRot = QuaternionRotation.fromAxisAngle(Vector3D.of(-1.0, 0.0, 0.0), keyframe.bend)
+                        pose["rightArmBottom"] = PosRot(Vector(), bendRot)
                     }
                 }
             }

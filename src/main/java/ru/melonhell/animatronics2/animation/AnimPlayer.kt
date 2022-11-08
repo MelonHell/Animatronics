@@ -7,7 +7,6 @@ import org.bukkit.scheduler.BukkitTask
 import ru.melonhell.animatronics2.animation.reader.IAnimReader
 import ru.melonhell.animatronics2.models.Model
 import ru.melonhell.animatronics2.models.player.PlayerModel
-import ru.melonhell.animatronics2.models.pose.PlayerModelPose
 
 class AnimPlayer(
     private val model: Model,
@@ -45,7 +44,7 @@ class AnimPlayer(
 
     private fun loadFrame(frame: Int) {
         val pose = animationReader.getPose(frame)
-        if (pose is PlayerModelPose && model is PlayerModel) {
+        if (model is PlayerModel) {
             model.loadPose(pose, location)
         } else {
             throw RuntimeException("Крч еблан не ту позу не той модели ты пропихнул")

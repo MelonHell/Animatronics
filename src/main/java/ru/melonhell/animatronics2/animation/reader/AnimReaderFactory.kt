@@ -1,7 +1,5 @@
 package ru.melonhell.animatronics2.animation.reader
 
-import org.bukkit.configuration.file.FileConfiguration
-import org.bukkit.configuration.file.YamlConfiguration
 import org.springframework.stereotype.Component
 import ru.melonhell.animatronics2.data.config.animation.types.AnimationData
 import java.io.File
@@ -24,13 +22,6 @@ class AnimReaderFactory {
             } catch (e: Exception) {
                 throw RuntimeException(e)
             }
-        }
-        if ("Legacy".equals(type, ignoreCase = true)) {
-            val fileName = args["file"] as String
-            val frames = args["frames"] as Int
-            val cycle = args["cycle"] as Boolean
-            val animFc: FileConfiguration = YamlConfiguration.loadConfiguration(File(animationFolder, fileName))
-            return PlayerDummiesAnimReader(animFc, frames, cycle)
         }
         throw RuntimeException("Неизвестный тип AnimationReader")
     }

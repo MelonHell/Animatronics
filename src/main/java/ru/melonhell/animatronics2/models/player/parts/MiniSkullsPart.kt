@@ -8,12 +8,12 @@ import ru.melonhell.animatronics2.models.simple.MiniSkullModel
 import ru.melonhell.animatronics2.models.stand.factory.ModelStandFactory
 import ru.melonhell.animatronics2.utils.LocRot
 
-class SkullsPart @JvmOverloads constructor(
+class MiniSkullsPart(
     modelStandFactory: ModelStandFactory,
     override var location: Location,
     override var center: Vector,
     override var offset: Vector,
-    override var rotation: QuaternionRotation = QuaternionRotation.identity(),
+    override var rotation: QuaternionRotation,
     val sizeX: Int,
     val sizeY: Int,
     val sizeZ: Int
