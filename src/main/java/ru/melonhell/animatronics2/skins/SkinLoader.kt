@@ -37,7 +37,11 @@ class SkinLoader(
     fun loadSkin(playerModel: PlayerModel, player: Player, defaultSkin: String?) {
         val texture: String? = SkinUtils.getSkin(player)
         var skinName: String? = "steve" // Steve skin
-        if (texture != null) skinName = dataConverter.minecraftUrlToName(dataConverter.textureToUrl(texture))
+        if (texture != null) {
+            val skinUrl = dataConverter.textureToUrl(texture)
+            playerModel.setSkin(skinUrl)
+            skinName = dataConverter.minecraftUrlToName(skinUrl)
+        }
         if (hasSkin(skinName)) {
             loadSkin(playerModel, skinName)
         } else {
@@ -123,12 +127,12 @@ class SkinLoader(
         //leftArm
         for (h in 0..2) {
             val texture = fileConfiguration.getString(String.format("leftArm.%d.%d.%d", 0, h, 0))!!
-            (playerModel.getPart("leftArmBottom") as MiniSkullsPart).setMiniSkullTexture(
-                0,
-                h,
-                0,
-                dataConverter.nameToTexture(texture)
-            )
+//            (playerModel.getPart("leftArmBottom") as MiniSkullsPart).setMiniSkullTexture(
+//                0,
+//                h,
+//                0,
+//                dataConverter.nameToTexture(texture)
+//            )
             (playerModel.getPart("leftArmTop") as MiniSkullsPart).setMiniSkullTexture(
                 0,
                 h - 1,

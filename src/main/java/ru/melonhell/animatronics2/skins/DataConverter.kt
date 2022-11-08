@@ -13,21 +13,19 @@ class DataConverter {
         return Base64.getEncoder().encodeToString(textureRaw.toByteArray())
     }
 
+    fun urlToTexture(url: String): String {
+        val textureRaw = "{\"textures\" : {\"SKIN\" : {\"url\" : \"$url\"}}}"
+        return Base64.getEncoder().encodeToString(textureRaw.toByteArray())
+    }
+
     fun minecraftUrlToName(url: String?): String {
         return url!!.replace("http://textures.minecraft.net/texture/", "")
     }
 
-    fun textureToUrl(texture: String?): String? {
-        if (texture == null) return null
+    fun textureToUrl(texture: String): String {
         val decodedValue = Base64.getDecoder().decode(texture)
-        var decoded: String? = null
-        try {
-            decoded = String(decodedValue, StandardCharsets.UTF_8)
-        } catch (e: UnsupportedEncodingException) {
-            e.printStackTrace()
-        }
-        val parser = JsonParser()
-        val rootObj = parser.parse(decoded).asJsonObject
+        val decoded = String(decodedValue, StandardCharsets.UTF_8)
+        val rootObj = JsonParser().parse(decoded).asJsonObject
         return rootObj.getAsJsonObject("textures").getAsJsonObject("SKIN")["url"].asString
     }
 }

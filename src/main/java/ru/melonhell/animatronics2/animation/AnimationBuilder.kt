@@ -16,7 +16,7 @@ import java.util.function.Consumer
 class AnimationBuilder(
     private val skinLoader: SkinLoader,
     private val modelStandFactory: ModelStandFactory,
-    private val animationFactory: AnimationFactory
+    private val animationFactory: AnimationFactory,
 ) {
     var animationData: IAnimationData? = null
     var location: Location? = null

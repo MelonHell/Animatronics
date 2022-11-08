@@ -9,7 +9,10 @@ import ru.melonhell.animatronics2.models.Model
 import ru.melonhell.animatronics2.models.player.parts.Head
 import ru.melonhell.animatronics2.models.player.parts.IBodyPart
 import ru.melonhell.animatronics2.models.player.parts.MiniSkullsPart
+import ru.melonhell.animatronics2.models.player.parts.MiniSkullsPart2
 import ru.melonhell.animatronics2.models.stand.factory.ModelStandFactory
+import ru.melonhell.animatronics2.texture.uv.UvConverterAction
+import ru.melonhell.animatronics2.texture.uv.UvConverterData
 import ru.melonhell.animatronics2.utils.LocRot
 import ru.melonhell.animatronics2.utils.PosRot
 
@@ -99,13 +102,28 @@ class PlayerModel(
         )
         parents["leftArmTop"] = "bodyTop"
 
-        parts["leftArmBottom"] = MiniSkullsPart(
+//        parts["leftArmBottom"] = MiniSkullsPart(
+//            modelStandFactory,
+//            location.clone().add(0.375, 1.375, 0.0),
+//            Vector(0.0, 0.125, 0.0),
+//            Vector(0.0, -0.25, 0.0),
+//            QuaternionRotation.identity(),
+//            1, 2, 1
+//        )
+        parts["leftArmBottom"] = MiniSkullsPart2(
             modelStandFactory,
             location.clone().add(0.375, 1.375, 0.0),
             Vector(0.0, 0.125, 0.0),
             Vector(0.0, -0.25, 0.0),
             QuaternionRotation.identity(),
-            1, 2, 1
+            listOf(
+                MiniSkullsPart2.MiniSkullData(Vector(0.0, 0.125, 0.0), UvConverterData(actions = listOf(
+                    UvConverterAction(0, 0, 64, 64, 0, 0, 64, 64)
+                ))),
+                MiniSkullsPart2.MiniSkullData(Vector(0.0, -0.125, 0.0), UvConverterData(actions = listOf(
+                    UvConverterAction(0, 0, 64, 64, 0, 0, 64, 64)
+                )))
+            )
         )
         parents["leftArmBottom"] = "leftArmTop"
 
@@ -202,4 +220,9 @@ class PlayerModel(
     }
 
     fun getPart(name: String): IBodyPart? = parts[name]
+    fun setSkin(skinUrl: String) {
+        parts.values.forEach {
+            if (it is MiniSkullsPart2) it.setSkin(skinUrl)
+        }
+    }
 }

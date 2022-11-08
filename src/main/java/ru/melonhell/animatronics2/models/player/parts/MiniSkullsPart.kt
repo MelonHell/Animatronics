@@ -7,6 +7,7 @@ import ru.melonhell.animatronics2.math.MathShit
 import ru.melonhell.animatronics2.models.simple.MiniSkullModel
 import ru.melonhell.animatronics2.models.stand.factory.ModelStandFactory
 import ru.melonhell.animatronics2.utils.LocRot
+import java.awt.image.BufferedImage
 
 class MiniSkullsPart(
     modelStandFactory: ModelStandFactory,
@@ -62,6 +63,10 @@ class MiniSkullsPart(
             location.clone().add(MathShit.polarRotate3D(posX, posY, posZ, this.rotation)),
             rotation
         )
+    }
+
+    fun setSkin(skin: BufferedImage) {
+
     }
 
     fun setMiniSkullTexture(ix: Int, iy: Int, iz: Int, texture: String?) {

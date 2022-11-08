@@ -29,6 +29,7 @@ allprojects {
         maven("https://jitpack.io/") // NoteBlockAPI
         maven("https://repo.aikar.co/content/groups/aikar/") // ACF
         maven("https://repo.dmulloy2.net/repository/public/") // ProtocolLib
+        maven("https://repo.inventivetalent.org/repository/public/") // MineSkinClient
         maven {
             url = uri("https://nexus.spliterash.ru/repository/all/")
             credentials {
@@ -49,6 +50,7 @@ dependencies {
 
     implementation("co.aikar:acf-paper:0.5.1-SNAPSHOT")
     implementation("de.exlll:configlib-bukkit:2.2.0")
+    implementation("com.github.InventivetalentDev:MineskinClient:1.2.4-SNAPSHOT")
 
     implementation("org.apache.commons:commons-geometry-euclidean:1.0")
     implementation("org.apache.httpcomponents:httpclient:4.5.13")

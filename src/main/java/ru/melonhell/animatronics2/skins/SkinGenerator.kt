@@ -4,7 +4,8 @@ import org.bukkit.Bukkit
 import org.bukkit.configuration.file.FileConfiguration
 import org.springframework.stereotype.Component
 import ru.melonhell.animatronics2.legacy.ConfigManager
-import ru.melonhell.animatronics2.skins.uploaders.ISkinUploader
+import ru.melonhell.animatronics2.texture.uploaders.MineSkinNewUploader
+import ru.melonhell.animatronics2.texture.uploaders.SkinUploader
 import java.awt.image.BufferedImage
 import java.io.IOException
 import java.net.URL
@@ -12,7 +13,7 @@ import javax.imageio.ImageIO
 
 @Component
 class SkinGenerator(
-    private val skinUploader: ISkinUploader,
+    private val skinUploader: SkinUploader,
     private val configManager: ConfigManager,
     private val dataConverter: DataConverter,
     private val textureGenerator: TextureGenerator
@@ -76,20 +77,16 @@ class SkinGenerator(
         }).start()
     }
 
-    private fun generateBodyPart(sourceSkin: BufferedImage, bodyPart: BodyPart, fileConfiguration: FileConfiguration?) {
+    private fun generateBodyPart(sourceSkin: BufferedImage, bodyPart: BodyPart, fileConfiguration: FileConfiguration) {
         for (w in 0 until bodyPart.width) {
             for (h in 0 until bodyPart.height) {
                 for (d in 0 until bodyPart.depth) {
                     val bodyPartTextureMap = BodyPartTextureMap(bodyPart, w, h, d)
                     val image = textureGenerator.generateSkinPart(sourceSkin, bodyPartTextureMap)
                     val path = bodyPart.camelName + "." + w + "." + h + "." + d
-                    val partTextureName = dataConverter.minecraftUrlToName(
-                        dataConverter.textureToUrl(
-                            skinUploader.upload(image)!!.value
-                        )
-                    )
+                    val partTextureName = dataConverter.minecraftUrlToName(skinUploader.upload(image).get())
                     Bukkit.getLogger().info("Uploaded $path")
-                    fileConfiguration!![path] = partTextureName
+                    fileConfiguration[path] = partTextureName
                 }
             }
         }
