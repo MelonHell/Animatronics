@@ -72,28 +72,33 @@ class SkinLoader(
             for (h in 0..2) {
                 val texture = fileConfiguration.getString(String.format("body.%d.%d.%d", w, h, 0))!!
                 //dummy.getBody().miniSkulls[w][h][0].setTexture(DataConverter.nameToTexture(texture, version));
-                playerModel.body.setMiniSkullTexture(w, h, dataConverter.nameToTexture(texture))
+                playerModel.bodyBottom.setMiniSkullTexture(w, h, 0, dataConverter.nameToTexture(texture))
+                playerModel.bodyTop.setMiniSkullTexture(w, h-1, 0, dataConverter.nameToTexture(texture))
             }
         }
         //leftLeg
         for (h in 0..2) {
             val texture = fileConfiguration.getString(String.format("leftLeg.%d.%d.%d", 0, h, 0))!!
-            playerModel.lLeg.setMiniSkullTexture(h, dataConverter.nameToTexture(texture))
+            playerModel.lLegBottom.setMiniSkullTexture(0, h, 0, dataConverter.nameToTexture(texture))
+            playerModel.lLegTop.setMiniSkullTexture(0, h-1, 0, dataConverter.nameToTexture(texture))
         }
         //rightLeg
         for (h in 0..2) {
             val texture = fileConfiguration.getString(String.format("rightLeg.%d.%d.%d", 0, h, 0))!!
-            playerModel.rLeg.setMiniSkullTexture(h, dataConverter.nameToTexture(texture))
+            playerModel.rLegBottom.setMiniSkullTexture(0, h, 0, dataConverter.nameToTexture(texture))
+            playerModel.rLegTop.setMiniSkullTexture(0, h-1, 0, dataConverter.nameToTexture(texture))
         }
         //leftArm
         for (h in 0..2) {
             val texture = fileConfiguration.getString(String.format("leftArm.%d.%d.%d", 0, h, 0))!!
-            playerModel.lArm.setMiniSkullTexture(h, dataConverter.nameToTexture(texture))
+            playerModel.lArmBottom.setMiniSkullTexture(0, h, 0, dataConverter.nameToTexture(texture))
+            playerModel.lArmTop.setMiniSkullTexture(0, h-1, 0, dataConverter.nameToTexture(texture))
         }
         //rightArm
         for (h in 0..2) {
             val texture = fileConfiguration.getString(String.format("rightArm.%d.%d.%d", 0, h, 0))!!
-            playerModel.rArm.setMiniSkullTexture(h, dataConverter.nameToTexture(texture))
+            playerModel.rArmBottom.setMiniSkullTexture(0, h, 0, dataConverter.nameToTexture(texture))
+            playerModel.rArmTop.setMiniSkullTexture(0, h-1, 0, dataConverter.nameToTexture(texture))
         }
     }
 }

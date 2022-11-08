@@ -10,7 +10,7 @@ class Head(
     modelStandFactory: ModelStandFactory,
     override var location: Location,
     override var center: Vector,
-    override var clip: Vector,
+    override var offset: Vector,
     override var rotation: QuaternionRotation = QuaternionRotation.identity()
 ) : IBodyPart {
     private val skullModel = SkullModel(modelStandFactory, location, rotation)

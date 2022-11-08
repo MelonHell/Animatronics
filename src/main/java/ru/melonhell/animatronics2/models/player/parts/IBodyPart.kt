@@ -7,7 +7,7 @@ import org.bukkit.util.Vector
 interface IBodyPart {
     var location: Location
     var center: Vector
-    var clip: Vector
+    var offset: Vector
     var rotation: QuaternionRotation
     fun remove()
     fun update()
