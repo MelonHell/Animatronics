@@ -7,7 +7,7 @@ import ru.melonhell.animatronics2.animation.member.IHumanAnimationMember
 import ru.melonhell.animatronics2.animation.member.PlayerAnimationMember
 import ru.melonhell.animatronics2.legacy.ConfigManager
 import ru.melonhell.animatronics2.models.player.PlayerModel
-import ru.melonhell.animatronics2.models.player.parts.Head
+import ru.melonhell.animatronics2.parts.types.head.Head
 import ru.melonhell.animatronics2.models.player.parts.MiniSkullsPart
 import ru.melonhell.animatronics2.utils.SkinUtils
 import java.util.*

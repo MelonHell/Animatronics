@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics2.models.player.parts
+package ru.melonhell.animatronics2.parts.types.miniSkull
 
 import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
 import org.bukkit.Location
@@ -7,6 +7,7 @@ import ru.melonhell.animatronics2.api.AnimatronicsAPI
 import ru.melonhell.animatronics2.math.MathShit
 import ru.melonhell.animatronics2.models.simple.MiniSkullModel
 import ru.melonhell.animatronics2.models.stand.factory.ModelStandFactory
+import ru.melonhell.animatronics2.parts.IBodyPart
 import ru.melonhell.animatronics2.skins.DataConverter
 import ru.melonhell.animatronics2.texture.cache.SkinCacheImpl
 import ru.melonhell.animatronics2.texture.uv.UvConverterData

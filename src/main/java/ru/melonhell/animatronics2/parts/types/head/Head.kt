@@ -1,10 +1,11 @@
-package ru.melonhell.animatronics2.models.player.parts
+package ru.melonhell.animatronics2.parts.types.head
 
 import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
 import org.bukkit.Location
 import org.bukkit.util.Vector
 import ru.melonhell.animatronics2.models.simple.SkullModel
 import ru.melonhell.animatronics2.models.stand.factory.ModelStandFactory
+import ru.melonhell.animatronics2.parts.IBodyPart
 
 class Head(
     modelStandFactory: ModelStandFactory,

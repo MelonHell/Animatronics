@@ -6,10 +6,10 @@ import org.bukkit.Location
 import org.bukkit.util.Vector
 import ru.melonhell.animatronics2.math.MathShit
 import ru.melonhell.animatronics2.models.Model
-import ru.melonhell.animatronics2.models.player.parts.Head
-import ru.melonhell.animatronics2.models.player.parts.IBodyPart
+import ru.melonhell.animatronics2.parts.types.head.Head
+import ru.melonhell.animatronics2.parts.IBodyPart
 import ru.melonhell.animatronics2.models.player.parts.MiniSkullsPart
-import ru.melonhell.animatronics2.models.player.parts.MiniSkullsPart2
+import ru.melonhell.animatronics2.parts.types.miniSkull.MiniSkullsPart2
 import ru.melonhell.animatronics2.models.stand.factory.ModelStandFactory
 import ru.melonhell.animatronics2.texture.uv.UvConverterAction
 import ru.melonhell.animatronics2.texture.uv.UvConverterData
@@ -102,14 +102,6 @@ class PlayerModel(
         )
         parents["leftArmTop"] = "bodyTop"
 
-//        parts["leftArmBottom"] = MiniSkullsPart(
-//            modelStandFactory,
-//            location.clone().add(0.375, 1.375, 0.0),
-//            Vector(0.0, 0.125, 0.0),
-//            Vector(0.0, -0.25, 0.0),
-//            QuaternionRotation.identity(),
-//            1, 2, 1
-//        )
         parts["leftArmBottom"] = MiniSkullsPart2(
             modelStandFactory,
             location.clone().add(0.375, 1.375, 0.0),

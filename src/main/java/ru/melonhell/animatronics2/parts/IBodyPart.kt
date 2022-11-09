@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics2.models.player.parts
+package ru.melonhell.animatronics2.parts
 
 import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
 import org.bukkit.Location
