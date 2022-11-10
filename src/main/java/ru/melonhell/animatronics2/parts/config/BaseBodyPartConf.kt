@@ -5,12 +5,12 @@ import com.fasterxml.jackson.annotation.JsonSubTypes.Type
 import com.fasterxml.jackson.annotation.JsonTypeInfo
 import org.bukkit.util.Vector
 import ru.melonhell.animatronics2.parts.types.head.HeadConf
-import ru.melonhell.animatronics2.parts.types.miniSkull.MiniSkullPart2Conf
+import ru.melonhell.animatronics2.parts.types.miniSkullsPart.MiniSkullsPartConf
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "type")
 @JsonSubTypes(
-    Type(value = HeadConf::class, name = "HEAD"),
-    Type(value = MiniSkullPart2Conf::class, name = "MINI_SKULL"),
+    Type(value = HeadConf::class, name = "Head"),
+    Type(value = MiniSkullsPartConf::class, name = "MiniSkullsPart"),
 )
 abstract class BaseBodyPartConf(
     var center: Vector = Vector(),

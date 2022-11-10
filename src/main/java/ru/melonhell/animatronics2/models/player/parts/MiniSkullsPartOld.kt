@@ -6,11 +6,11 @@ import org.bukkit.util.Vector
 import ru.melonhell.animatronics2.math.MathShit
 import ru.melonhell.animatronics2.models.simple.MiniSkullModel
 import ru.melonhell.animatronics2.models.stand.factory.ModelStandFactory
-import ru.melonhell.animatronics2.parts.IBodyPart
+import ru.melonhell.animatronics2.parts.Part
 import ru.melonhell.animatronics2.utils.LocRot
 import java.awt.image.BufferedImage
 
-class MiniSkullsPart(
+class MiniSkullsPartOld(
     modelStandFactory: ModelStandFactory,
     override var location: Location,
     override var center: Vector,
@@ -19,7 +19,7 @@ class MiniSkullsPart(
     val sizeX: Int,
     val sizeY: Int,
     val sizeZ: Int
-) : IBodyPart {
+) : Part {
     private val SKULL_SIZE = 0.25
     private val HALF_SKULL_SIZE = SKULL_SIZE / 2.0
     private val miniSkulls: Array<Array<Array<MiniSkullModel>>>

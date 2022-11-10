@@ -1,25 +1,25 @@
-package ru.melonhell.animatronics2.parts.types.miniSkull
+package ru.melonhell.animatronics2.parts.types.miniSkullsPart
 
 import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
 import org.bukkit.Location
 import org.bukkit.util.Vector
 import org.springframework.stereotype.Component
 import ru.melonhell.animatronics2.models.stand.factory.ModelStandFactory
-import ru.melonhell.animatronics2.parts.IBodyPart
-import ru.melonhell.animatronics2.parts.factory.AbstractBodyPartFactory
+import ru.melonhell.animatronics2.parts.Part
+import ru.melonhell.animatronics2.parts.factory.AbstractPartFactory
 
 @Component
-class MiniSkullFactory(
+class MiniSkullsPartFactory(
     private val modelStandFactory: ModelStandFactory
-) : AbstractBodyPartFactory<MiniSkullPart2Conf>() {
-    override fun create(conf: MiniSkullPart2Conf, location: Location, offset: Vector?, center: Vector?): IBodyPart {
-        return MiniSkullsPart2(
+) : AbstractPartFactory<MiniSkullsPartConf>() {
+    override fun create(conf: MiniSkullsPartConf, location: Location, offset: Vector?, center: Vector?): Part {
+        return MiniSkullsPart(
             modelStandFactory,
             location,
             center ?: conf.center,
             offset ?: conf.offset,
             QuaternionRotation.identity(),
-            conf.skulls.map { MiniSkullsPart2.MiniSkullData(it.offset, it.uv) }
+            conf.skulls.map { MiniSkullsPart.MiniSkullData(it.offset, it.uv) }
         );
     }
 }

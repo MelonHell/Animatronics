@@ -9,8 +9,8 @@ import ru.melonhell.animatronics2.data.config.animation.IAnimationData
 import ru.melonhell.animatronics2.data.folder.AnimationDataGetter
 import ru.melonhell.animatronics2.models.Model
 import ru.melonhell.animatronics2.models.stand.factory.ModelStandFactory
-import ru.melonhell.animatronics2.skins.SkinLoader
 import ru.melonhell.animatronics2.sounds.SoundPlayerFactory
+import ru.melonhell.animatronics2.texture.skin.SkinLoader
 
 @Component
 class AnimationFactory(

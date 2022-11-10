@@ -1,9 +1,8 @@
-package ru.melonhell.animatronics2.parts.types.miniSkull
+package ru.melonhell.animatronics2.parts.types.miniSkullsPart
 
 import ru.melonhell.animatronics2.parts.config.BaseBodyPartConf
 import ru.melonhell.animatronics2.parts.config.SkullConf
 
-class MiniSkullPart2Conf(
+class MiniSkullsPartConf(
     var skulls: List<SkullConf> = listOf()
-) : BaseBodyPartConf() {
-}
+) : BaseBodyPartConf()

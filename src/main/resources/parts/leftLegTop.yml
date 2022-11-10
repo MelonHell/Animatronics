@@ -1,0 +1,50 @@
+type: "MiniSkullsPart"
+center:
+  x: 0
+  y: 0.25
+  z: 0
+offset:
+  x: 0.125
+  y: 0.75
+  z: 0
+skulls:
+  - offset:
+      x: 0
+      y: 0.125
+      z: 0
+    uv:
+      srcSize: 64, 64
+      resSize: 64, 64
+      actions:
+        - "20, 48, 24, 52 | 8, 0, 16, 8 | 0.0, NONE" # MAIN TOP
+        - "20, 56, 24, 60 | 16, 0, 24, 8 | 0.0, NONE" # MAIN BOTTOM
+        - "16, 52, 20, 56 | 0, 8, 8, 16 | 0.0, NONE" # MAIN RIGHT
+        - "20, 52, 24, 56 | 8, 8, 16, 16 | 0.0, NONE" # MAIN FRONT
+        - "24, 52, 28, 56 | 16, 8, 24, 16 | 0.0, NONE" # MAIN LEFT
+        - "28, 52, 32, 56 | 24, 8, 32, 16 | 0.0, NONE" # MAIN RIGHT
+        - "4, 48, 8, 52 | 40, 0, 48, 8 | 0.0, NONE" # OVERLAY TOP
+        - "0, 0, 4, 4 | 48, 0, 56, 8 | 0.0, NONE" # OVERLAY BOTTOM
+        - "0, 52, 4, 56 | 32, 8, 40, 16 | 0.0, NONE" # OVERLAY RIGHT
+        - "4, 52, 8, 56 | 40, 8, 48, 16 | 0.0, NONE" # OVERLAY FRONT
+        - "8, 52, 12, 56 | 48, 8, 56, 16 | 0.0, NONE" # OVERLAY LEFT
+        - "12, 52, 16, 56 | 56, 8, 64, 16 | 0.0, NONE" # OVERLAY RIGHT
+  - offset:
+      x: 0
+      y: -0.125
+      z: 0
+    uv:
+      srcSize: 64, 64
+      resSize: 64, 64
+      actions:
+        - "20, 56, 24, 60 | 8, 0, 16, 8 | 0.0, NONE" # MAIN TOP
+        - "20, 56, 24, 60 | 16, 0, 24, 8 | 0.0, NONE" # MAIN BOTTOM
+        - "16, 56, 20, 60 | 0, 8, 8, 16 | 0.0, NONE" # MAIN RIGHT
+        - "20, 56, 24, 60 | 8, 8, 16, 16 | 0.0, NONE" # MAIN FRONT
+        - "24, 56, 28, 60 | 16, 8, 24, 16 | 0.0, NONE" # MAIN LEFT
+        - "28, 56, 32, 60 | 24, 8, 32, 16 | 0.0, NONE" # MAIN RIGHT
+        - "0, 0, 4, 4 | 40, 0, 48, 8 | 0.0, NONE" # OVERLAY TOP
+        - "0, 0, 4, 4 | 48, 0, 56, 8 | 0.0, NONE" # OVERLAY BOTTOM
+        - "0, 56, 4, 60 | 32, 8, 40, 16 | 0.0, NONE" # OVERLAY RIGHT
+        - "4, 56, 8, 60 | 40, 8, 48, 16 | 0.0, NONE" # OVERLAY FRONT
+        - "8, 56, 12, 60 | 48, 8, 56, 16 | 0.0, NONE" # OVERLAY LEFT
+        - "12, 56, 16, 60 | 56, 8, 64, 16 | 0.0, NONE" # OVERLAY RIGHT

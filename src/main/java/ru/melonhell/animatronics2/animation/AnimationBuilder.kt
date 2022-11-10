@@ -9,7 +9,7 @@ import ru.melonhell.animatronics2.data.config.animation.IAnimationData
 import ru.melonhell.animatronics2.models.Model
 import ru.melonhell.animatronics2.models.player.PlayerModel
 import ru.melonhell.animatronics2.models.stand.factory.ModelStandFactory
-import ru.melonhell.animatronics2.skins.SkinLoader
+import ru.melonhell.animatronics2.texture.skin.SkinLoader
 import ru.melonhell.animatronics2.utils.RayTrace
 import java.util.function.Consumer
 
@@ -41,7 +41,7 @@ class AnimationBuilder(
         val models: MutableList<Model> = ArrayList()
         for (member in members) {
             if (member is IHumanAnimationMember) {
-                val playerModel = PlayerModel(modelStandFactory, newLocation)
+                val playerModel = PlayerModel(newLocation)
                 skinLoader.loadSkin(playerModel, member)
                 models.add(playerModel)
             } else {

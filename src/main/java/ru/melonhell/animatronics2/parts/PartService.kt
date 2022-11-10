@@ -6,7 +6,7 @@ import org.bukkit.plugin.java.JavaPlugin
 import org.bukkit.util.Vector
 import org.springframework.stereotype.Component
 import ru.melonhell.animatronics2.parts.config.BaseBodyPartConf
-import ru.melonhell.animatronics2.parts.factory.IBodyPartFactory
+import ru.melonhell.animatronics2.parts.factory.PartFactory
 import ru.spliterash.springspigot.json.services.YamlService
 import java.io.File
 import javax.annotation.PostConstruct
@@ -15,7 +15,7 @@ import javax.annotation.PostConstruct
 class PartService(
     private val plugin: JavaPlugin,
     private val yamlService: YamlService,
-    private val factories: Collection<IBodyPartFactory<*>>
+    private val factories: Collection<PartFactory<*>>
 ) {
     private var parts: MutableMap<String, BaseBodyPartConf> = hashMapOf()
 
@@ -40,10 +40,10 @@ class PartService(
         loc: Location,
         offset: Vector? = null,
         center: Vector? = null
-    ): IBodyPart {
+    ): Part {
         val conf = parts[id] ?: throw RuntimeException("Пидорас сука паскуда мразь")
         val factory = factories.find { it.type.isInstance(conf) }
-                as IBodyPartFactory<BaseBodyPartConf>?
+                as PartFactory<BaseBodyPartConf>?
             ?: throw RuntimeException("Забела блядь, эксепшн на эксепшене")
 
         return factory.create(conf, loc, offset, center)

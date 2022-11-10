@@ -4,139 +4,55 @@ import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
 import org.bukkit.Location
 import org.bukkit.util.Vector
+import ru.melonhell.animatronics2.api.AnimatronicsAPI
 import ru.melonhell.animatronics2.math.MathShit
 import ru.melonhell.animatronics2.models.Model
-import ru.melonhell.animatronics2.parts.types.head.Head
-import ru.melonhell.animatronics2.parts.IBodyPart
-import ru.melonhell.animatronics2.models.player.parts.MiniSkullsPart
-import ru.melonhell.animatronics2.parts.types.miniSkull.MiniSkullsPart2
-import ru.melonhell.animatronics2.models.stand.factory.ModelStandFactory
-import ru.melonhell.animatronics2.texture.uv.UvConverterAction
-import ru.melonhell.animatronics2.texture.uv.UvConverterData
+import ru.melonhell.animatronics2.parts.Part
+import ru.melonhell.animatronics2.parts.PartService
+import ru.melonhell.animatronics2.parts.SkinPart
 import ru.melonhell.animatronics2.utils.LocRot
 import ru.melonhell.animatronics2.utils.PosRot
 
 class PlayerModel(
-    modelStandFactory: ModelStandFactory,
     var location: Location
 ) : Model {
-    private val parts: MutableMap<String, IBodyPart> = mutableMapOf()
+    private val parts: MutableMap<String, Part> = mutableMapOf()
     private val parents: MutableMap<String, String> = mutableMapOf()
 
     init {
-        parts["head"] = Head(
-            modelStandFactory,
-            location.clone().add(0.0, 1.5, 0.0),
-            Vector(0.0, 0.0, 0.0),
-            Vector(0.0, 0.375, 0.0),
-        )
+        val partService = AnimatronicsAPI.getService(PartService::class.java)
+
+        parts["head"] = partService.createPart("head", location.clone())
         parents["head"] = "bodyTop"
 
-        parts["bodyBottom"] = MiniSkullsPart(
-            modelStandFactory,
-            location.clone().add(0.0, 0.75, 0.0),
-            Vector(0.0, -0.25, 0.0),
-            Vector(0.0, 0.75, 0.0),
-            QuaternionRotation.identity(),
-            2, 2, 1
-        )
+        parts["bodyBottom"] = partService.createPart("bodyBottom", location.clone())
         parents["bodyBottom"] = "char"
 
-        parts["bodyTop"] = MiniSkullsPart(
-            modelStandFactory,
-            location.clone().add(0.0, 0.75, 0.0),
-            Vector(0.0, -0.1875, 0.0),
-            Vector(0.0, 0.375, 0.0),
-            QuaternionRotation.identity(),
-            2, 2, 1
-        )
+        parts["bodyTop"] = partService.createPart("bodyTop", location.clone())
         parents["bodyTop"] = "bodyBottom"
 
-        parts["leftLegTop"] = MiniSkullsPart(
-            modelStandFactory,
-            location.clone().add(0.125, 0.75, 0.0),
-            Vector(0.0, 0.25, 0.0),
-            Vector(0.125, 0.75, 0.0),
-            QuaternionRotation.identity(),
-            1, 2, 1
-        )
+        parts["leftLegTop"] = partService.createPart("leftLegTop", location.clone())
         parents["leftLegTop"] = "char"
 
-        parts["leftLegBottom"] = MiniSkullsPart(
-            modelStandFactory,
-            location.clone().add(0.125, 0.75, 0.0),
-            Vector(0.0, 0.1875, 0.0),
-            Vector(0.0, -0.375, 0.0),
-            QuaternionRotation.identity(),
-            1, 2, 1
-        )
+        parts["leftLegBottom"] = partService.createPart("leftLegBottom", location.clone())
         parents["leftLegBottom"] = "leftLegTop"
 
-        parts["rightLegTop"] = MiniSkullsPart(
-            modelStandFactory,
-            location.clone().add(-0.125, 0.75, 0.0),
-            Vector(0.0, 0.25, 0.0),
-            Vector(-0.125, 0.75, 0.0),
-            QuaternionRotation.identity(),
-            1, 2, 1
-        )
+        parts["rightLegTop"] = partService.createPart("rightLegTop", location.clone())
         parents["rightLegTop"] = "char"
 
-        parts["rightLegBottom"] = MiniSkullsPart(
-            modelStandFactory,
-            location.clone().add(-0.125, 0.75, 0.0),
-            Vector(0.0, 0.1875, 0.0),
-            Vector(0.0, -0.375, 0.0),
-            QuaternionRotation.identity(),
-            1, 2, 1
-        )
+        parts["rightLegBottom"] = partService.createPart("rightLegBottom", location.clone())
         parents["rightLegBottom"] = "rightLegTop"
 
-        parts["leftArmTop"] = MiniSkullsPart(
-            modelStandFactory,
-            location.clone().add(0.375, 1.375, 0.0),
-            Vector(0.0, 0.125, 0.0),
-            Vector(0.375, 0.25, 0.0),
-            QuaternionRotation.identity(),
-            1, 2, 1
-        )
+        parts["leftArmTop"] = partService.createPart("leftArmTop", location.clone())
         parents["leftArmTop"] = "bodyTop"
 
-        parts["leftArmBottom"] = MiniSkullsPart2(
-            modelStandFactory,
-            location.clone().add(0.375, 1.375, 0.0),
-            Vector(0.0, 0.125, 0.0),
-            Vector(0.0, -0.25, 0.0),
-            QuaternionRotation.identity(),
-            listOf(
-                MiniSkullsPart2.MiniSkullData(Vector(0.0, 0.125, 0.0), UvConverterData(actions = listOf(
-                    UvConverterAction(0, 0, 64, 64, 0, 0, 64, 64)
-                ))),
-                MiniSkullsPart2.MiniSkullData(Vector(0.0, -0.125, 0.0), UvConverterData(actions = listOf(
-                    UvConverterAction(0, 0, 64, 64, 0, 0, 64, 64)
-                )))
-            )
-        )
+        parts["leftArmBottom"] = partService.createPart("leftArmBottom", location.clone())
         parents["leftArmBottom"] = "leftArmTop"
 
-        parts["rightArmTop"] = MiniSkullsPart(
-            modelStandFactory,
-            location.clone().add(-0.375, 1.375, 0.0),
-            Vector(0.0, 0.125, 0.0),
-            Vector(-0.375, 0.25, 0.0),
-            QuaternionRotation.identity(),
-            1, 2, 1
-        )
+        parts["rightArmTop"] = partService.createPart("rightArmTop", location.clone())
         parents["rightArmTop"] = "bodyTop"
 
-        parts["rightArmBottom"] = MiniSkullsPart(
-            modelStandFactory,
-            location.clone().add(-0.375, 1.375, 0.0),
-            Vector(0.0, 0.125, 0.0),
-            Vector(0.0, -0.25, 0.0),
-            QuaternionRotation.identity(),
-            1, 2, 1
-        )
+        parts["rightArmBottom"] = partService.createPart("rightArmBottom", location.clone())
         parents["rightArmBottom"] = "rightArmTop"
     }
 
@@ -196,7 +112,7 @@ class PlayerModel(
     }
 
     private fun movePart(
-        part: IBodyPart,
+        part: Part,
         partPosRot: PosRot,
         parentLocRot: LocRot
     ) {
@@ -211,10 +127,10 @@ class PlayerModel(
         updatePose()
     }
 
-    fun getPart(name: String): IBodyPart? = parts[name]
+    fun getPart(name: String): Part? = parts[name]
     fun setSkin(skinUrl: String) {
         parts.values.forEach {
-            if (it is MiniSkullsPart2) it.setSkin(skinUrl)
+            if (it is SkinPart) it.setSkin(skinUrl)
         }
     }
 }

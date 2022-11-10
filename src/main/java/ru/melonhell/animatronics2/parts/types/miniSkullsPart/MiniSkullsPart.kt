@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics2.parts.types.miniSkull
+package ru.melonhell.animatronics2.parts.types.miniSkullsPart
 
 import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
 import org.bukkit.Location
@@ -7,21 +7,21 @@ import ru.melonhell.animatronics2.api.AnimatronicsAPI
 import ru.melonhell.animatronics2.math.MathShit
 import ru.melonhell.animatronics2.models.simple.MiniSkullModel
 import ru.melonhell.animatronics2.models.stand.factory.ModelStandFactory
-import ru.melonhell.animatronics2.parts.IBodyPart
-import ru.melonhell.animatronics2.skins.DataConverter
-import ru.melonhell.animatronics2.texture.cache.SkinCacheImpl
+import ru.melonhell.animatronics2.parts.SkinPart
+import ru.melonhell.animatronics2.texture.skin.SkinService
+import ru.melonhell.animatronics2.texture.skin.skinImage.UrlSkinImage
 import ru.melonhell.animatronics2.texture.uv.UvConverterData
 import ru.melonhell.animatronics2.utils.LocRot
 import java.util.stream.Collectors
 
-class MiniSkullsPart2(
+class MiniSkullsPart(
     modelStandFactory: ModelStandFactory,
     override var location: Location,
     override var center: Vector,
     override var offset: Vector,
     override var rotation: QuaternionRotation,
     miniSkullData: List<MiniSkullData>
-) : IBodyPart {
+) : SkinPart {
     private val miniSkulls: Map<MiniSkullModel, MiniSkullData>
 
     init {
@@ -50,12 +50,11 @@ class MiniSkullsPart2(
         )
     }
 
-    fun setSkin(skinUrl: String) {
-        val skinCache = AnimatronicsAPI.getService(SkinCacheImpl::class.java)
-        val dataConverter = AnimatronicsAPI.getService(DataConverter::class.java)
+    override fun setSkin(skinUrl: String) {
+        val skinService = AnimatronicsAPI.getService(SkinService::class.java)
         miniSkulls.forEach { (skull, data) ->
-            skinCache.getSkin(skinUrl, data.uvData).whenComplete { skullSkinUrl, ex ->
-                if (skullSkinUrl != null) skull.texture = dataConverter.urlToTexture(skullSkinUrl)
+            skinService.getSkin(UrlSkinImage(skinUrl), data.uvData).whenComplete { skinData, ex ->
+                if (skinData != null) skull.texture = skinData.texture
                 else if (ex != null) throw ex
             }
         }

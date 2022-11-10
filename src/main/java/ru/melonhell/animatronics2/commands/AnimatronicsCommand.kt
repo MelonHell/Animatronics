@@ -14,7 +14,6 @@ import ru.melonhell.animatronics2.data.config.RequestMessagesConfig
 import ru.melonhell.animatronics2.data.folder.AnimationDataGetter
 import ru.melonhell.animatronics2.legacy.CooldownUtils
 import ru.melonhell.animatronics2.requests.AnimationRequestSender
-import ru.melonhell.animatronics2.skins.SkinGenerator
 import javax.annotation.PostConstruct
 
 @Component
@@ -23,7 +22,6 @@ class AnimatronicsCommand(
     private val paperCommandManager: PaperCommandManager,
     private val cameraManager: CameraManager,
     private val cooldownUtils: CooldownUtils,
-    private val skinGenerator: SkinGenerator,
     private val animationFactory: ru.melonhell.animatronics2.animation.AnimationFactory,
     private val requestMessagesConfig: RequestMessagesConfig,
     private val animationRequestSender: AnimationRequestSender,
@@ -64,13 +62,6 @@ class AnimatronicsCommand(
         animationBuilder.addMember(PlayerAnimationMember(player, "steve", cameraManager))
         if (bot) animationBuilder.addMember(BotAnimationMember("steve"))
         animationBuilder.build().play()
-    }
-
-    @Subcommand("generateskin")
-    @CommandPermission("animatronics.generateskin")
-    @Syntax("<name> <url>")
-    fun generateSkin(sender: CommandSender, name: String, url: String?) {
-        skinGenerator.generateSkinFromUrl(url, name) { sender.sendMessage("skin $name generated") }
     }
 
     @Subcommand("sendrequest")
