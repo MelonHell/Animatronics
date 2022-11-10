@@ -51,10 +51,10 @@ dependencies {
     implementation("co.aikar:acf-paper:0.5.1-SNAPSHOT")
     implementation("de.exlll:configlib-bukkit:2.2.0")
     implementation("com.github.InventivetalentDev:MineskinClient:1.2.4-SNAPSHOT")
+    implementation("ru.spliterash:sql-database-sqlite-simple:1.0.0-SNAPSHOT")
+    implementation("ru.spliterash:sql-database-mysql-simple:1.0.0-SNAPSHOT")
 
     implementation("org.apache.commons:commons-geometry-euclidean:1.0")
-    implementation("org.apache.httpcomponents:httpclient:4.5.13")
-    implementation("org.apache.httpcomponents:httpmime:4.5.13")
 }
 
 tasks {

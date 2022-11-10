@@ -8,12 +8,14 @@ import org.bukkit.Location
 import org.bukkit.Material
 import org.bukkit.inventory.EquipmentSlot
 import org.bukkit.inventory.ItemStack
+import org.bukkit.inventory.meta.SkullMeta
 import org.bukkit.util.EulerAngle
 import org.bukkit.util.Vector
 import ru.melonhell.animatronics2.math.MathShit
 import ru.melonhell.animatronics2.models.stand.ModelStand
 import ru.melonhell.animatronics2.models.stand.factory.ModelStandFactory
 import ru.melonhell.animatronics2.utils.HeadUtils
+import ru.melonhell.animatronics2.utils.HeadUtils.setTexture
 
 class MiniSkullModel(
     modelStandFactory: ModelStandFactory,
@@ -48,7 +50,7 @@ class MiniSkullModel(
         metadata.isNoBasePlate = true
         stand.metadata = metadata
         val equipment = stand.equipment
-        equipment[EquipmentSlot.HAND] = ItemStack(Material.PLAYER_HEAD)
+        equipment[EquipmentSlot.HAND] = emptyHead
         stand.equipment = equipment
     }
 
@@ -98,4 +100,13 @@ class MiniSkullModel(
 
     override val size: Double
         get() = 0.25
+
+    companion object {
+        val emptyHead = ItemStack(Material.PLAYER_HEAD).apply {
+            setTexture(
+                // texture url http://textures.minecraft.net/texture/ad03b8ca791a272ec88356c56da24045811eb434368f2157aa5f593da572d93e
+                "ewogICJ0aW1lc3RhbXAiIDogMTY2ODA5MjUyMjk1NywKICAicHJvZmlsZUlkIiA6ICIwMGZiNTRiOWI4NDA0YTA0YTViMmJhMzBlYzBlYTAxMiIsCiAgInByb2ZpbGVOYW1lIiA6ICJrbGxveWQ3MCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9hZDAzYjhjYTc5MWEyNzJlYzg4MzU2YzU2ZGEyNDA0NTgxMWViNDM0MzY4ZjIxNTdhYTVmNTkzZGE1NzJkOTNlIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0="
+            )
+        }
+    }
 }

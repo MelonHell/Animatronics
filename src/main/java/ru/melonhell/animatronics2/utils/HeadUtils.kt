@@ -8,52 +8,72 @@ import org.bukkit.inventory.meta.SkullMeta
 import java.util.*
 
 object HeadUtils {
-    fun getHead(texture: String?, owner: OfflinePlayer?, displayName: String?, lore: List<String?>?): ItemStack {
+    // GameProfile
+    private val gameProfileClass = Class.forName("com.mojang.authlib.GameProfile")
+    private val gameProfileConstructor = gameProfileClass.getConstructor(UUID::class.java, String::class.java)
+    private val gameProfileGetPropertiesMethod = gameProfileClass.getMethod("getProperties")
+
+    // Property
+    private val propertyClass = Class.forName("com.mojang.authlib.properties.Property")
+    private val propertyConstructor = propertyClass.getConstructor(String::class.java, String::class.java)
+
+    // SkullMeta
+    private val metaSetProfileMethod = SkullMeta::class.java.getDeclaredMethod("setProfile", gameProfileClass)
+    private val metaProfileField = SkullMeta::class.java.getDeclaredField("profile")
+
+    @JvmOverloads
+    @JvmStatic
+    fun getHead(
+        texture: String?,
+        owner: OfflinePlayer? = null,
+        displayName: String? = null,
+        lore: List<String?>? = null
+    ): ItemStack {
         val head = createSkull()
         val skullMeta = head.itemMeta as SkullMeta? ?: return head
         if (displayName != null) skullMeta.setDisplayName(displayName)
         if (lore != null) skullMeta.lore = lore
-        setTexture(skullMeta, owner, texture)
+        skullMeta.setTexture(texture, owner)
         head.itemMeta = skullMeta
         return head
     }
 
-    private fun createSkull(): ItemStack {
+    @Suppress("DEPRECATION")
+    @JvmOverloads
+    @JvmStatic
+    fun createSkull(amount: Int = 1): ItemStack {
         return try {
-            ItemStack(Material.valueOf("PLAYER_HEAD"))
+            ItemStack(Material.valueOf("PLAYER_HEAD"), amount)
         } catch (e: IllegalArgumentException) {
-            ItemStack(Material.valueOf("SKULL_ITEM"), 1, 3.toByte().toShort())
+            ItemStack(Material.valueOf("SKULL_ITEM"), amount, 3.toShort())
         }
     }
 
-    private fun setTexture(itemStack: ItemStack, owner: OfflinePlayer, texture: String) {
-        val meta = itemStack.itemMeta as? SkullMeta ?: return
-        setTexture(meta, owner, texture)
-        itemStack.itemMeta = meta
+    @JvmOverloads
+    @JvmStatic
+    fun ItemStack.setTexture(texture: String?, owner: OfflinePlayer? = null) {
+        val meta = itemMeta as? SkullMeta ?: return
+        meta.setTexture(texture, owner)
+        itemMeta = meta
     }
 
     @Suppress("UNCHECKED_CAST")
-    private fun setTexture(meta: SkullMeta, owner: OfflinePlayer?, texture: String?) {
+    @JvmOverloads
+    @JvmStatic
+    fun SkullMeta.setTexture(texture: String?, owner: OfflinePlayer? = null) {
         if (texture == null && owner == null) return
-        val gameProfileClass = Class.forName("com.mojang.authlib.GameProfile")
-        val gameProfileConstructor = gameProfileClass.getConstructor(UUID::class.java, String::class.java)
-        val propertyClass = Class.forName("com.mojang.authlib.properties.Property")
-        val propertyConstructor = propertyClass.getConstructor(String::class.java, String::class.java)
-        val profile = gameProfileConstructor.newInstance(owner?.uniqueId ?: UUID.randomUUID(), owner?.name)
+        val profile = gameProfileConstructor.newInstance(owner?.uniqueId ?: UUID(0L, 0L), owner?.name)
 
         if (texture != null) {
-            val properties =
-                gameProfileClass.getMethod("getProperties").invoke(profile) as ForwardingMultimap<String, Any>
+            val properties = gameProfileGetPropertiesMethod.invoke(profile) as ForwardingMultimap<String, Any>
             properties.put("textures", propertyConstructor.newInstance("textures", texture))
         }
         try {
-            val metaSetProfileMethod = meta.javaClass.getDeclaredMethod("setProfile", gameProfileClass)
             metaSetProfileMethod.isAccessible = true
-            metaSetProfileMethod.invoke(meta, profile)
+            metaSetProfileMethod.invoke(this, profile)
         } catch (ex: Exception) {
-            val metaProfileField = meta.javaClass.getDeclaredField("profile")
             metaProfileField.isAccessible = true
-            metaProfileField[meta] = profile
+            metaProfileField[this] = profile
         }
     }
 }

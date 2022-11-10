@@ -13,38 +13,35 @@ skulls:
       y: 0.125
       z: 0
     uv:
-      srcSize: 64, 64
+      srcSize: 128, 128
       resSize: 64, 64
       actions:
-        - "4, 24, 8, 28 | 8, 0, 16, 8 | 0.0, NONE" # MAIN TOP
-        - "4, 24, 8, 28 | 16, 0, 24, 8 | 0.0, NONE" # MAIN BOTTOM
-        - "0, 24, 4, 28 | 0, 8, 8, 16 | 0.0, NONE" # MAIN RIGHT
-        - "4, 24, 8, 28 | 8, 8, 16, 16 | 0.0, NONE" # MAIN FRONT
-        - "8, 24, 12, 28 | 16, 8, 24, 16 | 0.0, NONE" # MAIN LEFT
-        - "12, 24, 16, 28 | 24, 8, 32, 16 | 0.0, NONE" # MAIN RIGHT
-        - "0, 0, 4, 4 | 40, 0, 48, 8 | 0.0, NONE" # OVERLAY TOP
-        - "0, 0, 4, 4 | 48, 0, 56, 8 | 0.0, NONE" # OVERLAY BOTTOM
-        - "0, 40, 4, 44 | 32, 8, 40, 16 | 0.0, NONE" # OVERLAY RIGHT
-        - "4, 40, 8, 44 | 40, 8, 48, 16 | 0.0, NONE" # OVERLAY FRONT
-        - "8, 40, 12, 44 | 48, 8, 56, 16 | 0.0, NONE" # OVERLAY LEFT
-        - "12, 40, 16, 44 | 56, 8, 64, 16 | 0.0, NONE" # OVERLAY RIGHT
+        - "8, 48, 16, 56 | 8, 0, 16, 8 | 0.0, NONE" # MAIN TOP
+        - "8, 48, 16, 56 | 16, 0, 24, 8 | 0.0, NONE" # MAIN BOTTOM
+        - "0, 48, 8, 56 | 0, 8, 8, 16 | 0.0, NONE" # MAIN RIGHT
+        - "8, 48, 16, 56 | 8, 8, 16, 16 | 0.0, NONE" # MAIN FRONT
+        - "16, 48, 24, 56 | 16, 8, 24, 16 | 0.0, NONE" # MAIN LEFT
+        - "24, 48, 32, 56 | 24, 8, 32, 16 | 0.0, NONE" # MAIN RIGHT
+        - "0, 80, 8, 88 | 32, 8, 40, 16 | 0.0, NONE" # OVERLAY RIGHT
+        - "8, 80, 16, 88 | 40, 8, 48, 16 | 0.0, NONE" # OVERLAY FRONT
+        - "16, 80, 24, 88 | 48, 8, 56, 16 | 0.0, NONE" # OVERLAY LEFT
+        - "24, 80, 32, 88 | 56, 8, 64, 16 | 0.0, NONE" # OVERLAY RIGHT
   - offset:
       x: 0
       y: -0.125
       z: 0
     uv:
-      srcSize: 64, 64
+      srcSize: 128, 128
       resSize: 64, 64
       actions:
-        - "4, 24, 8, 28 | 8, 0, 16, 8 | 0.0, NONE" # MAIN TOP
-        - "8, 16, 12, 20 | 16, 0, 24, 8 | 0.0, NONE" # MAIN BOTTOM
-        - "0, 28, 4, 32 | 0, 8, 8, 16 | 0.0, NONE" # MAIN RIGHT
-        - "4, 28, 8, 32 | 8, 8, 16, 16 | 0.0, NONE" # MAIN FRONT
-        - "8, 28, 12, 32 | 16, 8, 24, 16 | 0.0, NONE" # MAIN LEFT
-        - "12, 28, 16, 32 | 24, 8, 32, 16 | 0.0, NONE" # MAIN RIGHT
-        - "0, 0, 4, 4 | 40, 0, 48, 8 | 0.0, NONE" # OVERLAY TOP
-        - "8, 32, 12, 36 | 48, 0, 56, 8 | 0.0, NONE" # OVERLAY BOTTOM
-        - "0, 44, 4, 48 | 32, 8, 40, 16 | 0.0, NONE" # OVERLAY RIGHT
-        - "4, 44, 8, 48 | 40, 8, 48, 16 | 0.0, NONE" # OVERLAY FRONT
-        - "8, 44, 12, 48 | 48, 8, 56, 16 | 0.0, NONE" # OVERLAY LEFT
-        - "12, 44, 16, 48 | 56, 8, 64, 16 | 0.0, NONE" # OVERLAY RIGHT
+        - "8, 48, 16, 56 | 8, 0, 16, 8 | 0.0, NONE" # MAIN TOP
+        - "16, 32, 24, 40 | 16, 0, 24, 8 | 0.0, NONE" # MAIN BOTTOM
+        - "0, 56, 8, 64 | 0, 8, 8, 16 | 0.0, NONE" # MAIN RIGHT
+        - "8, 56, 16, 64 | 8, 8, 16, 16 | 0.0, NONE" # MAIN FRONT
+        - "16, 56, 24, 64 | 16, 8, 24, 16 | 0.0, NONE" # MAIN LEFT
+        - "24, 56, 32, 64 | 24, 8, 32, 16 | 0.0, NONE" # MAIN RIGHT
+        - "16, 64, 24, 72 | 48, 0, 56, 8 | 0.0, NONE" # OVERLAY BOTTOM
+        - "0, 88, 8, 96 | 32, 8, 40, 16 | 0.0, NONE" # OVERLAY RIGHT
+        - "8, 88, 16, 96 | 40, 8, 48, 16 | 0.0, NONE" # OVERLAY FRONT
+        - "16, 88, 24, 96 | 48, 8, 56, 16 | 0.0, NONE" # OVERLAY LEFT
+        - "24, 88, 32, 96 | 56, 8, 64, 16 | 0.0, NONE" # OVERLAY RIGHT

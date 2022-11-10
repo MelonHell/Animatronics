@@ -1,9 +1,7 @@
 package ru.melonhell.animatronics2.texture.skin.cache
 
-import org.springframework.stereotype.Component
 import ru.melonhell.animatronics2.texture.skin.SkinData
 
-@Component
 class SkinCacheTest : SkinCache() {
     private val map = HashMap<Long, SkinData>()
 

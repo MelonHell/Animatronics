@@ -10,7 +10,7 @@ import ru.melonhell.animatronics2.animation.reader.useful_shit.RawKeyframe
 import ru.melonhell.animatronics2.animation.reader.useful_shit.miproject.MiProject
 import ru.melonhell.animatronics2.animation.reader.useful_shit.miproject.timeline.TimelineKeyframe
 import ru.melonhell.animatronics2.math.MathShit
-import ru.melonhell.animatronics2.utils.PosRot
+import ru.melonhell.animatronics2.utils.data.PosRot
 import java.io.Reader
 import java.nio.file.Files
 import java.nio.file.Paths

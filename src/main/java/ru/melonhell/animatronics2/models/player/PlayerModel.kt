@@ -10,8 +10,8 @@ import ru.melonhell.animatronics2.models.Model
 import ru.melonhell.animatronics2.parts.Part
 import ru.melonhell.animatronics2.parts.PartService
 import ru.melonhell.animatronics2.parts.SkinPart
-import ru.melonhell.animatronics2.utils.LocRot
-import ru.melonhell.animatronics2.utils.PosRot
+import ru.melonhell.animatronics2.utils.data.LocRot
+import ru.melonhell.animatronics2.utils.data.PosRot
 
 class PlayerModel(
     var location: Location

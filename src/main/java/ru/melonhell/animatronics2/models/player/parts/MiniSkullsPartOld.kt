@@ -7,7 +7,7 @@ import ru.melonhell.animatronics2.math.MathShit
 import ru.melonhell.animatronics2.models.simple.MiniSkullModel
 import ru.melonhell.animatronics2.models.stand.factory.ModelStandFactory
 import ru.melonhell.animatronics2.parts.Part
-import ru.melonhell.animatronics2.utils.LocRot
+import ru.melonhell.animatronics2.utils.data.LocRot
 import java.awt.image.BufferedImage
 
 class MiniSkullsPartOld(

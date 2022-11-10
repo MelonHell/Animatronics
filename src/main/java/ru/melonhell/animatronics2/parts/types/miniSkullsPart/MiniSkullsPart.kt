@@ -11,7 +11,7 @@ import ru.melonhell.animatronics2.parts.SkinPart
 import ru.melonhell.animatronics2.texture.skin.SkinService
 import ru.melonhell.animatronics2.texture.skin.skinImage.UrlSkinImage
 import ru.melonhell.animatronics2.texture.uv.UvConverterData
-import ru.melonhell.animatronics2.utils.LocRot
+import ru.melonhell.animatronics2.utils.data.LocRot
 import java.util.stream.Collectors
 
 class MiniSkullsPart(
@@ -52,8 +52,9 @@ class MiniSkullsPart(
 
     override fun setSkin(skinUrl: String) {
         val skinService = AnimatronicsAPI.getService(SkinService::class.java)
+        val skin = UrlSkinImage(skinUrl)
         miniSkulls.forEach { (skull, data) ->
-            skinService.getSkin(UrlSkinImage(skinUrl), data.uvData).whenComplete { skinData, ex ->
+            skinService.getSkin(skin, data.uvData).whenComplete { skinData, ex ->
                 if (skinData != null) skull.texture = skinData.texture
                 else if (ex != null) throw ex
             }
