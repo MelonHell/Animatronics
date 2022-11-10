@@ -7,7 +7,7 @@ import org.bukkit.entity.Player
 import org.bukkit.plugin.Plugin
 import org.bukkit.potion.PotionEffect
 import org.bukkit.potion.PotionEffectType
-import ru.melonhell.animatronics2.utils.RayTrace
+import ru.melonhell.animatronics2.utils.RayTraceUtils
 import ru.melonhell.meloncore.entitylib.EntityFactory
 import ru.melonhell.meloncore.entitylib.EntityLibService
 import ru.melonhell.meloncore.entitylib.entity.ElbArmorStand
@@ -40,12 +40,12 @@ class Camera(
     private fun lockCameraEventFunc() {
         val center = centerLocation.clone()
         var radius: Double? =
-            RayTrace.worldRayTraceBlocks(center, player.location.direction.multiply(-1), maxRadius, 1.0)
+            RayTraceUtils.worldRayTraceBlocks(center, player.location.direction.multiply(-1), maxRadius, 1.0)
         if (radius == null) radius = maxRadius
         val newLoc =
             getCameraLoc(center, player.location.yaw.toDouble(), player.location.pitch.toDouble(), radius - 1).add(
                 0.0,
-                -1.5,
+                -1.5 - 1,
                 0.0
             )
         chairEntity!!.addPassenger(entityLibService.wrap(player))

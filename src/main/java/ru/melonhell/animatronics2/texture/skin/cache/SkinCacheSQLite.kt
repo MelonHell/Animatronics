@@ -30,6 +30,6 @@ class SkinCacheSQLite(
 
     override fun putSkinData(imageHash: Long, skinData: SkinData?) {
         if (skinData != null)
-        database.update("INSERT INTO skins (hash, texture, signature) VALUES (?,?,?)", imageHash, skinData.texture, skinData.signature)
+        database.update("INSERT OR IGNORE INTO skins (hash, texture, signature) VALUES (?,?,?)", imageHash, skinData.texture, skinData.signature)
     }
 }

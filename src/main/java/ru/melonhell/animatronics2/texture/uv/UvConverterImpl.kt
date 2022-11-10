@@ -1,6 +1,7 @@
 package ru.melonhell.animatronics2.texture.uv
 
 import org.springframework.stereotype.Component
+import ru.melonhell.animatronics2.utils.ImageUtils.resize
 import java.awt.RenderingHints
 import java.awt.geom.AffineTransform
 import java.awt.image.AffineTransformOp
@@ -14,35 +15,8 @@ import kotlin.math.sin
 class UvConverterImpl : UvConverter {
     override fun convert(source: BufferedImage, data: UvConverterData): BufferedImage {
         val result = BufferedImage(data.resultSizeX, data.resultSizeY, BufferedImage.TYPE_INT_ARGB)
-        var scaledSrc = source
-        if (source.width != data.sourceSizeX || source.height != data.sourceSizeY) {
-            scaledSrc = BufferedImage(data.sourceSizeX, data.sourceSizeY, BufferedImage.TYPE_INT_ARGB)
-            val scaledSrcGraphics = scaledSrc.createGraphics()
-            if (source.width > data.sourceSizeX) {
-                scaledSrcGraphics.setRenderingHint(
-                    RenderingHints.KEY_INTERPOLATION,
-                    RenderingHints.VALUE_INTERPOLATION_BILINEAR
-                )
-            } else {
-                scaledSrcGraphics.setRenderingHint(
-                    RenderingHints.KEY_INTERPOLATION,
-                    RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR
-                )
-            }
-            scaledSrcGraphics.drawImage(
-                source,
-                0,
-                0,
-                data.sourceSizeX,
-                data.sourceSizeY,
-                0,
-                0,
-                source.width,
-                source.height,
-                null
-            )
-            scaledSrcGraphics.dispose()
-        }
+        val scaledSrc = source.resize(data.sourceSizeX, data.sourceSizeY)
+
         val resultGraphics = result.createGraphics()
         resultGraphics.setRenderingHint(
             RenderingHints.KEY_INTERPOLATION,

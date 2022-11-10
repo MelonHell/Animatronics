@@ -1,6 +1,7 @@
 package ru.melonhell.animatronics2.parts.types.miniSkullsPart
 
 import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
+import org.bukkit.Bukkit
 import org.bukkit.Location
 import org.bukkit.util.Vector
 import ru.melonhell.animatronics2.api.AnimatronicsAPI
@@ -9,7 +10,8 @@ import ru.melonhell.animatronics2.models.simple.MiniSkullModel
 import ru.melonhell.animatronics2.models.stand.factory.ModelStandFactory
 import ru.melonhell.animatronics2.parts.SkinPart
 import ru.melonhell.animatronics2.texture.skin.SkinService
-import ru.melonhell.animatronics2.texture.skin.skinImage.UrlSkinImage
+import ru.melonhell.animatronics2.texture.skin.skinImage.Skin
+import ru.melonhell.animatronics2.texture.skin.skinImage.UrlSkin
 import ru.melonhell.animatronics2.texture.uv.UvConverterData
 import ru.melonhell.animatronics2.utils.data.LocRot
 import java.util.stream.Collectors
@@ -50,13 +52,12 @@ class MiniSkullsPart(
         )
     }
 
-    override fun setSkin(skinUrl: String) {
+    override fun setSkin(skin: Skin) {
         val skinService = AnimatronicsAPI.getService(SkinService::class.java)
-        val skin = UrlSkinImage(skinUrl)
         miniSkulls.forEach { (skull, data) ->
-            skinService.getSkin(skin, data.uvData).whenComplete { skinData, ex ->
-                if (skinData != null) skull.texture = skinData.texture
-                else if (ex != null) throw ex
+            skinService.getTexture(skin, data.uvData).whenComplete { texture, ex ->
+                if (ex != null) ex.printStackTrace()
+                else skull.texture = texture
             }
         }
     }

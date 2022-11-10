@@ -4,8 +4,9 @@ import java.awt.image.BufferedImage
 import java.net.URL
 import javax.imageio.ImageIO
 
-class UrlSkinImage(val url: String) : SkinImage {
+class UrlSkin(override val url: String) : SkinWithUrl {
     override val image: BufferedImage by lazy { ImageIO.read(URL(url)) }
+    override val isMinecraftUrl get() = url.startsWith("http://textures.minecraft.net/texture/")
 
     override fun hashCode(): Int = url.hashCode()
 
@@ -13,7 +14,7 @@ class UrlSkinImage(val url: String) : SkinImage {
         if (this === other) return true
         if (javaClass != other?.javaClass) return false
 
-        other as UrlSkinImage
+        other as UrlSkin
 
         if (url != other.url) return false
 

@@ -2,22 +2,19 @@ package ru.melonhell.animatronics2.texture.skin
 
 import com.google.common.cache.Cache
 import com.google.common.cache.CacheBuilder
-import com.google.common.cache.CacheLoader
-import com.google.common.cache.LoadingCache
-import org.bukkit.Bukkit
 import org.springframework.stereotype.Component
 import ru.melonhell.animatronics2.texture.skin.cache.SkinCache
-import ru.melonhell.animatronics2.texture.skin.skinImage.SkinImage
-import ru.melonhell.animatronics2.texture.skin.skinImage.UrlSkinImage
+import ru.melonhell.animatronics2.texture.skin.skinImage.ProfileSkin
+import ru.melonhell.animatronics2.texture.skin.skinImage.Skin
+import ru.melonhell.animatronics2.texture.skin.skinImage.SkinWithUrl
 import ru.melonhell.animatronics2.texture.skin.uploaders.SkinUploader
 import ru.melonhell.animatronics2.texture.uv.UvConverter
 import ru.melonhell.animatronics2.texture.uv.UvConverterData
-import ru.melonhell.animatronics2.utils.rgbHash
-import ru.melonhell.animatronics2.utils.whenComplete
-import java.awt.image.BufferedImage
-import java.net.URL
-import java.util.concurrent.*
-import javax.imageio.ImageIO
+import ru.melonhell.animatronics2.utils.DebugUtils
+import ru.melonhell.animatronics2.utils.ImageUtils.resize
+import ru.melonhell.animatronics2.utils.ImageUtils.rgbHash
+import java.util.*
+import java.util.concurrent.CompletableFuture
 
 @Component
 class SkinService(
@@ -25,61 +22,101 @@ class SkinService(
     private val uvConverter: UvConverter,
     private val skinUploader: SkinUploader
 ) {
-    private val executor: Executor = Executors.newSingleThreadExecutor()
-    private val inGenerating = ConcurrentHashMap<Long, CompletableFuture<SkinData>>()
+    private val generatingMap: MutableMap<Long, CompletableFuture<SkinData>> = Collections.synchronizedMap(HashMap())
 
     private val fastCache: Cache<FastCacheKey, SkinData> = CacheBuilder.newBuilder()
         .maximumSize(1000)
         .build()
 
-    fun getSkin(skin: SkinImage, uvConverterData: UvConverterData): CompletableFuture<SkinData> {
-        val result = CompletableFuture<SkinData>()
-        executor.execute {
-            val fastCacheKey = FastCacheKey(skin.hashCode(), uvConverterData)
+    @JvmOverloads
+    fun getSkinData(skin: Skin, uvConverterData: UvConverterData? = null): CompletableFuture<SkinData> {
+        return CompletableFuture.supplyAsync { getSkinDataSync(skin, uvConverterData) }
+    }
 
-            // Вернуть, если есть в фастКэше
-            fastCache.getIfPresent(fastCacheKey)?.let {
-                Bukkit.broadcastMessage("fastCache")
-                result.complete(it)
-                return@execute
-            }
+    @JvmOverloads
+    fun getTexture(skin: Skin, uvConverterData: UvConverterData? = null): CompletableFuture<String> {
+        return CompletableFuture.supplyAsync { getTextureSync(skin, uvConverterData) }
+    }
 
-            val converted = uvConverter.convert(skin.image, uvConverterData)
-            val convertedHash = converted.rgbHash()
+    private fun getSkinDataSync(skin: Skin, uvConverterData: UvConverterData?): SkinData {
+        if (uvConverterData == null && skin is ProfileSkin) return skin.skinData
 
-            // Вернуть, если есть в кэше
-            skinCache[convertedHash]?.let {
-                Bukkit.broadcastMessage("skinCache")
-                fastCache.put(fastCacheKey, it)
-                result.complete(it)
-                return@execute
-            }
+        val fastCacheKey = FastCacheKey(skin, uvConverterData)
 
-            // Если уже генерится, вернуть когда догенерится
-            inGenerating[convertedHash]?.let {
-                Bukkit.broadcastMessage("inGenerating")
-                it.whenComplete(result)
-                return@execute
-            }
+        // Вернуть, если есть в фастКэше
+        fastCache.getIfPresent(fastCacheKey)?.let {
+            DebugUtils.broadcast("fastCache")
+            return it
+        }
 
-            // Сгенерить и вернуть
-            inGenerating[convertedHash] = result
-            skinUploader.upload(converted).whenComplete { it, ex ->
-                Bukkit.broadcastMessage("generated")
-                inGenerating.remove(convertedHash)
-                if (ex != null) result.completeExceptionally(ex)
-                else {
-                    skinCache[convertedHash] = it
-                    fastCache.put(fastCacheKey, it)
-                    result.complete(it)
+        var image = skin.image
+        if (uvConverterData != null) image = uvConverter.convert(image, uvConverterData)
+        if (image.width > 64 || image.height > 64) image = image.resize(64, null)
+
+        val imageHash = image.rgbHash()
+
+        // Вернуть, если есть в кэше
+        skinCache[imageHash]?.let {
+            DebugUtils.broadcast("skinCache")
+            fastCache.put(fastCacheKey, it)
+            return it
+        }
+
+        // Получение хуйни из мапы шоб без приколов
+        val task: CompletableFuture<SkinData>
+        val alreadyGenerating: Boolean
+        synchronized(generatingMap) {
+            when (val it = generatingMap[imageHash]) {
+                null -> {
+                    task = skinUploader.upload(image)
+                    generatingMap[imageHash] = task
+                    alreadyGenerating = false
+                }
+
+                else -> {
+                    task = it
+                    alreadyGenerating = true
                 }
             }
         }
-        return result
+
+        // Если уже генерится, вернуть когда догенерится
+        if (alreadyGenerating) {
+            DebugUtils.broadcast("inGenerating")
+            return task.get()
+        }
+
+        // Сгенерить и вернуть
+        try {
+            DebugUtils.broadcast("upload started")
+            val skinData = task.get()
+            synchronized(skinCache) {
+                skinCache[imageHash] = skinData
+            }
+            fastCache.put(fastCacheKey, skinData)
+            DebugUtils.broadcast("upload complete")
+            return skinData
+        } catch (ex: Throwable) {
+            throw ex
+        } finally {
+            generatingMap.remove(imageHash)
+        }
+    }
+
+    private fun getTextureSync(skin: Skin, uvConverterData: UvConverterData?): String {
+        // если скин - уже ссылка на текстуру, нахуй ебаца если можно не ебаца
+        if (uvConverterData == null) {
+            if (skin is ProfileSkin) return skin.skinData.texture
+
+            if (skin is SkinWithUrl && skin.isMinecraftUrl) {
+                return SkinDataConverter.urlToTexture(skin.url)
+            }
+        }
+        return getSkinDataSync(skin, uvConverterData).texture
     }
 
     data class FastCacheKey(
-        val hash: Int,
-        val uvConverterData: UvConverterData
+        val skin: Skin,
+        val uvConverterData: UvConverterData?
     )
 }

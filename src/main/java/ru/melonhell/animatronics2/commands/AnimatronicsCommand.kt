@@ -14,6 +14,8 @@ import ru.melonhell.animatronics2.data.config.RequestMessagesConfig
 import ru.melonhell.animatronics2.data.folder.AnimationDataGetter
 import ru.melonhell.animatronics2.legacy.CooldownUtils
 import ru.melonhell.animatronics2.requests.AnimationRequestSender
+import ru.melonhell.animatronics2.texture.skin.skinImage.UrlSkin
+import ru.melonhell.animatronics2.utils.SkinUtils
 import javax.annotation.PostConstruct
 
 @Component
@@ -82,6 +84,13 @@ class AnimatronicsCommand(
             animName,
             requestMessagesConfig.requestMessagesMap[requestMessagesName]!!
         )
+    }
+
+    @Subcommand("overrideskin")
+    @CommandPermission("op")
+    fun overrideSkin(player: Player, url: String) {
+        if (url == "null") SkinUtils.skinOverrides.remove(player.uniqueId)
+        else SkinUtils.skinOverrides[player.uniqueId] = UrlSkin(url)
     }
 
     @Subcommand("reload")

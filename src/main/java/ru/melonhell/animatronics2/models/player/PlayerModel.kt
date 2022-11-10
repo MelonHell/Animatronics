@@ -10,6 +10,7 @@ import ru.melonhell.animatronics2.models.Model
 import ru.melonhell.animatronics2.parts.Part
 import ru.melonhell.animatronics2.parts.PartService
 import ru.melonhell.animatronics2.parts.SkinPart
+import ru.melonhell.animatronics2.texture.skin.skinImage.Skin
 import ru.melonhell.animatronics2.utils.data.LocRot
 import ru.melonhell.animatronics2.utils.data.PosRot
 
@@ -128,9 +129,9 @@ class PlayerModel(
     }
 
     fun getPart(name: String): Part? = parts[name]
-    fun setSkin(skinUrl: String) {
+    fun setSkin(skin: Skin) {
         parts.values.forEach {
-            if (it is SkinPart) it.setSkin(skinUrl)
+            if (it is SkinPart) it.setSkin(skin)
         }
     }
 }

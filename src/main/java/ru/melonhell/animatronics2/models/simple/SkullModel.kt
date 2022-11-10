@@ -11,7 +11,7 @@ import org.bukkit.util.EulerAngle
 import org.bukkit.util.Vector
 import ru.melonhell.animatronics2.models.stand.ModelStand
 import ru.melonhell.animatronics2.models.stand.factory.ModelStandFactory
-import ru.melonhell.animatronics2.utils.HeadUtils
+import ru.melonhell.animatronics2.utils.SkinUtils
 
 class SkullModel(
     modelStandFactory: ModelStandFactory,
@@ -24,7 +24,7 @@ class SkullModel(
         set(texture) {
             field = texture
             val equipment = stand.equipment
-            equipment[EquipmentSlot.HEAD] = HeadUtils.getHead(texture, null, null, null)
+            equipment[EquipmentSlot.HEAD] = SkinUtils.getHead(texture, null, null, null)
             stand.equipment = equipment
         }
 

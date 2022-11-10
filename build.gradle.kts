@@ -41,7 +41,7 @@ allprojects {
 }
 
 dependencies {
-    compileOnly("org.spigotmc:spigot:1.16.5-R0.1-SNAPSHOT")
+    compileOnly("org.spigotmc:spigot-api:1.16.5-R0.1-SNAPSHOT")
     compileOnly("ru.spliterash:spring-spigot:1.0.5")
     compileOnly("ru.melonhell:MelonCore:1.0.0")
 

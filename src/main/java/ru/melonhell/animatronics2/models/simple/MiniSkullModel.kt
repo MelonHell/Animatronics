@@ -8,14 +8,13 @@ import org.bukkit.Location
 import org.bukkit.Material
 import org.bukkit.inventory.EquipmentSlot
 import org.bukkit.inventory.ItemStack
-import org.bukkit.inventory.meta.SkullMeta
 import org.bukkit.util.EulerAngle
 import org.bukkit.util.Vector
 import ru.melonhell.animatronics2.math.MathShit
 import ru.melonhell.animatronics2.models.stand.ModelStand
 import ru.melonhell.animatronics2.models.stand.factory.ModelStandFactory
-import ru.melonhell.animatronics2.utils.HeadUtils
-import ru.melonhell.animatronics2.utils.HeadUtils.setTexture
+import ru.melonhell.animatronics2.utils.SkinUtils
+import ru.melonhell.animatronics2.utils.SkinUtils.setTexture
 
 class MiniSkullModel(
     modelStandFactory: ModelStandFactory,
@@ -29,15 +28,9 @@ class MiniSkullModel(
         set(texture) {
             field = texture
             val equipment = stand.equipment
-            equipment[EquipmentSlot.HAND] = HeadUtils.getHead(texture, null, null, null)
+            equipment[EquipmentSlot.HAND] = SkinUtils.getHead(texture, null, null, null)
             stand.equipment = equipment
         }
-
-    // это вроде положение руки относительно стенда (константа)
-    private val def_arm_pos = Vector(-0.5125, 0.345, 0.425)
-
-    // то же самое, но с каким-то смещением, уже не ебу каким
-    private val idk_shit = Vector(-0.2, -1.03, 0.425)
 
     init {
         standPos = generatePos(rotation)
@@ -56,7 +49,7 @@ class MiniSkullModel(
 
     fun generatePos(rotation: QuaternionRotation): StandPos {
         // тут мы указываем положение руки, но уже не константа
-        val arm_pos = def_arm_pos.clone()
+        val arm_pos = defaultArmPos.clone()
         // конвертируем майнкрафтовый угол в угол для арморстенда
         val axisAngleSequence = rotation.toAxisAngleSequence(AxisReferenceFrame.RELATIVE, AxisSequence.YZY)
         val arm_rot_y = axisAngleSequence.angle1
@@ -73,7 +66,7 @@ class MiniSkullModel(
         arm_pos.y = result_rotate.y
         // преобразовываем коорды
         // поизция стенда = позиция руки минус хуйня из констант и ещё добавляем смещение которое означает что-то типа длины руки
-        val stand_pos = arm_pos.clone().subtract(def_arm_pos).add(idk_shit)
+        val stand_pos = arm_pos.clone().subtract(defaultArmPos).add(idkShit)
         // поворачиваем по S (Y2) (по сути поворот самого стенда)
         result_rotate = MathShit.polarRotate2D(stand_pos.x, stand_pos.z, arm_rot_s)
         stand_pos.x = result_rotate.x
@@ -102,6 +95,11 @@ class MiniSkullModel(
         get() = 0.25
 
     companion object {
+        // это вроде положение руки относительно стенда (константа)
+        private val defaultArmPos = Vector(-0.5125, 0.345, 0.425)
+        // то же самое, но с каким-то смещением, уже не ебу каким
+        private val idkShit = Vector(-0.2, -1.03, 0.425)
+        // затычка
         val emptyHead = ItemStack(Material.PLAYER_HEAD).apply {
             setTexture(
                 // texture url http://textures.minecraft.net/texture/ad03b8ca791a272ec88356c56da24045811eb434368f2157aa5f593da572d93e

@@ -1,7 +1,7 @@
 package ru.melonhell.animatronics2.texture.skin.cache
 
 import ru.melonhell.animatronics2.texture.skin.SkinData
-import ru.melonhell.animatronics2.utils.rgbHash
+import ru.melonhell.animatronics2.utils.ImageUtils.rgbHash
 import java.awt.image.BufferedImage
 
 abstract class SkinCache {

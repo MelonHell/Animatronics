@@ -10,7 +10,7 @@ import ru.melonhell.animatronics2.models.Model
 import ru.melonhell.animatronics2.models.player.PlayerModel
 import ru.melonhell.animatronics2.models.stand.factory.ModelStandFactory
 import ru.melonhell.animatronics2.texture.skin.SkinLoader
-import ru.melonhell.animatronics2.utils.RayTrace
+import ru.melonhell.animatronics2.utils.RayTraceUtils
 import java.util.function.Consumer
 
 class AnimationBuilder(
@@ -30,11 +30,11 @@ class AnimationBuilder(
         if (animationData == null) throw RuntimeException("animationData null")
         if (location == null) throw RuntimeException("location null")
         var newLocation = location!!.clone()
-        val radius: Double? = RayTrace.worldRayTraceBlocks(
+        val radius: Double? = RayTraceUtils.worldRayTraceBlocks(
             location!!, Vector(0, -1, 0), 32.0, 0.0
         )
         if (radius != null) {
-            newLocation = RayTrace.getPosition(location!!, Vector(0, -1, 0), radius)
+            newLocation = RayTraceUtils.getPosition(location!!, Vector(0, -1, 0), radius)
             newLocation.yaw = location!!.yaw
             newLocation.pitch = location!!.pitch
         }

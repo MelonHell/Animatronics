@@ -6,7 +6,7 @@ import org.mineskin.Variant
 import org.mineskin.Visibility
 import org.springframework.stereotype.Component
 import ru.melonhell.animatronics2.texture.skin.SkinData
-import ru.melonhell.animatronics2.utils.whenComplete
+import ru.melonhell.animatronics2.utils.FutureUtils.whenComplete
 import java.awt.image.BufferedImage
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.Executors
@@ -20,8 +20,8 @@ class MineskinUploader : SkinUploader {
     )
 
     override fun upload(img: BufferedImage): CompletableFuture<SkinData> {
-        val upload = mineskinClient.generateUpload(img, SkinOptions.create("", Variant.AUTO, Visibility.PRIVATE))
         val result = CompletableFuture<SkinData>()
+        val upload = mineskinClient.generateUpload(img, SkinOptions.create("", Variant.AUTO, Visibility.PRIVATE))
         upload.whenComplete(result) { SkinData(it.data.texture.value, it.data.texture.signature) }
         return result
     }
