@@ -16,49 +16,59 @@ class SkinService(
     private val skinUploader: SkinUploader,
     private val scheduleService: ScheduleService
 ) {
-    private val generating = ArrayList<Long>()
-    private val fastCache = HashMap<FastCacheKey, SkinData>()
+    private val fastCache = hashMapOf<FastCacheKey, SkinData>()
     private val skinCacheInProcess = hashMapOf<Long, CompletableFuture<SkinData>>();
 
     fun getSkin(skin: SkinImage, uvConverterData: UvConverterData): CompletableFuture<SkinData> {
         val result = CompletableFuture<SkinData>()
 
-        Thread() {
+        scheduleService.runAsyncTask {
             val source = skin.image
             val sourceHash = SkinCache.hash(source)
 
             val fastCacheKey = FastCacheKey(sourceHash, uvConverterData)
             var skinData = fastCache[fastCacheKey]
-            if (skinData != null) return@supplyAsync skinData
+            if (skinData != null) {
+                result.complete(skinData)
+                return@runAsyncTask
+            }
 
             val converted = uvConverter.convert(source, uvConverterData)
             val convertedHash = SkinCache.hash(converted)
 
             val inProgress = skinCacheInProcess[convertedHash]
             if (inProgress != null) {
-                inProgress
+                inProgress.whenComplete { r, ex ->
+                    if (ex != null)
+                        result.completeExceptionally(ex);
+                    else
+                        result.complete(r)
+                }
+                return@runAsyncTask;
             }
 
-            while (convertedHash in generating) {
-                Thread.sleep(100)
-            }
             skinData = skinCache[convertedHash]
             if (skinData != null) {
                 fastCache[fastCacheKey] = skinData
-                return@supplyAsync skinData
+                result.complete(skinData)
+
+                return@runAsyncTask
             }
-            generating.add(convertedHash)
             try {
+                skinCacheInProcess[convertedHash] = result
                 skinData = skinUploader.upload(converted).get()
+
+                skinCache[convertedHash] = skinData
+                fastCache[fastCacheKey] = skinData
+
+                result.complete(skinData)
             } catch (ex: Throwable) {
-                generating.remove(convertedHash)
-                throw ex
+                result.completeExceptionally(ex)
+            } finally {
+                skinCacheInProcess.remove(convertedHash)
             }
-            generating.remove(convertedHash)
-            skinCache[convertedHash] = skinData
-            fastCache[fastCacheKey] = skinData
-            return@supplyAsync skinData
         }
+        return result
     }
 
     data class FastCacheKey(
