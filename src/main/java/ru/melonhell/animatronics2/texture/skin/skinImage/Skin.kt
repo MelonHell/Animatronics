@@ -1,7 +1,0 @@
-package ru.melonhell.animatronics2.texture.skin.skinImage
-
-import java.awt.image.BufferedImage
-
-interface Skin {
-    val image: BufferedImage
-}
