@@ -6,6 +6,7 @@ import org.bukkit.util.Vector
 import ru.melonhell.animatronics2.bukkit.models.simple.MiniSkullModel
 import ru.melonhell.animatronics2.bukkit.models.stand.factory.ModelStandFactory
 import ru.melonhell.animatronics2.bukkit.parts.Part
+import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.bukkit
 import ru.melonhell.animatronics2.bukkit.utils.MathUtils
 import ru.melonhell.animatronics2.bukkit.utils.data.LocRot
 import java.awt.image.BufferedImage
@@ -61,7 +62,7 @@ class MiniSkullsPartOld(
         val posY = (iy * SKULL_SIZE) - ((sizeY - 1) * HALF_SKULL_SIZE) - center.y
         val posZ = (iz * SKULL_SIZE) - ((sizeZ - 1) * HALF_SKULL_SIZE) - center.z
         return LocRot(
-            location.clone().add(MathUtils.polarRotate3D(posX, posY, posZ, this.rotation)),
+            location.clone().add(MathUtils.polarRotate3D(posX, posY, posZ, this.rotation).bukkit()),
             rotation
         )
     }

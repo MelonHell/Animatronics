@@ -1,6 +1,6 @@
 package ru.melonhell.animatronics2.bukkit.animation.reader
 
-import ru.melonhell.animatronics2.bukkit.utils.data.PosRot
+import ru.melonhell.animatronics2.core.utils.data.PosRot
 
 interface IAnimReader {
     val frames: Int

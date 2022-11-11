@@ -15,7 +15,7 @@ import ru.melonhell.animatronics2.bukkit.legacy.CooldownUtils
 import ru.melonhell.animatronics2.bukkit.legacy.data.config.RequestMessagesConfig
 import ru.melonhell.animatronics2.bukkit.legacy.data.folder.AnimationDataGetter
 import ru.melonhell.animatronics2.bukkit.requests.AnimationRequestSender
-import ru.melonhell.animatronics2.bukkit.texture.skin.skinImage.UrlSkin
+import ru.melonhell.animatronics2.core.texture.skin.skinImage.UrlSkin
 import ru.melonhell.animatronics2.bukkit.utils.SkinUtils
 import javax.annotation.PostConstruct
 

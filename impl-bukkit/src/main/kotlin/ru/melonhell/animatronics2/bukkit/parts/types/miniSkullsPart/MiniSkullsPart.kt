@@ -7,9 +7,11 @@ import ru.melonhell.animatronics2.bukkit.api.AnimatronicsAPI
 import ru.melonhell.animatronics2.bukkit.models.simple.MiniSkullModel
 import ru.melonhell.animatronics2.bukkit.models.stand.factory.ModelStandFactory
 import ru.melonhell.animatronics2.bukkit.parts.SkinPart
-import ru.melonhell.animatronics2.bukkit.texture.skin.SkinService
-import ru.melonhell.animatronics2.bukkit.texture.skin.skinImage.Skin
-import ru.melonhell.animatronics2.bukkit.texture.uv.UvConverterData
+import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.apache
+import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.bukkit
+import ru.melonhell.animatronics2.core.texture.skin.SkinService
+import ru.melonhell.animatronics2.core.texture.skin.skinImage.Skin
+import ru.melonhell.animatronics2.core.texture.uv.UvConverterData
 import ru.melonhell.animatronics2.bukkit.utils.MathUtils
 import ru.melonhell.animatronics2.bukkit.utils.data.LocRot
 import java.util.stream.Collectors
@@ -45,7 +47,7 @@ class MiniSkullsPart(
     private fun generateLocRot(miniSkullData: MiniSkullData): LocRot {
         val pos = miniSkullData.offset.clone().subtract(center)
         return LocRot(
-            location.clone().add(MathUtils.polarRotate3D(pos, this.rotation)),
+            location.clone().add(MathUtils.polarRotate3D(pos.apache(), this.rotation).bukkit()),
             rotation
         )
     }

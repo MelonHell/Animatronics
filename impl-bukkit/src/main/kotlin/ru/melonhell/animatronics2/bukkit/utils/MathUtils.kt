@@ -1,5 +1,6 @@
 package ru.melonhell.animatronics2.bukkit.utils
 
+import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.apache.commons.geometry.euclidean.threed.rotation.AxisAngleSequence
 import org.apache.commons.geometry.euclidean.threed.rotation.AxisReferenceFrame
 import org.apache.commons.geometry.euclidean.threed.rotation.AxisSequence
@@ -16,11 +17,11 @@ object MathUtils {
     }
 
     // то же самое для векторов
-    fun average(vector1: Vector, vector2: Vector, value: Double): Vector {
+    fun average(vector1: Vector3D, vector2: Vector3D, value: Double): Vector3D {
         val x = average(vector1.x, vector2.x, value)
         val y = average(vector1.y, vector2.y, value)
         val z = average(vector1.z, vector2.z, value)
-        return Vector(x, y, z)
+        return Vector3D.of(x, y, z)
     }
 
     // найти координаты после вращения на rotate градусов
@@ -36,43 +37,45 @@ object MathUtils {
         return Vector2D.of(newX, newY)
     }
 
-    fun polarRotate3D(vector: Vector, angle: QuaternionRotation): Vector {
+    fun polarRotate3D(vector: Vector3D, angle: QuaternionRotation): Vector3D {
         return polarRotate3D(vector.x, vector.y, vector.z, angle)
     }
 
-    fun polarRotate3D(vector: Vector, angle: EulerAngle): Vector {
+    fun polarRotate3D(vector: Vector3D, angle: Vector3D): Vector3D {
         return polarRotate3D(vector.x, vector.y, vector.z, angle)
     }
 
-    fun polarRotate3D(x: Double, y: Double, z: Double, rot: QuaternionRotation): Vector {
+    fun polarRotate3D(x: Double, y: Double, z: Double, rot: QuaternionRotation): Vector3D {
         val angle = toEulerAngle(rot)
         return polarRotate3D(x, y, z, angle)
     }
 
-    fun polarRotate3D(x: Double, y: Double, z: Double, angle: EulerAngle): Vector {
-        val result = Vector(x, y, z)
+    fun polarRotate3D(x: Double, y: Double, z: Double, angle: Vector3D): Vector3D {
+        var newX = x
+        var newY = y
+        var newZ = z
         // поворачиваем по X
-        var resultRotate = polarRotate2D(result.y, result.z, angle.x)
-        result.y = resultRotate.x
-        result.z = resultRotate.y
+        var resultRotate = polarRotate2D(newY, newZ, angle.x)
+        newY = resultRotate.x
+        newZ = resultRotate.y
         // поворачиваем по Z
-        resultRotate = polarRotate2D(result.x, result.y, angle.z)
-        result.x = resultRotate.x
-        result.y = resultRotate.y
+        resultRotate = polarRotate2D(newX, newY, angle.z)
+        newX = resultRotate.x
+        newY = resultRotate.y
         // поворачиваем по Y
-        resultRotate = polarRotate2D(result.x, result.z, angle.y)
-        result.x = resultRotate.x
-        result.z = resultRotate.y
-        return result
+        resultRotate = polarRotate2D(newX, newZ, angle.y)
+        newX = resultRotate.x
+        newZ = resultRotate.y
+        return Vector3D.of(newX, newY, newZ)
     }
 
     // преобразователи разных систем координат
-    fun toEulerAngle(rot: QuaternionRotation): EulerAngle {
+    fun toEulerAngle(rot: QuaternionRotation): Vector3D {
         val axisAngleSequence = rot.toAxisAngleSequence(AxisReferenceFrame.RELATIVE, AxisSequence.XZY)
-        return EulerAngle(axisAngleSequence.angle1, axisAngleSequence.angle3, axisAngleSequence.angle2)
+        return Vector3D.of(axisAngleSequence.angle1, axisAngleSequence.angle3, axisAngleSequence.angle2)
     }
 
-    fun convertZXYtoRotation(angle: Vector): QuaternionRotation {
+    fun convertZXYtoRotation(angle: Vector3D): QuaternionRotation {
         return QuaternionRotation.fromAxisAngleSequence(
             AxisAngleSequence(
                 AxisReferenceFrame.RELATIVE,

@@ -9,10 +9,12 @@ import ru.melonhell.animatronics2.bukkit.models.Model
 import ru.melonhell.animatronics2.bukkit.parts.Part
 import ru.melonhell.animatronics2.bukkit.parts.PartService
 import ru.melonhell.animatronics2.bukkit.parts.SkinPart
-import ru.melonhell.animatronics2.bukkit.texture.skin.skinImage.Skin
+import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.apache
+import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.bukkit
+import ru.melonhell.animatronics2.core.texture.skin.skinImage.Skin
 import ru.melonhell.animatronics2.bukkit.utils.MathUtils
 import ru.melonhell.animatronics2.bukkit.utils.data.LocRot
-import ru.melonhell.animatronics2.bukkit.utils.data.PosRot
+import ru.melonhell.animatronics2.core.utils.data.PosRot
 
 class PlayerModel(
     var location: Location
@@ -67,11 +69,11 @@ class PlayerModel(
 
     private fun pr3d(
         location: Location,
-        pos: Vector,
+        pos: Vector3D,
         rotation: QuaternionRotation,
-        vector: Vector = Vector(),
+        vector: Vector3D = Vector3D.ZERO,
     ): Location {
-        return location.clone().add(MathUtils.polarRotate3D(pos.add(vector), rotation))
+        return location.clone().add(MathUtils.polarRotate3D(pos.add(vector), rotation).bukkit())
     }
 
     private fun updatePose() {
@@ -117,7 +119,7 @@ class PlayerModel(
         partPosRot: PosRot,
         parentLocRot: LocRot
     ) {
-        part.location = pr3d(parentLocRot.location, partPosRot.position.add(part.offset), parentLocRot.rotation)
+        part.location = pr3d(parentLocRot.location, partPosRot.position.add(part.offset.apache()), parentLocRot.rotation)
         part.rotation = partPosRot.rotation.multiply(parentLocRot.rotation)
         part.update()
     }

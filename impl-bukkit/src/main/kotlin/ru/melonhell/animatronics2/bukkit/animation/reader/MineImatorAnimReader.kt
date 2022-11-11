@@ -10,7 +10,7 @@ import ru.melonhell.animatronics2.bukkit.animation.reader.useful_shit.RawKeyfram
 import ru.melonhell.animatronics2.bukkit.animation.reader.useful_shit.miproject.MiProject
 import ru.melonhell.animatronics2.bukkit.animation.reader.useful_shit.miproject.timeline.TimelineKeyframe
 import ru.melonhell.animatronics2.bukkit.utils.MathUtils
-import ru.melonhell.animatronics2.bukkit.utils.data.PosRot
+import ru.melonhell.animatronics2.core.utils.data.PosRot
 import java.io.Reader
 import java.nio.file.Files
 import java.nio.file.Paths
@@ -53,7 +53,7 @@ class MineImatorAnimReader(
                             Vector3D.of(1.0, 0.0, 0.0),
                             keyframe.bend.coerceIn(0.0, Math.PI)
                         )
-                        pose["bodyTop"] = PosRot(Vector(), bendRot)
+                        pose["bodyTop"] = PosRot(Vector3D.ZERO, bendRot)
                     }
 
                     "left_leg" -> {
@@ -62,7 +62,7 @@ class MineImatorAnimReader(
                             Vector3D.of(1.0, 0.0, 0.0),
                             keyframe.bend.coerceIn(0.0, Math.PI)
                         )
-                        pose["leftLegBottom"] = PosRot(Vector(), bendRot)
+                        pose["leftLegBottom"] = PosRot(Vector3D.ZERO, bendRot)
                     }
 
                     "right_leg" -> {
@@ -71,7 +71,7 @@ class MineImatorAnimReader(
                             Vector3D.of(1.0, 0.0, 0.0),
                             keyframe.bend.coerceIn(0.0, Math.PI)
                         )
-                        pose["rightLegBottom"] = PosRot(Vector(), bendRot)
+                        pose["rightLegBottom"] = PosRot(Vector3D.ZERO, bendRot)
                     }
 
                     "left_arm" -> {
@@ -80,7 +80,7 @@ class MineImatorAnimReader(
                             Vector3D.of(-1.0, 0.0, 0.0),
                             keyframe.bend.coerceIn(0.0, Math.PI)
                         )
-                        pose["leftArmBottom"] = PosRot(Vector(), bendRot)
+                        pose["leftArmBottom"] = PosRot(Vector3D.ZERO, bendRot)
                     }
 
                     "right_arm" -> {
@@ -89,7 +89,7 @@ class MineImatorAnimReader(
                             Vector3D.of(-1.0, 0.0, 0.0),
                             keyframe.bend.coerceIn(0.0, Math.PI)
                         )
-                        pose["rightArmBottom"] = PosRot(Vector(), bendRot)
+                        pose["rightArmBottom"] = PosRot(Vector3D.ZERO, bendRot)
                     }
                 }
             }
@@ -130,11 +130,11 @@ class MineImatorAnimReader(
         val posX = timelineKeyframe.posX
         val posY = timelineKeyframe.posZ
         val posZ = timelineKeyframe.posY
-        val pos = Vector(posX / 16.0f, posY / 16.0f, posZ / 16.0f)
+        val pos = Vector3D.of(posX / 16.0f, posY / 16.0f, posZ / 16.0f)
         val rotX = timelineKeyframe.rotX
         val rotY = timelineKeyframe.rotZ
         val rotZ = timelineKeyframe.rotY
-        val rot = Vector(Math.toRadians(rotX), -Math.toRadians(rotY), Math.toRadians(rotZ))
+        val rot = Vector3D.of(Math.toRadians(rotX), -Math.toRadians(rotY), Math.toRadians(rotZ))
         val bend = Math.toRadians(timelineKeyframe.bendAngleX)
         val transitionName = timelineKeyframe.transition ?: "linear"
         return RawKeyframe(pos, rot, bend, Ease[transitionName]!!)
@@ -150,9 +150,9 @@ class MineImatorAnimReader(
         val keyframeNext = getRawKeyframe(timelineKeyframes, next)
         val rawValue = (frame - prev) / (next - prev)
         val value = keyframePrev.transition.interpolate(rawValue)
-        val pos: Vector = MathUtils.average(keyframePrev.pos, keyframeNext.pos, value)
-        val rot: Vector = MathUtils.average(keyframePrev.rot, keyframeNext.rot, value)
-        val bend: Double = MathUtils.average(keyframePrev.bend, keyframeNext.bend, value)
+        val pos = MathUtils.average(keyframePrev.pos, keyframeNext.pos, value)
+        val rot = MathUtils.average(keyframePrev.rot, keyframeNext.rot, value)
+        val bend = MathUtils.average(keyframePrev.bend, keyframeNext.bend, value)
         return RawKeyframe(pos, rot, bend, keyframePrev.transition)
     }
 }

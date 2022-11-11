@@ -12,7 +12,7 @@ import ru.melonhell.meloncore.entitylib.impl.packet.PacketEntityFactory
 import ru.melonhell.meloncore.packetwrapper.PacketWrapperService
 import ru.spliterash.springspigot.annotations.importSpringSpigotBeans.ImportSpringSpigotBeans
 
-@SpringBootApplication(scanBasePackages = ["ru.melonhell.animatronics2"])
+@SpringBootApplication(scanBasePackages = ["ru.melonhell.animatronics2.core", "ru.melonhell.animatronics2.bukkit"])
 @ImportSpringSpigotBeans(
     plugin = MelonCorePlugin::class,
     beans = [EntityLibService::class, BukkitEntityFactory::class, CitizensEntityFactory::class, PacketEntityFactory::class, PacketWrapperService::class]

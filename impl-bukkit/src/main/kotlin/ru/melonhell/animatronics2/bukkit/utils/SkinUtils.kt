@@ -6,9 +6,9 @@ import org.bukkit.OfflinePlayer
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
 import org.bukkit.inventory.meta.SkullMeta
-import ru.melonhell.animatronics2.bukkit.texture.skin.SkinData
-import ru.melonhell.animatronics2.bukkit.texture.skin.skinImage.ProfileSkin
-import ru.melonhell.animatronics2.bukkit.texture.skin.skinImage.Skin
+import ru.melonhell.animatronics2.core.texture.skin.SkinData
+import ru.melonhell.animatronics2.core.texture.skin.skinImage.ProfileSkin
+import ru.melonhell.animatronics2.core.texture.skin.skinImage.Skin
 import ru.melonhell.animatronics2.bukkit.utils.NmsUtils.getProfile
 import ru.melonhell.animatronics2.bukkit.utils.NmsUtils.setProfile
 import java.util.*

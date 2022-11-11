@@ -7,8 +7,8 @@ import ru.melonhell.animatronics2.bukkit.api.AnimatronicsAPI
 import ru.melonhell.animatronics2.bukkit.models.simple.SkullModel
 import ru.melonhell.animatronics2.bukkit.models.stand.factory.ModelStandFactory
 import ru.melonhell.animatronics2.bukkit.parts.SkinPart
-import ru.melonhell.animatronics2.bukkit.texture.skin.SkinService
-import ru.melonhell.animatronics2.bukkit.texture.skin.skinImage.Skin
+import ru.melonhell.animatronics2.core.texture.skin.SkinService
+import ru.melonhell.animatronics2.core.texture.skin.skinImage.Skin
 
 class Head(
     modelStandFactory: ModelStandFactory,

@@ -9,7 +9,7 @@ import ru.melonhell.animatronics2.bukkit.legacy.data.config.animation.IAnimation
 import ru.melonhell.animatronics2.bukkit.models.Model
 import ru.melonhell.animatronics2.bukkit.models.player.PlayerModel
 import ru.melonhell.animatronics2.bukkit.models.stand.factory.ModelStandFactory
-import ru.melonhell.animatronics2.bukkit.texture.skin.SkinLoader
+import ru.melonhell.animatronics2.bukkit.models.SkinLoader
 import ru.melonhell.animatronics2.bukkit.utils.RayTraceUtils
 import java.util.function.Consumer
 
