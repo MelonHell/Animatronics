@@ -30,4 +30,9 @@ object MathUtils {
         }
         return Vector2D.of(newX, newY)
     }
+
+    fun rotateY(vector: Vector3D, rotate: Double): Vector3D {
+        val (newX, newZ) = polarRotate2D(vector.x, vector.z, rotate).toArray()
+        return Vector3D.of(newX, vector.y, newZ)
+    }
 }

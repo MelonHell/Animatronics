@@ -4,7 +4,7 @@ import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
 import org.bukkit.Location
 
 interface ISkullModel {
-    fun teleport(location: Location, eulerAngle: QuaternionRotation)
+    fun teleport(location: Location, rotation: QuaternionRotation)
     var texture: String?
     fun remove()
     val size: Double

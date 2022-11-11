@@ -66,28 +66,17 @@ class PlayerModel(
         parts.clear()
     }
 
-    private fun pr3d(
-        location: Location,
-        pos: Vector3D,
-        rotation: QuaternionRotation,
-        vector: Vector3D = Vector3D.ZERO,
-    ): Location {
-        return location.clone().add(rotation.apply(pos.add(vector)).bukkit())
-    }
-
     private fun updatePose() {
         val charPosePosRot = (pose["char"] ?: PosRot())
-        val resultRotate = MathUtils.polarRotate2D(
-            charPosePosRot.position.x,
-            charPosePosRot.position.z,
-            Math.toRadians(location.yaw.toDouble())
-        )
+
+        val yawRadians = Math.toRadians(location.yaw.toDouble())
+        val resultRotate = MathUtils.rotateY(charPosePosRot.position, yawRadians)
         val charLocRot = LocRot(
-            location.clone().add(resultRotate.x, charPosePosRot.position.y, resultRotate.y),
+            location.clone().add(resultRotate.bukkit()),
             charPosePosRot.rotation.multiply(
                 QuaternionRotation.fromAxisAngle(
                     Vector3D.of(0.0, -1.0, 0.0),
-                    Math.toRadians(location.yaw.toDouble())
+                    yawRadians
                 )
             )
         )
@@ -118,8 +107,10 @@ class PlayerModel(
         partPosRot: PosRot,
         parentLocRot: LocRot
     ) {
-        part.location =
-            pr3d(parentLocRot.location, partPosRot.position.add(part.offset.apache()), parentLocRot.rotation)
+        part.location = parentLocRot.location.clone().add(
+            parentLocRot.rotation.apply(partPosRot.position.add(part.offset.apache())).bukkit()
+        )
+
         part.rotation = parentLocRot.rotation.multiply(partPosRot.rotation)
         part.update()
     }

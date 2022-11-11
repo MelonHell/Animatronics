@@ -1,5 +1,6 @@
 package ru.melonhell.animatronics2.bukkit.models.simple
 
+import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.apache.commons.geometry.euclidean.threed.rotation.AxisReferenceFrame
 import org.apache.commons.geometry.euclidean.threed.rotation.AxisSequence
 import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
@@ -8,10 +9,9 @@ import org.bukkit.Location
 import org.bukkit.Material
 import org.bukkit.inventory.EquipmentSlot
 import org.bukkit.inventory.ItemStack
-import org.bukkit.util.EulerAngle
-import org.bukkit.util.Vector
 import ru.melonhell.animatronics2.bukkit.models.stand.ModelStand
 import ru.melonhell.animatronics2.bukkit.models.stand.factory.ModelStandFactory
+import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.bukkitEulerAngle
 import ru.melonhell.animatronics2.bukkit.utils.SkinUtils
 import ru.melonhell.animatronics2.bukkit.utils.SkinUtils.setTexture
 import ru.melonhell.animatronics2.core.utils.MathUtils
@@ -38,7 +38,7 @@ class MiniSkullModel(
         val metadata = stand.metadata
         metadata.isNoGravity = true
         metadata.isInvisible = true
-        metadata.rightArmPose = standPos.rotation
+        metadata.rightArmPose = standPos.rotation.bukkitEulerAngle()
         metadata.isMarker = true
         metadata.isNoBasePlate = true
         stand.metadata = metadata
@@ -47,31 +47,34 @@ class MiniSkullModel(
         stand.equipment = equipment
     }
 
-    fun generatePos(rotation: QuaternionRotation): StandPos {
+    private fun generatePos(rotation: QuaternionRotation): StandPos {
         // тут мы указываем положение руки, но уже не константа
-        val armPos = defaultArmPos.clone()
         // конвертируем майнкрафтовый угол в угол для арморстенда
-        val axisAngleSequence = rotation.toAxisAngleSequence(AxisReferenceFrame.RELATIVE, AxisSequence.YZY)
-        val armRotY = -axisAngleSequence.angle3
-        val armRotZ = axisAngleSequence.angle2
-        val armRotS = -axisAngleSequence.angle1
+        val (rotS, rotZ, rotY) = rotation.toAxisAngleSequence(AxisReferenceFrame.RELATIVE, AxisSequence.YZY).angles
+        var (posX, posY, posZ) = itemToArmOffset.toArray();
+
         // поворачиваем по Y
-        var resultRotate: Vector2D = MathUtils.polarRotate2D(armPos.x, armPos.z, armRotY)
-        armPos.x = resultRotate.x
-        armPos.z = resultRotate.y
+        run {
+            val resultRotate: Vector2D = MathUtils.polarRotate2D(posX, posZ, -rotY)
+            posX = resultRotate.x
+            posZ = resultRotate.y
+        }
         // поворачиваем по Z
-        resultRotate = MathUtils.polarRotate2D(armPos.x, armPos.y, armRotZ)
-        armPos.x = resultRotate.x
-        armPos.y = resultRotate.y
+        run {
+            val resultRotate = MathUtils.polarRotate2D(posX, posY, rotZ)
+            posX = resultRotate.x
+            posY = resultRotate.y
+        }
+
         // преобразовываем коорды
         // поизция стенда = позиция руки минус хуйня из констант и ещё добавляем смещение которое означает что-то типа длины руки
-        val stand_pos = armPos.clone().subtract(defaultArmPos).add(idkShit)
+        var standPosition = Vector3D.of(posX, posY, posZ).subtract(itemToArmOffset).add(itemToStandOffset)
+
         // поворачиваем по S (Y2) (по сути поворот самого стенда)
-        resultRotate = MathUtils.polarRotate2D(stand_pos.x, stand_pos.z, armRotS)
-        stand_pos.x = resultRotate.x
-        stand_pos.z = resultRotate.y
-        val armPose = EulerAngle(Math.toRadians(315.0), armRotY + Math.toRadians(225.0), -armRotZ)
-        return StandPos(stand_pos, armPose, Math.toDegrees(armRotS))
+        standPosition = MathUtils.rotateY(standPosition, -rotS)
+
+        val armRotation = Vector3D.of(Math.toRadians(315.0), -rotY + Math.toRadians(225.0), -rotZ)
+        return StandPos(standPosition, armRotation, Math.toDegrees(-rotS))
     }
 
     override fun teleport(location: Location, rotation: QuaternionRotation) {
@@ -81,7 +84,7 @@ class MiniSkullModel(
         this.location = location
         this.rotation = rotation
         val metadata = stand.metadata
-        metadata.rightArmPose = standPos.rotation
+        metadata.rightArmPose = standPos.rotation.bukkitEulerAngle()
         stand.metadata = metadata
         stand.teleport(standPos.getNewLocation(location))
     }
@@ -94,11 +97,11 @@ class MiniSkullModel(
         get() = 0.25
 
     companion object {
-        // это вроде положение руки относительно стенда (константа)
-        private val defaultArmPos = Vector(-0.5125, 0.345, 0.425)
+        // отношение центра головы к оси руки
+        private val itemToArmOffset = Vector3D.of(-0.5125, 0.345, 0.425)
 
-        // то же самое, но с каким-то смещением, уже не ебу каким
-        private val idkShit = Vector(-0.2, -1.03, 0.425)
+        // отношение центра головы к координатам стенда
+        private val itemToStandOffset = Vector3D.of(-0.2, -1.03, 0.425)
 
         // затычка
         val emptyHead = ItemStack(Material.PLAYER_HEAD).apply {
