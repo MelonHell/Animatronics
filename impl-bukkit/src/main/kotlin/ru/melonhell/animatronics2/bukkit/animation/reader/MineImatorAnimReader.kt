@@ -2,14 +2,16 @@ package ru.melonhell.animatronics2.bukkit.animation.reader
 
 import com.google.gson.Gson
 import org.apache.commons.geometry.euclidean.threed.Vector3D
+import org.apache.commons.geometry.euclidean.threed.rotation.AxisAngleSequence
+import org.apache.commons.geometry.euclidean.threed.rotation.AxisReferenceFrame
+import org.apache.commons.geometry.euclidean.threed.rotation.AxisSequence
 import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
-import org.bukkit.util.Vector
 import ru.melonhell.animatronics2.bukkit.animation.reader.useful_shit.Ease
 import ru.melonhell.animatronics2.bukkit.animation.reader.useful_shit.Keyframe
 import ru.melonhell.animatronics2.bukkit.animation.reader.useful_shit.RawKeyframe
 import ru.melonhell.animatronics2.bukkit.animation.reader.useful_shit.miproject.MiProject
 import ru.melonhell.animatronics2.bukkit.animation.reader.useful_shit.miproject.timeline.TimelineKeyframe
-import ru.melonhell.animatronics2.bukkit.utils.MathUtils
+import ru.melonhell.animatronics2.core.utils.MathUtils
 import ru.melonhell.animatronics2.core.utils.data.PosRot
 import java.io.Reader
 import java.nio.file.Files
@@ -117,11 +119,19 @@ class MineImatorAnimReader(
                 break
             }
         }
-        return keyframe?.let { convertZXYtoRotation(it) }
+        return keyframe?.let { convertToNormalKeyframe(it) }
     }
 
-    private fun convertZXYtoRotation(keyframe: RawKeyframe): Keyframe {
-        val rot: QuaternionRotation = MathUtils.convertZXYtoRotation(keyframe.rot)
+    private fun convertToNormalKeyframe(keyframe: RawKeyframe): Keyframe {
+        val rot = QuaternionRotation.fromAxisAngleSequence(
+            AxisAngleSequence(
+                AxisReferenceFrame.RELATIVE,
+                AxisSequence.YXZ,
+                keyframe.rot.y,
+                keyframe.rot.x,
+                keyframe.rot.z
+            )
+        )
         return Keyframe(keyframe.pos, rot, keyframe.bend, keyframe.transition)
     }
 
@@ -134,7 +144,7 @@ class MineImatorAnimReader(
         val rotX = timelineKeyframe.rotX
         val rotY = timelineKeyframe.rotZ
         val rotZ = timelineKeyframe.rotY
-        val rot = Vector3D.of(Math.toRadians(rotX), -Math.toRadians(rotY), Math.toRadians(rotZ))
+        val rot = Vector3D.of(Math.toRadians(rotX), Math.toRadians(rotY), Math.toRadians(rotZ))
         val bend = Math.toRadians(timelineKeyframe.bendAngleX)
         val transitionName = timelineKeyframe.transition ?: "linear"
         return RawKeyframe(pos, rot, bend, Ease[transitionName]!!)

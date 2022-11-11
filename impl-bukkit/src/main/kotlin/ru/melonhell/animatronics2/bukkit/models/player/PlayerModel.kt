@@ -3,7 +3,6 @@ package ru.melonhell.animatronics2.bukkit.models.player
 import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
 import org.bukkit.Location
-import org.bukkit.util.Vector
 import ru.melonhell.animatronics2.bukkit.api.AnimatronicsAPI
 import ru.melonhell.animatronics2.bukkit.models.Model
 import ru.melonhell.animatronics2.bukkit.parts.Part
@@ -11,9 +10,9 @@ import ru.melonhell.animatronics2.bukkit.parts.PartService
 import ru.melonhell.animatronics2.bukkit.parts.SkinPart
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.apache
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.bukkit
-import ru.melonhell.animatronics2.core.texture.skin.skinImage.Skin
-import ru.melonhell.animatronics2.bukkit.utils.MathUtils
 import ru.melonhell.animatronics2.bukkit.utils.data.LocRot
+import ru.melonhell.animatronics2.core.texture.skin.skinImage.Skin
+import ru.melonhell.animatronics2.core.utils.MathUtils
 import ru.melonhell.animatronics2.core.utils.data.PosRot
 
 class PlayerModel(
@@ -73,7 +72,7 @@ class PlayerModel(
         rotation: QuaternionRotation,
         vector: Vector3D = Vector3D.ZERO,
     ): Location {
-        return location.clone().add(MathUtils.polarRotate3D(pos.add(vector), rotation).bukkit())
+        return location.clone().add(rotation.apply(pos.add(vector)).bukkit())
     }
 
     private fun updatePose() {
@@ -87,7 +86,7 @@ class PlayerModel(
             location.clone().add(resultRotate.x, charPosePosRot.position.y, resultRotate.y),
             charPosePosRot.rotation.multiply(
                 QuaternionRotation.fromAxisAngle(
-                    Vector3D.of(0.0, 1.0, 0.0),
+                    Vector3D.of(0.0, -1.0, 0.0),
                     Math.toRadians(location.yaw.toDouble())
                 )
             )
@@ -119,8 +118,9 @@ class PlayerModel(
         partPosRot: PosRot,
         parentLocRot: LocRot
     ) {
-        part.location = pr3d(parentLocRot.location, partPosRot.position.add(part.offset.apache()), parentLocRot.rotation)
-        part.rotation = partPosRot.rotation.multiply(parentLocRot.rotation)
+        part.location =
+            pr3d(parentLocRot.location, partPosRot.position.add(part.offset.apache()), parentLocRot.rotation)
+        part.rotation = parentLocRot.rotation.multiply(partPosRot.rotation)
         part.update()
     }
 

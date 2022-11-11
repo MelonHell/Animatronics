@@ -44,11 +44,11 @@ class SkullModel(
     }
 
     fun generatePos(rotation: QuaternionRotation): StandPos {
-        val axisAngleSequence = rotation.toAxisAngleSequence(AxisReferenceFrame.RELATIVE, AxisSequence.XZY)
-        val eulerAngle = EulerAngle(axisAngleSequence.angle1, 0.0, -axisAngleSequence.angle2)
+        val axisAngleSequence = rotation.toAxisAngleSequence(AxisReferenceFrame.RELATIVE, AxisSequence.ZYX)
+        val eulerAngle = EulerAngle(axisAngleSequence.angle3, -axisAngleSequence.angle2, axisAngleSequence.angle1)
         val yaw = Math.toDegrees(axisAngleSequence.angle3).toFloat()
         val position = Vector(0.0, -1.435, 0.0)
-        return StandPos(position, eulerAngle, yaw.toDouble())
+        return StandPos(position, eulerAngle, 0.0)
     }
 
     override fun teleport(location: Location, eulerAngle: QuaternionRotation) {

@@ -12,9 +12,9 @@ import org.bukkit.util.EulerAngle
 import org.bukkit.util.Vector
 import ru.melonhell.animatronics2.bukkit.models.stand.ModelStand
 import ru.melonhell.animatronics2.bukkit.models.stand.factory.ModelStandFactory
-import ru.melonhell.animatronics2.bukkit.utils.MathUtils
 import ru.melonhell.animatronics2.bukkit.utils.SkinUtils
 import ru.melonhell.animatronics2.bukkit.utils.SkinUtils.setTexture
+import ru.melonhell.animatronics2.core.utils.MathUtils
 
 class MiniSkullModel(
     modelStandFactory: ModelStandFactory,
@@ -49,30 +49,29 @@ class MiniSkullModel(
 
     fun generatePos(rotation: QuaternionRotation): StandPos {
         // тут мы указываем положение руки, но уже не константа
-        val arm_pos = defaultArmPos.clone()
+        val armPos = defaultArmPos.clone()
         // конвертируем майнкрафтовый угол в угол для арморстенда
         val axisAngleSequence = rotation.toAxisAngleSequence(AxisReferenceFrame.RELATIVE, AxisSequence.YZY)
-        val arm_rot_y = axisAngleSequence.angle1
-        val arm_rot_z = axisAngleSequence.angle2
-        val arm_rot_s = axisAngleSequence.angle3
-        var result_rotate: Vector2D
+        val armRotY = -axisAngleSequence.angle3
+        val armRotZ = axisAngleSequence.angle2
+        val armRotS = -axisAngleSequence.angle1
         // поворачиваем по Y
-        result_rotate = MathUtils.polarRotate2D(arm_pos.x, arm_pos.z, arm_rot_y)
-        arm_pos.x = result_rotate.x
-        arm_pos.z = result_rotate.y
+        var resultRotate: Vector2D = MathUtils.polarRotate2D(armPos.x, armPos.z, armRotY)
+        armPos.x = resultRotate.x
+        armPos.z = resultRotate.y
         // поворачиваем по Z
-        result_rotate = MathUtils.polarRotate2D(arm_pos.x, arm_pos.y, arm_rot_z)
-        arm_pos.x = result_rotate.x
-        arm_pos.y = result_rotate.y
+        resultRotate = MathUtils.polarRotate2D(armPos.x, armPos.y, armRotZ)
+        armPos.x = resultRotate.x
+        armPos.y = resultRotate.y
         // преобразовываем коорды
         // поизция стенда = позиция руки минус хуйня из констант и ещё добавляем смещение которое означает что-то типа длины руки
-        val stand_pos = arm_pos.clone().subtract(defaultArmPos).add(idkShit)
+        val stand_pos = armPos.clone().subtract(defaultArmPos).add(idkShit)
         // поворачиваем по S (Y2) (по сути поворот самого стенда)
-        result_rotate = MathUtils.polarRotate2D(stand_pos.x, stand_pos.z, arm_rot_s)
-        stand_pos.x = result_rotate.x
-        stand_pos.z = result_rotate.y
-        val armPose = EulerAngle(Math.toRadians(315.0), arm_rot_y + Math.toRadians(225.0), -arm_rot_z)
-        return StandPos(stand_pos, armPose, Math.toDegrees(arm_rot_s))
+        resultRotate = MathUtils.polarRotate2D(stand_pos.x, stand_pos.z, armRotS)
+        stand_pos.x = resultRotate.x
+        stand_pos.z = resultRotate.y
+        val armPose = EulerAngle(Math.toRadians(315.0), armRotY + Math.toRadians(225.0), -armRotZ)
+        return StandPos(stand_pos, armPose, Math.toDegrees(armRotS))
     }
 
     override fun teleport(location: Location, rotation: QuaternionRotation) {
