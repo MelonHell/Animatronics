@@ -100,9 +100,12 @@ class PlayerModel(
     }
 
     fun getPart(name: String): Part? = parts[name]
-    fun setSkin(skin: Skin) {
-        parts.values.forEach {
-            if (it is SkinPart) it.setSkin(skin)
+
+    var skin: Skin? = null
+        set(value) {
+            field = value
+            parts.values.forEach {
+                if (it is SkinPart) it.skin = skin
+            }
         }
-    }
 }

@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics2.bukkit.models.simple
+package ru.melonhell.animatronics2.bukkit.models.skull
 
 import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.bukkit.Location

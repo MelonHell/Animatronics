@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics2.bukkit.models.simple
+package ru.melonhell.animatronics2.bukkit.models.skull
 
 import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.apache.commons.geometry.euclidean.threed.rotation.AxisReferenceFrame
@@ -12,11 +12,12 @@ import ru.melonhell.animatronics2.bukkit.models.stand.factory.ModelStandFactory
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.bukkitEulerAngle
 import ru.melonhell.animatronics2.bukkit.utils.SkinUtils
 import ru.melonhell.animatronics2.core.data.AbsolutePosRot
+import ru.melonhell.animatronics2.core.utils.MinecraftConsts
 
-class SkullModel(
+class HeadSkullModel(
     modelStandFactory: ModelStandFactory,
     location: AbsolutePosRot
-) : ISkullModel {
+) : SkullModel {
     private val stand: ModelStand
 
     override var texture: String? = null
@@ -42,10 +43,10 @@ class SkullModel(
         stand.equipment = equipment
     }
 
-    fun generatePos(rotation: QuaternionRotation): StandPos {
+    private fun generatePos(rotation: QuaternionRotation): StandPos {
         val axisAngleSequence = rotation.toAxisAngleSequence(AxisReferenceFrame.RELATIVE, AxisSequence.ZYX)
         val eulerAngle = Vector3D.of(axisAngleSequence.angle3, -axisAngleSequence.angle2, -axisAngleSequence.angle1)
-        val position = Vector3D.of(0.0, -1.435, 0.0)
+        val position = rotation.apply(Vector3D.of(0.0, -0.25, 0.0)).subtract(MinecraftConsts.standHeadAxisPosition)
         return StandPos(position, eulerAngle, 0.0)
     }
 

@@ -1,13 +1,11 @@
 package ru.melonhell.animatronics2.bukkit.parts.types.miniSkullsPart
 
 import org.apache.commons.geometry.euclidean.threed.Vector3D
-import ru.melonhell.animatronics2.bukkit.app.AnimatronicsAPI
-import ru.melonhell.animatronics2.bukkit.models.simple.MiniSkullModel
+import ru.melonhell.animatronics2.bukkit.models.skull.MiniSkullModel
 import ru.melonhell.animatronics2.bukkit.models.stand.factory.ModelStandFactory
 import ru.melonhell.animatronics2.core.data.AbsolutePosRot
 import ru.melonhell.animatronics2.core.data.PosRot
 import ru.melonhell.animatronics2.core.parts.SkinPart
-import ru.melonhell.animatronics2.core.texture.skin.SkinService
 import ru.melonhell.animatronics2.core.texture.skin.skinImage.Skin
 import ru.melonhell.animatronics2.core.texture.uv.UvConverterData
 import java.util.stream.Collectors
@@ -25,8 +23,7 @@ class MiniSkullsPart(
 
     init {
         miniSkulls = miniSkullData.stream().collect(Collectors.toMap({
-            val locRot = generateLocRot(it)
-            MiniSkullModel(modelStandFactory, locRot)
+            MiniSkullModel(modelStandFactory, absoluteLocation, Vector3D.ZERO, it.offset, it.uvData)
         }, { it }))
     }
 
@@ -40,30 +37,18 @@ class MiniSkullsPart(
             parent.position.add(parent.rotation.apply(pose.position.add(offset.position))),
             parent.rotation.multiply(offset.rotation).multiply(pose.rotation)
         )
-        miniSkulls.forEach { (skullModel, skullData) ->
-            val locRot = generateLocRot(skullData)
-            skullModel.teleport(locRot)
+        miniSkulls.keys.forEach { skullModel ->
+            skullModel.teleport(PosRot(center.negate()), absoluteLocation)
         }
     }
 
-    private fun generateLocRot(miniSkullData: MiniSkullData): AbsolutePosRot {
-        val pos = miniSkullData.offset.position.subtract(center)
-        return AbsolutePosRot(
-            absoluteLocation.world,
-            absoluteLocation.position.add(absoluteLocation.rotation.apply(pos)),
-            absoluteLocation.rotation.multiply(miniSkullData.offset.rotation)
-        )
-    }
-
-    override fun setSkin(skin: Skin) {
-        val skinService = AnimatronicsAPI.getService(SkinService::class.java)
-        miniSkulls.forEach { (skull, data) ->
-            skinService.getTexture(skin, data.uvData).whenComplete { texture, ex ->
-                if (ex != null) ex.printStackTrace()
-                else skull.texture = texture
+    override var skin: Skin? = null
+        set(value) {
+            field = value
+            miniSkulls.keys.forEach {
+                it.skin = value
             }
         }
-    }
 
     class MiniSkullData(
         val offset: PosRot,

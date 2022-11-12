@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics2.bukkit.models.simple
+package ru.melonhell.animatronics2.bukkit.models.skull
 
 import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.apache.commons.geometry.euclidean.threed.rotation.AxisReferenceFrame
@@ -8,31 +8,33 @@ import org.apache.commons.geometry.euclidean.twod.Vector2D
 import org.bukkit.Material
 import org.bukkit.inventory.EquipmentSlot
 import org.bukkit.inventory.ItemStack
+import ru.melonhell.animatronics2.bukkit.app.AnimatronicsAPI
 import ru.melonhell.animatronics2.bukkit.models.stand.ModelStand
 import ru.melonhell.animatronics2.bukkit.models.stand.factory.ModelStandFactory
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.bukkitEulerAngle
 import ru.melonhell.animatronics2.bukkit.utils.SkinUtils
 import ru.melonhell.animatronics2.core.data.AbsolutePosRot
+import ru.melonhell.animatronics2.core.data.PosRot
+import ru.melonhell.animatronics2.core.parts.SkinPart
+import ru.melonhell.animatronics2.core.texture.skin.SkinService
+import ru.melonhell.animatronics2.core.texture.skin.skinImage.Skin
+import ru.melonhell.animatronics2.core.texture.uv.UvConverterData
 import ru.melonhell.animatronics2.core.utils.MathUtils
+import ru.melonhell.animatronics2.core.utils.MinecraftConsts
 
 class MiniSkullModel(
     modelStandFactory: ModelStandFactory,
-    var location: AbsolutePosRot
-) : ISkullModel {
+    override var absoluteLocation: AbsolutePosRot,
+    override var center: Vector3D,
+    override var offset: PosRot,
+    var uvConverterData: UvConverterData? = null
+) : SkinPart {
     private val stand: ModelStand
     private var standPos: StandPos
 
-    override var texture: String? = null
-        set(texture) {
-            field = texture
-            val equipment = stand.equipment
-            equipment[EquipmentSlot.HAND] = SkinUtils.getHead(texture, null, null, null)
-            stand.equipment = equipment
-        }
-
     init {
-        standPos = generatePos(location.rotation)
-        stand = modelStandFactory.create(standPos.getNewLocation(location))
+        standPos = generatePos(absoluteLocation.rotation)
+        stand = modelStandFactory.create(standPos.getNewLocation(absoluteLocation))
         val metadata = stand.metadata
         metadata.isNoGravity = true
         metadata.isInvisible = true
@@ -45,60 +47,81 @@ class MiniSkullModel(
         stand.equipment = equipment
     }
 
+    override fun teleport(pose: PosRot, parent: AbsolutePosRot) {
+        val position = parent.position.add(parent.rotation.apply(pose.position.add(offset.position)))
+        val rotation = parent.rotation.multiply(offset.rotation).multiply(pose.rotation)
+        val newLocation = AbsolutePosRot(
+            parent.world, position.add(rotation.apply(center.multiply(-1.0))), rotation
+        )
+        if (newLocation.rotation != this.absoluteLocation.rotation) {
+            standPos = generatePos(newLocation.rotation)
+        }
+        this.absoluteLocation = newLocation
+        val metadata = stand.metadata
+        metadata.rightArmPose = standPos.rotation.bukkitEulerAngle()
+        stand.metadata = metadata
+        stand.teleport(standPos.getNewLocation(newLocation))
+    }
+
+    override var skin: Skin? = null
+        set(value) {
+            field = value
+            if (value != null) {
+                val skinService = AnimatronicsAPI.getService(SkinService::class.java)
+                skinService.getTexture(value, uvConverterData).whenComplete { texture, ex ->
+                    if (ex != null) ex.printStackTrace()
+                    else this.texture = texture
+                }
+            } else {
+                this.texture = null
+            }
+        }
+
+    private var texture: String? = null
+        set(texture) {
+            field = texture
+            val equipment = stand.equipment
+            equipment[EquipmentSlot.HAND] = SkinUtils.getHead(texture, null, null, null)
+            stand.equipment = equipment
+        }
+
+    override fun remove() {
+        stand.remove()
+    }
+
     private fun generatePos(rotation: QuaternionRotation): StandPos {
         // тут мы указываем положение руки, но уже не константа
         // конвертируем майнкрафтовый угол в угол для арморстенда
         val (rotS, rotZ, rotY) = rotation.toAxisAngleSequence(AxisReferenceFrame.RELATIVE, AxisSequence.YZY).angles
-        var (posX, posY, posZ) = itemToArmOffset.toArray();
+        var (posX, posY, posZ) = itemToArmOffset.toArray()
 
         // поворачиваем по Y
         run {
-            val resultRotate: Vector2D = MathUtils.polarRotate2D(posX, posZ, rotY)
+            val resultRotate: Vector2D = MathUtils.polarRotate2D(posX, posZ, -rotY)
             posX = resultRotate.x
             posZ = resultRotate.y
         }
         // поворачиваем по Z
         run {
-            val resultRotate = MathUtils.polarRotate2D(posX, posY, -rotZ)
+            val resultRotate = MathUtils.polarRotate2D(posX, posY, rotZ)
             posX = resultRotate.x
             posY = resultRotate.y
         }
 
         // преобразовываем коорды
         // поизция стенда = позиция руки минус хуйня из констант и ещё добавляем смещение которое означает что-то типа длины руки
-        var standPosition = Vector3D.of(posX, posY, posZ).subtract(itemToArmOffset).add(itemToStandOffset)
+        var standPosition = Vector3D.of(posX, posY, posZ).subtract(MinecraftConsts.standRightArmAxisPosition)
 
         // поворачиваем по S (Y2) (по сути поворот самого стенда)
-        standPosition = MathUtils.rotateY(standPosition, rotS)
+        standPosition = MathUtils.rotateY(standPosition, -rotS)
 
         val armRotation = Vector3D.of(Math.toRadians(315.0), -rotY + Math.toRadians(225.0), -rotZ)
         return StandPos(standPosition, armRotation, Math.toDegrees(-rotS))
     }
 
-    override fun teleport(location: AbsolutePosRot) {
-        if (location.rotation != this.location.rotation) {
-            standPos = generatePos(location.rotation)
-        }
-        this.location = location
-        val metadata = stand.metadata
-        metadata.rightArmPose = standPos.rotation.bukkitEulerAngle()
-        stand.metadata = metadata
-        stand.teleport(standPos.getNewLocation(location))
-    }
-
-    override fun remove() {
-        stand.remove()
-    }
-
-    override val size: Double
-        get() = 0.25
-
     companion object {
-        // отношение центра головы к оси руки
+        // позиция оси руки относительно головы
         private val itemToArmOffset = Vector3D.of(-0.5125, 0.345, 0.425)
-
-        // отношение центра головы к координатам стенда
-        private val itemToStandOffset = Vector3D.of(-0.2, -1.03, 0.425)
 
         // затычка
         private val emptyHead = ItemStack(Material.PLAYER_HEAD).apply {

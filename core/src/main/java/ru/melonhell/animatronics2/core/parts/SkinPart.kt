@@ -3,5 +3,5 @@ package ru.melonhell.animatronics2.core.parts
 import ru.melonhell.animatronics2.core.texture.skin.skinImage.Skin
 
 interface SkinPart : Part {
-    fun setSkin(skin: Skin)
+    var skin: Skin?
 }

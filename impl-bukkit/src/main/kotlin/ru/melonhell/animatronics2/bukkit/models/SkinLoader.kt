@@ -11,7 +11,7 @@ class SkinLoader {
     fun loadSkin(playerModel: PlayerModel, animationMember: IHumanAnimationMember?) {
         if (animationMember is PlayerAnimationMember) {
             animationMember.player.getSkin()?.let {
-                playerModel.setSkin(it)
+                playerModel.skin = it
             }
         }
     }

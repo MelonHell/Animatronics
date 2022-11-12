@@ -4,6 +4,7 @@ import co.aikar.commands.BaseCommand
 import co.aikar.commands.PaperCommandManager
 import co.aikar.commands.annotation.*
 import co.aikar.commands.bukkit.contexts.OnlinePlayer
+import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.bukkit.command.CommandSender
 import org.bukkit.entity.Player
 import org.springframework.stereotype.Component
@@ -14,12 +15,13 @@ import ru.melonhell.animatronics2.bukkit.camera.CameraManager
 import ru.melonhell.animatronics2.bukkit.legacy.CooldownUtils
 import ru.melonhell.animatronics2.bukkit.legacy.data.config.RequestMessagesConfig
 import ru.melonhell.animatronics2.bukkit.legacy.data.folder.AnimationDataGetter
-import ru.melonhell.animatronics2.bukkit.models.simple.MiniSkullModel
+import ru.melonhell.animatronics2.bukkit.models.skull.MiniSkullModel
 import ru.melonhell.animatronics2.bukkit.models.stand.factory.SingleModelStandFactory
 import ru.melonhell.animatronics2.bukkit.requests.AnimationRequestSender
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.absolutePosRot
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.absolutePosRotWithNoPitch
 import ru.melonhell.animatronics2.bukkit.utils.SkinUtils
+import ru.melonhell.animatronics2.core.data.PosRot
 import ru.melonhell.animatronics2.core.texture.skin.skinImage.UrlSkin
 import ru.melonhell.meloncore.entitylib.impl.packet.PacketEntityFactory
 import javax.annotation.PostConstruct
@@ -50,7 +52,10 @@ class AnimatronicsCommand(
     @CommandPermission("op")
     fun test(player: Player) {
         MiniSkullModel(
-            SingleModelStandFactory(packetEntityFactory), player.location.absolutePosRot()
+            SingleModelStandFactory(packetEntityFactory),
+            player.location.absolutePosRot(),
+            Vector3D.ZERO,
+            PosRot()
         )
     }
 
