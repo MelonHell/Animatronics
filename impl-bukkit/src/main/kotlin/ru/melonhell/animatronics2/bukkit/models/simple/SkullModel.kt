@@ -4,21 +4,18 @@ import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.apache.commons.geometry.euclidean.threed.rotation.AxisReferenceFrame
 import org.apache.commons.geometry.euclidean.threed.rotation.AxisSequence
 import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
-import org.bukkit.Location
 import org.bukkit.Material
 import org.bukkit.inventory.EquipmentSlot
 import org.bukkit.inventory.ItemStack
-import org.bukkit.util.EulerAngle
-import org.bukkit.util.Vector
 import ru.melonhell.animatronics2.bukkit.models.stand.ModelStand
 import ru.melonhell.animatronics2.bukkit.models.stand.factory.ModelStandFactory
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.bukkitEulerAngle
 import ru.melonhell.animatronics2.bukkit.utils.SkinUtils
+import ru.melonhell.animatronics2.core.data.AbsolutePosRot
 
 class SkullModel(
     modelStandFactory: ModelStandFactory,
-    location: Location,
-    eulerAngle: QuaternionRotation
+    location: AbsolutePosRot
 ) : ISkullModel {
     private val stand: ModelStand
 
@@ -31,7 +28,7 @@ class SkullModel(
         }
 
     init {
-        val standPos = generatePos(eulerAngle)
+        val standPos = generatePos(location.rotation)
         stand = modelStandFactory.create(standPos.getNewLocation(location))
         val metadata = stand.metadata
         metadata.isNoGravity = true
@@ -52,8 +49,8 @@ class SkullModel(
         return StandPos(position, eulerAngle, 0.0)
     }
 
-    override fun teleport(location: Location, rotation: QuaternionRotation) {
-        val standPos = generatePos(rotation)
+    override fun teleport(location: AbsolutePosRot) {
+        val standPos = generatePos(location.rotation)
         val metadata = stand.metadata
         metadata.headPose = standPos.rotation.bukkitEulerAngle()
         stand.metadata = metadata

@@ -1,0 +1,13 @@
+package ru.melonhell.animatronics2.core.parts
+
+import org.apache.commons.geometry.euclidean.threed.Vector3D
+import ru.melonhell.animatronics2.core.data.AbsolutePosRot
+import ru.melonhell.animatronics2.core.data.PosRot
+
+interface Part {
+    val absoluteLocation: AbsolutePosRot
+    var center: Vector3D
+    var offset: PosRot
+    fun remove()
+    fun teleport(pose: PosRot, parent: AbsolutePosRot)
+}

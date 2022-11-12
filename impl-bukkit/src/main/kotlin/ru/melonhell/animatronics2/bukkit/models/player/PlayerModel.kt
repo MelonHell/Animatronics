@@ -1,22 +1,16 @@
 package ru.melonhell.animatronics2.bukkit.models.player
 
-import org.apache.commons.geometry.euclidean.threed.Vector3D
-import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
-import org.bukkit.Location
-import ru.melonhell.animatronics2.bukkit.api.AnimatronicsAPI
+import ru.melonhell.animatronics2.bukkit.app.AnimatronicsAPI
 import ru.melonhell.animatronics2.bukkit.models.Model
-import ru.melonhell.animatronics2.bukkit.parts.Part
-import ru.melonhell.animatronics2.bukkit.parts.PartService
-import ru.melonhell.animatronics2.bukkit.parts.SkinPart
-import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.apache
-import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.bukkit
-import ru.melonhell.animatronics2.bukkit.utils.data.LocRot
+import ru.melonhell.animatronics2.core.data.AbsolutePosRot
+import ru.melonhell.animatronics2.core.data.PosRot
+import ru.melonhell.animatronics2.core.parts.Part
+import ru.melonhell.animatronics2.core.parts.PartService
+import ru.melonhell.animatronics2.core.parts.SkinPart
 import ru.melonhell.animatronics2.core.texture.skin.skinImage.Skin
-import ru.melonhell.animatronics2.core.utils.MathUtils
-import ru.melonhell.animatronics2.core.utils.data.PosRot
 
 class PlayerModel(
-    var location: Location
+    var location: AbsolutePosRot
 ) : Model {
     private val parts: MutableMap<String, Part> = mutableMapOf()
     private val parents: MutableMap<String, String> = mutableMapOf()
@@ -24,38 +18,41 @@ class PlayerModel(
     init {
         val partService = AnimatronicsAPI.getService(PartService::class.java)
 
-        parts["head"] = partService.createPart("head", location.clone())
+        parts["head"] = partService.createPart("head", location)
         parents["head"] = "bodyTop"
 
-        parts["bodyBottom"] = partService.createPart("bodyBottom", location.clone())
+        parts["bodyBottom"] = partService.createPart("bodyBottom", location)
         parents["bodyBottom"] = "char"
 
-        parts["bodyTop"] = partService.createPart("bodyTop", location.clone())
+        parts["bodyTop"] = partService.createPart("bodyTop", location)
         parents["bodyTop"] = "bodyBottom"
 
-        parts["leftLegTop"] = partService.createPart("leftLegTop", location.clone())
+        parts["leftLegTop"] = partService.createPart("leftLegTop", location)
         parents["leftLegTop"] = "char"
 
-        parts["leftLegBottom"] = partService.createPart("leftLegBottom", location.clone())
+        parts["leftLegBottom"] = partService.createPart("leftLegBottom", location)
         parents["leftLegBottom"] = "leftLegTop"
 
-        parts["rightLegTop"] = partService.createPart("rightLegTop", location.clone())
+        parts["rightLegTop"] = partService.createPart("rightLegTop", location)
         parents["rightLegTop"] = "char"
 
-        parts["rightLegBottom"] = partService.createPart("rightLegBottom", location.clone())
+        parts["rightLegBottom"] = partService.createPart("rightLegBottom", location)
         parents["rightLegBottom"] = "rightLegTop"
 
-        parts["leftArmTop"] = partService.createPart("leftArmTop", location.clone())
+        parts["leftArmTop"] = partService.createPart("leftArmTop", location)
         parents["leftArmTop"] = "bodyTop"
 
-        parts["leftArmBottom"] = partService.createPart("leftArmBottom", location.clone())
+        parts["leftArmBottom"] = partService.createPart("leftArmBottom", location)
         parents["leftArmBottom"] = "leftArmTop"
 
-        parts["rightArmTop"] = partService.createPart("rightArmTop", location.clone())
+        parts["rightArmTop"] = partService.createPart("rightArmTop", location)
         parents["rightArmTop"] = "bodyTop"
 
-        parts["rightArmBottom"] = partService.createPart("rightArmBottom", location.clone())
+        parts["rightArmBottom"] = partService.createPart("rightArmBottom", location)
         parents["rightArmBottom"] = "rightArmTop"
+
+        parts["testSiski"] = partService.createPart("testSiski", location)
+        parents["testSiski"] = "bodyTop"
     }
 
 
@@ -69,16 +66,10 @@ class PlayerModel(
     private fun updatePose() {
         val charPosePosRot = (pose["char"] ?: PosRot())
 
-        val yawRadians = Math.toRadians(location.yaw.toDouble())
-        val resultRotate = MathUtils.rotateY(charPosePosRot.position, yawRadians)
-        val charLocRot = LocRot(
-            location.clone().add(resultRotate.bukkit()),
-            charPosePosRot.rotation.multiply(
-                QuaternionRotation.fromAxisAngle(
-                    Vector3D.of(0.0, -1.0, 0.0),
-                    yawRadians
-                )
-            )
+        val charLocRot = AbsolutePosRot(
+            location.world,
+            location.position.add(location.rotation.apply(charPosePosRot.position)),
+            charPosePosRot.rotation.multiply(location.rotation)
         )
 
         val updated = mutableListOf<String>()
@@ -87,7 +78,7 @@ class PlayerModel(
         }
     }
 
-    private fun updatePart(name: String, charLocRot: LocRot, updated: MutableList<String>) {
+    private fun updatePart(name: String, charLocRot: AbsolutePosRot, updated: MutableList<String>) {
         if (name in updated) return
         val part = parts[name] ?: return
         val partPose = pose[name] ?: PosRot()
@@ -95,27 +86,14 @@ class PlayerModel(
         val parent = parts[parentName]
         if (parent != null) {
             updatePart(parentName, charLocRot, updated)
-            movePart(part, partPose, LocRot(parent.location, parent.rotation))
+            part.teleport(partPose, parent.absoluteLocation)
         } else {
-            movePart(part, partPose, charLocRot)
+            part.teleport(partPose, charLocRot)
         }
         updated.add(name)
     }
 
-    private fun movePart(
-        part: Part,
-        partPosRot: PosRot,
-        parentLocRot: LocRot
-    ) {
-        part.location = parentLocRot.location.clone().add(
-            parentLocRot.rotation.apply(partPosRot.position.add(part.offset.apache())).bukkit()
-        )
-
-        part.rotation = parentLocRot.rotation.multiply(partPosRot.rotation)
-        part.update()
-    }
-
-    fun loadPose(pose: Map<String, PosRot>, location: Location) {
+    fun loadPose(pose: Map<String, PosRot>, location: AbsolutePosRot) {
         this.location = location
         this.pose = pose
         updatePose()

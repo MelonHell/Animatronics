@@ -12,6 +12,7 @@ import ru.melonhell.animatronics2.core.texture.uv.UvConverter
 import ru.melonhell.animatronics2.core.texture.uv.UvConverterData
 import ru.melonhell.animatronics2.core.utils.ImageUtils.resize
 import ru.melonhell.animatronics2.core.utils.ImageUtils.rgbHash
+import ru.melonhell.animatronics2.core.utils.SkinDataConverterUtils
 import java.util.*
 import java.util.concurrent.CompletableFuture
 
@@ -103,7 +104,7 @@ class SkinService(
             if (skin is ProfileSkin) return skin.skinData.texture
 
             if (skin is SkinWithUrl && skin.isMinecraftUrl) {
-                return SkinDataConverter.urlToTexture(skin.url)
+                return SkinDataConverterUtils.urlToTexture(skin.url)
             }
         }
         return getSkinDataSync(skin, uvConverterData).texture

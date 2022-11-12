@@ -23,7 +23,7 @@ object MathUtils {
         var newX = x
         var newY = y
         if (rotate % (Math.PI * 2) != 0.0) {
-            val angle = atan2(newX, newY) - rotate
+            val angle = atan2(newX, newY) + rotate
             val radius = sqrt(newX.pow(2.0) + newY.pow(2.0))
             newX = sin(angle) * radius
             newY = cos(angle) * radius

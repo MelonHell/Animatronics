@@ -1,11 +1,11 @@
 package ru.melonhell.animatronics2.core.texture.skin.uploaders
 
 import org.springframework.stereotype.Component
+import ru.melonhell.animatronics2.core.texture.skin.SkinData
 import ru.melonhell.animatronics2.core.texture.skin.uploaders.mineskin.MineskinClient
 import ru.melonhell.animatronics2.core.texture.skin.uploaders.mineskin.SkinOptions
 import ru.melonhell.animatronics2.core.texture.skin.uploaders.mineskin.Variant
 import ru.melonhell.animatronics2.core.texture.skin.uploaders.mineskin.Visibility
-import ru.melonhell.animatronics2.core.texture.skin.SkinData
 import ru.melonhell.animatronics2.core.utils.FutureUtils.whenComplete
 import java.awt.image.BufferedImage
 import java.util.concurrent.CompletableFuture

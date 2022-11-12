@@ -7,6 +7,7 @@ import org.springframework.stereotype.Component
 import ru.melonhell.animatronics2.bukkit.legacy.TwoPlayerAnimation
 import ru.melonhell.animatronics2.bukkit.legacy.data.config.requests.Message
 import ru.melonhell.animatronics2.bukkit.legacy.data.config.requests.RequestMessages
+import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.absolutePosRotWithNoPitch
 
 @Component
 class AnimationRequestSender(
@@ -36,12 +37,12 @@ class AnimationRequestSender(
         actions[Trigger.SLOT_1] = Runnable {
             stopTitle(playerFrom)
             playerFrom.playSound(playerFrom.location, Sound.UI_BUTTON_CLICK, 0.25f, 1.0f)
-            twoPlayerAnimation.play(playerFrom, playerTo, playerFrom.location, animName)
+            twoPlayerAnimation.play(playerFrom, playerTo, playerFrom.absolutePosRotWithNoPitch(), animName)
         }
         actions[Trigger.SLOT_2] = Runnable {
             stopTitle(playerFrom)
             playerFrom.playSound(playerFrom.location, Sound.UI_BUTTON_CLICK, 0.25f, 1.0f)
-            twoPlayerAnimation.play(playerTo, playerFrom, playerFrom.location, animName)
+            twoPlayerAnimation.play(playerTo, playerFrom, playerFrom.absolutePosRotWithNoPitch(), animName)
         }
         keyRequest.send(playerFrom, actions, 220)
     }

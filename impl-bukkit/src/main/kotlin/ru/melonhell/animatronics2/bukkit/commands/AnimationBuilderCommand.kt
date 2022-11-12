@@ -4,8 +4,8 @@ import co.aikar.commands.BaseCommand
 import co.aikar.commands.PaperCommandManager
 import co.aikar.commands.annotation.*
 import co.aikar.commands.bukkit.contexts.OnlinePlayer
+import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.bukkit.Bukkit
-import org.bukkit.Location
 import org.bukkit.command.CommandSender
 import org.springframework.stereotype.Component
 import ru.melonhell.animatronics2.bukkit.animation.AnimationFactory
@@ -13,6 +13,10 @@ import ru.melonhell.animatronics2.bukkit.animation.member.BotAnimationMember
 import ru.melonhell.animatronics2.bukkit.animation.member.PlayerAnimationMember
 import ru.melonhell.animatronics2.bukkit.camera.CameraManager
 import ru.melonhell.animatronics2.bukkit.legacy.CooldownUtils
+import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.absolutePosRot
+import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.absolutePosRotWithNoPitch
+import ru.melonhell.animatronics2.bukkit.utils.data.BukkitWorldWrapper
+import ru.melonhell.animatronics2.core.data.AbsolutePosRot
 import javax.annotation.PostConstruct
 
 @Component
@@ -57,7 +61,7 @@ class AnimationBuilderCommand(
             return
         }
         animationBuilder.addMember(PlayerAnimationMember(player.getPlayer(), altSkin, cameraManager))
-        if (setLocation) animationBuilder.location = player.getPlayer().location
+        if (setLocation) animationBuilder.location = player.getPlayer().absolutePosRotWithNoPitch()
         sender.sendMessage("[Animatronics] success")
     }
 
@@ -91,13 +95,13 @@ class AnimationBuilderCommand(
     @CommandPermission("animatronics.playanim")
     @Syntax("<world> <x> <y> <z>")
     @CommandCompletion("@worlds")
-    fun setLocation(sender: CommandSender, world: String?, x: Double, y: Double, z: Double) {
+    fun setLocation(sender: CommandSender, world: String, x: Double, y: Double, z: Double) {
         val animationBuilder = map[sender]
         if (animationBuilder == null) {
             sender.sendMessage("крч сначала создай анимку")
             return
         }
-        animationBuilder.location = Location(Bukkit.getWorld(world!!), x, y, z)
+        animationBuilder.location = AbsolutePosRot(BukkitWorldWrapper(Bukkit.getWorld(world)!!), Vector3D.of(x, y, z))
         sender.sendMessage("[Animatronics] success")
     }
 
@@ -116,7 +120,8 @@ class AnimationBuilderCommand(
             location.x = location.blockX + 0.5
             location.z = location.blockZ + 0.5
         }
-        animationBuilder.location = location
+        location.pitch = 0f
+        animationBuilder.location = location.absolutePosRot()
         sender.sendMessage("[Animatronics] success")
     }
 

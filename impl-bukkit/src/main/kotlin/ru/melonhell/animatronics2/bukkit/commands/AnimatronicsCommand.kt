@@ -14,9 +14,14 @@ import ru.melonhell.animatronics2.bukkit.camera.CameraManager
 import ru.melonhell.animatronics2.bukkit.legacy.CooldownUtils
 import ru.melonhell.animatronics2.bukkit.legacy.data.config.RequestMessagesConfig
 import ru.melonhell.animatronics2.bukkit.legacy.data.folder.AnimationDataGetter
+import ru.melonhell.animatronics2.bukkit.models.simple.MiniSkullModel
+import ru.melonhell.animatronics2.bukkit.models.stand.factory.SingleModelStandFactory
 import ru.melonhell.animatronics2.bukkit.requests.AnimationRequestSender
-import ru.melonhell.animatronics2.core.texture.skin.skinImage.UrlSkin
+import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.absolutePosRot
+import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.absolutePosRotWithNoPitch
 import ru.melonhell.animatronics2.bukkit.utils.SkinUtils
+import ru.melonhell.animatronics2.core.texture.skin.skinImage.UrlSkin
+import ru.melonhell.meloncore.entitylib.impl.packet.PacketEntityFactory
 import javax.annotation.PostConstruct
 
 @Component
@@ -28,7 +33,8 @@ class AnimatronicsCommand(
     private val animationFactory: AnimationFactory,
     private val requestMessagesConfig: RequestMessagesConfig,
     private val animationRequestSender: AnimationRequestSender,
-    private val animationDataGetter: AnimationDataGetter
+    private val animationDataGetter: AnimationDataGetter,
+    private val packetEntityFactory: PacketEntityFactory
 ) : BaseCommand() {
     @PostConstruct
     private fun init() {
@@ -42,8 +48,10 @@ class AnimatronicsCommand(
 
     @Subcommand("test")
     @CommandPermission("op")
-    fun test(player: Player?) {
-//        new TestPart(packetEntityService.createGroup(player.getLocation(), AllPlayersGroup.INSTANCE), 3, 3, 3, player.getLocation(), new Vector());
+    fun test(player: Player) {
+        MiniSkullModel(
+            SingleModelStandFactory(packetEntityFactory), player.location.absolutePosRot()
+        )
     }
 
     @Subcommand("playanim")
@@ -61,7 +69,7 @@ class AnimatronicsCommand(
         if (cameraManager.isLocked(player)) return
         if (cooldownSeconds != 0 && cooldownUtils.cooldown(player, "animation", cooldownSeconds)) return
         val animationBuilder = animationFactory.newAnimationBuilder(anim)
-        animationBuilder.location = player.location
+        animationBuilder.location = player.absolutePosRotWithNoPitch()
         animationBuilder.addMember(PlayerAnimationMember(player, "steve", cameraManager))
         if (bot) animationBuilder.addMember(BotAnimationMember("steve"))
         animationBuilder.build().play()

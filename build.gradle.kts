@@ -31,7 +31,7 @@ allprojects {
     }
 
     dependencies {
-        compileOnly("org.springframework:spring-context:5.3.22")
+        compileOnly("org.springframework:spring-context:5.3.23")
         compileOnly("javax.annotation:javax.annotation-api:1.3.2")
 
         compileOnly("org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.7.20")
@@ -41,6 +41,7 @@ allprojects {
         compileOnly("org.jsoup:jsoup:1.15.3")
         compileOnly("com.fasterxml.jackson.core:jackson-core:2.14.0")
         compileOnly("com.fasterxml.jackson.core:jackson-databind:2.14.0")
+        compileOnly("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.14.0")
 
         implementation("ru.spliterash:sql-database-sqlite-simple:1.0.0-SNAPSHOT")
         implementation("ru.spliterash:sql-database-mysql-simple:1.0.0-SNAPSHOT")

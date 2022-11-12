@@ -1,10 +1,9 @@
 package ru.melonhell.animatronics2.bukkit.models.simple
 
-import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
-import org.bukkit.Location
+import ru.melonhell.animatronics2.core.data.AbsolutePosRot
 
 interface ISkullModel {
-    fun teleport(location: Location, rotation: QuaternionRotation)
+    fun teleport(location: AbsolutePosRot)
     var texture: String?
     fun remove()
     val size: Double

@@ -26,5 +26,4 @@ dependencies {
 
     implementation("co.aikar:acf-paper:0.5.1-SNAPSHOT")
     implementation("de.exlll:configlib-bukkit:2.2.0")
-
 }

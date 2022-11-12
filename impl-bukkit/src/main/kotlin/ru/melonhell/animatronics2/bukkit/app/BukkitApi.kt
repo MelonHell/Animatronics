@@ -9,4 +9,5 @@ class BukkitApi(
     private val javaPlugin: JavaPlugin
 ) : CoreApi {
     override val dataFolder get() = javaPlugin.dataFolder
+    override val logger get() = javaPlugin.logger
 }

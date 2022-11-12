@@ -5,7 +5,6 @@ import org.apache.commons.geometry.euclidean.threed.rotation.AxisReferenceFrame
 import org.apache.commons.geometry.euclidean.threed.rotation.AxisSequence
 import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
 import org.apache.commons.geometry.euclidean.twod.Vector2D
-import org.bukkit.Location
 import org.bukkit.Material
 import org.bukkit.inventory.EquipmentSlot
 import org.bukkit.inventory.ItemStack
@@ -13,13 +12,12 @@ import ru.melonhell.animatronics2.bukkit.models.stand.ModelStand
 import ru.melonhell.animatronics2.bukkit.models.stand.factory.ModelStandFactory
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.bukkitEulerAngle
 import ru.melonhell.animatronics2.bukkit.utils.SkinUtils
-import ru.melonhell.animatronics2.bukkit.utils.SkinUtils.setTexture
+import ru.melonhell.animatronics2.core.data.AbsolutePosRot
 import ru.melonhell.animatronics2.core.utils.MathUtils
 
 class MiniSkullModel(
     modelStandFactory: ModelStandFactory,
-    var location: Location,
-    var rotation: QuaternionRotation
+    var location: AbsolutePosRot
 ) : ISkullModel {
     private val stand: ModelStand
     private var standPos: StandPos
@@ -33,7 +31,7 @@ class MiniSkullModel(
         }
 
     init {
-        standPos = generatePos(rotation)
+        standPos = generatePos(location.rotation)
         stand = modelStandFactory.create(standPos.getNewLocation(location))
         val metadata = stand.metadata
         metadata.isNoGravity = true
@@ -55,13 +53,13 @@ class MiniSkullModel(
 
         // поворачиваем по Y
         run {
-            val resultRotate: Vector2D = MathUtils.polarRotate2D(posX, posZ, -rotY)
+            val resultRotate: Vector2D = MathUtils.polarRotate2D(posX, posZ, rotY)
             posX = resultRotate.x
             posZ = resultRotate.y
         }
         // поворачиваем по Z
         run {
-            val resultRotate = MathUtils.polarRotate2D(posX, posY, rotZ)
+            val resultRotate = MathUtils.polarRotate2D(posX, posY, -rotZ)
             posX = resultRotate.x
             posY = resultRotate.y
         }
@@ -71,18 +69,17 @@ class MiniSkullModel(
         var standPosition = Vector3D.of(posX, posY, posZ).subtract(itemToArmOffset).add(itemToStandOffset)
 
         // поворачиваем по S (Y2) (по сути поворот самого стенда)
-        standPosition = MathUtils.rotateY(standPosition, -rotS)
+        standPosition = MathUtils.rotateY(standPosition, rotS)
 
         val armRotation = Vector3D.of(Math.toRadians(315.0), -rotY + Math.toRadians(225.0), -rotZ)
         return StandPos(standPosition, armRotation, Math.toDegrees(-rotS))
     }
 
-    override fun teleport(location: Location, rotation: QuaternionRotation) {
-        if (rotation != this.rotation) {
-            standPos = generatePos(rotation)
+    override fun teleport(location: AbsolutePosRot) {
+        if (location.rotation != this.location.rotation) {
+            standPos = generatePos(location.rotation)
         }
         this.location = location
-        this.rotation = rotation
         val metadata = stand.metadata
         metadata.rightArmPose = standPos.rotation.bukkitEulerAngle()
         stand.metadata = metadata
@@ -104,11 +101,11 @@ class MiniSkullModel(
         private val itemToStandOffset = Vector3D.of(-0.2, -1.03, 0.425)
 
         // затычка
-        val emptyHead = ItemStack(Material.PLAYER_HEAD).apply {
-            setTexture(
-                // texture url http://textures.minecraft.net/texture/ad03b8ca791a272ec88356c56da24045811eb434368f2157aa5f593da572d93e
-                "ewogICJ0aW1lc3RhbXAiIDogMTY2ODA5MjUyMjk1NywKICAicHJvZmlsZUlkIiA6ICIwMGZiNTRiOWI4NDA0YTA0YTViMmJhMzBlYzBlYTAxMiIsCiAgInByb2ZpbGVOYW1lIiA6ICJrbGxveWQ3MCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9hZDAzYjhjYTc5MWEyNzJlYzg4MzU2YzU2ZGEyNDA0NTgxMWViNDM0MzY4ZjIxNTdhYTVmNTkzZGE1NzJkOTNlIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0="
-            )
+        private val emptyHead = ItemStack(Material.PLAYER_HEAD).apply {
+//            setTexture(
+//                // texture url http://textures.minecraft.net/texture/ad03b8ca791a272ec88356c56da24045811eb434368f2157aa5f593da572d93e
+//                "ewogICJ0aW1lc3RhbXAiIDogMTY2ODA5MjUyMjk1NywKICAicHJvZmlsZUlkIiA6ICIwMGZiNTRiOWI4NDA0YTA0YTViMmJhMzBlYzBlYTAxMiIsCiAgInByb2ZpbGVOYW1lIiA6ICJrbGxveWQ3MCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9hZDAzYjhjYTc5MWEyNzJlYzg4MzU2YzU2ZGEyNDA0NTgxMWViNDM0MzY4ZjIxNTdhYTVmNTkzZGE1NzJkOTNlIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0="
+//            )
         }
     }
 }

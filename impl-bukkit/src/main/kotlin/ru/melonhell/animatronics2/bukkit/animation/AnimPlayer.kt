@@ -1,16 +1,16 @@
 package ru.melonhell.animatronics2.bukkit.animation
 
 import org.bukkit.Bukkit
-import org.bukkit.Location
 import org.bukkit.plugin.java.JavaPlugin
 import org.bukkit.scheduler.BukkitTask
-import ru.melonhell.animatronics2.bukkit.animation.reader.IAnimReader
 import ru.melonhell.animatronics2.bukkit.models.Model
 import ru.melonhell.animatronics2.bukkit.models.player.PlayerModel
+import ru.melonhell.animatronics2.core.animation.reader.IAnimReader
+import ru.melonhell.animatronics2.core.data.AbsolutePosRot
 
 class AnimPlayer(
     private val model: Model,
-    private val location: Location,
+    private val location: AbsolutePosRot,
     private val animationReader: IAnimReader,
     private val javaPlugin: JavaPlugin
 ) {

@@ -18,6 +18,18 @@ public class SkinOptions {
         this.visibility = visibility;
     }
 
+    public static SkinOptions create(String name, Variant variant, Visibility visibility) {
+        return new SkinOptions(name, variant, visibility);
+    }
+
+    public static SkinOptions name(String name) {
+        return new SkinOptions(name, Variant.AUTO, Visibility.PUBLIC);
+    }
+
+    public static SkinOptions none() {
+        return new SkinOptions("", Variant.AUTO, Visibility.PUBLIC);
+    }
+
     @Deprecated
     protected String toUrlParam() {
         return String.format(URL_FORMAT, this.name, this.variant.getName(), this.visibility.getCode());
@@ -51,19 +63,6 @@ public class SkinOptions {
 
     public String getName() {
         return name;
-    }
-
-    public static SkinOptions create(String name, Variant variant, Visibility visibility) {
-        return new SkinOptions(name, variant, visibility);
-    }
-
-    public static SkinOptions name(String name) {
-        return new SkinOptions(name, Variant.AUTO, Visibility.PUBLIC);
-    }
-
-
-    public static SkinOptions none() {
-        return new SkinOptions("", Variant.AUTO, Visibility.PUBLIC);
     }
 
 }
