@@ -11,8 +11,8 @@ import org.springframework.stereotype.Component
 import ru.melonhell.animatronics2.bukkit.animation.AnimationFactory
 import ru.melonhell.animatronics2.bukkit.animation.member.BotAnimationMember
 import ru.melonhell.animatronics2.bukkit.animation.member.PlayerAnimationMember
-import ru.melonhell.animatronics2.bukkit.camera.CameraManager
 import ru.melonhell.animatronics2.bukkit.legacy.CooldownUtils
+import ru.melonhell.animatronics2.bukkit.legacy.camera.CameraManager
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.absolutePosRot
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.absolutePosRotWithNoPitch
 import ru.melonhell.animatronics2.bukkit.utils.data.BukkitWorldWrapper

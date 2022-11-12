@@ -5,9 +5,8 @@ import ru.melonhell.animatronics2.bukkit.animation.member.IAnimationMember
 import ru.melonhell.animatronics2.bukkit.animation.member.IHumanAnimationMember
 import ru.melonhell.animatronics2.bukkit.animation.member.PlayerAnimationMember
 import ru.melonhell.animatronics2.bukkit.legacy.data.config.animation.IAnimationData
-import ru.melonhell.animatronics2.bukkit.models.Model
-import ru.melonhell.animatronics2.bukkit.models.SkinLoader
-import ru.melonhell.animatronics2.bukkit.models.player.PlayerModel
+import ru.melonhell.animatronics2.bukkit.models.legacy.PlayerModel
+import ru.melonhell.animatronics2.bukkit.models.legacy.SkinLoader
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.apacheVector
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.bukkitLocation
 import ru.melonhell.animatronics2.bukkit.utils.RayTraceUtils
@@ -36,7 +35,7 @@ class AnimationBuilder(
             val nl = RayTraceUtils.getPosition(location!!.bukkitLocation(), Vector(0, -1, 0), radius).apacheVector()
             AbsolutePosRot(location!!.world, nl, location!!.rotation)
         } else location!!
-        val models: MutableList<Model> = ArrayList()
+        val models: MutableList<PlayerModel> = ArrayList()
         for (member in members) {
             if (member is IHumanAnimationMember) {
                 val playerModel = PlayerModel(newLocation)
@@ -56,7 +55,7 @@ class AnimationBuilder(
         }
         animationPlayer.callback = Runnable {
             members.forEach(Consumer { obj: IAnimationMember -> obj.onStop() })
-            models.forEach(Consumer { obj: Model -> obj.remove() })
+            models.forEach(Consumer { obj: PlayerModel -> obj.remove() })
         }
         animationPlayer.customDuration = duration
         return animationPlayer

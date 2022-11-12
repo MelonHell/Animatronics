@@ -5,5 +5,6 @@ data class UvConverterData(
     val sourceSizeY: Int = 64,
     val resultSizeX: Int = 64,
     val resultSizeY: Int = 64,
-    val actions: List<UvConverterAction>
+    val actions: List<UvConverterAction> = listOf(),
+    val normalizePlayerSkin: Boolean = true
 )

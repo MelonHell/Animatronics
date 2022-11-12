@@ -19,8 +19,9 @@ class UvConverterDeserializer : SimpleModule("UvConverterDataParser"), JacksonSe
     private inner class UvConverterDeserializer : StdDeserializer<UvConverterData>(UvConverterData::class.java) {
         override fun deserialize(parser: JsonParser, p1: DeserializationContext): UvConverterData {
             val node = parser.readValueAsTree<JsonNode>()
-            val srcSizeStr = node.get("srcSize").asText().replace(" ", "")
-            val resSizeStr = node.get("resSize").asText().replace(" ", "")
+
+            val srcSizeStr = if (node.has("srcSize")) node.get("srcSize").asText().replace(" ", "") else "64,64"
+            val resSizeStr = if (node.has("resSize")) node.get("resSize").asText().replace(" ", "") else "64,64"
             val (srcSizeX, srcSizeY) = srcSizeStr.split(",").map { it.toInt() }
             val (resSizeX, resSizeY) = resSizeStr.split(",").map { it.toInt() }
             val actionList: MutableList<UvConverterAction> = mutableListOf()

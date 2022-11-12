@@ -102,10 +102,7 @@ class SkinService(
         // если скин - уже ссылка на текстуру, нахуй ебаца если можно не ебаца
         if (uvConverterData == null) {
             if (skin is ProfileSkin) return skin.skinData.texture
-
-            if (skin is SkinWithUrl && skin.isMinecraftUrl) {
-                return SkinDataConverterUtils.urlToTexture(skin.url)
-            }
+            if (skin is SkinWithUrl && skin.isMinecraftUrl) return SkinDataConverterUtils.urlToTexture(skin.url)
         }
         return getSkinDataSync(skin, uvConverterData).texture
     }

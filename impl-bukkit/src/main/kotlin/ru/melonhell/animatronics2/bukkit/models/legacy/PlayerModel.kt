@@ -1,0 +1,110 @@
+package ru.melonhell.animatronics2.bukkit.models.legacy
+
+import ru.melonhell.animatronics2.bukkit.app.AnimatronicsAPI
+import ru.melonhell.animatronics2.core.data.AbsolutePosRot
+import ru.melonhell.animatronics2.core.data.PosRot
+import ru.melonhell.animatronics2.core.models.Model
+import ru.melonhell.animatronics2.core.models.ModelService
+import ru.melonhell.animatronics2.core.models.SkinModel
+import ru.melonhell.animatronics2.core.texture.skin.skinImage.Skin
+
+class PlayerModel(
+    var location: AbsolutePosRot
+) {
+    private val parts: MutableMap<String, Model> = mutableMapOf()
+    private val parents: MutableMap<String, String> = mutableMapOf()
+
+    init {
+        val modelService = AnimatronicsAPI.getService(ModelService::class.java)
+
+        parts["head"] = modelService.createPart("head", location)
+        parents["head"] = "bodyTop"
+
+        parts["bodyBottom"] = modelService.createPart("bodyBottom", location)
+        parents["bodyBottom"] = "char"
+
+        parts["bodyTop"] = modelService.createPart("bodyTop", location)
+        parents["bodyTop"] = "bodyBottom"
+
+        parts["leftLegTop"] = modelService.createPart("leftLegTop", location)
+        parents["leftLegTop"] = "char"
+
+        parts["leftLegBottom"] = modelService.createPart("leftLegBottom", location)
+        parents["leftLegBottom"] = "leftLegTop"
+
+        parts["rightLegTop"] = modelService.createPart("rightLegTop", location)
+        parents["rightLegTop"] = "char"
+
+        parts["rightLegBottom"] = modelService.createPart("rightLegBottom", location)
+        parents["rightLegBottom"] = "rightLegTop"
+
+        parts["leftArmTop"] = modelService.createPart("leftArmTop", location)
+        parents["leftArmTop"] = "bodyTop"
+
+        parts["leftArmBottom"] = modelService.createPart("leftArmBottom", location)
+        parents["leftArmBottom"] = "leftArmTop"
+
+        parts["rightArmTop"] = modelService.createPart("rightArmTop", location)
+        parents["rightArmTop"] = "bodyTop"
+
+        parts["rightArmBottom"] = modelService.createPart("rightArmBottom", location)
+        parents["rightArmBottom"] = "rightArmTop"
+
+        parts["testSiski"] = modelService.createPart("testSiski", location)
+        parents["testSiski"] = "bodyTop"
+    }
+
+
+    var pose: Map<String, PosRot> = HashMap()
+
+    fun remove() {
+        parts.values.forEach { it.remove() }
+        parts.clear()
+    }
+
+    private fun updatePose() {
+        val charPosePosRot = (pose["char"] ?: PosRot())
+
+        val charLocRot = AbsolutePosRot(
+            location.world,
+            location.position.add(location.rotation.apply(charPosePosRot.position)),
+            charPosePosRot.rotation.multiply(location.rotation)
+        )
+
+        val updated = mutableListOf<String>()
+        parts.keys.forEach {
+            updatePart(it, charLocRot, updated)
+        }
+    }
+
+    private fun updatePart(name: String, charLocRot: AbsolutePosRot, updated: MutableList<String>) {
+        if (name in updated) return
+        val part = parts[name] ?: return
+        val partPose = pose[name] ?: PosRot()
+        val parentName = parents[name] ?: "char"
+        val parent = parts[parentName]
+        if (parent != null) {
+            updatePart(parentName, charLocRot, updated)
+            part.teleport(partPose, parent.absoluteLocation)
+        } else {
+            part.teleport(partPose, charLocRot)
+        }
+        updated.add(name)
+    }
+
+    fun loadPose(pose: Map<String, PosRot>, location: AbsolutePosRot) {
+        this.location = location
+        this.pose = pose
+        updatePose()
+    }
+
+    fun getPart(name: String): Model? = parts[name]
+
+    var skin: Skin? = null
+        set(value) {
+            field = value
+            parts.values.forEach {
+                if (it is SkinModel) it.skin = skin
+            }
+        }
+}

@@ -2,7 +2,7 @@ package ru.melonhell.animatronics2.bukkit.animation.member
 
 import org.bukkit.Location
 import org.bukkit.entity.Player
-import ru.melonhell.animatronics2.bukkit.camera.CameraManager
+import ru.melonhell.animatronics2.bukkit.legacy.camera.CameraManager
 
 class PlayerAnimationMember(
     val player: Player,

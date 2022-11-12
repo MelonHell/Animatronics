@@ -1,7 +1,7 @@
 package ru.melonhell.animatronics2.bukkit.app
 
 import org.bukkit.plugin.java.JavaPlugin
-import ru.melonhell.animatronics2.bukkit.models.player.PlayerModel
+import ru.melonhell.animatronics2.bukkit.models.legacy.PlayerModel
 import ru.melonhell.animatronics2.core.data.AbsolutePosRot
 
 object AnimatronicsAPI {

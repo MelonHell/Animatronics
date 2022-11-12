@@ -6,7 +6,7 @@ import ru.melonhell.animatronics2.bukkit.events.AnimationPlayEvent
 import ru.melonhell.animatronics2.bukkit.events.AnimationStopEvent
 import ru.melonhell.animatronics2.bukkit.legacy.data.config.animation.IAnimationData
 import ru.melonhell.animatronics2.bukkit.legacy.data.config.animation.types.AnimationData
-import ru.melonhell.animatronics2.bukkit.models.Model
+import ru.melonhell.animatronics2.bukkit.models.legacy.PlayerModel
 import ru.melonhell.animatronics2.bukkit.sounds.ISoundPlayer
 import ru.melonhell.animatronics2.bukkit.sounds.SoundPlayerFactory
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.bukkitLocation
@@ -16,7 +16,7 @@ import kotlin.math.min
 
 class AnimationPlayer(
     private val animationData: IAnimationData,
-    models: List<Model>,
+    models: List<PlayerModel>,
     val location: AbsolutePosRot,
     private val javaPlugin: JavaPlugin,
     animReaderFactory: AnimReaderFactory,

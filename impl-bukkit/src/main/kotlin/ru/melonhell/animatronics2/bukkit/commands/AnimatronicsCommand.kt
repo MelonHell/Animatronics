@@ -11,12 +11,12 @@ import org.springframework.stereotype.Component
 import ru.melonhell.animatronics2.bukkit.animation.AnimationFactory
 import ru.melonhell.animatronics2.bukkit.animation.member.BotAnimationMember
 import ru.melonhell.animatronics2.bukkit.animation.member.PlayerAnimationMember
-import ru.melonhell.animatronics2.bukkit.camera.CameraManager
 import ru.melonhell.animatronics2.bukkit.legacy.CooldownUtils
+import ru.melonhell.animatronics2.bukkit.legacy.camera.CameraManager
 import ru.melonhell.animatronics2.bukkit.legacy.data.config.RequestMessagesConfig
 import ru.melonhell.animatronics2.bukkit.legacy.data.folder.AnimationDataGetter
-import ru.melonhell.animatronics2.bukkit.models.skull.MiniSkullModel
 import ru.melonhell.animatronics2.bukkit.models.stand.factory.SingleModelStandFactory
+import ru.melonhell.animatronics2.bukkit.models.types.miniSkull.MiniSkull
 import ru.melonhell.animatronics2.bukkit.requests.AnimationRequestSender
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.absolutePosRot
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.absolutePosRotWithNoPitch
@@ -44,6 +44,7 @@ class AnimatronicsCommand(
     }
 
     @Default
+    @Subcommand("help")
     fun help(sender: CommandSender) {
         sender.sendMessage("Бля чел ты тупой?")
     }
@@ -51,7 +52,7 @@ class AnimatronicsCommand(
     @Subcommand("test")
     @CommandPermission("op")
     fun test(player: Player) {
-        MiniSkullModel(
+        MiniSkull(
             SingleModelStandFactory(packetEntityFactory),
             player.location.absolutePosRot(),
             Vector3D.ZERO,

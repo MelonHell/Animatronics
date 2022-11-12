@@ -14,8 +14,12 @@ import kotlin.math.sin
 @Component
 class UvConverterImpl : UvConverter {
     override fun convert(source: BufferedImage, data: UvConverterData): BufferedImage {
+        var normalizedSrc = source
+
+        if (data.normalizePlayerSkin) normalizedSrc = SkinNormalizer.normalizeSkin(normalizedSrc)
+
         val result = BufferedImage(data.resultSizeX, data.resultSizeY, BufferedImage.TYPE_INT_ARGB)
-        val scaledSrc = source.resize(data.sourceSizeX, data.sourceSizeY)
+        normalizedSrc = normalizedSrc.resize(data.sourceSizeX, data.sourceSizeY)
 
         val resultGraphics = result.createGraphics()
         resultGraphics.setRenderingHint(
@@ -24,7 +28,7 @@ class UvConverterImpl : UvConverter {
         )
 
         for (action in data.actions) {
-            var subimage = scaledSrc.getSubimage(
+            var subimage = normalizedSrc.getSubimage(
                 action.srcMinX,
                 action.srcMinY,
                 action.srcMaxX - action.srcMinX,
