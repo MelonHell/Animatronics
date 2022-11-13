@@ -1,40 +1,38 @@
 package ru.melonhell.animatronics2.core.animation.reader.mineimator.useful_shit.miproject.timeline
 
-import com.google.gson.annotations.SerializedName
+import com.fasterxml.jackson.annotation.JsonProperty
 
 class TimelineInherit {
-
-    @SerializedName("rot_point")
+    @JsonProperty("rot_point")
     val isRotPoint = false
 
-    @SerializedName("select")
+    @JsonProperty("select")
     val isSelect = false
 
-    @SerializedName("color")
+    @JsonProperty("color")
     val isColor = false
 
-    @SerializedName("visibility")
+    @JsonProperty("visibility")
     val isVisibility = false
 
-    @SerializedName("texture")
+    @JsonProperty("texture")
     val isTexture = false
 
-    @SerializedName("rotation")
+    @JsonProperty("rotation")
     val isRotation = false
 
-    @SerializedName("alpha")
+    @JsonProperty("alpha")
     val isAlpha = false
 
-    @SerializedName("bend")
+    @JsonProperty("bend")
     val isBend = false
 
-    @SerializedName("glow_color")
+    @JsonProperty("glow_color")
     val isGlowColor = false
 
-    @SerializedName("scale")
+    @JsonProperty("scale")
     val isScale = false
 
-
-    @SerializedName("position")
+    @JsonProperty("position")
     val isPosition = false
 }

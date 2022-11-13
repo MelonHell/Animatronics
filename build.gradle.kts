@@ -37,7 +37,7 @@ allprojects {
         compileOnly("org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.7.20")
         compileOnly("org.apache.commons:commons-geometry-euclidean:1.0")
         compileOnly("com.google.guava:guava:31.1-jre")
-        compileOnly("com.google.code.gson:gson:2.10")
+//        compileOnly("com.google.code.gson:gson:2.10")
         compileOnly("org.jsoup:jsoup:1.15.3")
         compileOnly("com.fasterxml.jackson.core:jackson-core:2.14.0")
         compileOnly("com.fasterxml.jackson.core:jackson-databind:2.14.0")

@@ -1,7 +1,8 @@
 package ru.melonhell.animatronics2.core.texture.skin.uploaders.mineskin;
 
+import com.fasterxml.jackson.databind.node.JsonNodeFactory;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.google.common.base.Strings;
-import com.google.gson.JsonObject;
 import org.jsoup.Connection;
 
 public class SkinOptions {
@@ -35,16 +36,16 @@ public class SkinOptions {
         return String.format(URL_FORMAT, this.name, this.variant.getName(), this.visibility.getCode());
     }
 
-    protected JsonObject toJson() {
-        JsonObject json = new JsonObject();
+    protected ObjectNode toJson() {
+        ObjectNode json = JsonNodeFactory.instance.objectNode();
         if (!Strings.isNullOrEmpty(name)) {
-            json.addProperty("name", name);
+            json.put("name", name);
         }
         if (variant != null && variant != Variant.AUTO) {
-            json.addProperty("variant", variant.getName());
+            json.put("variant", variant.getName());
         }
         if (visibility != null) {
-            json.addProperty("visibility", visibility.getCode());
+            json.put("visibility", visibility.getCode());
         }
         return json;
     }

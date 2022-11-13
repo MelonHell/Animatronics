@@ -1,34 +1,32 @@
 package ru.melonhell.animatronics2.core.animation.reader.mineimator.useful_shit.miproject.project
 
-import com.google.gson.annotations.SerializedName
+import com.fasterxml.jackson.annotation.JsonProperty
 
 class Project {
-
-    @SerializedName("video_height")
+    @JsonProperty("video_height")
     val videoHeight = 0
 
-    @SerializedName("author")
+    @JsonProperty("author")
     val author: String? = null
 
-    @SerializedName("video_keep_aspect_ratio")
+    @JsonProperty("video_keep_aspect_ratio")
     val isVideoKeepAspectRatio = false
 
-    @SerializedName("name")
+    @JsonProperty("name")
     val name: String? = null
 
-    @SerializedName("video_width")
+    @JsonProperty("video_width")
     val videoWidth = 0
 
-    @SerializedName("description")
+    @JsonProperty("description")
     val description: String? = null
 
-    @SerializedName("tempo")
+    @JsonProperty("tempo")
     val tempo = 0
 
-    @SerializedName("timeline")
+    @JsonProperty("timeline")
     val timeline: ProjectTimeline? = null
 
-
-    @SerializedName("work_camera")
+    @JsonProperty("work_camera")
     val workCamera: Map<String, Any>? = null
 }

@@ -1,9 +1,10 @@
 package ru.melonhell.animatronics2.core.texture.skin.uploaders.mineskin;
 
-import com.google.gson.Gson;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParseException;
-import com.google.gson.JsonParser;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.jsoup.Connection;
 import org.jsoup.Jsoup;
 import ru.melonhell.animatronics2.core.texture.skin.uploaders.mineskin.data.MineskinException;
@@ -34,11 +35,12 @@ public class MineskinClient {
     private final Executor requestExecutor;
     private final String userAgent;
     private final String apiKey;
-
-    private final JsonParser jsonParser = new JsonParser();
-    private final Gson gson = new Gson();
-
+    public static final ObjectMapper mapper = new ObjectMapper();
     private long nextRequest = 0;
+
+    static {
+        mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+    }
 
     @Deprecated
     public MineskinClient() {
@@ -146,8 +148,8 @@ public class MineskinClient {
                     Thread.sleep(delay + 1000);
                 }
 
-                JsonObject body = options.toJson();
-                body.addProperty("url", url);
+                ObjectNode body = options.toJson();
+                body.put("url", url);
                 Connection connection = generateRequest("/url")
                         .header("Content-Type", "application/json")
                         .requestBody(body.toString());
@@ -236,8 +238,8 @@ public class MineskinClient {
                     Thread.sleep(delay + 1000);
                 }
 
-                JsonObject body = options.toJson();
-                body.addProperty("uuid", uuid.toString());
+                ObjectNode body = options.toJson();
+                body.put("uuid", uuid.toString());
                 Connection connection = generateRequest("/user")
                         .header("Content-Type", "application/json")
                         .requestBody(body.toString());
@@ -248,13 +250,14 @@ public class MineskinClient {
         }, requestExecutor);
     }
 
-    Skin handleResponse(String body) throws MineskinException, JsonParseException {
-        JsonObject jsonObject = gson.fromJson(body, JsonObject.class);
-        if (jsonObject.has("error")) {
-            throw new MineskinException(jsonObject.get("error").getAsString());
+    Skin handleResponse(String body) throws MineskinException, JsonProcessingException {
+        JsonNode jsonNode = mapper.readTree(body);
+        if (jsonNode.has("error")) {
+            throw new MineskinException(jsonNode.get("error").asText());
         }
 
-        Skin skin = gson.fromJson(jsonObject, Skin.class);
+
+        Skin skin = mapper.convertValue(jsonNode, Skin.class);
         this.nextRequest = System.currentTimeMillis() + ((long) (skin.delayInfo.millis + (this.apiKey == null ? 10_000 : 100)));
         return skin;
     }
@@ -470,16 +473,15 @@ public class MineskinClient {
     @Deprecated
     void handleResponse(String body, SkinCallback callback) {
         try {
-            JsonObject jsonObject = jsonParser.parse(body).getAsJsonObject();
-            if (jsonObject.has("error")) {
-                callback.error(jsonObject.get("error").getAsString());
+            JsonNode jsonNode = mapper.readTree(body);
+            if (jsonNode.has("error")) {
+                callback.error(jsonNode.get("error").asText());
                 return;
             }
-
-            Skin skin = gson.fromJson(jsonObject, Skin.class);
+            Skin skin = mapper.convertValue(jsonNode, Skin.class);
             this.nextRequest = System.currentTimeMillis() + ((long) (skin.delayInfo.millis + (this.apiKey == null ? 10_000 : 0)));
             callback.done(skin);
-        } catch (JsonParseException e) {
+        } catch (JsonProcessingException e) {
             callback.parseException(e, body);
         } catch (Throwable throwable) {
             throw new RuntimeException(throwable);

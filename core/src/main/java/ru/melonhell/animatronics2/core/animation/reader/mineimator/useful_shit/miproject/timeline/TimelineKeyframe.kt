@@ -1,36 +1,35 @@
 package ru.melonhell.animatronics2.core.animation.reader.mineimator.useful_shit.miproject.timeline
 
-import com.google.gson.annotations.SerializedName
+import com.fasterxml.jackson.annotation.JsonProperty
 
 class TimelineKeyframe {
-
-    @SerializedName("TRANSITION")
+    @JsonProperty("TRANSITION")
     val transition: String? = null
 
-    @SerializedName("ROT_X")
+    @JsonProperty("ROT_X")
     val rotX = 0.0
 
-    @SerializedName("ROT_Y")
+    @JsonProperty("ROT_Y")
     val rotY = 0.0
 
-    @SerializedName("ROT_Z")
+    @JsonProperty("ROT_Z")
     val rotZ = 0.0
 
-    @SerializedName("BEND_ANGLE_X")
+    @JsonProperty("BEND_ANGLE_X")
     val bendAngleX = 0.0
 
-    @SerializedName("BEND_ANGLE_Y")
+    @JsonProperty("BEND_ANGLE_Y")
     val bendAngleY = 0.0
 
-    @SerializedName("BEND_ANGLE_Z")
+    @JsonProperty("BEND_ANGLE_Z")
     val bendAngleZ = 0.0
 
-    @SerializedName("POS_X")
+    @JsonProperty("POS_X")
     val posX = 0.0
 
-    @SerializedName("POS_Y")
+    @JsonProperty("POS_Y")
     val posY = 0.0
 
-    @SerializedName("POS_Z")
+    @JsonProperty("POS_Z")
     val posZ = 0.0
 }

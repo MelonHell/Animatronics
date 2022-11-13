@@ -1,112 +1,110 @@
 package ru.melonhell.animatronics2.core.animation.reader.mineimator.useful_shit.miproject.timeline
 
-import com.google.gson.annotations.SerializedName
+import com.fasterxml.jackson.annotation.JsonProperty
 
 class Timeline {
-
-    @SerializedName("model_part_name")
+    @JsonProperty("model_part_name")
     val modelPartName: String? = null
 
-    @SerializedName("keyframes")
+    @JsonProperty("keyframes")
     val keyframes: Map<String, TimelineKeyframe>? = null
 
-    @SerializedName("parent")
+    @JsonProperty("parent")
     val parent: String? = null
 
-    @SerializedName("rot_point")
+    @JsonProperty("rot_point")
     val rotPoint: List<Int>? = null
 
-    @SerializedName("backfaces")
+    @JsonProperty("backfaces")
     val isBackfaces = false
 
-    @SerializedName("glow_texture")
+    @JsonProperty("glow_texture")
     val isGlowTexture = false
 
-    @SerializedName("blend_mode")
+    @JsonProperty("blend_mode")
     val blendMode: String? = null
 
-    @SerializedName("color")
+    @JsonProperty("color")
     val color: String? = null
 
-    @SerializedName("lock_bend")
+    @JsonProperty("lock_bend")
     val isLockBend = false
 
-    @SerializedName("rot_point_custom")
+    @JsonProperty("rot_point_custom")
     val isRotPointCustom = false
 
-    @SerializedName("texture_filtering")
+    @JsonProperty("texture_filtering")
     val isTextureFiltering = false
 
-    @SerializedName("type")
+    @JsonProperty("type")
     val type: String? = null
 
-    @SerializedName("scale_resize")
+    @JsonProperty("scale_resize")
     val isScaleResize = false
 
-    @SerializedName("texture_blur")
+    @JsonProperty("texture_blur")
     val isTextureBlur = false
 
-    @SerializedName("lock")
+    @JsonProperty("lock")
     val isLock = false
 
-    @SerializedName("id")
+    @JsonProperty("id")
     val id: String? = null
 
-    @SerializedName("lq_hiding")
+    @JsonProperty("lq_hiding")
     val isLqHiding = false
 
-    @SerializedName("parent_tree_index")
+    @JsonProperty("parent_tree_index")
     val parentTreeIndex = 0
 
-    @SerializedName("bleed_light")
+    @JsonProperty("bleed_light")
     val isBleedLight = false
 
-    @SerializedName("tree_extend")
+    @JsonProperty("tree_extend")
     val isTreeExtend = false
 
-    @SerializedName("part_of")
+    @JsonProperty("part_of")
     val partOf: String? = null
 
-    @SerializedName("temp")
+    @JsonProperty("temp")
     val temp: String? = null
 
-    @SerializedName("hq_hiding")
+    @JsonProperty("hq_hiding")
     val isHqHiding = false
 
-    @SerializedName("only_render_glow")
+    @JsonProperty("only_render_glow")
     val isOnlyRenderGlow = false
 
-    @SerializedName("default_values")
+    @JsonProperty("default_values")
     val defaultValues: Map<String, Any>? = null
 
-    @SerializedName("hide")
+    @JsonProperty("hide")
     val isHide = false
 
-    @SerializedName("depth")
+    @JsonProperty("depth")
     val depth = 0
 
-    @SerializedName("inherit")
+    @JsonProperty("inherit")
     val inherit: TimelineInherit? = null
 
-    @SerializedName("name")
+    @JsonProperty("name")
     val name: String? = null
 
-    @SerializedName("ssao")
+    @JsonProperty("ssao")
     val isSsao = false
 
-    @SerializedName("shadows")
+    @JsonProperty("shadows")
     val isShadows = false
 
-    @SerializedName("foliage_tint")
+    @JsonProperty("foliage_tint")
     val isFoliageTint = false
 
-    @SerializedName("glow")
+    @JsonProperty("glow")
     val isGlow = false
 
-    @SerializedName("fog")
+    @JsonProperty("fog")
     val isFog = false
 
-
-    @SerializedName("parts")
+    @JsonProperty("parts")
     val parts: List<String>? = null
 }

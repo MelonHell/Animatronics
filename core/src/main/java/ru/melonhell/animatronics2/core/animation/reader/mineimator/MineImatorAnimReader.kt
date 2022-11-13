@@ -1,6 +1,6 @@
 package ru.melonhell.animatronics2.core.animation.reader.mineimator
 
-import com.google.gson.Gson
+import com.fasterxml.jackson.databind.ObjectMapper
 import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.apache.commons.geometry.euclidean.threed.rotation.AxisAngleSequence
 import org.apache.commons.geometry.euclidean.threed.rotation.AxisReferenceFrame
@@ -14,9 +14,7 @@ import ru.melonhell.animatronics2.core.animation.reader.mineimator.useful_shit.m
 import ru.melonhell.animatronics2.core.animation.reader.mineimator.useful_shit.miproject.timeline.TimelineKeyframe
 import ru.melonhell.animatronics2.core.data.PosRot
 import ru.melonhell.animatronics2.core.utils.MathUtils
-import java.io.Reader
-import java.nio.file.Files
-import java.nio.file.Paths
+import java.io.File
 import java.util.stream.Collectors
 
 class MineImatorAnimReader(
@@ -30,8 +28,7 @@ class MineImatorAnimReader(
     override val tempo: Int
 
     init {
-        val reader: Reader = Files.newBufferedReader(Paths.get(path))
-        miProject = Gson().fromJson(reader, MiProject::class.java)
+        miProject = ObjectMapper().readValue(File(path), MiProject::class.java)
         tempo = miProject.project!!.tempo
     }
 

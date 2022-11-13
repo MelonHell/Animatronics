@@ -1,34 +1,32 @@
 package ru.melonhell.animatronics2.core.animation.reader.mineimator.useful_shit.miproject.project
 
-import com.google.gson.annotations.SerializedName
+import com.fasterxml.jackson.annotation.JsonProperty
 
 class ProjectTimeline {
-
-    @SerializedName("region_end")
+    @JsonProperty("region_end")
     val regionEnd: String? = null
 
-    @SerializedName("seamless_repeat")
+    @JsonProperty("seamless_repeat")
     val isSeamlessRepeat = false
 
-    @SerializedName("list_width")
+    @JsonProperty("list_width")
     val listWidth = 0
 
-    @SerializedName("marker")
+    @JsonProperty("marker")
     val marker = 0.0
 
-    @SerializedName("repeat")
+    @JsonProperty("repeat")
     val isRepeat = false
 
-    @SerializedName("show_seconds")
+    @JsonProperty("show_seconds")
     val isShowSeconds = false
 
-    @SerializedName("zoom")
+    @JsonProperty("zoom")
     val zoom = 0.0
 
-    @SerializedName("hor_scroll")
+    @JsonProperty("hor_scroll")
     val horScroll = 0
 
-
-    @SerializedName("region_start")
+    @JsonProperty("region_start")
     val regionStart: String? = null
 }

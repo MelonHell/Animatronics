@@ -13,7 +13,6 @@ bukkit {
         "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.7.20",
         "org.apache.commons:commons-geometry-euclidean:1.0",
         "com.google.guava:guava:31.1-jre",
-        "com.google.code.gson:gson:2.10",
         "org.jsoup:jsoup:1.15.3"
     )
 }

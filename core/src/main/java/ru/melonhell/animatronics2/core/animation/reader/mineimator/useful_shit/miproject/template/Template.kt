@@ -1,22 +1,21 @@
 package ru.melonhell.animatronics2.core.animation.reader.mineimator.useful_shit.miproject.template
 
-import com.google.gson.annotations.SerializedName
+import com.fasterxml.jackson.annotation.JsonProperty
 
 class Template {
 
-    @SerializedName("name")
+    @JsonProperty("name")
     val name: String? = null
 
-    @SerializedName("id")
+    @JsonProperty("id")
     val id: String? = null
 
-    @SerializedName("type")
+    @JsonProperty("type")
     val type: String? = null
 
-    @SerializedName("model")
+    @JsonProperty("model")
     val model: TemplateModel? = null
 
-
-    @SerializedName("model_tex")
+    @JsonProperty("model_tex")
     val modelTex: String? = null
 }

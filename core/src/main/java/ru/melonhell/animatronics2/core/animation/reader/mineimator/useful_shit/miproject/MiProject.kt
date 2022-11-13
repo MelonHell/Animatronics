@@ -1,29 +1,29 @@
 package ru.melonhell.animatronics2.core.animation.reader.mineimator.useful_shit.miproject
 
-import com.google.gson.annotations.SerializedName
+import com.fasterxml.jackson.annotation.JsonProperty
 import ru.melonhell.animatronics2.core.animation.reader.mineimator.useful_shit.miproject.project.Project
 import ru.melonhell.animatronics2.core.animation.reader.mineimator.useful_shit.miproject.template.Template
 import ru.melonhell.animatronics2.core.animation.reader.mineimator.useful_shit.miproject.timeline.Timeline
 
 class MiProject {
-    @SerializedName("timelines")
+    @JsonProperty("timelines")
     val timelines: List<Timeline>? = null
 
-    @SerializedName("background")
+    @JsonProperty("background")
     val background: Map<String, Any>? = null
 
-    @SerializedName("templates")
+    @JsonProperty("templates")
     val templates: List<Template>? = null
 
-    @SerializedName("format")
+    @JsonProperty("format")
     val format = 0
 
-    @SerializedName("project")
+    @JsonProperty("project")
     val project: Project? = null
 
-    @SerializedName("resources")
+    @JsonProperty("resources")
     val resources: List<Any>? = null
 
-    @SerializedName("created_in")
+    @JsonProperty("created_in")
     val createdIn: String? = null
 }

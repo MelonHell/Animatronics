@@ -1,6 +1,6 @@
 package ru.melonhell.animatronics2.core.texture.skin.uploaders.mineskin.data;
 
-import com.google.gson.annotations.SerializedName;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class Skin {
 
@@ -9,8 +9,8 @@ public class Skin {
     public String name;
     public SkinData data;
     public long timestamp;
-    @SerializedName("private")
-    public boolean prvate;
+    @JsonProperty("private")
+    public boolean isPrivate;
     public int views;
     public int accountId;
     public DelayInfo delayInfo;

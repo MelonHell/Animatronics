@@ -1,10 +1,8 @@
 package ru.melonhell.animatronics2.core.animation.reader.mineimator.useful_shit.miproject.template
 
-import com.google.gson.annotations.SerializedName
+import com.fasterxml.jackson.annotation.JsonProperty
 
 class TemplateModelState {
-
-
-    @SerializedName("variant")
+    @JsonProperty("variant")
     val variant: String? = null
 }
