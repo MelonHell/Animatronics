@@ -42,6 +42,21 @@ class ModelService(
         }
     }
 
+//    private fun recursiveShit(dir: File, subDir: String) {
+//        val subDirFull = File(dir, subDir)
+//        if (File(subDirFull, "animation.yml").exists()) {
+//            animationNames.add(subDir.replace(File.separator, "."))
+//            return
+//        }
+//        val folders = subDirFull.listFiles { obj: File -> obj.isDirectory } ?: return
+//        for (folder in folders) {
+//            var newSubDir = subDir
+//            if (!newSubDir.isEmpty()) newSubDir += File.separator
+//            newSubDir += folder.name
+//            recursiveShit(dir, newSubDir)
+//        }
+//    }
+
     @Suppress("UNCHECKED_CAST")
     fun createPart(
         conf: BasePartConf,

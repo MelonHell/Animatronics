@@ -17,6 +17,6 @@ object SkinDataConverterUtils {
         val decodedValue = Base64.getDecoder().decode(texture)
         val decoded = String(decodedValue, StandardCharsets.UTF_8)
         val node: JsonNode = ObjectMapper().readTree(decoded)
-        return node.get("textures").get("SKIN").get("url").asText()
+        return node["textures"]["SKIN"]["url"].asText()
     }
 }

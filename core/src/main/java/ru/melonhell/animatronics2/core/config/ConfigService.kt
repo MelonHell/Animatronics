@@ -1,9 +1,11 @@
 package ru.melonhell.animatronics2.core.config
 
-import com.fasterxml.jackson.databind.DeserializationFeature
-import com.fasterxml.jackson.databind.Module
-import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.databind.SerializationFeature
+import com.fasterxml.jackson.core.JsonGenerator
+import com.fasterxml.jackson.core.JsonParser
+import com.fasterxml.jackson.databind.*
+import com.fasterxml.jackson.databind.deser.std.StdDeserializer
+import com.fasterxml.jackson.databind.module.SimpleModule
+import com.fasterxml.jackson.databind.ser.std.StdSerializer
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory
 import com.fasterxml.jackson.dataformat.yaml.YAMLGenerator
 import org.springframework.stereotype.Component
@@ -11,7 +13,7 @@ import java.io.File
 
 @Component
 class ConfigService(
-    serializers: List<JacksonSerializer>
+    serializers: List<JacksonSerializer<*>>
 ) {
     private val mapper: ObjectMapper = ObjectMapper(
         YAMLFactory()
@@ -22,14 +24,37 @@ class ConfigService(
     init {
         mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
 
-        for (serializer in serializers) {
-            if (serializer is Module) mapper.registerModule(serializer)
-        }
+        val module = SimpleModule()
+        serializers.forEach { module.addSerializer(it) }
+        mapper.registerModule(module)
 
         mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
     }
 
+    fun load(file: File): JsonNode {
+        return mapper.readTree(file)
+    }
+
     fun <T> load(file: File, clazz: Class<T>): T {
         return mapper.readValue(file, clazz)
+    }
+
+    fun <T> loadUpdate(file: File, obj: T) {
+        mapper.readerForUpdating(obj).readValue<T>(file)
+    }
+
+    fun <T> save(file: File, value: T) {
+        mapper.writeValue(file, value)
+    }
+
+    private fun <T> SimpleModule.addSerializer(serializer: JacksonSerializer<T>) {
+        addSerializer(serializer.clazz, object : StdSerializer<T>(serializer.clazz) {
+            override fun serialize(value: T, gen: JsonGenerator, provider: SerializerProvider?) =
+                serializer.serialize(value, gen)
+        })
+        addDeserializer(serializer.clazz, object : StdDeserializer<T>(serializer.clazz) {
+            override fun deserialize(jsonParser: JsonParser, ctxt: DeserializationContext?) =
+                serializer.deserialize(jsonParser)
+        })
     }
 }

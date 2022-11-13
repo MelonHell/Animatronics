@@ -1,7 +1,7 @@
 package ru.melonhell.animatronics2.core.texture.skin.cache
 
-import org.springframework.stereotype.Component
 import ru.melonhell.animatronics2.core.CoreApi
+import ru.melonhell.animatronics2.core.config.mainConfig.database.SQLiteConf
 import ru.melonhell.animatronics2.core.texture.skin.SkinData
 import ru.spliterash.utils.database.base.definition.Database
 import ru.spliterash.utils.database.jdbc.types.sqlite.simple.SimpleSQLiteDatabase
@@ -9,11 +9,11 @@ import java.io.File
 import javax.annotation.PostConstruct
 import javax.annotation.PreDestroy
 
-@Component
 class SkinCacheSQLite(
+    sqLiteConf: SQLiteConf,
     coreApi: CoreApi
 ) : SkinCache() {
-    var database: Database = SimpleSQLiteDatabase(File(coreApi.dataFolder, "database.sqlite"))
+    var database: Database = SimpleSQLiteDatabase(File(coreApi.dataFolder, sqLiteConf.file))
 
     @PostConstruct
     private fun init() {

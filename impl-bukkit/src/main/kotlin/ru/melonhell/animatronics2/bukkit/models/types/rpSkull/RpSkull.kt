@@ -43,7 +43,7 @@ class RpSkull(
         metadata.isNoBasePlate = true
         stand.metadata = metadata
         val equipment = stand.equipment
-        equipment[EquipmentSlot.HAND] = getItemStack(null)
+        equipment[EquipmentSlot.HAND] = createItemStack(null)
         stand.equipment = equipment
     }
 
@@ -55,7 +55,7 @@ class RpSkull(
         )
         val standPos = generatePos(absoluteLocation.rotation)
         val metadata = stand.metadata
-        metadata.headPose = standPos.rotation.bukkitEulerAngle()
+        metadata.rightArmPose = standPos.rotation.bukkitEulerAngle()
         stand.metadata = metadata
         stand.teleport(standPos.getNewLocation(absoluteLocation))
     }
@@ -82,7 +82,7 @@ class RpSkull(
         set(texture) {
             field = texture
             val equipment = stand.equipment
-            equipment[EquipmentSlot.HAND] = getItemStack(texture)
+            equipment[EquipmentSlot.HAND] = createItemStack(texture)
             stand.equipment = equipment
         }
 
@@ -93,7 +93,7 @@ class RpSkull(
         return StandPos(position, eulerAngle, 0.0)
     }
 
-    private fun getItemStack(texture: String?): ItemStack {
+    private fun createItemStack(texture: String?): ItemStack {
         val item = ItemStack(Material.PLAYER_HEAD)
         val itemMeta = item.itemMeta as SkullMeta
         itemMeta.setCustomModelData(customModelData)
