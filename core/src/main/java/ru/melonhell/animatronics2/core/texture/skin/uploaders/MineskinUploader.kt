@@ -22,7 +22,7 @@ class MineskinUploader : SkinUploader {
 
     override fun upload(img: BufferedImage): CompletableFuture<SkinData> {
         val result = CompletableFuture<SkinData>()
-        val upload = mineskinClient.generateUpload(img, SkinOptions.create("", Variant.AUTO, Visibility.PRIVATE))
+        val upload = mineskinClient.generateUpload(img, SkinOptions("", Variant.AUTO, Visibility.PRIVATE))
         upload.whenComplete(result) { SkinData(it.data.texture.value, it.data.texture.signature) }
         return result
     }

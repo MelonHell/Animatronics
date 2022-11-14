@@ -37,10 +37,10 @@ allprojects {
         compileOnly("org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.7.20")
         compileOnly("org.apache.commons:commons-geometry-euclidean:1.0")
         compileOnly("com.google.guava:guava:31.1-jre")
-//        compileOnly("com.google.code.gson:gson:2.10")
         compileOnly("org.jsoup:jsoup:1.15.3")
         compileOnly("com.fasterxml.jackson.core:jackson-core:2.14.0")
         compileOnly("com.fasterxml.jackson.core:jackson-databind:2.14.0")
+        compileOnly("com.fasterxml.jackson.module:jackson-module-kotlin:2.14.0")
         compileOnly("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.14.0")
 
         implementation("ru.spliterash:sql-database-sqlite-simple:1.0.0-SNAPSHOT")

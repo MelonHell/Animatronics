@@ -8,6 +8,7 @@ import com.fasterxml.jackson.databind.module.SimpleModule
 import com.fasterxml.jackson.databind.ser.std.StdSerializer
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory
 import com.fasterxml.jackson.dataformat.yaml.YAMLGenerator
+import com.fasterxml.jackson.module.kotlin.registerKotlinModule
 import org.springframework.stereotype.Component
 import java.io.File
 
@@ -22,6 +23,7 @@ class ConfigService(
     )
 
     init {
+        mapper.registerKotlinModule()
         mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
 
         val module = SimpleModule()

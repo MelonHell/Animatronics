@@ -13,7 +13,12 @@ bukkit {
         "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.7.20",
         "org.apache.commons:commons-geometry-euclidean:1.0",
         "com.google.guava:guava:31.1-jre",
-        "org.jsoup:jsoup:1.15.3"
+        "org.jsoup:jsoup:1.15.3",
+
+        "com.fasterxml.jackson.core:jackson-core:2.14.0",
+        "com.fasterxml.jackson.core:jackson-databind:2.14.0",
+        "com.fasterxml.jackson.module:jackson-module-kotlin:2.14.0",
+        "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.14.0"
     )
 }
 
