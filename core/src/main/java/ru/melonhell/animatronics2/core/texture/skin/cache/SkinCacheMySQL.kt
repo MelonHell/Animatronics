@@ -1,6 +1,6 @@
 package ru.melonhell.animatronics2.core.texture.skin.cache
 
-import ru.melonhell.animatronics2.core.config.mainConfig.database.MySqlConf
+import ru.melonhell.animatronics2.core.config.mainConfig.database.DatabaseSectionMySQL
 import ru.melonhell.animatronics2.core.texture.skin.SkinData
 import ru.spliterash.utils.database.base.definition.Database
 import ru.spliterash.utils.database.jdbc.types.mysql.simple.SimpleMySQLDatabase
@@ -8,7 +8,7 @@ import javax.annotation.PostConstruct
 import javax.annotation.PreDestroy
 
 class SkinCacheMySQL(
-    conf: MySqlConf
+    conf: DatabaseSectionMySQL
 ) : SkinCache() {
     var database: Database = SimpleMySQLDatabase(conf.host, conf.port, conf.user, conf.password, conf.database)
 

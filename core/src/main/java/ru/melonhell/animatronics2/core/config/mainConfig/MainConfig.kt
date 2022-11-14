@@ -3,8 +3,8 @@ package ru.melonhell.animatronics2.core.config.mainConfig
 import org.springframework.stereotype.Component
 import ru.melonhell.animatronics2.core.CoreApi
 import ru.melonhell.animatronics2.core.config.ConfigService
-import ru.melonhell.animatronics2.core.config.mainConfig.database.DatabaseConf
-import ru.melonhell.animatronics2.core.config.mainConfig.database.TestConf
+import ru.melonhell.animatronics2.core.config.mainConfig.database.DatabaseSection
+import ru.melonhell.animatronics2.core.config.mainConfig.database.DatabaseSectionTest
 import java.io.File
 import javax.annotation.PostConstruct
 
@@ -20,29 +20,32 @@ class MainConfig(
         reload()
     }
 
-//    init {
-//        configService.load(file, Data::class.java).also { this.data = it }
-////        reload()
-//    }
-
     private fun reload() {
-        if (!file.exists()) save()
+        if (!file.exists()) configService.save(file, data)
         else {
             data = configService.load(file, Data::class.java)
-            save()
+            configService.saveMerge(file, data)
         }
-    }
-
-    private fun save() {
-        configService.save(file, data)
     }
 
     var data = Data()
 
-    class Data {
-        var resourcePackMode = false
-        var headSkullCustomModelData = 0
-        var miniSkullCustomModelData = 0
-        var database: DatabaseConf = TestConf()
+    data class Data(
+        var resourcePack: ResourcePackSection = ResourcePackSection(),
+        var database: DatabaseSection = DatabaseSectionTest(),
+        var mineskin: MineskinSection = MineskinSection()
+    ) {
+        data class ResourcePackSection(
+            var enabled: Boolean = false,
+            var customModelData: CustomModelDataSection = CustomModelDataSection()
+        ) {
+            data class CustomModelDataSection(
+                var headSkull: Int = 0,
+                var miniSkull: Int = 0
+            )
+        }
+        data class MineskinSection(
+            var apiKey: String? = null
+        )
     }
 }

@@ -3,6 +3,7 @@ package ru.melonhell.animatronics2.core.texture.skin.uploaders.mineskin
 import com.fasterxml.jackson.core.JsonProcessingException
 import com.fasterxml.jackson.databind.DeserializationFeature
 import com.fasterxml.jackson.databind.ObjectMapper
+import com.fasterxml.jackson.databind.json.JsonMapper
 import com.fasterxml.jackson.module.kotlin.registerKotlinModule
 import com.google.common.base.Preconditions
 import org.jsoup.Connection
@@ -190,7 +191,7 @@ class MineskinClient(
 
     companion object {
         private const val API_BASE = "https://api.mineskin.org"
-        val mapper = ObjectMapper().apply {
+        val mapper = JsonMapper().apply {
             registerKotlinModule()
             configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
         }

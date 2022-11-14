@@ -8,9 +8,9 @@ import ru.melonhell.animatronics2.core.data.PosRot
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "type")
 @JsonSubTypes(
-    Type(value = HeadSkullConf::class, name = "HeadSkull"),
-    Type(value = MiniSkullConf::class, name = "MiniSkull"),
-    Type(value = MultiModelConf::class, name = "MultiModel"),
+    Type(value = HeadSkullConf::class, names = ["HeadSkull", "Head"]),
+    Type(value = MiniSkullConf::class, names= ["MiniSkull", "Mini"]),
+    Type(value = MultiModelConf::class, names = ["MultiModel", "Multi"]),
     Type(value = AliasModelConf::class, name = "Alias")
 )
 abstract class BasePartConf(

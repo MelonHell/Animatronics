@@ -24,13 +24,13 @@ class HeadSkullFactory(
         offset: PosRot?,
         center: Vector3D?
     ): Model {
-        return if (mainConfig.data.resourcePackMode) RpSkull(
+        return if (mainConfig.data.resourcePack.enabled) RpSkull(
             modelStandFactory,
             location,
             center ?: conf.center ?: Vector3D.ZERO,
             offset ?: conf.offset ?: PosRot(),
             conf.uv,
-            mainConfig.data.headSkullCustomModelData
+            mainConfig.data.resourcePack.customModelData.headSkull
         ) else HeadSkull(
             modelStandFactory,
             location,

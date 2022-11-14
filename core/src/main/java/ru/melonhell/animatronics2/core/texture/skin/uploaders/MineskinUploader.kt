@@ -1,6 +1,7 @@
 package ru.melonhell.animatronics2.core.texture.skin.uploaders
 
 import org.springframework.stereotype.Component
+import ru.melonhell.animatronics2.core.config.mainConfig.MainConfig
 import ru.melonhell.animatronics2.core.texture.skin.SkinData
 import ru.melonhell.animatronics2.core.texture.skin.uploaders.mineskin.MineskinClient
 import ru.melonhell.animatronics2.core.texture.skin.uploaders.mineskin.SkinOptions
@@ -12,12 +13,14 @@ import java.util.concurrent.CompletableFuture
 import java.util.concurrent.Executors
 
 @Component
-class MineskinUploader : SkinUploader {
+class MineskinUploader(
+    mainConfig: MainConfig
+) : SkinUploader {
     private val mineskinClient =
         MineskinClient(
             Executors.newSingleThreadExecutor(),
             "Animatronics",
-            "550e647b051076a326080433bc25aae39cd7993096bb88f9338c8837092625cc"
+            mainConfig.data.mineskin.apiKey
         )
 
     override fun upload(img: BufferedImage): CompletableFuture<SkinData> {

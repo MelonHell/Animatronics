@@ -6,8 +6,8 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "type")
 @JsonSubTypes(
-    Type(value = MySqlConf::class, name = "MySQL"),
-    Type(value = SQLiteConf::class, name = "SQLite"),
-    Type(value = TestConf::class, name = "Test")
+    Type(value = DatabaseSectionMySQL::class, name = "MySQL"),
+    Type(value = DatabaseSectionSQLite::class, name = "SQLite"),
+    Type(value = DatabaseSectionTest::class, name = "Test")
 )
-abstract class DatabaseConf
+abstract class DatabaseSection
