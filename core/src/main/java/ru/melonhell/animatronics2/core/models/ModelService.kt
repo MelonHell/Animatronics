@@ -5,7 +5,7 @@ import org.springframework.stereotype.Component
 import ru.melonhell.animatronics2.core.CoreApi
 import ru.melonhell.animatronics2.core.config.ConfigService
 import ru.melonhell.animatronics2.core.config.data.models.AliasModelConf
-import ru.melonhell.animatronics2.core.config.data.models.BasePartConf
+import ru.melonhell.animatronics2.core.config.data.models.ModelConf
 import ru.melonhell.animatronics2.core.data.AbsolutePosRot
 import ru.melonhell.animatronics2.core.data.PosRot
 import ru.melonhell.animatronics2.core.models.factory.ModelFactory
@@ -18,7 +18,7 @@ class ModelService(
     private val configService: ConfigService,
     private val factories: Collection<ModelFactory<*>>
 ) {
-    private var parts: MutableMap<String, BasePartConf> = hashMapOf()
+    private var parts: MutableMap<String, ModelConf> = hashMapOf()
 
     @PostConstruct
     fun init() {
@@ -32,7 +32,7 @@ class ModelService(
             if (file.extension != "yml") continue
             val id = file.nameWithoutExtension
             try {
-                val config = configService.load(file, BasePartConf::class.java)
+                val config = configService.load(file, ModelConf::class.java)
                 if (config is AliasModelConf && config.id == null) throw RuntimeException("Какой нахуй алиас без айди?")
                 parts[id] = config
             } catch (ex: Throwable) {
@@ -59,13 +59,13 @@ class ModelService(
 
     @Suppress("UNCHECKED_CAST")
     fun createPart(
-        conf: BasePartConf,
+        conf: ModelConf,
         location: AbsolutePosRot,
         offsetOverride: PosRot? = null,
         centerOverride: Vector3D? = null
     ): Model {
         val factory = factories.find { it.type.isInstance(conf) }
-                as ModelFactory<BasePartConf>?
+                as ModelFactory<ModelConf>?
             ?: throw RuntimeException("Фабрика для конфигурации ${conf.javaClass.name} не надена")
 
         return factory.create(this, conf, location, offsetOverride, centerOverride)

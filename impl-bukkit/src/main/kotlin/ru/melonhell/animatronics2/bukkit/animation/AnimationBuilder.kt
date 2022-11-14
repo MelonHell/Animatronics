@@ -4,12 +4,12 @@ import org.bukkit.util.Vector
 import ru.melonhell.animatronics2.bukkit.animation.member.IAnimationMember
 import ru.melonhell.animatronics2.bukkit.animation.member.IHumanAnimationMember
 import ru.melonhell.animatronics2.bukkit.animation.member.PlayerAnimationMember
-import ru.melonhell.animatronics2.bukkit.legacy.data.config.animation.IAnimationData
 import ru.melonhell.animatronics2.bukkit.models.legacy.PlayerModel
 import ru.melonhell.animatronics2.bukkit.models.legacy.SkinLoader
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.apacheVector
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.bukkitLocation
 import ru.melonhell.animatronics2.bukkit.utils.RayTraceUtils
+import ru.melonhell.animatronics2.core.config.data.animation.AnimationConf
 import ru.melonhell.animatronics2.core.data.AbsolutePosRot
 import java.util.function.Consumer
 
@@ -17,7 +17,7 @@ class AnimationBuilder(
     private val skinLoader: SkinLoader,
     private val animationFactory: AnimationFactory,
 ) {
-    var animationData: IAnimationData? = null
+    var animationData: AnimationConf? = null
     var location: AbsolutePosRot? = null
     var duration: Int? = null
     val members: MutableList<IAnimationMember> = ArrayList()

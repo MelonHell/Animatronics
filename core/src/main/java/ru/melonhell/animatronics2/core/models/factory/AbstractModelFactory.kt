@@ -1,10 +1,10 @@
 package ru.melonhell.animatronics2.core.models.factory
 
 import org.springframework.core.ResolvableType
-import ru.melonhell.animatronics2.core.config.data.models.BasePartConf
+import ru.melonhell.animatronics2.core.config.data.models.ModelConf
 
 @Suppress("UNCHECKED_CAST")
-abstract class AbstractModelFactory<CONF : BasePartConf> : ModelFactory<CONF> {
+abstract class AbstractModelFactory<CONF : ModelConf> : ModelFactory<CONF> {
     final override val type: Class<CONF>
 
 

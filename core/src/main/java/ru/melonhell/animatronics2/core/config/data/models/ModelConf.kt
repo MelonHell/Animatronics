@@ -13,7 +13,7 @@ import ru.melonhell.animatronics2.core.data.PosRot
     Type(value = MultiModelConf::class, names = ["MultiModel", "Multi"]),
     Type(value = AliasModelConf::class, name = "Alias")
 )
-abstract class BasePartConf(
+abstract class ModelConf(
     var center: Vector3D? = null,
     var offset: PosRot? = null
 )

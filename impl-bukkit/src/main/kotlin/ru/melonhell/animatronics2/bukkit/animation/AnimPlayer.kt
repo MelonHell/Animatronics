@@ -43,11 +43,7 @@ class AnimPlayer(
 
     private fun loadFrame(frame: Int) {
         val pose = animationReader.getPose(frame)
-        if (model is PlayerModel) {
-            model.loadPose(pose, location)
-        } else {
-            throw RuntimeException("Крч еблан не ту позу не той модели ты пропихнул")
-        }
+        model.loadPose(pose, location)
     }
 
     private val frames: Int

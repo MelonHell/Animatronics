@@ -4,18 +4,17 @@ import org.bukkit.Bukkit
 import org.bukkit.plugin.java.JavaPlugin
 import ru.melonhell.animatronics2.bukkit.events.AnimationPlayEvent
 import ru.melonhell.animatronics2.bukkit.events.AnimationStopEvent
-import ru.melonhell.animatronics2.bukkit.legacy.data.config.animation.IAnimationData
-import ru.melonhell.animatronics2.bukkit.legacy.data.config.animation.types.AnimationData
 import ru.melonhell.animatronics2.bukkit.models.legacy.PlayerModel
 import ru.melonhell.animatronics2.bukkit.sounds.ISoundPlayer
 import ru.melonhell.animatronics2.bukkit.sounds.SoundPlayerFactory
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.bukkitLocation
+import ru.melonhell.animatronics2.core.config.data.animation.AnimationConf
 import ru.melonhell.animatronics2.core.data.AbsolutePosRot
 import java.util.function.Consumer
 import kotlin.math.min
 
 class AnimationPlayer(
-    private val animationData: IAnimationData,
+    private val animationData: AnimationConf,
     models: List<PlayerModel>,
     val location: AbsolutePosRot,
     private val javaPlugin: JavaPlugin,
@@ -32,12 +31,9 @@ class AnimationPlayer(
     private var isPlaying = false
 
     init {
-        val animationDataList: MutableList<AnimationData> = ArrayList()
-        for ((_, value) in animationData.animations) {
-            animationDataList.add(value)
-        }
-        for (i in 0 until min(animationDataList.size, models.size)) {
-            val animationReader = animReaderFactory.newAnimationReader(animationDataList[i], animationData.directory)
+        for (i in 0 until min(animationData.animations.size, models.size)) {
+            val animationReader =
+                animReaderFactory.newAnimationReader(animationData.animations[i], animationData.directory)
             animPlayers.add(
                 AnimPlayer(
                     models[i],
@@ -47,8 +43,8 @@ class AnimationPlayer(
                 )
             )
         }
-        for ((_, value) in animationData.sounds) {
-            soundPlayers.add(soundPlayerFactory.newSoundPlayer(value, animationData.directory))
+        for (sound in animationData.sounds) {
+            soundPlayers.add(soundPlayerFactory.newSoundPlayer(sound, animationData.directory))
         }
     }
 

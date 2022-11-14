@@ -1,30 +1,24 @@
 package ru.melonhell.animatronics2.bukkit.animation
 
 import org.springframework.stereotype.Component
-import ru.melonhell.animatronics2.bukkit.legacy.data.config.animation.types.AnimationData
 import ru.melonhell.animatronics2.core.animation.reader.IAnimReader
 import ru.melonhell.animatronics2.core.animation.reader.mineimator.MineImatorAnimReader
+import ru.melonhell.animatronics2.core.config.data.animation.anim.AnimConf
+import ru.melonhell.animatronics2.core.config.data.animation.anim.MineImatorConf
 import java.io.File
 
 @Component
 class AnimReaderFactory {
-    fun newAnimationReader(animationData: AnimationData, animationFolder: File?): IAnimReader {
-        return newAnimationReader(animationData.type, animationFolder, animationData.args)
-    }
+    fun newAnimationReader(animConf: AnimConf, animationFolder: File): IAnimReader {
+        return when (animConf) {
+            is MineImatorConf -> MineImatorAnimReader(
+                File(animationFolder, animConf.file),
+                animConf.charId,
+                animConf.frames,
+                animConf.cycle
+            )
 
-
-    fun newAnimationReader(type: String?, animationFolder: File?, args: Map<String, Any>): IAnimReader {
-        if ("MineImator".equals(type, ignoreCase = true)) {
-            val fileName = args["file"] as String
-            val charId = args["char"] as String
-            val frames = args["frames"] as Int
-            val cycle = args["cycle"] as Boolean
-            return try {
-                MineImatorAnimReader(animationFolder.toString() + "/" + fileName, charId, frames, cycle)
-            } catch (e: Exception) {
-                throw RuntimeException(e)
-            }
+            else -> throw RuntimeException("Неизвестный тип AnimationReader")
         }
-        throw RuntimeException("Неизвестный тип AnimationReader")
     }
 }

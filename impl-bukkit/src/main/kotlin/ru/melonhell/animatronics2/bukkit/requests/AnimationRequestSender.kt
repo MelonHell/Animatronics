@@ -5,34 +5,34 @@ import org.bukkit.Sound
 import org.bukkit.entity.Player
 import org.springframework.stereotype.Component
 import ru.melonhell.animatronics2.bukkit.legacy.TwoPlayerAnimation
-import ru.melonhell.animatronics2.bukkit.legacy.data.config.requests.Message
-import ru.melonhell.animatronics2.bukkit.legacy.data.config.requests.RequestMessages
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.absolutePosRotWithNoPitch
+import ru.melonhell.animatronics2.core.config.data.requests.MessageConf
+import ru.melonhell.animatronics2.core.config.data.requests.RequestMessageConf
 
 @Component
 class AnimationRequestSender(
     private val keyRequest: KeyRequest,
     private val twoPlayerAnimation: TwoPlayerAnimation
 ) {
-    fun send(playerFrom: Player, playerTo: Player, animName: String, requestMessages: RequestMessages) {
-        sendMessage(playerTo, requestMessages.newRequest, playerFrom.name)
+    fun send(playerFrom: Player, playerTo: Player, animName: String, requestMessageConf: RequestMessageConf) {
+        sendMessage(playerTo, requestMessageConf.newRequest, playerFrom.name)
         playerTo.playSound(playerTo.location, Sound.ENTITY_PLAYER_LEVELUP, 0.25f, 1.0f)
         val actions = HashMap<Trigger, Runnable>()
         actions[Trigger.SWAP_HAND] = Runnable {
             stopTitle(playerTo)
             playerTo.playSound(playerTo.location, Sound.UI_BUTTON_CLICK, 0.25f, 1.0f)
-            sendForce(playerFrom, playerTo, animName, requestMessages)
+            sendForce(playerFrom, playerTo, animName, requestMessageConf)
         }
         actions[Trigger.SNEAK] = Runnable {
             stopTitle(playerTo)
             playerTo.playSound(playerTo.location, Sound.UI_BUTTON_CLICK, 0.25f, 1.0f)
-            sendMessage(playerFrom, requestMessages.deny, playerTo.name)
+            sendMessage(playerFrom, requestMessageConf.deny, playerTo.name)
         }
         keyRequest.send(playerTo, actions, 220)
     }
 
-    fun sendForce(playerFrom: Player, playerTo: Player, animName: String, requestMessages: RequestMessages) {
-        sendMessage(playerFrom, requestMessages.select, playerFrom.name)
+    fun sendForce(playerFrom: Player, playerTo: Player, animName: String, requestMessageConf: RequestMessageConf) {
+        sendMessage(playerFrom, requestMessageConf.select, playerFrom.name)
         val actions = HashMap<Trigger, Runnable>()
         actions[Trigger.SLOT_1] = Runnable {
             stopTitle(playerFrom)
@@ -47,21 +47,21 @@ class AnimationRequestSender(
         keyRequest.send(playerFrom, actions, 220)
     }
 
-    private fun sendMessage(player: Player, message: Message, senderName: String) {
+    private fun sendMessage(player: Player, messageConf: MessageConf, senderName: String) {
         player.sendTitle(
             ChatColor.translateAlternateColorCodes(
                 '&',
-                message.title.replace("%sender%", senderName)
+                messageConf.title.replace("%sender%", senderName)
             ),
-            ChatColor.translateAlternateColorCodes('&', message.subtitle.replace("%sender%", senderName)),
+            ChatColor.translateAlternateColorCodes('&', messageConf.subtitle.replace("%sender%", senderName)),
             10,
             200,
             10
         )
-        if (!message.chat.isEmpty()) player.sendMessage(
+        if (!messageConf.chat.isEmpty()) player.sendMessage(
             ChatColor.translateAlternateColorCodes(
                 '&',
-                message.chat.replace("%sender%", senderName)
+                messageConf.chat.replace("%sender%", senderName)
             )
         )
     }

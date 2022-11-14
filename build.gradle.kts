@@ -62,7 +62,6 @@ tasks {
     shadowJar {
         relocate("co.aikar.commands", shadowPath + "aikar.commands")
         relocate("co.aikar.locales", shadowPath + "aikar.locales")
-        relocate("de.exlll.configlib", shadowPath + "exlll.configlib")
         relocate("ru.spliterash.utils.database", shadowPath + "spliterash.database")
         archiveVersion.set("")
         archiveClassifier.set("")

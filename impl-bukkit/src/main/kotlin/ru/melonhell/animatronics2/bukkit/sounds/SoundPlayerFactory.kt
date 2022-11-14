@@ -1,7 +1,9 @@
 package ru.melonhell.animatronics2.bukkit.sounds
 
 import org.springframework.stereotype.Component
-import ru.melonhell.animatronics2.bukkit.legacy.data.config.animation.types.SoundData
+import ru.melonhell.animatronics2.core.config.data.animation.sound.NbsSoundConf
+import ru.melonhell.animatronics2.core.config.data.animation.sound.SexSoundConf
+import ru.melonhell.animatronics2.core.config.data.animation.sound.SoundConf
 import ru.spliterash.springspigot.schedule.ScheduleService
 import java.io.File
 
@@ -9,22 +11,22 @@ import java.io.File
 class SoundPlayerFactory(
     private val scheduleService: ScheduleService
 ) {
-    fun newSoundPlayer(soundData: SoundData, animationFolder: File): ISoundPlayer {
-        return newSoundPlayer(soundData.type, animationFolder, soundData.args)
-    }
+    fun newSoundPlayer(soundConf: SoundConf, animationFolder: File): ISoundPlayer {
+        return when (soundConf) {
+            is NbsSoundConf -> NbsSoundPlayer(
+                soundConf.start.toShort(),
+                File(animationFolder, soundConf.file),
+                scheduleService
+            )
 
-    fun newSoundPlayer(type: String, animationFolder: File, args: Map<String, Any>): ISoundPlayer {
-        if ("nbs".equals(type, ignoreCase = true)) {
-            val file = args["file"] as String?
-            val start = if (args.containsKey("start")) (args["start"] as Int?)!!.toShort() else 0
-            return NbsSoundPlayer(start, File(animationFolder, file), scheduleService)
+            is SexSoundConf -> SexSoundPlayer(
+                soundConf.inTick,
+                soundConf.outTick,
+                soundConf.ticks,
+                scheduleService
+            )
+
+            else -> throw RuntimeException("Неизвестный тип SoundPlayer")
         }
-        if ("sex".equals(type, ignoreCase = true)) {
-            val inTick = args["in_tick"] as Int
-            val outTick = args["out_tick"] as Int
-            val ticks = args["ticks"] as Int
-            return SexSoundPlayer(inTick, outTick, ticks, scheduleService)
-        }
-        throw RuntimeException("Неизвестный тип SoundPlayer")
     }
 }

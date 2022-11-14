@@ -29,5 +29,4 @@ dependencies {
     compileOnly("com.github.koca2000:NoteBlockAPI:1.6.1")
 
     implementation("co.aikar:acf-paper:0.5.1-SNAPSHOT")
-    implementation("de.exlll:configlib-bukkit:2.2.0")
 }

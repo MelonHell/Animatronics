@@ -18,7 +18,7 @@ import java.io.File
 import java.util.stream.Collectors
 
 class MineImatorAnimReader(
-    path: String,
+    file: File,
     private val charId: String,
     override val frames: Int,
     override val isCycle: Boolean
@@ -28,7 +28,7 @@ class MineImatorAnimReader(
     override val tempo: Int
 
     init {
-        miProject = ObjectMapper().readValue(File(path), MiProject::class.java)
+        miProject = ObjectMapper().readValue(file, MiProject::class.java)
         tempo = miProject.project!!.tempo
     }
 

@@ -1,15 +1,16 @@
-package ru.melonhell.animatronics2.bukkit.legacy.data.folder
+package ru.melonhell.animatronics2.core.config.data.folder
 
-import org.bukkit.plugin.java.JavaPlugin
 import org.springframework.stereotype.Component
-import ru.melonhell.animatronics2.bukkit.legacy.data.config.animation.IAnimationData
-import ru.melonhell.animatronics2.bukkit.legacy.data.config.animation.YamlAnimationData
+import ru.melonhell.animatronics2.core.CoreApi
+import ru.melonhell.animatronics2.core.config.ConfigService
+import ru.melonhell.animatronics2.core.config.data.animation.AnimationConf
 import java.io.File
 import javax.annotation.PostConstruct
 
 @Component
-class AnimationDataGetter(
-    private val javaPlugin: JavaPlugin
+class AnimationDataService(
+    private val coreApi: CoreApi,
+    private val configService: ConfigService
 ) {
     var animationNames: MutableList<String> = ArrayList()
 
@@ -33,16 +34,16 @@ class AnimationDataGetter(
         }
     }
 
-    fun getAnimationData(name: String): IAnimationData {
-        val directory = File(javaPlugin.dataFolder, "animations/" + name.replace(".", "/"))
-        val yamlAnimationData = YamlAnimationData(directory, name)
-        yamlAnimationData.load()
-        return yamlAnimationData
+    fun getAnimationData(name: String): AnimationConf {
+        val directory = File(coreApi.dataFolder, "animations/" + name.replace(".", "/"))
+        return configService.load(File(directory, "animation.yml"), AnimationConf::class.java).apply {
+            this.directory = directory
+        }
     }
 
     fun reload() {
         animationNames = ArrayList()
-        val animationsDir = File(javaPlugin.dataFolder, "animations")
+        val animationsDir = File(coreApi.dataFolder, "animations")
         recursiveShit(animationsDir, "")
     }
 }

@@ -13,14 +13,14 @@ import ru.melonhell.animatronics2.bukkit.animation.member.BotAnimationMember
 import ru.melonhell.animatronics2.bukkit.animation.member.PlayerAnimationMember
 import ru.melonhell.animatronics2.bukkit.legacy.CooldownUtils
 import ru.melonhell.animatronics2.bukkit.legacy.camera.CameraManager
-import ru.melonhell.animatronics2.bukkit.legacy.data.config.RequestMessagesConfig
-import ru.melonhell.animatronics2.bukkit.legacy.data.folder.AnimationDataGetter
 import ru.melonhell.animatronics2.bukkit.models.stand.factory.SingleModelStandFactory
 import ru.melonhell.animatronics2.bukkit.models.types.miniSkull.MiniSkull
 import ru.melonhell.animatronics2.bukkit.requests.AnimationRequestSender
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.absolutePosRot
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.absolutePosRotWithNoPitch
 import ru.melonhell.animatronics2.bukkit.utils.SkinUtils
+import ru.melonhell.animatronics2.core.config.data.folder.AnimationDataService
+import ru.melonhell.animatronics2.core.config.data.requests.RequestMessagesService
 import ru.melonhell.animatronics2.core.data.PosRot
 import ru.melonhell.animatronics2.core.texture.skin.skinImage.UrlSkin
 import ru.melonhell.meloncore.entitylib.impl.packet.PacketEntityFactory
@@ -33,9 +33,9 @@ class AnimatronicsCommand(
     private val cameraManager: CameraManager,
     private val cooldownUtils: CooldownUtils,
     private val animationFactory: AnimationFactory,
-    private val requestMessagesConfig: RequestMessagesConfig,
+    private val requestMessagesConfig: RequestMessagesService,
     private val animationRequestSender: AnimationRequestSender,
-    private val animationDataGetter: AnimationDataGetter,
+    private val animationDataService: AnimationDataService,
     private val packetEntityFactory: PacketEntityFactory
 ) : BaseCommand() {
     @PostConstruct
@@ -97,7 +97,7 @@ class AnimatronicsCommand(
             playerFrom.getPlayer(),
             playerTo.getPlayer(),
             animName,
-            requestMessagesConfig.requestMessagesMap[requestMessagesName]!!
+            requestMessagesConfig.requestMessageConfMap[requestMessagesName]!!
         )
     }
 
@@ -111,7 +111,7 @@ class AnimatronicsCommand(
     @Subcommand("reload")
     @CommandPermission("animatronics.reload")
     fun reload(sender: CommandSender) {
-        animationDataGetter.reload()
+        animationDataService.reload()
         sender.sendMessage("[Animatronics] success")
     }
 }
