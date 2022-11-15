@@ -39,10 +39,14 @@ class AnimationFactory(
         )
     }
 
-    fun newAnimationBuilder(animName: String): AnimationBuilder {
-        val animationData = animationDataService.getAnimationData(animName)
+    fun newAnimationBuilder(anim: AnimationConf): AnimationBuilder {
         val animationBuilder = AnimationBuilder(this)
-        animationBuilder.animationData = animationData
+        animationBuilder.animationData = anim
         return animationBuilder
+    }
+
+    fun newAnimationBuilder(animName: String): AnimationBuilder {
+        val anim = animationDataService.getAnimationData(animName)
+        return newAnimationBuilder(anim)
     }
 }

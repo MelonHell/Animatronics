@@ -19,6 +19,7 @@ import ru.melonhell.animatronics2.bukkit.requests.AnimationRequestSender
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.absolutePosRot
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.absolutePosRotWithNoPitch
 import ru.melonhell.animatronics2.bukkit.utils.SkinUtils
+import ru.melonhell.animatronics2.core.config.data.animation.AnimationConf
 import ru.melonhell.animatronics2.core.config.data.folder.AnimationDataService
 import ru.melonhell.animatronics2.core.config.data.requests.RequestMessagesService
 import ru.melonhell.animatronics2.core.data.PosRot
@@ -67,7 +68,7 @@ class AnimatronicsCommand(
     fun playAnim(
         sender: CommandSender?,
         onlinePlayer: OnlinePlayer,
-        anim: String,
+        @Conditions("animation") anim: String,
         @Default("false") bot: Boolean,
         @Default("30") cooldownSeconds: Int
     ) {
