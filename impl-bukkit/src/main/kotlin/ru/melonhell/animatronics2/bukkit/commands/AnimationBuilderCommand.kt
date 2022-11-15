@@ -15,7 +15,7 @@ import ru.melonhell.animatronics2.bukkit.legacy.CooldownUtils
 import ru.melonhell.animatronics2.bukkit.legacy.camera.CameraManager
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.absolutePosRot
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.absolutePosRotWithNoPitch
-import ru.melonhell.animatronics2.bukkit.utils.data.BukkitWorldWrapper
+import ru.melonhell.animatronics2.bukkit.utils.data.BukkitWorldWrapper.Companion.wrap
 import ru.melonhell.animatronics2.core.data.AbsolutePosRot
 import javax.annotation.PostConstruct
 
@@ -101,7 +101,7 @@ class AnimationBuilderCommand(
             sender.sendMessage("крч сначала создай анимку")
             return
         }
-        animationBuilder.location = AbsolutePosRot(BukkitWorldWrapper(Bukkit.getWorld(world)!!), Vector3D.of(x, y, z))
+        animationBuilder.location = AbsolutePosRot(Bukkit.getWorld(world)!!.wrap(), Vector3D.of(x, y, z))
         sender.sendMessage("[Animatronics] success")
     }
 

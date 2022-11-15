@@ -6,7 +6,8 @@ import org.bukkit.World
 import org.bukkit.entity.Player
 import org.bukkit.util.EulerAngle
 import org.bukkit.util.Vector
-import ru.melonhell.animatronics2.bukkit.utils.data.BukkitWorldWrapper
+import ru.melonhell.animatronics2.bukkit.utils.data.BukkitWorldWrapper.Companion.unwrap
+import ru.melonhell.animatronics2.bukkit.utils.data.BukkitWorldWrapper.Companion.wrap
 import ru.melonhell.animatronics2.core.data.AbsolutePosRot
 import ru.melonhell.animatronics2.core.data.Look
 
@@ -24,14 +25,14 @@ object BukkitConvertUtils {
     fun Location.look(): Look = Look(yaw, pitch)
 
     @JvmStatic
-    fun AbsolutePosRot.bukkitLocation(): Location = Location(world.handle as World, position.x, position.y, position.z)
+    fun AbsolutePosRot.bukkitLocation(): Location = Location(world.unwrap(), position.x, position.y, position.z)
 
     @JvmStatic
     fun Location.apacheVector(): Vector3D = Vector3D.of(x, y, z)
 
     @JvmStatic
     fun Location.absolutePosRot(): AbsolutePosRot =
-        AbsolutePosRot(BukkitWorldWrapper(world!!), apacheVector(), look().rotation)
+        AbsolutePosRot(world!!.wrap(), apacheVector(), look().rotation)
 
     @JvmStatic
     fun Player.absolutePosRotWithNoPitch(): AbsolutePosRot {

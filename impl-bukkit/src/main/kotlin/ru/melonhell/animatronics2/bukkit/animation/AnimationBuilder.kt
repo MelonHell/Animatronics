@@ -5,16 +5,15 @@ import ru.melonhell.animatronics2.bukkit.animation.member.IAnimationMember
 import ru.melonhell.animatronics2.bukkit.animation.member.IHumanAnimationMember
 import ru.melonhell.animatronics2.bukkit.animation.member.PlayerAnimationMember
 import ru.melonhell.animatronics2.bukkit.models.legacy.PlayerModel
-import ru.melonhell.animatronics2.bukkit.models.legacy.SkinLoader
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.apacheVector
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.bukkitLocation
 import ru.melonhell.animatronics2.bukkit.utils.RayTraceUtils
+import ru.melonhell.animatronics2.bukkit.utils.SkinUtils.getSkin
 import ru.melonhell.animatronics2.core.config.data.animation.AnimationConf
 import ru.melonhell.animatronics2.core.data.AbsolutePosRot
 import java.util.function.Consumer
 
 class AnimationBuilder(
-    private val skinLoader: SkinLoader,
     private val animationFactory: AnimationFactory,
 ) {
     var animationData: AnimationConf? = null
@@ -39,7 +38,9 @@ class AnimationBuilder(
         for (member in members) {
             if (member is IHumanAnimationMember) {
                 val playerModel = PlayerModel(newLocation)
-                skinLoader.loadSkin(playerModel, member)
+                if (member is PlayerAnimationMember) {
+                    playerModel.skin = member.player.getSkin()
+                }
                 models.add(playerModel)
             } else {
                 throw RuntimeException("Этот мембер ещё не реализован")

@@ -3,7 +3,6 @@ package ru.melonhell.animatronics2.bukkit.animation
 import org.bukkit.plugin.java.JavaPlugin
 import org.springframework.stereotype.Component
 import ru.melonhell.animatronics2.bukkit.models.legacy.PlayerModel
-import ru.melonhell.animatronics2.bukkit.models.legacy.SkinLoader
 import ru.melonhell.animatronics2.bukkit.sounds.SoundPlayerFactory
 import ru.melonhell.animatronics2.core.animation.reader.IAnimReader
 import ru.melonhell.animatronics2.core.config.data.animation.AnimationConf
@@ -14,7 +13,6 @@ import ru.melonhell.animatronics2.core.data.AbsolutePosRot
 class AnimationFactory(
     private val animReaderFactory: AnimReaderFactory,
     private val javaPlugin: JavaPlugin,
-    private val skinLoader: SkinLoader,
     private val soundPlayerFactory: SoundPlayerFactory,
     private val animationDataService: AnimationDataService
 ) {
@@ -43,8 +41,7 @@ class AnimationFactory(
 
     fun newAnimationBuilder(animName: String): AnimationBuilder {
         val animationData = animationDataService.getAnimationData(animName)
-        val animationBuilder =
-            AnimationBuilder(skinLoader, this)
+        val animationBuilder = AnimationBuilder(this)
         animationBuilder.animationData = animationData
         return animationBuilder
     }

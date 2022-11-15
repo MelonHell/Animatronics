@@ -1,5 +1,6 @@
 package ru.melonhell.animatronics2.core.animation.reader.mineimator
 
+import com.fasterxml.jackson.databind.DeserializationFeature
 import com.fasterxml.jackson.databind.ObjectMapper
 import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.apache.commons.geometry.euclidean.threed.rotation.AxisAngleSequence
@@ -28,7 +29,9 @@ class MineImatorAnimReader(
     override val tempo: Int
 
     init {
-        miProject = ObjectMapper().readValue(file, MiProject::class.java)
+        val mapper = ObjectMapper()
+        mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
+        miProject = mapper.readValue(file, MiProject::class.java)
         tempo = miProject.project!!.tempo
     }
 
