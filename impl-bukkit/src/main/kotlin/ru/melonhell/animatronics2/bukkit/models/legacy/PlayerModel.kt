@@ -1,6 +1,7 @@
 package ru.melonhell.animatronics2.bukkit.models.legacy
 
 import ru.melonhell.animatronics2.bukkit.legacy.AnimatronicsAPI
+import ru.melonhell.animatronics2.core.config.mainConfig.MainConfig
 import ru.melonhell.animatronics2.core.data.AbsolutePosRot
 import ru.melonhell.animatronics2.core.data.PosRot
 import ru.melonhell.animatronics2.core.models.Model
@@ -16,8 +17,9 @@ class PlayerModel(
 
     init {
         val modelService = AnimatronicsAPI.getService(ModelService::class.java)
+        val mainConfig = AnimatronicsAPI.getService(MainConfig::class.java)
 
-        val typeDir = "rp"
+        val typeDir = mainConfig.data.test.playerModel
 
         parts["head"] = modelService.createPart("head", location)
         parents["head"] = "bodyTop"
@@ -52,8 +54,10 @@ class PlayerModel(
         parts["rightArmBottom"] = modelService.createPart("$typeDir.rightArmBottom", location)
         parents["rightArmBottom"] = "rightArmTop"
 
-        parts["testSiski"] = modelService.createPart("$typeDir.test.siski", location)
-        parents["testSiski"] = "bodyTop"
+        if (mainConfig.data.test.siski) {
+            parts["testSiski"] = modelService.createPart("$typeDir.test.siski", location)
+            parents["testSiski"] = "bodyTop"
+        }
     }
 
 

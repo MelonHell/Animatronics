@@ -34,8 +34,14 @@ class MainConfig(
         var resourcePack: ResourcePackSection = ResourcePackSection(),
         var database: DatabaseSection = DatabaseSectionTest(),
         var mineskin: MineskinSection = MineskinSection(),
-        var standType: String = "Multi"
+        var test: TestSection = TestSection()
     ) {
+
+        data class TestSection(
+            var standType: String = "Multi",
+            var playerModel: String = "miniSkull",
+            var siski: Boolean = false
+        )
         data class ResourcePackSection(
             var enabled: Boolean = false,
             var customModelData: CustomModelDataSection = CustomModelDataSection()

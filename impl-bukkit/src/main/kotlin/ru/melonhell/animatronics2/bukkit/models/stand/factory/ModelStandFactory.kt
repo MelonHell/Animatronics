@@ -12,7 +12,7 @@ class ModelStandFactory(
     private val mainConfig: MainConfig
 ) {
     fun create(location: Location): ModelStand {
-        return when (val type = mainConfig.data.standType.lowercase()) {
+        return when (val type = mainConfig.data.test.standType.lowercase()) {
             "multi" -> MultiModelStand(entityFactory, location)
             "single" -> SingleModelStand(entityFactory, location)
             "double" -> DoubleModelStand(entityFactory, location)
