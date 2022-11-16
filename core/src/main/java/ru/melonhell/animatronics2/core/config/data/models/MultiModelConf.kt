@@ -1,5 +1,5 @@
 package ru.melonhell.animatronics2.core.config.data.models
 
-class MultiModelConf(
-    var parts: List<ModelConf> = listOf()
+data class MultiModelConf(
+    var parts: List<ModelConf>
 ) : ModelConf()

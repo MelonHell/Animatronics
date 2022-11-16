@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics2.core.config.data.folder
+package ru.melonhell.animatronics2.core.config.someShit
 
 import org.springframework.stereotype.Component
 import ru.melonhell.animatronics2.core.CoreApi

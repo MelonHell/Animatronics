@@ -6,7 +6,7 @@ import ru.melonhell.animatronics2.bukkit.models.legacy.PlayerModel
 import ru.melonhell.animatronics2.bukkit.sounds.SoundPlayerFactory
 import ru.melonhell.animatronics2.core.animation.reader.IAnimReader
 import ru.melonhell.animatronics2.core.config.data.animation.AnimationConf
-import ru.melonhell.animatronics2.core.config.data.folder.AnimationDataService
+import ru.melonhell.animatronics2.core.config.someShit.AnimationDataService
 import ru.melonhell.animatronics2.core.data.AbsolutePosRot
 
 @Component

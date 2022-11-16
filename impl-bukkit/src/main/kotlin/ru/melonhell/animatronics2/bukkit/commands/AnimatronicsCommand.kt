@@ -25,8 +25,8 @@ import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.absolutePosRot
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.absolutePosRotWithNoPitch
 import ru.melonhell.animatronics2.bukkit.utils.SkinUtils
 import ru.melonhell.animatronics2.core.config.data.animation.AnimationConf
-import ru.melonhell.animatronics2.core.config.data.folder.AnimationDataService
-import ru.melonhell.animatronics2.core.config.data.requests.RequestMessagesService
+import ru.melonhell.animatronics2.core.config.someShit.AnimationDataService
+import ru.melonhell.animatronics2.core.config.someShit.RequestMessagesService
 import ru.melonhell.animatronics2.core.data.PosRot
 import ru.melonhell.animatronics2.core.texture.skin.skinImage.UrlSkin
 import ru.melonhell.meloncore.entitylib.impl.packet.PacketEntityFactory

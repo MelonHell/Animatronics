@@ -31,7 +31,7 @@ class AnimationRequestSender(
         keyRequest.send(playerTo, actions, 220)
     }
 
-    fun sendForce(playerFrom: Player, playerTo: Player, animName: String, requestMessageConf: RequestMessageConf) {
+    private fun sendForce(playerFrom: Player, playerTo: Player, animName: String, requestMessageConf: RequestMessageConf) {
         sendMessage(playerFrom, requestMessageConf.select, playerFrom.name)
         val actions = HashMap<Trigger, Runnable>()
         actions[Trigger.SLOT_1] = Runnable {
@@ -58,7 +58,7 @@ class AnimationRequestSender(
             200,
             10
         )
-        if (!messageConf.chat.isEmpty()) player.sendMessage(
+        if (messageConf.chat.isNotEmpty()) player.sendMessage(
             ChatColor.translateAlternateColorCodes(
                 '&',
                 messageConf.chat.replace("%sender%", senderName)
