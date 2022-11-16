@@ -28,6 +28,9 @@ object BukkitConvertUtils {
     fun AbsolutePosRot.bukkitLocation(): Location = Location(world.unwrap(), position.x, position.y, position.z)
 
     @JvmStatic
+    fun AbsolutePosRot.bukkitWorld(): World = world.unwrap()
+
+    @JvmStatic
     fun Location.apacheVector(): Vector3D = Vector3D.of(x, y, z)
 
     @JvmStatic

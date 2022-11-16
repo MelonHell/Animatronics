@@ -1,6 +1,6 @@
 package ru.melonhell.animatronics2.bukkit.models.legacy
 
-import ru.melonhell.animatronics2.bukkit.app.AnimatronicsAPI
+import ru.melonhell.animatronics2.bukkit.legacy.AnimatronicsAPI
 import ru.melonhell.animatronics2.core.data.AbsolutePosRot
 import ru.melonhell.animatronics2.core.data.PosRot
 import ru.melonhell.animatronics2.core.models.Model
@@ -17,7 +17,7 @@ class PlayerModel(
     init {
         val modelService = AnimatronicsAPI.getService(ModelService::class.java)
 
-        val typeDir = "miniSkull"
+        val typeDir = "rp"
 
         parts["head"] = modelService.createPart("head", location)
         parents["head"] = "bodyTop"
@@ -70,7 +70,7 @@ class PlayerModel(
         val charLocRot = AbsolutePosRot(
             location.world,
             location.position.add(location.rotation.apply(charPosePosRot.position)),
-            charPosePosRot.rotation.multiply(location.rotation)
+            location.rotation.multiply(charPosePosRot.rotation)
         )
 
         val updated = mutableListOf<String>()
@@ -85,12 +85,8 @@ class PlayerModel(
         val partPose = pose[name] ?: PosRot()
         val parentName = parents[name] ?: "char"
         val parent = parts[parentName]
-        if (parent != null) {
-            updatePart(parentName, charLocRot, updated)
-            part.teleport(partPose, parent.absoluteLocation)
-        } else {
-            part.teleport(partPose, charLocRot)
-        }
+        if (parent != null) updatePart(parentName, charLocRot, updated)
+        part.teleport(partPose, parent?.absoluteLocation ?: charLocRot)
         updated.add(name)
     }
 

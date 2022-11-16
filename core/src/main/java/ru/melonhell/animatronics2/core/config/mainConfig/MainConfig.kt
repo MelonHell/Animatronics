@@ -33,7 +33,8 @@ class MainConfig(
     data class Data(
         var resourcePack: ResourcePackSection = ResourcePackSection(),
         var database: DatabaseSection = DatabaseSectionTest(),
-        var mineskin: MineskinSection = MineskinSection()
+        var mineskin: MineskinSection = MineskinSection(),
+        var standType: String = "Multi"
     ) {
         data class ResourcePackSection(
             var enabled: Boolean = false,

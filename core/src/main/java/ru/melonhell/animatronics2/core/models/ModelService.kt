@@ -4,13 +4,11 @@ import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.springframework.stereotype.Component
 import ru.melonhell.animatronics2.core.CoreApi
 import ru.melonhell.animatronics2.core.config.ConfigService
-import ru.melonhell.animatronics2.core.config.data.models.AliasModelConf
 import ru.melonhell.animatronics2.core.config.data.models.ModelConf
 import ru.melonhell.animatronics2.core.data.AbsolutePosRot
 import ru.melonhell.animatronics2.core.data.PosRot
 import ru.melonhell.animatronics2.core.models.factory.ModelFactory
 import java.io.File
-import java.util.Arrays
 import javax.annotation.PostConstruct
 
 @Component

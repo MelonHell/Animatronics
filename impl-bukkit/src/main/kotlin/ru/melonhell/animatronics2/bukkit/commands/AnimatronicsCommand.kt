@@ -7,7 +7,6 @@ import cloud.commandframework.annotations.Flag
 import cloud.commandframework.annotations.parsers.Parser
 import cloud.commandframework.annotations.suggestions.Suggestions
 import cloud.commandframework.context.CommandContext
-import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.bukkit.Bukkit
 import org.bukkit.command.CommandSender
 import org.bukkit.entity.Player
@@ -18,16 +17,12 @@ import ru.melonhell.animatronics2.bukkit.animation.member.BotAnimationMember
 import ru.melonhell.animatronics2.bukkit.animation.member.PlayerAnimationMember
 import ru.melonhell.animatronics2.bukkit.legacy.CooldownUtils
 import ru.melonhell.animatronics2.bukkit.legacy.camera.CameraManager
-import ru.melonhell.animatronics2.bukkit.models.stand.factory.SingleModelStandFactory
-import ru.melonhell.animatronics2.bukkit.models.types.miniSkull.MiniSkull
 import ru.melonhell.animatronics2.bukkit.requests.AnimationRequestSender
-import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.absolutePosRot
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.absolutePosRotWithNoPitch
 import ru.melonhell.animatronics2.bukkit.utils.SkinUtils
 import ru.melonhell.animatronics2.core.config.data.animation.AnimationConf
 import ru.melonhell.animatronics2.core.config.someShit.AnimationDataService
 import ru.melonhell.animatronics2.core.config.someShit.RequestMessagesService
-import ru.melonhell.animatronics2.core.data.PosRot
 import ru.melonhell.animatronics2.core.texture.skin.skinImage.UrlSkin
 import ru.melonhell.meloncore.entitylib.impl.packet.PacketEntityFactory
 import java.util.*
@@ -48,12 +43,6 @@ class AnimatronicsCommand(
     @CommandMethod("animatronics2 test")
     @CommandPermission("op")
     fun test(player: Player) {
-        MiniSkull(
-            SingleModelStandFactory(packetEntityFactory),
-            player.location.absolutePosRot(),
-            Vector3D.ZERO,
-            PosRot()
-        )
     }
 
     @CommandPermission("animatronics.playanim")

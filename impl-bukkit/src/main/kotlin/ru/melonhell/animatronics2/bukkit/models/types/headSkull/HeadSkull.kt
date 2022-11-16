@@ -7,10 +7,11 @@ import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
 import org.bukkit.Material
 import org.bukkit.inventory.EquipmentSlot
 import org.bukkit.inventory.ItemStack
-import ru.melonhell.animatronics2.bukkit.app.AnimatronicsAPI
+import ru.melonhell.animatronics2.bukkit.legacy.AnimatronicsAPI
 import ru.melonhell.animatronics2.bukkit.models.stand.ModelStand
 import ru.melonhell.animatronics2.bukkit.models.stand.factory.ModelStandFactory
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.bukkitEulerAngle
+import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.bukkitWorld
 import ru.melonhell.animatronics2.bukkit.utils.SkinUtils
 import ru.melonhell.animatronics2.bukkit.utils.data.StandPos
 import ru.melonhell.animatronics2.core.data.AbsolutePosRot
@@ -48,14 +49,12 @@ class HeadSkull(
     override fun teleport(pose: PosRot, parent: AbsolutePosRot) {
         val position = parent.position.add(parent.rotation.apply(pose.position.add(offset.position)))
         val rotation = parent.rotation.multiply(offset.rotation).multiply(pose.rotation)
-        absoluteLocation = AbsolutePosRot(
-            parent.world, position.add(rotation.apply(center.multiply(-1.0))), rotation
-        )
+        absoluteLocation = AbsolutePosRot(parent.world, position, rotation)
         val standPos = generatePos(absoluteLocation.rotation)
         val metadata = stand.metadata
         metadata.headPose = standPos.rotation.bukkitEulerAngle()
         stand.metadata = metadata
-        stand.teleport(standPos.getNewLocation(absoluteLocation))
+        stand.teleport(standPos.getNewLocation(position.add(rotation.apply(center.multiply(-1.0))), parent.bukkitWorld()))
     }
 
     override var skin: Skin? = null

@@ -10,6 +10,7 @@ import ru.melonhell.animatronics2.core.data.PosRot
 @JsonSubTypes(
     Type(value = HeadSkullConf::class, names = ["HeadSkull", "Head"]),
     Type(value = MiniSkullConf::class, names= ["MiniSkull", "Mini"]),
+    Type(value = RpSkullConf::class, names= ["RpSkull", "Rp"]),
     Type(value = MultiModelConf::class, names = ["MultiModel", "Multi"]),
     Type(value = AliasModelConf::class, name = "Alias")
 )
