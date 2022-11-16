@@ -17,6 +17,7 @@ class ModelStandFactory(
             "single" -> SingleModelStand(entityFactory, location)
             "double" -> DoubleModelStand(entityFactory, location)
             "respawn" -> RespawnModelStand(entityFactory, location)
+            "riding" -> RidingModelStand(entityFactory, location)
             else -> throw RuntimeException("неизвестный тип стенда $type")
         }
     }
