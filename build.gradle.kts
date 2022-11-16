@@ -60,8 +60,8 @@ val shadowPath = "ru.melonhell.animatronics2.libs."
 
 tasks {
     shadowJar {
-        relocate("co.aikar.commands", shadowPath + "aikar.commands")
-        relocate("co.aikar.locales", shadowPath + "aikar.locales")
+        relocate("cloud.commandframework", shadowPath + "cloud.commandframework")
+        relocate("io.leangen.geantyref", shadowPath + "leangen.geantyref")
         relocate("ru.spliterash.utils.database", shadowPath + "spliterash.database")
         archiveVersion.set("")
         archiveClassifier.set("")

@@ -28,5 +28,6 @@ dependencies {
     compileOnly("ru.melonhell:MelonCore:1.0.0")
     compileOnly("com.github.koca2000:NoteBlockAPI:1.6.1")
 
-    implementation("co.aikar:acf-paper:0.5.1-SNAPSHOT")
+    implementation("cloud.commandframework:cloud-paper:1.7.1")
+    implementation("cloud.commandframework:cloud-annotations:1.7.1")
 }
