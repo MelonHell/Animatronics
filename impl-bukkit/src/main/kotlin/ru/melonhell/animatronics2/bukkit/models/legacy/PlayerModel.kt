@@ -17,40 +17,42 @@ class PlayerModel(
     init {
         val modelService = AnimatronicsAPI.getService(ModelService::class.java)
 
+        val typeDir = "miniSkull"
+
         parts["head"] = modelService.createPart("head", location)
         parents["head"] = "bodyTop"
 
-        parts["bodyBottom"] = modelService.createPart("bodyBottom", location)
+        parts["bodyBottom"] = modelService.createPart("$typeDir.bodyBottom", location)
         parents["bodyBottom"] = "char"
 
-        parts["bodyTop"] = modelService.createPart("bodyTop", location)
+        parts["bodyTop"] = modelService.createPart("$typeDir.bodyTop", location)
         parents["bodyTop"] = "bodyBottom"
 
-        parts["leftLegTop"] = modelService.createPart("leftLegTop", location)
+        parts["leftLegTop"] = modelService.createPart("$typeDir.leftLegTop", location)
         parents["leftLegTop"] = "char"
 
-        parts["leftLegBottom"] = modelService.createPart("leftLegBottom", location)
+        parts["leftLegBottom"] = modelService.createPart("$typeDir.leftLegBottom", location)
         parents["leftLegBottom"] = "leftLegTop"
 
-        parts["rightLegTop"] = modelService.createPart("rightLegTop", location)
+        parts["rightLegTop"] = modelService.createPart("$typeDir.rightLegTop", location)
         parents["rightLegTop"] = "char"
 
-        parts["rightLegBottom"] = modelService.createPart("rightLegBottom", location)
+        parts["rightLegBottom"] = modelService.createPart("$typeDir.rightLegBottom", location)
         parents["rightLegBottom"] = "rightLegTop"
 
-        parts["leftArmTop"] = modelService.createPart("leftArmTop", location)
+        parts["leftArmTop"] = modelService.createPart("$typeDir.leftArmTop", location)
         parents["leftArmTop"] = "bodyTop"
 
-        parts["leftArmBottom"] = modelService.createPart("leftArmBottom", location)
+        parts["leftArmBottom"] = modelService.createPart("$typeDir.leftArmBottom", location)
         parents["leftArmBottom"] = "leftArmTop"
 
-        parts["rightArmTop"] = modelService.createPart("rightArmTop", location)
+        parts["rightArmTop"] = modelService.createPart("$typeDir.rightArmTop", location)
         parents["rightArmTop"] = "bodyTop"
 
-        parts["rightArmBottom"] = modelService.createPart("rightArmBottom", location)
+        parts["rightArmBottom"] = modelService.createPart("$typeDir.rightArmBottom", location)
         parents["rightArmBottom"] = "rightArmTop"
 
-        parts["testSiski"] = modelService.createPart("testSiski", location)
+        parts["testSiski"] = modelService.createPart("$typeDir.test.siski", location)
         parents["testSiski"] = "bodyTop"
     }
 

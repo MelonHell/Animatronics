@@ -10,6 +10,7 @@ import ru.melonhell.animatronics2.core.data.AbsolutePosRot
 import ru.melonhell.animatronics2.core.data.PosRot
 import ru.melonhell.animatronics2.core.models.factory.ModelFactory
 import java.io.File
+import java.util.Arrays
 import javax.annotation.PostConstruct
 
 @Component
@@ -27,35 +28,19 @@ class ModelService(
         val partsFolder = File(coreApi.dataFolder, "models")
         partsFolder.mkdirs()
 
-        for (file in partsFolder.listFiles()!!) {
-            file.nameWithoutExtension
-            if (file.extension != "yml") continue
-            val id = file.nameWithoutExtension
-            try {
-                val config = configService.load(file, ModelConf::class.java)
-                if (config is AliasModelConf && config.id == null) throw RuntimeException("Какой нахуй алиас без айди?")
-                parts[id] = config
-            } catch (ex: Throwable) {
-                coreApi.logger.warning("Ошибка при чтении $file")
-                ex.printStackTrace()
+        recursiveShit(partsFolder)
+    }
+
+    private fun recursiveShit(dir: File, prefix: String = "") {
+        dir.listFiles()?.forEach { file ->
+            val id = prefix + file.nameWithoutExtension
+            if (file.isDirectory) {
+                recursiveShit(file, "$id.")
+            } else if (file.isFile && file.extension.lowercase() == "yml") {
+                parts[id] = configService.load(file, ModelConf::class.java)
             }
         }
     }
-
-//    private fun recursiveShit(dir: File, subDir: String) {
-//        val subDirFull = File(dir, subDir)
-//        if (File(subDirFull, "animation.yml").exists()) {
-//            animationNames.add(subDir.replace(File.separator, "."))
-//            return
-//        }
-//        val folders = subDirFull.listFiles { obj: File -> obj.isDirectory } ?: return
-//        for (folder in folders) {
-//            var newSubDir = subDir
-//            if (!newSubDir.isEmpty()) newSubDir += File.separator
-//            newSubDir += folder.name
-//            recursiveShit(dir, newSubDir)
-//        }
-//    }
 
     @Suppress("UNCHECKED_CAST")
     fun createPart(
