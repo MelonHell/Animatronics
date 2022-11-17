@@ -13,7 +13,7 @@ import ru.melonhell.animatronics2.core.animation.reader.mineimator.useful_shit.K
 import ru.melonhell.animatronics2.core.animation.reader.mineimator.useful_shit.RawKeyframe
 import ru.melonhell.animatronics2.core.animation.reader.mineimator.useful_shit.miproject.MiProject
 import ru.melonhell.animatronics2.core.animation.reader.mineimator.useful_shit.miproject.timeline.TimelineKeyframe
-import ru.melonhell.animatronics2.core.data.PosRot
+import ru.melonhell.animatronics2.core.minecraft.data.PosRot
 import ru.melonhell.animatronics2.core.utils.MathUtils
 import java.io.File
 import java.util.stream.Collectors

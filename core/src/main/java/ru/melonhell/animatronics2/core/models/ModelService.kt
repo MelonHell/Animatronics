@@ -5,8 +5,8 @@ import org.springframework.stereotype.Component
 import ru.melonhell.animatronics2.core.CoreApi
 import ru.melonhell.animatronics2.core.config.ConfigService
 import ru.melonhell.animatronics2.core.config.data.models.ModelConf
-import ru.melonhell.animatronics2.core.data.AbsolutePosRot
-import ru.melonhell.animatronics2.core.data.PosRot
+import ru.melonhell.animatronics2.core.minecraft.data.AbsolutePosRot
+import ru.melonhell.animatronics2.core.minecraft.data.PosRot
 import ru.melonhell.animatronics2.core.models.factory.ModelFactory
 import java.io.File
 import javax.annotation.PostConstruct

@@ -1,6 +1,6 @@
 package ru.melonhell.animatronics2.core.animation.reader
 
-import ru.melonhell.animatronics2.core.data.PosRot
+import ru.melonhell.animatronics2.core.minecraft.data.PosRot
 
 interface IAnimReader {
     val frames: Int

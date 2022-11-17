@@ -12,12 +12,12 @@ import org.bukkit.command.CommandSender
 import org.bukkit.entity.Player
 import org.bukkit.plugin.java.JavaPlugin
 import org.springframework.stereotype.Component
-import ru.melonhell.animatronics2.bukkit.animation.AnimationFactory
-import ru.melonhell.animatronics2.bukkit.animation.member.BotAnimationMember
-import ru.melonhell.animatronics2.bukkit.animation.member.PlayerAnimationMember
 import ru.melonhell.animatronics2.bukkit.legacy.CooldownUtils
+import ru.melonhell.animatronics2.bukkit.legacy.animation.AnimationFactory
+import ru.melonhell.animatronics2.bukkit.legacy.animation.member.BotAnimationMember
+import ru.melonhell.animatronics2.bukkit.legacy.animation.member.PlayerAnimationMember
 import ru.melonhell.animatronics2.bukkit.legacy.camera.CameraManager
-import ru.melonhell.animatronics2.bukkit.requests.AnimationRequestSender
+import ru.melonhell.animatronics2.bukkit.legacy.requests.AnimationRequestSender
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.absolutePosRotWithNoPitch
 import ru.melonhell.animatronics2.bukkit.utils.SkinUtils
 import ru.melonhell.animatronics2.core.config.data.animation.AnimationConf

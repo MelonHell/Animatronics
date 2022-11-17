@@ -1,8 +1,8 @@
 package ru.melonhell.animatronics2.core.models.types.multi
 
 import org.apache.commons.geometry.euclidean.threed.Vector3D
-import ru.melonhell.animatronics2.core.data.AbsolutePosRot
-import ru.melonhell.animatronics2.core.data.PosRot
+import ru.melonhell.animatronics2.core.minecraft.data.AbsolutePosRot
+import ru.melonhell.animatronics2.core.minecraft.data.PosRot
 import ru.melonhell.animatronics2.core.models.Model
 import ru.melonhell.animatronics2.core.models.SkinModel
 import ru.melonhell.animatronics2.core.texture.skin.skinImage.Skin

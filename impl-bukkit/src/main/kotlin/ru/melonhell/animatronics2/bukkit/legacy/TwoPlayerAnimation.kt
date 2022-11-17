@@ -2,12 +2,12 @@ package ru.melonhell.animatronics2.bukkit.legacy
 
 import org.bukkit.entity.Player
 import org.springframework.stereotype.Component
-import ru.melonhell.animatronics2.bukkit.animation.AnimationFactory
-import ru.melonhell.animatronics2.bukkit.animation.member.BotAnimationMember
-import ru.melonhell.animatronics2.bukkit.animation.member.PlayerAnimationMember
+import ru.melonhell.animatronics2.bukkit.legacy.animation.AnimationFactory
+import ru.melonhell.animatronics2.bukkit.legacy.animation.member.BotAnimationMember
+import ru.melonhell.animatronics2.bukkit.legacy.animation.member.PlayerAnimationMember
 import ru.melonhell.animatronics2.bukkit.legacy.camera.CameraManager
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.absolutePosRotWithNoPitch
-import ru.melonhell.animatronics2.core.data.AbsolutePosRot
+import ru.melonhell.animatronics2.core.minecraft.data.AbsolutePosRot
 
 @Deprecated("")
 @Component

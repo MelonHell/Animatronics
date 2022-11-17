@@ -2,8 +2,8 @@ package ru.melonhell.animatronics2.core.models.factory
 
 import org.apache.commons.geometry.euclidean.threed.Vector3D
 import ru.melonhell.animatronics2.core.config.data.models.ModelConf
-import ru.melonhell.animatronics2.core.data.AbsolutePosRot
-import ru.melonhell.animatronics2.core.data.PosRot
+import ru.melonhell.animatronics2.core.minecraft.data.AbsolutePosRot
+import ru.melonhell.animatronics2.core.minecraft.data.PosRot
 import ru.melonhell.animatronics2.core.models.Model
 import ru.melonhell.animatronics2.core.models.ModelService
 
