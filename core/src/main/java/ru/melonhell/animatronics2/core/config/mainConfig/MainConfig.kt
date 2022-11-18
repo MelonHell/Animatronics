@@ -5,6 +5,7 @@ import ru.melonhell.animatronics2.core.CoreApi
 import ru.melonhell.animatronics2.core.config.ConfigService
 import ru.melonhell.animatronics2.core.config.mainConfig.database.DatabaseSection
 import ru.melonhell.animatronics2.core.config.mainConfig.database.DatabaseSectionTest
+import ru.melonhell.animatronics2.core.texture.skin.uploaders.mineskin.MineskinProxy
 import java.io.File
 import javax.annotation.PostConstruct
 
@@ -24,7 +25,6 @@ class MainConfig(
         if (!file.exists()) configService.save(file, data)
         else {
             data = configService.load(file, Data::class.java)
-            configService.saveMerge(file, data)
         }
     }
 
@@ -52,7 +52,12 @@ class MainConfig(
             )
         }
         data class MineskinSection(
-            var apiKey: String? = null
-        )
+            var accounts: List<MineskinAccount> = listOf(MineskinAccount())
+        ) {
+            data class MineskinAccount(
+                var apiKey: String? = null,
+                var proxy: MineskinProxy? = null
+            )
+        }
     }
 }

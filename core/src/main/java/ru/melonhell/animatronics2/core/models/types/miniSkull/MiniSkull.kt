@@ -1,5 +1,9 @@
 package ru.melonhell.animatronics2.core.models.types.miniSkull
 
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.DelicateCoroutinesApi
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.apache.commons.geometry.euclidean.threed.rotation.AxisReferenceFrame
 import org.apache.commons.geometry.euclidean.threed.rotation.AxisSequence
@@ -18,6 +22,7 @@ import ru.melonhell.animatronics2.core.texture.uv.UvConverterData
 import ru.melonhell.animatronics2.core.utils.MathUtils
 import ru.melonhell.animatronics2.core.utils.MinecraftConsts.standRightArmAxisPosition
 
+@DelicateCoroutinesApi
 class MiniSkull(
     modelStandFactory: ModelStandFactory,
     private val skinService: SkinService,
@@ -60,9 +65,9 @@ class MiniSkull(
         set(value) {
             field = value
             if (value != null) {
-                skinService.getTexture(value, uvConverterData).whenComplete { texture, ex ->
-                    if (ex != null) ex.printStackTrace()
-                    else this.texture = texture
+                CoroutineScope(Dispatchers.IO).launch {
+                    val texture = skinService.getTexture(value, uvConverterData)
+                    this@MiniSkull.texture = texture
                 }
             } else {
                 this.texture = null

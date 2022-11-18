@@ -3,7 +3,7 @@ package ru.melonhell.animatronics2.core.texture.skin.uploaders.mineskin
 import com.fasterxml.jackson.databind.node.JsonNodeFactory
 import com.fasterxml.jackson.databind.node.ObjectNode
 import com.google.common.base.Strings
-import org.jsoup.Connection
+import org.apache.http.entity.mime.MultipartEntityBuilder
 
 class SkinOptions @JvmOverloads constructor(
     val name: String = "",
@@ -28,14 +28,14 @@ class SkinOptions @JvmOverloads constructor(
         return json
     }
 
-    fun addAsData(connection: Connection) {
+    fun addAsData(entityBuilder: MultipartEntityBuilder) {
         if (!Strings.isNullOrEmpty(name)) {
-            connection.data("name", name)
+            entityBuilder.addTextBody("name", name)
         }
         if (variant != Variant.AUTO) {
-            connection.data("variant", variant.id)
+            entityBuilder.addTextBody("variant", variant.id)
         }
-        connection.data("visibility", visibility.id.toString())
+        entityBuilder.addTextBody("visibility", visibility.id.toString())
     }
 
     companion object {

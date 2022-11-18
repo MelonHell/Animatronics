@@ -31,13 +31,18 @@ allprojects {
     }
 
     dependencies {
+        compileOnly("org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.7.20")
+        compileOnly("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.4")
+        compileOnly("org.jetbrains.kotlinx:kotlinx-coroutines-jdk8:1.6.4")
+
         compileOnly("org.springframework:spring-context:5.3.23")
         compileOnly("javax.annotation:javax.annotation-api:1.3.2")
 
-        compileOnly("org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.7.20")
         compileOnly("org.apache.commons:commons-geometry-euclidean:1.0")
         compileOnly("com.google.guava:guava:31.1-jre")
-        compileOnly("org.jsoup:jsoup:1.15.3")
+        compileOnly("org.apache.httpcomponents:httpclient:4.5.13")
+        compileOnly("org.apache.httpcomponents:httpmime:4.5.13")
+
         compileOnly("com.fasterxml.jackson.core:jackson-core:2.14.0")
         compileOnly("com.fasterxml.jackson.core:jackson-databind:2.14.0")
         compileOnly("com.fasterxml.jackson.module:jackson-module-kotlin:2.14.0")

@@ -5,45 +5,104 @@ import com.fasterxml.jackson.databind.DeserializationFeature
 import com.fasterxml.jackson.databind.json.JsonMapper
 import com.fasterxml.jackson.module.kotlin.registerKotlinModule
 import com.google.common.base.Preconditions
-import org.jsoup.Connection
-import org.jsoup.Jsoup
+import org.apache.http.HttpHost
+import org.apache.http.auth.AuthScope
+import org.apache.http.auth.UsernamePasswordCredentials
+import org.apache.http.client.CredentialsProvider
+import org.apache.http.client.entity.EntityBuilder
+import org.apache.http.client.methods.HttpGet
+import org.apache.http.client.methods.HttpPost
+import org.apache.http.client.methods.HttpRequestBase
+import org.apache.http.config.Registry
+import org.apache.http.config.RegistryBuilder
+import org.apache.http.conn.socket.ConnectionSocketFactory
+import org.apache.http.conn.socket.PlainConnectionSocketFactory
+import org.apache.http.conn.ssl.SSLConnectionSocketFactory
+import org.apache.http.conn.ssl.TrustAllStrategy
+import org.apache.http.entity.ContentType
+import org.apache.http.entity.mime.MultipartEntityBuilder
+import org.apache.http.impl.client.BasicCredentialsProvider
+import org.apache.http.impl.client.CloseableHttpClient
+import org.apache.http.impl.client.HttpClients
+import org.apache.http.impl.conn.PoolingHttpClientConnectionManager
+import org.apache.http.protocol.HttpContext
+import org.apache.http.ssl.SSLContexts
+import org.apache.http.util.EntityUtils
 import ru.melonhell.animatronics2.core.texture.skin.uploaders.mineskin.data.Skin
 import java.awt.image.RenderedImage
 import java.io.*
+import java.net.InetSocketAddress
+import java.net.Proxy
+import java.net.Socket
 import java.util.*
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.Executor
 import java.util.concurrent.Executors
 import javax.imageio.ImageIO
 
+
 class MineskinClient(
-    private val requestExecutor: Executor = Executors.newSingleThreadExecutor(),
     private val userAgent: String = "MineSkin-JavaClient",
-    private val apiKey: String? = null
+    private val apiKey: String? = null,
+    private val proxy: MineskinProxy? = null,
+    private val requestExecutor: Executor = Executors.newSingleThreadExecutor(),
 ) {
+    private val httpClient: CloseableHttpClient
+
+    init {
+        val builder = HttpClients.custom()
+        builder.setUserAgent(userAgent)
+        val sslContext = SSLContexts.custom().loadTrustMaterial(TrustAllStrategy()).build()
+        builder.setSSLContext(sslContext)
+        if (proxy != null) {
+            if (proxy.type == MineskinProxy.Type.HTTP || proxy.type == MineskinProxy.Type.HTTPS) {
+                builder.setProxy(HttpHost(proxy.host, proxy.port, proxy.type.name))
+                if (proxy.auth != null) {
+                    val credentialsProvider: CredentialsProvider = BasicCredentialsProvider()
+                    credentialsProvider.setCredentials(
+                        AuthScope(proxy.host, proxy.port),
+                        UsernamePasswordCredentials(proxy.auth.username, proxy.auth.password)
+                    )
+                    builder.setDefaultCredentialsProvider(credentialsProvider)
+                }
+            } else if (proxy.type == MineskinProxy.Type.SOCKS4 || proxy.type == MineskinProxy.Type.SOCKS5) {
+                val reg: Registry<ConnectionSocketFactory> =
+                    RegistryBuilder.create<ConnectionSocketFactory>()
+                        .register("http", object : PlainConnectionSocketFactory() {
+                            override fun createSocket(context: HttpContext?): Socket {
+                                val proxy = Proxy(Proxy.Type.SOCKS, InetSocketAddress(proxy.host, proxy.port))
+                                return Socket(proxy)
+                            }
+                        })
+                        .register("https", object : SSLConnectionSocketFactory(sslContext) {
+                            override fun createSocket(context: HttpContext?): Socket {
+                                val proxy = Proxy(Proxy.Type.SOCKS, InetSocketAddress(proxy.host, proxy.port))
+                                return Socket(proxy)
+                            }
+                        }).build()
+                builder.setConnectionManager(PoolingHttpClientConnectionManager(reg))
+            }
+        }
+        httpClient = builder.build()
+    }
+
     var nextRequest: Long = 0
         private set
 
-    private fun generateRequest(endpoint: String): Connection {
-        val connection = Jsoup.connect("$API_BASE/generate$endpoint")
-            .method(Connection.Method.POST)
-            .userAgent(userAgent)
-            .ignoreContentType(true)
-            .ignoreHttpErrors(true)
-            .timeout(30000)
-        if (apiKey != null) {
-            connection.header("Authorization", "Bearer $apiKey")
-        }
-        return connection
+    fun getIp(): String {
+        return EntityUtils.toString(httpClient.execute(HttpGet("https://httpbin.org/ip")).entity)
     }
 
-    private fun getRequest(endpoint: String): Connection {
-        return Jsoup.connect("$API_BASE/get$endpoint")
-            .method(Connection.Method.GET)
-            .userAgent(userAgent)
-            .ignoreContentType(true)
-            .ignoreHttpErrors(true)
-            .timeout(5000)
+    private fun generateRequest(endpoint: String): HttpPost {
+        val post = HttpPost("$API_BASE/generate$endpoint")
+        if (apiKey != null) {
+            post.addHeader("Authorization", "Bearer $apiKey")
+        }
+        return post
+    }
+
+    private fun getRequest(endpoint: String): HttpGet {
+        return HttpGet("$API_BASE/get$endpoint")
     }
 
     fun getId(id: Long): CompletableFuture<Skin> {
@@ -51,7 +110,7 @@ class MineskinClient(
             {
                 try {
                     val connection = getRequest("/id/$id")
-                    return@supplyAsync handleResponse(connection.execute().body())
+                    return@supplyAsync handleResponse(connection)
                 } catch (e: Exception) {
                     throw RuntimeException(e)
                 }
@@ -64,7 +123,7 @@ class MineskinClient(
             {
                 try {
                     val connection = getRequest("/uuid/$uuid")
-                    return@supplyAsync handleResponse(connection.execute().body())
+                    return@supplyAsync handleResponse(connection)
                 } catch (e: Exception) {
                     throw RuntimeException(e)
                 }
@@ -89,9 +148,11 @@ class MineskinClient(
                     val body = options.toJson()
                     body.put("url", url)
                     val connection = generateRequest("/url")
-                        .header("Content-Type", "application/json")
-                        .requestBody(body.toString())
-                    return@supplyAsync handleResponse(connection.execute().body())
+                    connection.addHeader("Content-Type", "application/json")
+                    val entityBuilder = EntityBuilder.create()
+                    entityBuilder.text = body.toString()
+                    connection.entity = entityBuilder.build()
+                    return@supplyAsync handleResponse(connection)
                 } catch (e: Exception) {
                     throw RuntimeException(e)
                 }
@@ -112,11 +173,12 @@ class MineskinClient(
                         val delay = nextRequest - System.currentTimeMillis()
                         Thread.sleep(delay + 1000)
                     }
-                    val connection =
-                        generateRequest("/upload") // It really doesn't like setting a content-type header here for some reason
-                            .data("file", name, inputStream)
-                    options.addAsData(connection)
-                    return@supplyAsync handleResponse(connection.execute().body())
+                    val connection = generateRequest("/upload")
+                    val entityBuilder: MultipartEntityBuilder = MultipartEntityBuilder.create()
+                    entityBuilder.addBinaryBody("file", inputStream, ContentType.IMAGE_PNG, name)
+                    options.addAsData(entityBuilder)
+                    connection.entity = entityBuilder.build()
+                    return@supplyAsync handleResponse(connection)
                 } catch (e: Exception) {
                     throw RuntimeException(e)
                 }
@@ -168,9 +230,11 @@ class MineskinClient(
                     val body = options.toJson()
                     body.put("uuid", uuid.toString())
                     val connection = generateRequest("/user")
-                        .header("Content-Type", "application/json")
-                        .requestBody(body.toString())
-                    return@supplyAsync handleResponse(connection.execute().body())
+                    connection.addHeader("Content-Type", "application/json")
+                    val entityBuilder = EntityBuilder.create()
+                    entityBuilder.text = body.toString()
+                    connection.entity = entityBuilder.build()
+                    return@supplyAsync handleResponse(connection)
                 } catch (e: Exception) {
                     throw RuntimeException(e)
                 }
@@ -179,7 +243,8 @@ class MineskinClient(
     }
 
     @Throws(MineskinException::class, JsonProcessingException::class)
-    fun handleResponse(body: String?): Skin {
+    fun handleResponse(connection: HttpRequestBase): Skin {
+        val body = EntityUtils.toString(httpClient.execute(connection).entity)
         val jsonNode = mapper.readTree(body)
         if (jsonNode.has("error")) throw MineskinException(jsonNode["error"].asText())
         val skin = mapper.convertValue(jsonNode, Skin::class.java)

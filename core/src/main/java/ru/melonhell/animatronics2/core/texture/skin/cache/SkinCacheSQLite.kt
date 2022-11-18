@@ -23,12 +23,12 @@ class SkinCacheSQLite(
     @PreDestroy
     private fun destroy() = database.destroy()
 
-    override fun getSkinData(imageHash: Long): SkinData? {
+    override suspend fun getSkinData(imageHash: Long): SkinData? {
         val result = database.query("SELECT * FROM skins WHERE hash=?", imageHash).first().orElse(null) ?: return null
         return SkinData(result.getString("texture"), result.getString("signature"))
     }
 
-    override fun putSkinData(imageHash: Long, skinData: SkinData?) {
+    override suspend fun putSkinData(imageHash: Long, skinData: SkinData?) {
         if (skinData != null)
             database.update(
                 "INSERT OR IGNORE INTO skins (hash, texture, signature) VALUES (?,?,?)",
