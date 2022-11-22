@@ -11,6 +11,7 @@ abstract class ModelStand {
     var marker: Boolean = true
     var noGravity: Boolean = true
     var noBasePlate: Boolean = true
+    var small: Boolean = false
     var headPose: Vector3D = Vector3D.ZERO
     var rightArmPose: Vector3D = Vector3D.ZERO
     abstract var location: EntityLocation

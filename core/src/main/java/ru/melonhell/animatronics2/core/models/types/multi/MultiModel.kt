@@ -26,9 +26,7 @@ class MultiModel(
             parent.position.add(parent.rotation.apply(pose.position.add(offset.position))),
             parent.rotation.multiply(offset.rotation).multiply(pose.rotation)
         )
-        models.forEach { skullModel ->
-            skullModel.teleport(PosRot(center.negate()), absoluteLocation)
-        }
+        models.forEach { it.teleport(PosRot(center.negate()), absoluteLocation) }
     }
 
     override var skin: Skin? = null

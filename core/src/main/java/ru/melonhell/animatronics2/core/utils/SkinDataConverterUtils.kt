@@ -8,7 +8,7 @@ import java.util.*
 object SkinDataConverterUtils {
     @JvmStatic
     fun urlToTexture(url: String): String {
-        val json = "{\"textures\" : {\"SKIN\" : {\"url\" : \"$url\"}}}"
+        val json = "{\"textures\":{\"SKIN\":{\"url\":\"$url\"}}}"
         return Base64.getEncoder().encodeToString(json.toByteArray())
     }
 

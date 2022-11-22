@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics2.core.models.types.miniSkull
+package ru.melonhell.animatronics2.core.models.types.skull.miniSkull
 
 import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.springframework.stereotype.Component
@@ -11,7 +11,7 @@ import ru.melonhell.animatronics2.core.models.Model
 import ru.melonhell.animatronics2.core.models.ModelService
 import ru.melonhell.animatronics2.core.models.factory.AbstractModelFactory
 import ru.melonhell.animatronics2.core.models.stand.ModelStandFactory
-import ru.melonhell.animatronics2.core.models.types.rpSkull.RpSkull
+import ru.melonhell.animatronics2.core.models.types.skull.rpSkull.RpSkull
 import ru.melonhell.animatronics2.core.texture.skin.SkinService
 
 @Component
@@ -28,7 +28,22 @@ class MiniSkullFactory(
         offset: PosRot?,
         center: Vector3D?
     ): Model {
-        return if (mainConfig.data.resourcePack.enabled) RpSkull(
+        val customModelData =
+            if (conf.small) mainConfig.data.resourcePack.customModelData.smallHeadSkull
+            else mainConfig.data.resourcePack.customModelData.miniSkull
+
+        return if (mainConfig.data.resourcePack.enabled && customModelData != null) {
+            RpSkull(
+                modelStandFactory,
+                skinService,
+                itemStackFactory,
+                location,
+                center ?: conf.center ?: Vector3D.ZERO,
+                offset ?: conf.offset ?: PosRot(),
+                conf.uv,
+                customModelData
+            )
+        } else MiniSkull(
             modelStandFactory,
             skinService,
             itemStackFactory,
@@ -36,15 +51,7 @@ class MiniSkullFactory(
             center ?: conf.center ?: Vector3D.ZERO,
             offset ?: conf.offset ?: PosRot(),
             conf.uv,
-            mainConfig.data.resourcePack.customModelData.miniSkull
-        ) else MiniSkull(
-            modelStandFactory,
-            skinService,
-            itemStackFactory,
-            location,
-            center ?: conf.center ?: Vector3D.ZERO,
-            offset ?: conf.offset ?: PosRot(),
-            conf.uv
+            conf.small
         )
     }
 }

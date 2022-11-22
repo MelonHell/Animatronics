@@ -2,7 +2,10 @@ package ru.melonhell.animatronics2.core.texture.skin
 
 import com.google.common.cache.Cache
 import com.google.common.cache.CacheBuilder
-import kotlinx.coroutines.*
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import org.springframework.stereotype.Component
 import ru.melonhell.animatronics2.core.texture.skin.cache.SkinCache
 import ru.melonhell.animatronics2.core.texture.skin.skinImage.ProfileSkin
@@ -17,7 +20,6 @@ import ru.melonhell.animatronics2.core.utils.SkinDataConverterUtils
 import java.util.*
 
 @Component
-@DelicateCoroutinesApi
 class SkinService(
     private val skinCache: SkinCache,
     private val uvConverter: UvConverter,

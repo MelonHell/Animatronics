@@ -14,6 +14,7 @@ abstract class MelonCoreModelStand : ModelStand() {
         meta.isMarker = marker
         meta.isNoGravity = noGravity
         meta.isNoBasePlate = noBasePlate
+        meta.isSmall = small
         meta.headPose = headPose.bukkitEulerAngle()
         meta.rightArmPose = rightArmPose.bukkitEulerAngle()
     }

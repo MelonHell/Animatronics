@@ -47,8 +47,10 @@ class MainConfig(
             var customModelData: CustomModelDataSection = CustomModelDataSection()
         ) {
             data class CustomModelDataSection(
-                var headSkull: Int = 0,
-                var miniSkull: Int = 0
+                var headSkull: Int? = null,
+                var miniSkull: Int? = null,
+                val smallHeadSkull: Int? = null,
+                var smallMiniSkull: Int? = null
             )
         }
         data class MineskinSection(
