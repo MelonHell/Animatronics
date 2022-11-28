@@ -1,7 +1,7 @@
 package ru.melonhell.animatronics2.core.texture.skin.cache
 
 import ru.melonhell.animatronics2.core.CoreApi
-import ru.melonhell.animatronics2.core.config.mainConfig.database.DatabaseSectionSQLite
+import ru.melonhell.animatronics2.core.config.data.main.database.DatabaseSectionSQLite
 import ru.melonhell.animatronics2.core.texture.skin.SkinData
 import ru.spliterash.utils.database.base.definition.Database
 import ru.spliterash.utils.database.jdbc.types.sqlite.simple.SimpleSQLiteDatabase

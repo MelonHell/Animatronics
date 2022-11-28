@@ -12,7 +12,7 @@ class RequestMessagesService(
     configService: ConfigService
 ) {
     val requestMessageConfMap =
-        configService.load(File(coreApi.dataFolder, "request_messages.yml"), RequestMessagesMap::class.java)
+        configService.load(File( "request_messages.yml"), RequestMessagesMap::class.java)
 
     class RequestMessagesMap : HashMap<String, RequestMessageConf>()
 }

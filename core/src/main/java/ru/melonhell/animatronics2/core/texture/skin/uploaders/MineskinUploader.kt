@@ -4,7 +4,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.future.await
 import org.springframework.stereotype.Component
 import ru.melonhell.animatronics2.core.CoreApi
-import ru.melonhell.animatronics2.core.config.mainConfig.MainConfig
+import ru.melonhell.animatronics2.core.config.data.main.skinUploader.SkinUploaderSectionMineskin
+import ru.melonhell.animatronics2.core.config.someShit.MainConfigService
 import ru.melonhell.animatronics2.core.texture.skin.SkinData
 import ru.melonhell.animatronics2.core.texture.skin.uploaders.mineskin.MineskinClient
 import ru.melonhell.animatronics2.core.texture.skin.uploaders.mineskin.SkinOptions
@@ -15,17 +16,18 @@ import java.util.concurrent.ConcurrentHashMap
 
 @Component
 class MineskinUploader(
-    mainConfig: MainConfig,
+    mainConfigService: MainConfigService,
     private val coreApi: CoreApi
 ) : SkinUploader {
     private val mineskinClients: List<MineskinClient>
     init {
-        val accounts = mainConfig.data.mineskin.accounts
+        val skinUploaderConf = mainConfigService.data.skinUploader as SkinUploaderSectionMineskin
+        val accounts = skinUploaderConf.accounts
         mineskinClients = if (accounts.isEmpty()) {
             listOf(MineskinClient())
         } else {
             accounts.stream().map {
-                MineskinClient(apiKey = it.apiKey, proxy = it.proxy)
+                MineskinClient(apiKey = it.apiKey, proxyConf = it.proxy)
             }.toList()
         }
     }

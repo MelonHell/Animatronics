@@ -8,13 +8,15 @@ import com.fasterxml.jackson.databind.module.SimpleModule
 import com.fasterxml.jackson.databind.ser.std.StdSerializer
 import com.fasterxml.jackson.dataformat.yaml.YAMLGenerator
 import com.fasterxml.jackson.dataformat.yaml.YAMLMapper
-import com.fasterxml.jackson.module.kotlin.convertValue
 import com.fasterxml.jackson.module.kotlin.registerKotlinModule
 import org.springframework.stereotype.Component
+import ru.melonhell.animatronics2.core.CoreApi
 import java.io.File
+import java.util.regex.Pattern
 
 @Component
 class ConfigService(
+    private val coreApi: CoreApi,
     serializers: List<JacksonSerializer<*>>
 ) {
     private val mapper = YAMLMapper.builder()
@@ -32,29 +34,25 @@ class ConfigService(
         mapper.registerModule(serializersModule)
     }
 
+    fun absolute(file: File): File {
+        return File(coreApi.dataFolder, file.toString())
+    }
+
     fun load(file: File): JsonNode {
-        return mapper.readTree(file)
+        return mapper.readTree(absolute(file))
     }
 
-    fun <T> load(file: File, clazz: Class<T>): T {
-        return mapper.readValue(file, clazz)
+    fun <T : Any> load(file: File, clazz: Class<T>): T {
+        return mapper.readValue(absolute(file), clazz)
     }
 
-    fun <T> loadUpdate(file: File, obj: T) {
-        mapper.readerForUpdating(obj).readValue<T>(file)
+    fun <T : Any> save(file: File, value: T) {
+        mapper.writeValueWithComments(absolute(file), value)
     }
 
-    fun <T> save(file: File, value: T) {
-        mapper.writeValue(file, value)
+    fun exists(file: File): Boolean {
+        return absolute(file).exists()
     }
-
-    fun <T> saveMerge(file: File, value: T) {
-        val old = mapper.readTree(file)
-        val new = mapper.convertValue<JsonNode>(value!!)
-        val merged = mapper.readerForUpdating(old).readValue<JsonNode>(new)
-        mapper.writeValue(file, merged)
-    }
-
     private fun <T> SimpleModule.addSerializer(serializer: JacksonSerializer<T>) {
         addSerializer(serializer.clazz, object : StdSerializer<T>(serializer.clazz) {
             override fun serialize(value: T, gen: JsonGenerator, provider: SerializerProvider?) =
@@ -64,5 +62,21 @@ class ConfigService(
             override fun deserialize(jsonParser: JsonParser, ctxt: DeserializationContext?) =
                 serializer.deserialize(jsonParser)
         })
+    }
+
+    private fun ObjectMapper.writeValueWithComments(resultFile: File, value: Any, suffix: String = "_") {
+        val pattern = Pattern.compile("(?<spaces>\\s*)\\S+${suffix}: \"(?<comment>.+)\"")
+        val result = ArrayList<String>()
+        writeValueAsString(value).lineSequence().forEach { line ->
+            val matcher = pattern.matcher(line)
+            if (matcher.matches()) {
+                val spaces = matcher.group("spaces")
+                val comment = matcher.group("comment").split("\\n")
+                comment.forEach { result.add("$spaces# $it") }
+            } else {
+                result.add(line)
+            }
+        }
+        resultFile.writeText(result.joinToString("\n"))
     }
 }

@@ -3,8 +3,6 @@ plugins {
     id("com.github.johnrengelman.shadow") version "7.1.2"
 }
 
-
-
 allprojects {
     apply(plugin = "kotlin")
 
@@ -16,10 +14,9 @@ allprojects {
     }
 
     repositories {
-        mavenLocal()
         mavenCentral()
+        maven("https://jitpack.io/")
         maven("https://hub.spigotmc.org/nexus/content/repositories/snapshots/") // Spigot API
-        maven("https://jitpack.io/") // NoteBlockAPI
         maven("https://repo.aikar.co/content/groups/aikar/") // ACF
         maven {
             url = uri("https://nexus.spliterash.ru/repository/all/")
@@ -61,10 +58,9 @@ configure(allprojects - project(":core")) {
     dependencies.api(project(":core"))
 }
 
-val shadowPath = "ru.melonhell.animatronics2.libs."
-
 tasks {
     shadowJar {
+        val shadowPath = "ru.melonhell.animatronics2.libs."
         relocate("cloud.commandframework", shadowPath + "cloud.commandframework")
         relocate("io.leangen.geantyref", shadowPath + "leangen.geantyref")
         relocate("ru.spliterash.utils.database", shadowPath + "spliterash.database")
@@ -72,8 +68,6 @@ tasks {
         archiveClassifier.set("")
         minimize()
     }
-    jar {
-        enabled = false
-    }
     assemble.get().dependsOn(shadowJar)
+    jar.get().enabled = false
 }

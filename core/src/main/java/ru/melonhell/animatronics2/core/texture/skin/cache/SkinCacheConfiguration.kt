@@ -3,16 +3,16 @@ package ru.melonhell.animatronics2.core.texture.skin.cache
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import ru.melonhell.animatronics2.core.CoreApi
-import ru.melonhell.animatronics2.core.config.mainConfig.MainConfig
-import ru.melonhell.animatronics2.core.config.mainConfig.database.DatabaseSectionMySQL
-import ru.melonhell.animatronics2.core.config.mainConfig.database.DatabaseSectionSQLite
-import ru.melonhell.animatronics2.core.config.mainConfig.database.DatabaseSectionTest
+import ru.melonhell.animatronics2.core.config.someShit.MainConfigService
+import ru.melonhell.animatronics2.core.config.data.main.database.DatabaseSectionMySQL
+import ru.melonhell.animatronics2.core.config.data.main.database.DatabaseSectionSQLite
+import ru.melonhell.animatronics2.core.config.data.main.database.DatabaseSectionTest
 
 @Configuration
 open class SkinCacheConfiguration {
     @Bean
-    open fun skinCache(mainConfig: MainConfig, coreApi: CoreApi): SkinCache {
-        return when (val databaseConf = mainConfig.data.database) {
+    open fun skinCache(mainConfigService: MainConfigService, coreApi: CoreApi): SkinCache {
+        return when (val databaseConf = mainConfigService.data.database) {
             is DatabaseSectionSQLite -> SkinCacheSQLite(databaseConf, coreApi)
             is DatabaseSectionMySQL -> SkinCacheMySQL(databaseConf)
             is DatabaseSectionTest -> SkinCacheTest()

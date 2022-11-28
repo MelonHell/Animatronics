@@ -23,7 +23,7 @@ class ModelService(
     fun init() {
         parts.clear()
 
-        val partsFolder = File(coreApi.dataFolder, "models")
+        val partsFolder = File( "models")
         partsFolder.mkdirs()
 
         recursiveShit(partsFolder)

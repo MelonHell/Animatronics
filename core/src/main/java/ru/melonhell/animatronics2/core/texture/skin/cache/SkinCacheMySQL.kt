@@ -1,6 +1,6 @@
 package ru.melonhell.animatronics2.core.texture.skin.cache
 
-import ru.melonhell.animatronics2.core.config.mainConfig.database.DatabaseSectionMySQL
+import ru.melonhell.animatronics2.core.config.data.main.database.DatabaseSectionMySQL
 import ru.melonhell.animatronics2.core.texture.skin.SkinData
 import ru.spliterash.utils.database.base.definition.Database
 import ru.spliterash.utils.database.jdbc.types.mysql.simple.SimpleMySQLDatabase

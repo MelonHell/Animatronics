@@ -1,6 +1,6 @@
-package ru.melonhell.animatronics2.core.texture.skin.uploaders.mineskin
+package ru.melonhell.animatronics2.core.config.data.other
 
-data class MineskinProxy(
+data class ProxyConf(
     val type: Type,
     val host: String,
     val port: Int,

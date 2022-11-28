@@ -1,6 +1,6 @@
 package ru.melonhell.animatronics2.core.models.legacy
 
-import ru.melonhell.animatronics2.core.config.mainConfig.MainConfig
+import ru.melonhell.animatronics2.core.config.someShit.MainConfigService
 import ru.melonhell.animatronics2.core.minecraft.data.AbsolutePosRot
 import ru.melonhell.animatronics2.core.minecraft.data.PosRot
 import ru.melonhell.animatronics2.core.models.Model
@@ -11,13 +11,13 @@ import ru.melonhell.animatronics2.core.texture.skin.skinImage.Skin
 class PlayerModel(
     var location: AbsolutePosRot,
     modelService: ModelService,
-    mainConfig: MainConfig,
+    mainConfigService: MainConfigService,
 ) {
     private val parts: MutableMap<String, Model> = mutableMapOf()
     private val parents: MutableMap<String, String> = mutableMapOf()
 
     init {
-        val typeDir = mainConfig.data.test.playerModel
+        val typeDir = mainConfigService.data.test.playerModel
 
         parts["head"] = modelService.createPart("head", location)
         parents["head"] = "bodyTop"
@@ -52,7 +52,7 @@ class PlayerModel(
         parts["rightArmBottom"] = modelService.createPart("$typeDir.rightArmBottom", location)
         parents["rightArmBottom"] = "rightArmTop"
 
-        if (mainConfig.data.test.siski) {
+        if (mainConfigService.data.test.siski) {
             parts["testSiski"] = modelService.createPart("$typeDir.test.siski", location)
             parents["testSiski"] = "bodyTop"
         }

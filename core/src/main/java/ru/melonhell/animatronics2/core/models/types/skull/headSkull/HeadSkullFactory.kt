@@ -3,7 +3,7 @@ package ru.melonhell.animatronics2.core.models.types.skull.headSkull
 import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.springframework.stereotype.Component
 import ru.melonhell.animatronics2.core.config.data.models.HeadSkullConf
-import ru.melonhell.animatronics2.core.config.mainConfig.MainConfig
+import ru.melonhell.animatronics2.core.config.someShit.MainConfigService
 import ru.melonhell.animatronics2.core.minecraft.data.AbsolutePosRot
 import ru.melonhell.animatronics2.core.minecraft.data.ItemStackFactory
 import ru.melonhell.animatronics2.core.minecraft.data.PosRot
@@ -19,7 +19,7 @@ class HeadSkullFactory(
     private val modelStandFactory: ModelStandFactory,
     private val skinService: SkinService,
     private val itemStackFactory: ItemStackFactory,
-    private val mainConfig: MainConfig
+    private val mainConfigService: MainConfigService
 ) : AbstractModelFactory<HeadSkullConf>() {
     override fun create(
         modelService: ModelService,
@@ -29,10 +29,10 @@ class HeadSkullFactory(
         center: Vector3D?
     ): Model {
         val customModelData =
-            if (conf.small) mainConfig.data.resourcePack.customModelData.smallHeadSkull
-            else mainConfig.data.resourcePack.customModelData.headSkull
+            if (conf.small) mainConfigService.data.resourcePack.customModelData.smallHeadSkull
+            else mainConfigService.data.resourcePack.customModelData.headSkull
 
-        return if (mainConfig.data.resourcePack.enabled && customModelData != null) {
+        return if (mainConfigService.data.resourcePack.enabled && customModelData != null) {
             RpSkull(
                 modelStandFactory,
                 skinService,

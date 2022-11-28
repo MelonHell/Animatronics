@@ -28,6 +28,7 @@ import org.apache.http.impl.conn.PoolingHttpClientConnectionManager
 import org.apache.http.protocol.HttpContext
 import org.apache.http.ssl.SSLContexts
 import org.apache.http.util.EntityUtils
+import ru.melonhell.animatronics2.core.config.data.other.ProxyConf
 import ru.melonhell.animatronics2.core.texture.skin.uploaders.mineskin.data.Skin
 import java.awt.image.RenderedImage
 import java.io.*
@@ -44,7 +45,7 @@ import javax.imageio.ImageIO
 class MineskinClient(
     private val userAgent: String = "MineSkin-JavaClient",
     private val apiKey: String? = null,
-    private val proxy: MineskinProxy? = null,
+    private val proxyConf: ProxyConf? = null,
     private val requestExecutor: Executor = Executors.newSingleThreadExecutor(),
 ) {
     private val httpClient: CloseableHttpClient
@@ -54,29 +55,29 @@ class MineskinClient(
         builder.setUserAgent(userAgent)
         val sslContext = SSLContexts.custom().loadTrustMaterial(TrustAllStrategy()).build()
         builder.setSSLContext(sslContext)
-        if (proxy != null) {
-            if (proxy.type == MineskinProxy.Type.HTTP || proxy.type == MineskinProxy.Type.HTTPS) {
-                builder.setProxy(HttpHost(proxy.host, proxy.port, proxy.type.name))
-                if (proxy.auth != null) {
+        if (proxyConf != null) {
+            if (proxyConf.type == ProxyConf.Type.HTTP || proxyConf.type == ProxyConf.Type.HTTPS) {
+                builder.setProxy(HttpHost(proxyConf.host, proxyConf.port, proxyConf.type.name))
+                if (proxyConf.auth != null) {
                     val credentialsProvider: CredentialsProvider = BasicCredentialsProvider()
                     credentialsProvider.setCredentials(
-                        AuthScope(proxy.host, proxy.port),
-                        UsernamePasswordCredentials(proxy.auth.username, proxy.auth.password)
+                        AuthScope(proxyConf.host, proxyConf.port),
+                        UsernamePasswordCredentials(proxyConf.auth.username, proxyConf.auth.password)
                     )
                     builder.setDefaultCredentialsProvider(credentialsProvider)
                 }
-            } else if (proxy.type == MineskinProxy.Type.SOCKS4 || proxy.type == MineskinProxy.Type.SOCKS5) {
+            } else if (proxyConf.type == ProxyConf.Type.SOCKS4 || proxyConf.type == ProxyConf.Type.SOCKS5) {
                 val reg: Registry<ConnectionSocketFactory> =
                     RegistryBuilder.create<ConnectionSocketFactory>()
                         .register("http", object : PlainConnectionSocketFactory() {
                             override fun createSocket(context: HttpContext?): Socket {
-                                val proxy = Proxy(Proxy.Type.SOCKS, InetSocketAddress(proxy.host, proxy.port))
+                                val proxy = Proxy(Proxy.Type.SOCKS, InetSocketAddress(proxyConf.host, proxyConf.port))
                                 return Socket(proxy)
                             }
                         })
                         .register("https", object : SSLConnectionSocketFactory(sslContext) {
                             override fun createSocket(context: HttpContext?): Socket {
-                                val proxy = Proxy(Proxy.Type.SOCKS, InetSocketAddress(proxy.host, proxy.port))
+                                val proxy = Proxy(Proxy.Type.SOCKS, InetSocketAddress(proxyConf.host, proxyConf.port))
                                 return Socket(proxy)
                             }
                         }).build()

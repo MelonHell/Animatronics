@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics2.core.config.mainConfig.database
+package ru.melonhell.animatronics2.core.config.data.main.database
 
 import com.fasterxml.jackson.annotation.JsonSubTypes
 import com.fasterxml.jackson.annotation.JsonSubTypes.Type

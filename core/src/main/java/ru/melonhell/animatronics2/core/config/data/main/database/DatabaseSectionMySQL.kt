@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics2.core.config.mainConfig.database
+package ru.melonhell.animatronics2.core.config.data.main.database
 
 data class DatabaseSectionMySQL(
     var host: String = "localhost",
