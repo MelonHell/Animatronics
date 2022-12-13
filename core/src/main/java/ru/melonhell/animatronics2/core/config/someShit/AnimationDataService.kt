@@ -1,6 +1,7 @@
 package ru.melonhell.animatronics2.core.config.someShit
 
 import org.springframework.stereotype.Component
+import ru.melonhell.animatronics2.core.CoreApi
 import ru.melonhell.animatronics2.core.config.ConfigService
 import ru.melonhell.animatronics2.core.config.data.animation.AnimationConf
 import java.io.File
@@ -8,7 +9,8 @@ import javax.annotation.PostConstruct
 
 @Component
 class AnimationDataService(
-    private val configService: ConfigService
+    private val configService: ConfigService,
+    private val coreApi: CoreApi
 ) {
     var animationNames: MutableList<String> = ArrayList()
 
@@ -33,15 +35,15 @@ class AnimationDataService(
     }
 
     fun getAnimationData(name: String): AnimationConf {
-        val directory = File( "animations/" + name.replace(".", "/"))
-        return configService.load(File(directory, "animation.yml"), AnimationConf::class.java).apply {
+        val directory = File(coreApi.dataFolder, "animations/" + name.replace(".", "/"))
+        return configService.loadAbsolute(File(directory, "animation.yml"), AnimationConf::class.java).apply {
             this.directory = directory
         }
     }
 
     fun reload() {
         animationNames = ArrayList()
-        val animationsDir = File("animations")
+        val animationsDir = File(coreApi.dataFolder, "animations")
         recursiveShit(animationsDir, "")
     }
 }

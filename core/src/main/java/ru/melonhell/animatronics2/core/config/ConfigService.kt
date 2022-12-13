@@ -46,6 +46,10 @@ class ConfigService(
         return mapper.readValue(absolute(file), clazz)
     }
 
+    fun <T : Any> loadAbsolute(file: File, clazz: Class<T>): T {
+        return mapper.readValue(file, clazz)
+    }
+
     fun <T : Any> save(file: File, value: T) {
         mapper.writeValueWithComments(absolute(file), value)
     }

@@ -23,7 +23,7 @@ class ModelService(
     fun init() {
         parts.clear()
 
-        val partsFolder = File( "models")
+        val partsFolder = File(coreApi.dataFolder, "models")
         partsFolder.mkdirs()
 
         recursiveShit(partsFolder)
@@ -35,7 +35,7 @@ class ModelService(
             if (file.isDirectory) {
                 recursiveShit(file, "$id.")
             } else if (file.isFile && file.extension.lowercase() == "yml") {
-                parts[id] = configService.load(file, ModelConf::class.java)
+                parts[id] = configService.loadAbsolute(file, ModelConf::class.java)
             }
         }
     }
