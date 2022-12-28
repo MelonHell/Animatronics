@@ -5,18 +5,19 @@ import org.bukkit.entity.Player
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
 import org.bukkit.event.player.*
+import org.bukkit.event.vehicle.VehicleMoveEvent
 import org.bukkit.plugin.Plugin
 import ru.melonhell.meloncore.entitylib.EntityLibService
 import ru.melonhell.meloncore.entitylib.impl.citizens.CitizensEntityFactory
 import ru.melonhell.meloncore.entitylib.input.PlayerSteerVehicleEvent
+import ru.melonhell.nmsentitylib.NmsEntityLib
 import ru.spliterash.springspigot.listener.SpigotListener
 
 @SpigotListener
 class CameraManager(
     private val plugin: Plugin,
     private val hider: Hider,
-    private val entityFactory: CitizensEntityFactory,
-    private val entityLibService: EntityLibService
+    private val nmsEntityLib: NmsEntityLib
 ) : Listener {
     var playerCameraMap: MutableMap<Player, Camera> = HashMap()
     fun isLocked(player: Player): Boolean {
@@ -28,7 +29,7 @@ class CameraManager(
             playerCameraMap[player]!!.stop()
             playerCameraMap.remove(player)
         }
-        val camera = Camera(player, center, player.location, plugin, hider, entityFactory, entityLibService)
+        val camera = Camera(player, center, player.location, plugin, hider, nmsEntityLib)
         playerCameraMap[player] = camera
         camera.run()
         return camera

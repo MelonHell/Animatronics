@@ -11,12 +11,13 @@ import ru.melonhell.animatronics2.core.models.Model
 import ru.melonhell.animatronics2.core.models.ModelService
 import ru.melonhell.animatronics2.core.models.factory.AbstractModelFactory
 import ru.melonhell.animatronics2.core.models.stand.ModelStandFactory
+import ru.melonhell.animatronics2.core.models.stand.ModelStandService
 import ru.melonhell.animatronics2.core.models.types.skull.rpSkull.RpSkull
 import ru.melonhell.animatronics2.core.texture.skin.SkinService
 
 @Component
 class MiniSkullFactory(
-    private val modelStandFactory: ModelStandFactory,
+    private val modelStandService: ModelStandService,
     private val skinService: SkinService,
     private val itemStackFactory: ItemStackFactory,
     private val mainConfigService: MainConfigService
@@ -34,7 +35,7 @@ class MiniSkullFactory(
 
         return if (mainConfigService.data.resourcePack.enabled && customModelData != null) {
             RpSkull(
-                modelStandFactory,
+                modelStandService.getFactory(),
                 skinService,
                 itemStackFactory,
                 location,
@@ -44,7 +45,7 @@ class MiniSkullFactory(
                 customModelData
             )
         } else MiniSkull(
-            modelStandFactory,
+            modelStandService.getFactory(),
             skinService,
             itemStackFactory,
             location,

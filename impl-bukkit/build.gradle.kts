@@ -7,8 +7,8 @@ bukkit {
     main = "ru.melonhell.animatronics2.bukkit.app.AnimatronicsPlugin"
     apiVersion = "1.13"
     authors = listOf("MelonHell")
-    depend = listOf("SpringSpigot", "MelonCore", "ProtocolLib")
-    softDepend = listOf("NoteBlockAPI")
+    depend = listOf("SpringSpigot", "ProtocolLib")
+    softDepend = listOf("NoteBlockAPI", "MelonCore", "NmsEntityLib")
     libraries = listOf(
         "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.7.20",
         "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.4",
@@ -27,11 +27,13 @@ bukkit {
 }
 
 dependencies {
-    compileOnly("org.spigotmc:spigot-api:1.16.5-R0.1-SNAPSHOT")
+    compileOnly("io.papermc.paper:paper-api:1.19.2-R0.1-SNAPSHOT")
     compileOnly("ru.spliterash:spring-spigot:1.0.5")
     compileOnly("ru.melonhell:MelonCore:1.0.0")
     compileOnly("com.github.koca2000:NoteBlockAPI:1.6.1")
 
     implementation("cloud.commandframework:cloud-paper:1.7.1")
     implementation("cloud.commandframework:cloud-annotations:1.7.1")
+
+    compileOnly("ru.melonhell:NmsEntityLib:1.0-SNAPSHOT")
 }

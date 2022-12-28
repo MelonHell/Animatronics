@@ -1,15 +1,16 @@
-package ru.melonhell.animatronics2.bukkit.modelStands
+package ru.melonhell.animatronics2.bukkit.modelStands.meloncore
 
 import org.bukkit.Location
 import org.bukkit.Particle
 import org.bukkit.entity.EntityType
+import ru.melonhell.animatronics2.bukkit.modelStands.base.MelonCoreModelStand
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.bukkit
 import ru.melonhell.animatronics2.core.minecraft.data.EntityLocation
 import ru.melonhell.meloncore.entitylib.EntityFactory
 import ru.melonhell.meloncore.entitylib.entity.ElbAreaEffectCloud
 import ru.melonhell.meloncore.entitylib.entity.ElbArmorStand
 
-class RidingModelStand(
+class MelonCoreRidingModelStand(
     entityFactory: EntityFactory,
     override var location: EntityLocation
 ) : MelonCoreModelStand() {

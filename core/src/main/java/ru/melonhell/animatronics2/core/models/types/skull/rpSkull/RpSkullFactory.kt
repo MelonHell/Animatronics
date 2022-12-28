@@ -10,11 +10,12 @@ import ru.melonhell.animatronics2.core.models.Model
 import ru.melonhell.animatronics2.core.models.ModelService
 import ru.melonhell.animatronics2.core.models.factory.AbstractModelFactory
 import ru.melonhell.animatronics2.core.models.stand.ModelStandFactory
+import ru.melonhell.animatronics2.core.models.stand.ModelStandService
 import ru.melonhell.animatronics2.core.texture.skin.SkinService
 
 @Component
 class RpSkullFactory(
-    private val modelStandFactory: ModelStandFactory,
+    private val modelStandService: ModelStandService,
     private val skinService: SkinService,
     private val itemStackFactory: ItemStackFactory
 ) : AbstractModelFactory<RpSkullConf>() {
@@ -26,7 +27,7 @@ class RpSkullFactory(
         center: Vector3D?
     ): Model {
         return RpSkull(
-            modelStandFactory,
+            modelStandService.getFactory(),
             skinService,
             itemStackFactory,
             location,

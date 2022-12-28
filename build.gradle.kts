@@ -16,6 +16,7 @@ allprojects {
     repositories {
         mavenCentral()
         maven("https://jitpack.io/")
+        maven("https://papermc.io/repo/repository/maven-public/") // Paper API
         maven("https://hub.spigotmc.org/nexus/content/repositories/snapshots/") // Spigot API
         maven("https://repo.aikar.co/content/groups/aikar/") // ACF
         maven {

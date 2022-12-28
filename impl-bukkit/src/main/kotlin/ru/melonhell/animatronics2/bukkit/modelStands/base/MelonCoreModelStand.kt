@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics2.bukkit.modelStands
+package ru.melonhell.animatronics2.bukkit.modelStands.base
 
 import org.bukkit.inventory.EquipmentSlot
 import ru.melonhell.animatronics2.bukkit.data.item.BukkitItemStackWrapper
