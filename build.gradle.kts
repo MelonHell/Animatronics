@@ -14,13 +14,15 @@ allprojects {
     }
 
     repositories {
+        mavenLocal()
         mavenCentral()
         maven("https://jitpack.io/")
         maven("https://papermc.io/repo/repository/maven-public/") // Paper API
         maven("https://hub.spigotmc.org/nexus/content/repositories/snapshots/") // Spigot API
         maven("https://repo.aikar.co/content/groups/aikar/") // ACF
+        maven("https://repo.dmulloy2.net/repository/public/") // ProtocolLib
         maven {
-            url = uri("https://nexus.spliterash.ru/repository/all/")
+            url = uri("https://repo.spliterash.ru/all/")
             credentials {
                 username = findProperty("SPLITERASH_NEXUS_USR")?.toString()
                 password = findProperty("SPLITERASH_NEXUS_PSW")?.toString()
@@ -38,8 +40,8 @@ allprojects {
 
         compileOnly("org.apache.commons:commons-geometry-euclidean:1.0")
         compileOnly("com.google.guava:guava:31.1-jre")
-        compileOnly("org.apache.httpcomponents:httpclient:4.5.13")
-        compileOnly("org.apache.httpcomponents:httpmime:4.5.13")
+        compileOnly("org.apache.httpcomponents:httpclient:4.5.14")
+        compileOnly("org.apache.httpcomponents:httpmime:4.5.14")
 
         compileOnly("com.fasterxml.jackson.core:jackson-core:2.14.0")
         compileOnly("com.fasterxml.jackson.core:jackson-databind:2.14.0")

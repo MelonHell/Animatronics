@@ -10,7 +10,6 @@ import ru.melonhell.animatronics2.core.minecraft.data.PosRot
 import ru.melonhell.animatronics2.core.models.Model
 import ru.melonhell.animatronics2.core.models.ModelService
 import ru.melonhell.animatronics2.core.models.factory.AbstractModelFactory
-import ru.melonhell.animatronics2.core.models.stand.ModelStandFactory
 import ru.melonhell.animatronics2.core.models.stand.ModelStandService
 import ru.melonhell.animatronics2.core.models.types.skull.rpSkull.RpSkull
 import ru.melonhell.animatronics2.core.texture.skin.SkinService

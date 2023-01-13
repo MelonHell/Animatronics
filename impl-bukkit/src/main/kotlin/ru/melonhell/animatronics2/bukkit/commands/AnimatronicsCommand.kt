@@ -10,34 +10,33 @@ import cloud.commandframework.context.CommandContext
 import org.bukkit.Bukkit
 import org.bukkit.command.CommandSender
 import org.bukkit.entity.Player
-import org.bukkit.plugin.java.JavaPlugin
+import org.bukkit.plugin.Plugin
 import org.springframework.stereotype.Component
+import ru.melonhell.animatronics2.bukkit.camera.CameraService
 import ru.melonhell.animatronics2.bukkit.legacy.CooldownUtils
-import ru.melonhell.animatronics2.bukkit.legacy.animation.AnimationFactory
-import ru.melonhell.animatronics2.bukkit.legacy.animation.member.BotAnimationMember
-import ru.melonhell.animatronics2.bukkit.legacy.animation.member.PlayerAnimationMember
-import ru.melonhell.animatronics2.bukkit.legacy.camera.CameraManager
 import ru.melonhell.animatronics2.bukkit.legacy.requests.AnimationRequestSender
+import ru.melonhell.animatronics2.bukkit.scene.member.BotSceneMember
+import ru.melonhell.animatronics2.bukkit.scene.member.PlayerSceneMemberImpl
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.absolutePosRotWithNoPitch
 import ru.melonhell.animatronics2.bukkit.utils.SkinUtils
 import ru.melonhell.animatronics2.core.config.data.animation.AnimationConf
 import ru.melonhell.animatronics2.core.config.someShit.AnimationDataService
 import ru.melonhell.animatronics2.core.config.someShit.RequestMessagesService
+import ru.melonhell.animatronics2.core.scene.SceneFactory
+import ru.melonhell.animatronics2.core.scene.member.SceneMember
 import ru.melonhell.animatronics2.core.texture.skin.skinImage.UrlSkin
-import ru.melonhell.meloncore.entitylib.impl.packet.PacketEntityFactory
 import java.util.*
 
 
 @Component
 class AnimatronicsCommand(
-    private val javaPlugin: JavaPlugin,
-    private val cameraManager: CameraManager,
+    private val plugin: Plugin,
+    private val cameraService: CameraService,
     private val cooldownUtils: CooldownUtils,
-    private val animationFactory: AnimationFactory,
+    private val sceneFactory: SceneFactory,
     private val requestMessagesConfig: RequestMessagesService,
     private val animationRequestSender: AnimationRequestSender,
-    private val animationDataService: AnimationDataService,
-    private val packetEntityFactory: PacketEntityFactory
+    private val animationDataService: AnimationDataService
 ) : CloudCommand {
 
     @CommandMethod("animatronics2 test")
@@ -45,43 +44,37 @@ class AnimatronicsCommand(
     fun test(player: Player) {
     }
 
-    @CommandPermission("animatronics.playanim")
-    @CommandMethod("animatronics2 playanim <player> <animation>")
-    fun playAnim(
+    @CommandPermission("animatronics.play")
+    @CommandMethod("animatronics2 play <player> <animation>")
+    fun play(
         sender: CommandSender,
         @Argument("player") player: Player,
         @Argument("animation") animation: AnimationConf,
         @Flag("bot") bot: Boolean?,
         @Flag("cooldown") cooldown: Int?
     ) {
-        Bukkit.getScheduler().runTask(javaPlugin, Runnable {
-            if (cameraManager.isLocked(player)) return@Runnable
+        Bukkit.getScheduler().runTask(plugin, Runnable {
+            if (cameraService.contains(player)) return@Runnable
             if (cooldown != null && cooldownUtils.cooldown(player, "animation", cooldown)) return@Runnable
-            val animationBuilder = animationFactory.newAnimationBuilder(animation)
-            animationBuilder.location = player.absolutePosRotWithNoPitch()
-            animationBuilder.addMember(PlayerAnimationMember(player, "steve", cameraManager))
-            if (bot == true) animationBuilder.addMember(BotAnimationMember("steve"))
-            animationBuilder.build().play()
+            val members = mutableListOf<SceneMember>(PlayerSceneMemberImpl(player, cameraService))
+            if (bot == true) members.add(BotSceneMember("steve"))
+            sceneFactory.createScenePlayer(animation, player.absolutePosRotWithNoPitch(), members).play()
         })
     }
 
-    @CommandMethod("animatronics2 sendrequest")
     @CommandPermission("animatronics.sendrequest")
-//    @Syntax("<name> <url>")
-//    @CommandCompletion("@players @players @animation @request_message")
+    @CommandMethod("animatronics2 sendrequest <playerFrom> <playerTo> <animName> <requestMessagesName>")
     fun sendRequest(
-        sender: CommandSender?,
-        playerFrom: String,
-        playerTo: String,
-        animName: String,
-        requestMessagesName: String?
+        sender: CommandSender,
+        @Argument("playerFrom") playerFrom: Player,
+        @Argument("playerTo") playerTo: Player,
+        @Argument("animName")  animName: String,
+        @Argument("requestMessagesName")  requestMessagesName: String?
     ) {
-        val bukkitPlayerFrom = Bukkit.getPlayer(playerFrom)!!
-        val bukkitPlayerTo = Bukkit.getPlayer(playerTo)!!
-        if (cooldownUtils.cooldown(bukkitPlayerFrom, "animation", 30)) return
+        if (cooldownUtils.cooldown(playerFrom, "animation", 30)) return
         animationRequestSender.send(
-            bukkitPlayerFrom,
-            bukkitPlayerTo,
+            playerFrom,
+            playerTo,
             animName,
             requestMessagesConfig.requestMessageConfMap[requestMessagesName]!!
         )

@@ -2,40 +2,40 @@ package ru.melonhell.animatronics2.bukkit.legacy
 
 import org.bukkit.entity.Player
 import org.springframework.stereotype.Component
-import ru.melonhell.animatronics2.bukkit.legacy.animation.AnimationFactory
-import ru.melonhell.animatronics2.bukkit.legacy.animation.member.BotAnimationMember
-import ru.melonhell.animatronics2.bukkit.legacy.animation.member.PlayerAnimationMember
-import ru.melonhell.animatronics2.bukkit.legacy.camera.CameraManager
+import ru.melonhell.animatronics2.bukkit.camera.CameraService
+import ru.melonhell.animatronics2.bukkit.scene.member.BotSceneMember
+import ru.melonhell.animatronics2.bukkit.scene.member.PlayerSceneMemberImpl
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.absolutePosRotWithNoPitch
+import ru.melonhell.animatronics2.core.config.someShit.AnimationDataService
 import ru.melonhell.animatronics2.core.minecraft.data.AbsolutePosRot
+import ru.melonhell.animatronics2.core.scene.SceneFactory
 
 @Deprecated("")
 @Component
 class TwoPlayerAnimation(
-    private val cameraManager: CameraManager,
-    private val animationFactory: AnimationFactory
+    private val cameraService: CameraService,
+    private val sceneFactory: SceneFactory,
+    private val animationDataService: AnimationDataService
 ) {
     fun play(player1: Player, player2: Player, location: AbsolutePosRot, animName: String) {
-        if (cameraManager.isLocked(player1)) return
-        if (cameraManager.isLocked(player2)) return
-        val animationBuilder = animationFactory.newAnimationBuilder(animName)
-        animationBuilder.location = location
-        animationBuilder.addMember(PlayerAnimationMember(player1, "steve", cameraManager))
-        animationBuilder.addMember(PlayerAnimationMember(player2, "steve", cameraManager))
-        animationBuilder.build().play()
+        if (cameraService.contains(player1)) return
+        if (cameraService.contains(player2)) return
+        val animationData = animationDataService.getAnimationData(animName)
+        val members = listOf(
+            PlayerSceneMemberImpl(player1, cameraService),
+            PlayerSceneMemberImpl(player2, cameraService)
+        )
+        sceneFactory.createScenePlayer(animationData, location, members, null).play()
     }
 
     fun play(player: Player, botSkin: String, animName: String, isActive: Boolean) {
-        if (cameraManager.isLocked(player)) return
-        val animationBuilder = animationFactory.newAnimationBuilder(animName)
-        animationBuilder.location = player.absolutePosRotWithNoPitch()
-        if (isActive) {
-            animationBuilder.addMember(PlayerAnimationMember(player, "steve", cameraManager))
-            animationBuilder.addMember(BotAnimationMember(botSkin))
+        if (cameraService.contains(player)) return
+        val animationData = animationDataService.getAnimationData(animName)
+        val members = if (isActive) {
+            listOf((PlayerSceneMemberImpl(player, cameraService)), BotSceneMember(botSkin))
         } else {
-            animationBuilder.addMember(BotAnimationMember(botSkin))
-            animationBuilder.addMember(PlayerAnimationMember(player, "steve", cameraManager))
+            listOf(BotSceneMember(botSkin), PlayerSceneMemberImpl(player, cameraService))
         }
-        animationBuilder.build().play()
+        sceneFactory.createScenePlayer(animationData, player.absolutePosRotWithNoPitch(), members, null).play()
     }
 }

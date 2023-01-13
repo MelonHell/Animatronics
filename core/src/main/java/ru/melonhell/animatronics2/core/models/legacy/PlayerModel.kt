@@ -12,7 +12,7 @@ class PlayerModel(
     var location: AbsolutePosRot,
     modelService: ModelService,
     mainConfigService: MainConfigService,
-) {
+) : MemberModel {
     private val parts: MutableMap<String, Model> = mutableMapOf()
     private val parents: MutableMap<String, String> = mutableMapOf()
 
@@ -59,7 +59,7 @@ class PlayerModel(
     }
 
 
-    var pose: Map<String, PosRot> = HashMap()
+    private var pose: Map<String, PosRot> = HashMap()
 
     fun remove() {
         parts.values.forEach { it.remove() }
@@ -92,7 +92,7 @@ class PlayerModel(
         updated.add(name)
     }
 
-    fun loadPose(pose: Map<String, PosRot>, location: AbsolutePosRot) {
+    override fun loadPose(pose: Map<String, PosRot>, location: AbsolutePosRot) {
         this.location = location
         this.pose = pose
         updatePose()

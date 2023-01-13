@@ -28,12 +28,16 @@ bukkit {
 
 dependencies {
     compileOnly("io.papermc.paper:paper-api:1.19.2-R0.1-SNAPSHOT")
-    compileOnly("ru.spliterash:spring-spigot:1.0.5")
-    compileOnly("ru.melonhell:MelonCore:1.0.0")
+
     compileOnly("com.github.koca2000:NoteBlockAPI:1.6.1")
+    compileOnly("com.comphenix.protocol:ProtocolLib:5.0.0-SNAPSHOT")
 
-    implementation("cloud.commandframework:cloud-paper:1.7.1")
-    implementation("cloud.commandframework:cloud-annotations:1.7.1")
-
+    compileOnly("ru.spliterash:spring-spigot:1.0.6")
+    compileOnly("ru.melonhell:MelonCore:1.0.0")
     compileOnly("ru.melonhell:NmsEntityLib:1.0-SNAPSHOT")
+    compileOnly("ru.melonhell:RandomShitAPI:1.0.0-SNAPSHOT")
+
+    implementation("cloud.commandframework:cloud-paper:1.8.0")
+    implementation("cloud.commandframework:cloud-annotations:1.8.0")
+
 }
