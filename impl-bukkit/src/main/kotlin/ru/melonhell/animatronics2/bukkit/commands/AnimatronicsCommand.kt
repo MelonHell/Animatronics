@@ -24,7 +24,7 @@ import ru.melonhell.animatronics2.core.config.someShit.AnimationDataService
 import ru.melonhell.animatronics2.core.config.someShit.RequestMessagesService
 import ru.melonhell.animatronics2.core.scene.SceneFactory
 import ru.melonhell.animatronics2.core.scene.member.SceneMember
-import ru.melonhell.animatronics2.core.texture.skin.skinImage.UrlSkin
+import ru.melonhell.skinlib.skinImage.impl.DefaultUrlSkinImage
 import java.util.*
 
 
@@ -84,7 +84,7 @@ class AnimatronicsCommand(
     @CommandPermission("op")
     fun overrideSkin(player: Player, url: String) {
         if (url == "null") SkinUtils.skinOverrides.remove(player.uniqueId)
-        else SkinUtils.skinOverrides[player.uniqueId] = UrlSkin(url)
+        else SkinUtils.skinOverrides[player.uniqueId] = DefaultUrlSkinImage(url)
     }
 
     @CommandMethod("animatronics2 reload")

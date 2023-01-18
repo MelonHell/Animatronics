@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics2.core.texture.uv
+package ru.melonhell.animatronics2.core.skin.uv
 
 import java.awt.Color
 import java.awt.geom.AffineTransform

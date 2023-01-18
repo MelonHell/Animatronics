@@ -22,9 +22,8 @@ class CloudShit(
     private val annotationParser: AnnotationParser<CommandSender>
 
     init {
-        val executionCoordinatorFunction = AsynchronousCommandExecutionCoordinator.newBuilder<CommandSender>().build()
-        val mapperFunction: Function<CommandSender, CommandSender> = Function.identity()
-        manager = PaperCommandManager(javaPlugin, executionCoordinatorFunction, mapperFunction, mapperFunction)
+        val executionCoordinatorFunction = AsynchronousCommandExecutionCoordinator.builder<CommandSender>().build()
+        manager = PaperCommandManager(javaPlugin, executionCoordinatorFunction, Function.identity(), Function.identity())
         if (manager.hasCapability(CloudBukkitCapabilities.BRIGADIER)) manager.registerBrigadier()
         if (manager.hasCapability(CloudBukkitCapabilities.ASYNCHRONOUS_COMPLETION)) manager.registerAsynchronousCompletions()
 

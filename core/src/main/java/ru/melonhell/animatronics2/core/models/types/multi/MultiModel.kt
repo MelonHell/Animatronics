@@ -5,7 +5,7 @@ import ru.melonhell.animatronics2.core.minecraft.data.AbsolutePosRot
 import ru.melonhell.animatronics2.core.minecraft.data.PosRot
 import ru.melonhell.animatronics2.core.models.Model
 import ru.melonhell.animatronics2.core.models.SkinModel
-import ru.melonhell.animatronics2.core.texture.skin.skinImage.Skin
+import ru.melonhell.skinlib.skinImage.SkinImage
 
 class MultiModel(
     spawnLocation: AbsolutePosRot,
@@ -29,7 +29,7 @@ class MultiModel(
         models.forEach { it.teleport(PosRot(center.negate()), absoluteLocation) }
     }
 
-    override var skin: Skin? = null
+    override var skin: SkinImage? = null
         set(value) {
             field = value
             models.forEach {

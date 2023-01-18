@@ -11,9 +11,9 @@ import ru.melonhell.animatronics2.core.minecraft.data.StandPos
 import ru.melonhell.animatronics2.core.models.stand.ModelStand
 import ru.melonhell.animatronics2.core.models.stand.ModelStandFactory
 import ru.melonhell.animatronics2.core.models.types.skull.AbstractSkull
-import ru.melonhell.animatronics2.core.texture.skin.SkinService
-import ru.melonhell.animatronics2.core.texture.uv.UvConverterData
+import ru.melonhell.animatronics2.core.skin.uv.UvConverterData
 import ru.melonhell.animatronics2.core.utils.MinecraftConsts
+import ru.melonhell.skinlib.SkinService
 import kotlin.math.*
 
 // Большая = 0.25 блока
@@ -26,7 +26,7 @@ class MiniSkull(
     override var center: Vector3D,
     override var offset: PosRot,
     uvConverterData: UvConverterData? = null,
-    private val small: Boolean = false
+    private val small: Boolean = false,
 ) : AbstractSkull(skinService, uvConverterData) {
     override val stand: ModelStand
 
@@ -34,6 +34,7 @@ class MiniSkull(
     private val miniSkullMagicNumber = MinecraftConsts.getMiniSkullMagicNumber(small)
 
     private var standPos: StandPos = generatePos(absoluteLocation.rotation)
+
     init {
         stand = modelStandFactory.create(standPos.getNewLocation(absoluteLocation))
         stand.small = this@MiniSkull.small

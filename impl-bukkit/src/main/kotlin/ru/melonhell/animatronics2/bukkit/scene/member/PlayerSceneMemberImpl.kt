@@ -4,10 +4,10 @@ import org.bukkit.Location
 import org.bukkit.entity.Player
 import ru.melonhell.animatronics2.bukkit.camera.CameraService
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.bukkitLocation
-import ru.melonhell.animatronics2.bukkit.utils.SkinUtils.getSkin
+import ru.melonhell.animatronics2.bukkit.utils.SkinUtils.getSkinImage
 import ru.melonhell.animatronics2.core.minecraft.data.AbsolutePosRot
 import ru.melonhell.animatronics2.core.scene.member.PlayerSceneMember
-import ru.melonhell.animatronics2.core.texture.skin.skinImage.Skin
+import ru.melonhell.skinlib.skinImage.SkinImage
 
 class PlayerSceneMemberImpl(
     val player: Player,
@@ -18,8 +18,8 @@ class PlayerSceneMemberImpl(
 
     override var onPlayerQuit = Runnable {}
     override var onPlayerSneak = Runnable {}
-    override val skin: Skin?
-        get() = player.getSkin()
+    override val skin: SkinImage?
+        get() = player.getSkinImage()
 
     override fun canStart(): Boolean = !cameraService.contains(player)
 

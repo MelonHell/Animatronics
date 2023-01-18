@@ -1,6 +1,5 @@
-package ru.melonhell.animatronics2.core.texture.uv
+package ru.melonhell.animatronics2.core.skin.uv
 
-import org.springframework.stereotype.Component
 import ru.melonhell.animatronics2.core.utils.ImageUtils.resize
 import java.awt.RenderingHints
 import java.awt.geom.AffineTransform
@@ -11,9 +10,8 @@ import kotlin.math.cos
 import kotlin.math.floor
 import kotlin.math.sin
 
-@Component
-class UvConverterImpl : UvConverter {
-    override fun convert(source: BufferedImage, data: UvConverterData): BufferedImage {
+object UvConverter {
+    fun convert(source: BufferedImage, data: UvConverterData): BufferedImage {
         var normalizedSrc = source
 
         if (data.normalizePlayerSkin) normalizedSrc = SkinNormalizer.normalizeSkin(normalizedSrc)
@@ -89,5 +87,4 @@ class UvConverterImpl : UvConverter {
         rotateOp.filter(image, rotatedImage)
         return rotatedImage
     }
-
 }

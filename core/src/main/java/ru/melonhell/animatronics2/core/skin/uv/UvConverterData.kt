@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics2.core.texture.uv
+package ru.melonhell.animatronics2.core.skin.uv
 
 data class UvConverterData(
     val sourceSizeX: Int = 64,

@@ -12,7 +12,7 @@ import ru.melonhell.animatronics2.core.models.ModelService
 import ru.melonhell.animatronics2.core.models.factory.AbstractModelFactory
 import ru.melonhell.animatronics2.core.models.stand.ModelStandService
 import ru.melonhell.animatronics2.core.models.types.skull.rpSkull.RpSkull
-import ru.melonhell.animatronics2.core.texture.skin.SkinService
+import ru.melonhell.skinlib.SkinService
 
 @Component
 class MiniSkullFactory(

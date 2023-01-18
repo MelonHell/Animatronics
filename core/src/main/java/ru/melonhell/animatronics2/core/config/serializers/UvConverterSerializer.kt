@@ -5,8 +5,8 @@ import com.fasterxml.jackson.core.JsonParser
 import com.fasterxml.jackson.databind.JsonNode
 import org.springframework.stereotype.Component
 import ru.melonhell.animatronics2.core.config.JacksonSerializer
-import ru.melonhell.animatronics2.core.texture.uv.UvConverterAction
-import ru.melonhell.animatronics2.core.texture.uv.UvConverterData
+import ru.melonhell.animatronics2.core.skin.uv.UvConverterAction
+import ru.melonhell.animatronics2.core.skin.uv.UvConverterData
 
 @Component
 class UvConverterSerializer : JacksonSerializer<UvConverterData>(UvConverterData::class.java) {

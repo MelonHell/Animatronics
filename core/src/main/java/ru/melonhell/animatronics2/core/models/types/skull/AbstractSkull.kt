@@ -1,13 +1,15 @@
 package ru.melonhell.animatronics2.core.models.types.skull
 
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import ru.melonhell.animatronics2.core.models.SkinModel
 import ru.melonhell.animatronics2.core.models.stand.ModelStand
-import ru.melonhell.animatronics2.core.texture.skin.SkinService
-import ru.melonhell.animatronics2.core.texture.skin.skinImage.Skin
-import ru.melonhell.animatronics2.core.texture.uv.UvConverterData
+import ru.melonhell.animatronics2.core.skin.uv.UvConverterData
+import ru.melonhell.animatronics2.core.skin.uv.UvSkinImage
+import ru.melonhell.skinlib.SkinService
+import ru.melonhell.skinlib.skinImage.SkinImage
 
 abstract class AbstractSkull(
     private val skinService: SkinService,
@@ -15,12 +17,12 @@ abstract class AbstractSkull(
 ) : SkinModel {
     abstract val stand: ModelStand
     abstract var texture: String?
-    override var skin: Skin? = null
+    override var skin: SkinImage? = null
         set(value) {
             field = value
             if (value != null) {
-                CoroutineScope(Dispatchers.IO).launch {
-                    val texture = skinService.getTexture(value, uvConverterData)
+                CoroutineScope(Dispatchers.IO + CoroutineExceptionHandler { _, ex -> ex.printStackTrace() }).launch {
+                    val texture = skinService.getSkinTexture(UvSkinImage(value, uvConverterData))
                     this@AbstractSkull.texture = texture
                 }
             } else {

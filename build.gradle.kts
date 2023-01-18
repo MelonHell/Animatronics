@@ -1,6 +1,9 @@
+import ru.spliterash.shadowkotlinrelocate.shadowjar.kotlinRelocate
+
 plugins {
     kotlin("jvm") version "1.7.20"
     id("com.github.johnrengelman.shadow") version "7.1.2"
+    id("ru.spliterash.shadow-kotlin-relocate") version "1.0.0"
 }
 
 allprojects {
@@ -35,7 +38,7 @@ allprojects {
         compileOnly("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.4")
         compileOnly("org.jetbrains.kotlinx:kotlinx-coroutines-jdk8:1.6.4")
 
-        compileOnly("org.springframework:spring-context:5.3.23")
+        compileOnly("org.springframework:spring-context:6.0.3")
         compileOnly("javax.annotation:javax.annotation-api:1.3.2")
 
         compileOnly("org.apache.commons:commons-geometry-euclidean:1.0")
@@ -47,6 +50,8 @@ allprojects {
         compileOnly("com.fasterxml.jackson.core:jackson-databind:2.14.0")
         compileOnly("com.fasterxml.jackson.module:jackson-module-kotlin:2.14.0")
         compileOnly("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.14.0")
+
+        implementation("ru.melonhell:SkinLib:1.0.0") { isTransitive = false }
 
         implementation("ru.spliterash:sql-database-sqlite-simple:1.0.0-SNAPSHOT")
         implementation("ru.spliterash:sql-database-mysql-simple:1.0.0-SNAPSHOT")
@@ -64,13 +69,13 @@ configure(allprojects - project(":core")) {
 tasks {
     shadowJar {
         val shadowPath = "ru.melonhell.animatronics2.libs."
-        relocate("cloud.commandframework", shadowPath + "cloud.commandframework")
-        relocate("io.leangen.geantyref", shadowPath + "leangen.geantyref")
-        relocate("ru.spliterash.utils.database", shadowPath + "spliterash.database")
+        kotlinRelocate("cloud.commandframework", shadowPath + "cloud.commandframework")
+        kotlinRelocate("io.leangen.geantyref", shadowPath + "leangen.geantyref")
+        kotlinRelocate("ru.spliterash.utils.database", shadowPath + "spliterash.database")
         archiveVersion.set("")
         archiveClassifier.set("")
         minimize()
     }
-    assemble.get().dependsOn(shadowJar)
+    assemble.get().dependsOn(relocateKotlinMetadata)
     jar.get().enabled = false
 }

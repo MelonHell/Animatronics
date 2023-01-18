@@ -8,9 +8,9 @@ import org.bukkit.inventory.ItemStack
 import org.bukkit.inventory.meta.SkullMeta
 import ru.melonhell.animatronics2.bukkit.utils.NmsUtils.getProfile
 import ru.melonhell.animatronics2.bukkit.utils.NmsUtils.setProfile
-import ru.melonhell.animatronics2.core.texture.skin.SkinData
-import ru.melonhell.animatronics2.core.texture.skin.skinImage.ProfileSkin
-import ru.melonhell.animatronics2.core.texture.skin.skinImage.Skin
+import ru.melonhell.skinlib.SkinProperty
+import ru.melonhell.skinlib.skinImage.SkinImage
+import ru.melonhell.skinlib.skinImage.impl.PropertySkinImage
 import java.util.*
 
 object SkinUtils {
@@ -64,23 +64,23 @@ object SkinUtils {
     }
 
     @JvmStatic
-    fun Player.getSkinData(): SkinData? {
+    fun Player.getSkinProperty(): SkinProperty? {
         val profile = this.getProfile()
         val properties = NmsUtils.gameProfileGetProperties(profile)
         val textures = properties["textures"]
         Iterables.getFirst(textures, null)?.let {
             val texture = it.javaClass.getMethod("getValue").invoke(it).toString()
             val signature = it.javaClass.getMethod("getSignature").invoke(it).toString()
-            return SkinData(texture, signature)
+            return SkinProperty(texture, signature)
         }
         return null
     }
 
-    val skinOverrides = hashMapOf<UUID, Skin>()
+    val skinOverrides = hashMapOf<UUID, SkinImage>()
 
     @JvmStatic
-    fun Player.getSkin(): Skin? {
+    fun Player.getSkinImage(): SkinImage? {
         skinOverrides[uniqueId]?.let { return it }
-        return this.getSkinData()?.let { ProfileSkin(it) }
+        return this.getSkinProperty()?.let { PropertySkinImage(it) }
     }
 }

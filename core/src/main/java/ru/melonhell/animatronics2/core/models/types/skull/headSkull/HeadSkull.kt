@@ -11,9 +11,9 @@ import ru.melonhell.animatronics2.core.minecraft.data.StandPos
 import ru.melonhell.animatronics2.core.models.stand.ModelStand
 import ru.melonhell.animatronics2.core.models.stand.ModelStandFactory
 import ru.melonhell.animatronics2.core.models.types.skull.AbstractSkull
-import ru.melonhell.animatronics2.core.texture.skin.SkinService
-import ru.melonhell.animatronics2.core.texture.uv.UvConverterData
+import ru.melonhell.animatronics2.core.skin.uv.UvConverterData
 import ru.melonhell.animatronics2.core.utils.MinecraftConsts
+import ru.melonhell.skinlib.SkinService
 
 // Большая ~ 0.6 блока
 // Маленькая ~ 0.415 блока

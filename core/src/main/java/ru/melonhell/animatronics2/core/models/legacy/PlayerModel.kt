@@ -6,7 +6,7 @@ import ru.melonhell.animatronics2.core.minecraft.data.PosRot
 import ru.melonhell.animatronics2.core.models.Model
 import ru.melonhell.animatronics2.core.models.ModelService
 import ru.melonhell.animatronics2.core.models.SkinModel
-import ru.melonhell.animatronics2.core.texture.skin.skinImage.Skin
+import ru.melonhell.skinlib.skinImage.SkinImage
 
 class PlayerModel(
     var location: AbsolutePosRot,
@@ -100,7 +100,7 @@ class PlayerModel(
 
     fun getPart(name: String): Model? = parts[name]
 
-    var skin: Skin? = null
+    var skin: SkinImage? = null
         set(value) {
             field = value
             parts.values.forEach {
