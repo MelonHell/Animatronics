@@ -1,7 +1,8 @@
 package ru.melonhell.animatronics2.core.scene.animation.reader.mineimator
 
 import com.fasterxml.jackson.databind.DeserializationFeature
-import com.fasterxml.jackson.databind.ObjectMapper
+import com.fasterxml.jackson.databind.json.JsonMapper
+import com.fasterxml.jackson.module.kotlin.registerKotlinModule
 import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.apache.commons.geometry.euclidean.threed.rotation.AxisAngleSequence
 import org.apache.commons.geometry.euclidean.threed.rotation.AxisReferenceFrame
@@ -21,24 +22,30 @@ import java.util.stream.Collectors
 class MineImatorAnimReader(
     file: File,
     private val charId: String,
-    override val frames: Int,
+    private val frames: Int,
     override val isCycle: Boolean
 ) : AnimationReader {
     private val miProject: MiProject
 
-    override val tempo: Int
+    private val tempo: Int
 
     init {
-        val mapper = ObjectMapper()
-        mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
+        val mapper = JsonMapper.builder().configure(
+            DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false
+        ).build().apply {
+            registerKotlinModule()
+        }
         miProject = mapper.readValue(file, MiProject::class.java)
         tempo = miProject.project!!.tempo
     }
 
-    override fun getPose(frame: Int): Map<String, PosRot> {
+    override val duration: Int
+        get() = frames * 1000 / tempo
+
+    override fun getPoseAt(millis: Int): Map<String, PosRot> {
         val timelines = miProject.timelines
         val pose = HashMap<String, PosRot>()
-        val i = frame * miProject.project!!.tempo / 20.0
+        val i = millis * tempo / 1000.0
         for (timeline in timelines!!) {
             val keyframe = getKeyframe(i, timeline.keyframes!!) ?: continue
             if (timeline.id == charId) {
@@ -161,9 +168,9 @@ class MineImatorAnimReader(
         val keyframeNext = getRawKeyframe(timelineKeyframes, next)
         val rawValue = (frame - prev) / (next - prev)
         val value = keyframePrev.transition.interpolate(rawValue)
-        val pos = MathUtils.average(keyframePrev.pos, keyframeNext.pos, value)
-        val rot = MathUtils.average(keyframePrev.rot, keyframeNext.rot, value)
-        val bend = MathUtils.average(keyframePrev.bend, keyframeNext.bend, value)
+        val pos = MathUtils.lerp(keyframePrev.pos, keyframeNext.pos, value)
+        val rot = MathUtils.lerp(keyframePrev.rot, keyframeNext.rot, value)
+        val bend = MathUtils.lerp(keyframePrev.bend, keyframeNext.bend, value)
         return RawKeyframe(pos, rot, bend, keyframePrev.transition)
     }
 }

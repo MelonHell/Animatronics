@@ -21,11 +21,11 @@ class AnimationPlayer(
 
     fun play(duration: Int) {
         if (task != null) throw RuntimeException("еблан, нах ты пытаешься запустить то, что уже запущено")
-        val frames = if (animationReader.isCycle) frames else duration
+        val frames = if (animationReader.isCycle) (animationReader.duration / 50) else duration
 
         task = CoroutineScope(Dispatchers.IO).launch {
             for (i in 0 until duration) {
-                loadFrame(i % frames)
+                loadFrame(i % frames * 50)
                 delay(50)
             }
             callback.run()
@@ -33,11 +33,8 @@ class AnimationPlayer(
         }
     }
 
-    private fun loadFrame(frame: Int) {
-        val pose = animationReader.getPose(frame)
+    private fun loadFrame(millis: Int) {
+        val pose = animationReader.getPoseAt(millis)
         model.loadPose(pose, location)
     }
-
-    private val frames: Int
-        get() = animationReader.frames * 20 / animationReader.tempo
 }

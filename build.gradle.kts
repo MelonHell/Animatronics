@@ -50,6 +50,7 @@ allprojects {
         compileOnly("com.fasterxml.jackson.core:jackson-databind:2.14.0")
         compileOnly("com.fasterxml.jackson.module:jackson-module-kotlin:2.14.0")
         compileOnly("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.14.0")
+        compileOnly("com.fasterxml.jackson.dataformat:jackson-dataformat-xml:2.14.0")
 
         implementation("ru.melonhell:SkinLib:1.0.0") { isTransitive = false }
 

@@ -22,7 +22,8 @@ bukkit {
         "com.fasterxml.jackson.core:jackson-core:2.14.0",
         "com.fasterxml.jackson.core:jackson-databind:2.14.0",
         "com.fasterxml.jackson.module:jackson-module-kotlin:2.14.0",
-        "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.14.0"
+        "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.14.0",
+        "com.fasterxml.jackson.dataformat:jackson-dataformat-xml:2.14.0"
     )
 }
 
