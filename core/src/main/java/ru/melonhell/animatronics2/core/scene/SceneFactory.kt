@@ -4,8 +4,8 @@ import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.springframework.stereotype.Component
 import ru.melonhell.animatronics2.core.config.data.animation.AnimationConf
 import ru.melonhell.animatronics2.core.minecraft.data.AbsolutePosRot
-import ru.melonhell.animatronics2.core.models.legacy.PlayerModel
-import ru.melonhell.animatronics2.core.models.legacy.PlayerModelFactory
+import ru.melonhell.animatronics2.core.models.char.CharModel
+import ru.melonhell.animatronics2.core.models.char.CharModelFactory
 import ru.melonhell.animatronics2.core.scene.animation.reader.AnimationReaderFactory
 import ru.melonhell.animatronics2.core.scene.member.HumanSceneMember
 import ru.melonhell.animatronics2.core.scene.member.PlayerSceneMember
@@ -16,7 +16,7 @@ import java.util.function.Consumer
 
 @Component
 class SceneFactory(
-    private val playerModelFactory: PlayerModelFactory,
+    private val charModelFactory: CharModelFactory,
     private val animationReaderFactory: AnimationReaderFactory,
     private val soundPlayerFactory: SoundPlayerFactory,
     private val locationUtils: LocationUtils
@@ -28,10 +28,10 @@ class SceneFactory(
         customDuration: Int? = null
     ): ScenePlayer {
         val newLocation = locationUtils.getGroundLocation(location)
-        val models: MutableList<PlayerModel> = ArrayList()
+        val models: MutableList<CharModel> = ArrayList()
         for (member in members) {
             if (member is HumanSceneMember) {
-                val playerModel = playerModelFactory.create(newLocation)
+                val playerModel = charModelFactory.createPlayer(newLocation)
                 playerModel.skin = member.skin
                 models.add(playerModel)
             } else {

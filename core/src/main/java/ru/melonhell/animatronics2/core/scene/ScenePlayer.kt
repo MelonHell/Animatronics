@@ -6,7 +6,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import ru.melonhell.animatronics2.core.config.data.animation.AnimationConf
 import ru.melonhell.animatronics2.core.minecraft.data.AbsolutePosRot
-import ru.melonhell.animatronics2.core.models.legacy.MemberModel
+import ru.melonhell.animatronics2.core.models.char.CharModel
 import ru.melonhell.animatronics2.core.scene.animation.player.AnimationPlayer
 import ru.melonhell.animatronics2.core.scene.animation.reader.AnimationReaderFactory
 import ru.melonhell.animatronics2.core.scene.sound.SoundPlayer
@@ -16,7 +16,7 @@ import kotlin.math.min
 
 class ScenePlayer(
     private val animationData: AnimationConf,
-    models: List<MemberModel>,
+    models: List<CharModel>,
     val location: AbsolutePosRot,
     animationReaderFactory: AnimationReaderFactory,
     soundPlayerFactory: SoundPlayerFactory
