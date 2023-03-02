@@ -13,6 +13,7 @@ import org.bukkit.entity.Player
 import org.bukkit.plugin.Plugin
 import org.springframework.stereotype.Component
 import ru.melonhell.animatronics2.bukkit.camera.CameraService
+import ru.melonhell.animatronics2.bukkit.debug.DebugSheeet
 import ru.melonhell.animatronics2.bukkit.legacy.CooldownUtils
 import ru.melonhell.animatronics2.bukkit.legacy.requests.AnimationRequestSender
 import ru.melonhell.animatronics2.bukkit.scene.member.BotSceneMember
@@ -36,12 +37,33 @@ class AnimatronicsCommand(
     private val sceneFactory: SceneFactory,
     private val requestMessagesConfig: RequestMessagesService,
     private val animationRequestSender: AnimationRequestSender,
-    private val animationDataService: AnimationDataService
+    private val animationDataService: AnimationDataService,
+    private val debugSheeet: DebugSheeet
 ) : CloudCommand {
 
-    @CommandMethod("animatronics2 test")
+    @CommandMethod("animatronics2 debug start")
     @CommandPermission("op")
-    fun test(player: Player) {
+    fun debugStart(player: Player) {
+        Bukkit.getScheduler().runTask(plugin, Runnable {
+            debugSheeet.debugStart(player)
+        })
+    }
+
+    @CommandMethod("animatronics2 debug stop")
+    @CommandPermission("op")
+    fun debugStop(player: Player) {
+        Bukkit.getScheduler().runTask(plugin, Runnable {
+            debugSheeet.debugStop()
+        })
+    }
+
+    @CommandPermission("op")
+    @CommandMethod("animatronics2 debug play <animation>")
+    fun debugPlay(
+        player: Player,
+        @Argument("animation") animation: AnimationConf,
+    ) {
+        debugSheeet.playAnim(animation)
     }
 
     @CommandPermission("animatronics.play")
@@ -68,8 +90,8 @@ class AnimatronicsCommand(
         sender: CommandSender,
         @Argument("playerFrom") playerFrom: Player,
         @Argument("playerTo") playerTo: Player,
-        @Argument("animName")  animName: String,
-        @Argument("requestMessagesName")  requestMessagesName: String?
+        @Argument("animName") animName: String,
+        @Argument("requestMessagesName") requestMessagesName: String?
     ) {
         if (cooldownUtils.cooldown(playerFrom, "animation", 30)) return
         animationRequestSender.send(

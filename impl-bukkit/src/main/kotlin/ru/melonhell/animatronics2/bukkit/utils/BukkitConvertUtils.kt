@@ -22,6 +22,9 @@ object BukkitConvertUtils {
     fun Location.look(): Look = Look(yaw, pitch)
 
     @JvmStatic
+    fun Location.lookWithNoPitch(): Look = Look(yaw, 0f)
+
+    @JvmStatic
     fun AbsolutePosRot.bukkitLocation(): Location = Location(world.unwrap(), position.x, position.y, position.z)
 
     @JvmStatic
@@ -32,10 +35,12 @@ object BukkitConvertUtils {
         AbsolutePosRot(world!!.wrap(), apacheVector(), look().rotation)
 
     @JvmStatic
+    fun Location.absolutePosRotWithNoPitch(): AbsolutePosRot =
+        AbsolutePosRot(world!!.wrap(), apacheVector(), lookWithNoPitch().rotation)
+
+    @JvmStatic
     fun Player.absolutePosRotWithNoPitch(): AbsolutePosRot {
-        val location = location
-        location.pitch = 0f
-        return location.absolutePosRot()
+        return location.absolutePosRotWithNoPitch()
     }
 
     @JvmStatic

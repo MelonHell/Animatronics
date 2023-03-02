@@ -6,6 +6,7 @@ import com.fasterxml.jackson.dataformat.xml.XmlMapper
 import com.fasterxml.jackson.module.kotlin.registerKotlinModule
 import org.apache.commons.geometry.euclidean.threed.AffineTransformMatrix3D
 import ru.melonhell.animatronics2.core.minecraft.data.PosRot
+import ru.melonhell.animatronics2.core.scene.animation.Pose
 import ru.melonhell.animatronics2.core.scene.animation.reader.AnimationReader
 import ru.melonhell.animatronics2.core.utils.MathUtils.toQuaternionRotation
 import java.io.File
@@ -27,8 +28,8 @@ class ColladaAnimationReader(
         colladaPojo = mapper.readTree(file)
     }
 
-    override fun getPoseAt(millis: Int): Map<String, PosRot> {
-        val pose = HashMap<String, PosRot>()
+    override fun getPoseAt(millis: Int): Pose {
+        val pose = Pose()
 
         val i = (millis / 50).coerceAtMost(100)
 

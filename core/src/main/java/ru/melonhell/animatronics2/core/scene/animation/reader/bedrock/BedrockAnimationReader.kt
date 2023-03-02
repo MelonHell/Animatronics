@@ -9,6 +9,7 @@ import org.apache.commons.geometry.euclidean.threed.rotation.AxisReferenceFrame
 import org.apache.commons.geometry.euclidean.threed.rotation.AxisSequence
 import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
 import ru.melonhell.animatronics2.core.minecraft.data.PosRot
+import ru.melonhell.animatronics2.core.scene.animation.Pose
 import ru.melonhell.animatronics2.core.scene.animation.reader.AnimationReader
 import ru.melonhell.animatronics2.core.utils.MathUtils
 import java.io.File
@@ -35,8 +36,8 @@ class BedrockAnimationReader(
         isCycle = animationSection.loop == "true"
     }
 
-    override fun getPoseAt(frameMillis: Int): Map<String, PosRot> {
-        val pose = HashMap<String, PosRot>()
+    override fun getPoseAt(frameMillis: Int): Pose {
+        val pose = Pose()
         val frameSecond = frameMillis / 1000.0
         for (bone in animationSection.bones) {
             val rot = getRotation(bone.value.rotation, frameSecond) ?: QuaternionRotation.identity()

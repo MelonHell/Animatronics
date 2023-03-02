@@ -9,6 +9,7 @@ import org.apache.commons.geometry.euclidean.threed.rotation.AxisReferenceFrame
 import org.apache.commons.geometry.euclidean.threed.rotation.AxisSequence
 import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
 import ru.melonhell.animatronics2.core.minecraft.data.PosRot
+import ru.melonhell.animatronics2.core.scene.animation.Pose
 import ru.melonhell.animatronics2.core.scene.animation.reader.AnimationReader
 import ru.melonhell.animatronics2.core.scene.animation.reader.mineimator.useful_shit.Ease
 import ru.melonhell.animatronics2.core.scene.animation.reader.mineimator.useful_shit.Keyframe
@@ -42,9 +43,9 @@ class MineImatorAnimReader(
     override val duration: Int
         get() = frames * 1000 / tempo
 
-    override fun getPoseAt(millis: Int): Map<String, PosRot> {
+    override fun getPoseAt(millis: Int): Pose {
         val timelines = miProject.timelines
-        val pose = HashMap<String, PosRot>()
+        val pose = Pose()
         val i = millis * tempo / 1000.0
         for (timeline in timelines!!) {
             val keyframe = getKeyframe(i, timeline.keyframes!!) ?: continue

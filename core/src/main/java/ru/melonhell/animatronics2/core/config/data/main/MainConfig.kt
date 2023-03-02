@@ -5,6 +5,7 @@ import ru.melonhell.animatronics2.core.config.data.main.database.DatabaseSection
 import ru.melonhell.animatronics2.core.config.data.main.skinUploader.SkinUploaderSection
 import ru.melonhell.animatronics2.core.config.data.main.skinUploader.SkinUploaderSectionMineskin
 
+@Suppress("PropertyName")
 data class MainConfig(
     val resourcePack_: String = "Крч настройки для ресурспачного режима",
     var resourcePack: ResourcePackSection = ResourcePackSection(),
