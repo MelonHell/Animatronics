@@ -6,8 +6,8 @@ import org.apache.commons.geometry.euclidean.threed.rotation.AxisSequence
 import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
 import ru.melonhell.animatronics2.core.minecraft.data.AbsolutePosRot
 import ru.melonhell.animatronics2.core.minecraft.data.ItemStackFactory
-import ru.melonhell.animatronics2.core.minecraft.data.PosRot
 import ru.melonhell.animatronics2.core.minecraft.data.StandPos
+import ru.melonhell.animatronics2.core.minecraft.data.Transform
 import ru.melonhell.animatronics2.core.models.stand.ModelStand
 import ru.melonhell.animatronics2.core.models.stand.ModelStandFactory
 import ru.melonhell.animatronics2.core.models.types.skull.AbstractSkull
@@ -23,7 +23,7 @@ class HeadSkull(
     private val itemStackFactory: ItemStackFactory,
     override var absoluteLocation: AbsolutePosRot,
     override var center: Vector3D,
-    override var offset: PosRot,
+    override var offset: Transform,
     uvConverterData: UvConverterData? = null,
     small: Boolean = false
 ) : AbstractSkull(skinService, uvConverterData) {
@@ -40,7 +40,7 @@ class HeadSkull(
         stand.update()
     }
 
-    override fun teleport(pose: PosRot, parent: AbsolutePosRot) {
+    override fun teleport(pose: Transform, parent: AbsolutePosRot) {
         val position = parent.position.add(parent.rotation.apply(pose.position.add(offset.position)))
         val rotation = parent.rotation.multiply(offset.rotation).multiply(pose.rotation)
         absoluteLocation = AbsolutePosRot(parent.world, position, rotation)

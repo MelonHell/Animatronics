@@ -1,50 +1,50 @@
-package ru.melonhell.animatronics2.core.scene.animation.reader.mineimator.useful_shit
+package ru.melonhell.animatronics2.core.scene.animation.reader.mineimator
 
-import ru.melonhell.animatronics2.core.scene.animation.reader.mineimator.useful_shit.Ease.Transition
+import ru.melonhell.animatronics2.core.scene.animation.reader.mineimator.MineImatorEase.Transition
 import kotlin.math.cos
 import kotlin.math.pow
 import kotlin.math.sin
 import kotlin.math.sqrt
 
-object Ease {
+object MineImatorEase {
     private val map: MutableMap<String, Transition> = HashMap()
-    operator fun get(name: String): Transition? {
-        return map[name]
+    operator fun get(name: String): Transition {
+        return map[name.lowercase()] ?: throw RuntimeException("Transition $name not found")
     }
 
     init {
-        map["linear"] = Transition { x -> x }
+        map["linear"] = Transition { it }
         map["instant"] = Transition { 0.0 }
-        map["easeinquad"] = Transition { x -> easeInQuad(x) }
-        map["easeoutquad"] = Transition { x -> easeOutQuad(x) }
-        map["easeinoutquad"] = Transition { x -> easeInOutQuad(x) }
-        map["easeincubic"] = Transition { x -> easeInCubic(x) }
-        map["easeoutcubic"] = Transition { x -> easeOutCubic(x) }
-        map["easeinoutcubic"] = Transition { x -> easeInOutCubic(x) }
-        map["easeinquart"] = Transition { x -> easeInQuart(x) }
-        map["easeoutquart"] = Transition { x -> easeOutQuart(x) }
-        map["easeinoutquart"] = Transition { x: Double -> easeInOutQuart(x) }
-        map["easeinquint"] = Transition { x: Double -> easeInQuint(x) }
-        map["easeoutquint"] = Transition { x: Double -> easeOutQuint(x) }
-        map["easeinoutquint"] = Transition { x: Double -> easeInOutQuint(x) }
-        map["easeinsine"] = Transition { x: Double -> easeInSine(x) }
-        map["easeoutsine"] = Transition { x: Double -> easeOutSine(x) }
-        map["easeinoutsine"] = Transition { x: Double -> easeInOutSine(x) }
-        map["easeinexpo"] = Transition { x: Double -> easeInExpo(x) }
-        map["easeoutexpo"] = Transition { x: Double -> easeOutExpo(x) }
-        map["easeinoutexpo"] = Transition { x: Double -> easeInOutExpo(x) }
-        map["easeincirc"] = Transition { x: Double -> easeInCirc(x) }
-        map["easeoutcirc"] = Transition { x: Double -> easeOutCirc(x) }
-        map["easeinoutcirc"] = Transition { x: Double -> easeInOutCirc(x) }
-        map["easeinelastic"] = Transition { x: Double -> easeInElastic(x) }
-        map["easeoutelastic"] = Transition { x: Double -> easeOutElastic(x) }
-        map["easeinoutelastic"] = Transition { x: Double -> easeInOutElastic(x) }
-        map["easeinback"] = Transition { x: Double -> easeInBack(x) }
-        map["easeoutback"] = Transition { x: Double -> easeOutBack(x) }
-        map["easeinoutback"] = Transition { x: Double -> easeInOutBack(x) }
-        map["easeinbounce"] = Transition { x: Double -> easeInBounce(x) }
-        map["easeoutbounce"] = Transition { x: Double -> easeOutBounce(x) }
-        map["easeinoutbounce"] = Transition { x: Double -> easeInOutBounce(x) }
+        map["easeinquad"] = Transition(MineImatorEase::easeInQuad)
+        map["easeoutquad"] = Transition(MineImatorEase::easeOutQuad)
+        map["easeinoutquad"] = Transition(MineImatorEase::easeInOutQuad)
+        map["easeincubic"] = Transition(MineImatorEase::easeInCubic)
+        map["easeoutcubic"] = Transition(MineImatorEase::easeOutCubic)
+        map["easeinoutcubic"] = Transition(MineImatorEase::easeInOutCubic)
+        map["easeinquart"] = Transition(MineImatorEase::easeInQuart)
+        map["easeoutquart"] = Transition(MineImatorEase::easeOutQuart)
+        map["easeinoutquart"] = Transition(MineImatorEase::easeInOutQuart)
+        map["easeinquint"] = Transition(MineImatorEase::easeInQuint)
+        map["easeoutquint"] = Transition(MineImatorEase::easeOutQuint)
+        map["easeinoutquint"] = Transition(MineImatorEase::easeInOutQuint)
+        map["easeinsine"] = Transition(MineImatorEase::easeInSine)
+        map["easeoutsine"] = Transition(MineImatorEase::easeOutSine)
+        map["easeinoutsine"] = Transition(MineImatorEase::easeInOutSine)
+        map["easeinexpo"] = Transition(MineImatorEase::easeInExpo)
+        map["easeoutexpo"] = Transition(MineImatorEase::easeOutExpo)
+        map["easeinoutexpo"] = Transition(MineImatorEase::easeInOutExpo)
+        map["easeincirc"] = Transition(MineImatorEase::easeInCirc)
+        map["easeoutcirc"] = Transition(MineImatorEase::easeOutCirc)
+        map["easeinoutcirc"] = Transition(MineImatorEase::easeInOutCirc)
+        map["easeinelastic"] = Transition(MineImatorEase::easeInElastic)
+        map["easeoutelastic"] = Transition(MineImatorEase::easeOutElastic)
+        map["easeinoutelastic"] = Transition(MineImatorEase::easeInOutElastic)
+        map["easeinback"] = Transition(MineImatorEase::easeInBack)
+        map["easeoutback"] = Transition(MineImatorEase::easeOutBack)
+        map["easeinoutback"] = Transition(MineImatorEase::easeInOutBack)
+        map["easeinbounce"] = Transition(MineImatorEase::easeInBounce)
+        map["easeoutbounce"] = Transition(MineImatorEase::easeOutBounce)
+        map["easeinoutbounce"] = Transition(MineImatorEase::easeInOutBounce)
     }
 
     private fun easeInSine(x: Double): Double {

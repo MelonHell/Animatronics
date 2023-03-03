@@ -8,7 +8,7 @@ import org.apache.commons.geometry.euclidean.threed.rotation.AxisAngleSequence
 import org.apache.commons.geometry.euclidean.threed.rotation.AxisReferenceFrame
 import org.apache.commons.geometry.euclidean.threed.rotation.AxisSequence
 import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
-import ru.melonhell.animatronics2.core.minecraft.data.PosRot
+import ru.melonhell.animatronics2.core.minecraft.data.Transform
 import ru.melonhell.animatronics2.core.scene.animation.Pose
 import ru.melonhell.animatronics2.core.scene.animation.reader.AnimationReader
 import ru.melonhell.animatronics2.core.utils.MathUtils
@@ -22,7 +22,7 @@ class BedrockAnimationReader(
     override val duration: Int
     override val isCycle: Boolean
 
-    private val animationSection: BedrockAnimationJson.AnimationSection
+    private val animationSection: BedrockAnimationJson.Animation
 
     init {
         val mapper = JsonMapper.builder().configure(
@@ -42,22 +42,11 @@ class BedrockAnimationReader(
         for (bone in animationSection.bones) {
             val rot = getRotation(bone.value.rotation, frameSecond) ?: QuaternionRotation.identity()
             val pos = getVector(bone.value.position, frameSecond)?.multiply(1.0 / -16.0) ?: Vector3D.ZERO
-            val posRot = PosRot(pos, rot)
 
-            when (bone.key) {
-                "Char" -> pose["char"] = posRot
-                "Head" -> pose["head"] = posRot
-                "BodyBottom" -> pose["bodyBottom"] = posRot
-                "BodyTop" -> pose["bodyTop"] = posRot
-                "LeftLegTop" -> pose["leftLegTop"] = posRot
-                "LeftLegBottom" -> pose["leftLegBottom"] = posRot
-                "RightLegTop" -> pose["rightLegTop"] = posRot
-                "RightLegBottom" -> pose["rightLegBottom"] = posRot
-                "LeftArmTop" -> pose["leftArmTop"] = posRot
-                "LeftArmBottom" -> pose["leftArmBottom"] = posRot
-                "RightArmTop" -> pose["rightArmTop"] = posRot
-                "RightArmBottom" -> pose["rightArmBottom"] = posRot
-            }
+            if (bone.key.lowercase() == "char")
+                pose.charTransform = Transform(pos, rot)
+            else
+                pose[bone.key] = Transform(pos, rot)
         }
         return pose
     }
@@ -71,12 +60,15 @@ class BedrockAnimationReader(
             .sorted(Comparator.comparingDouble { it.toDouble() })
             .toList()
 
-        if (keys.size == 0) return null
+        // Если кадров тупа нет
+        if (keys.isEmpty()) return null
 
-        if (frameSecond <= keys.first().toDouble() || keys.size == 1) // Если кадр первый или единственный
+        // Если кадр первый или единственный
+        if (frameSecond <= keys.first().toDouble() || keys.size == 1)
             return getVector(keyframes, keys.first())
 
-        if (frameSecond >= keys.last().toDouble())  // Если кадр после последнего
+        // Если кадр после последнего
+        if (frameSecond >= keys.last().toDouble())
             return getVector(keyframes, keys.last())
 
         // Остальные кадры

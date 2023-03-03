@@ -18,7 +18,7 @@ class RpSkull(
     private val itemStackFactory: ItemStackFactory,
     override var absoluteLocation: AbsolutePosRot,
     override var center: Vector3D,
-    override var offset: PosRot,
+    override var offset: Transform,
     uvConverterData: UvConverterData? = null,
     private val customModelData: Int
 ) : AbstractSkull(skinService, uvConverterData) {
@@ -34,7 +34,7 @@ class RpSkull(
         stand.update()
     }
 
-    override fun teleport(pose: PosRot, parent: AbsolutePosRot) {
+    override fun teleport(pose: Transform, parent: AbsolutePosRot) {
         val position = parent.position.add(parent.rotation.apply(pose.position.add(offset.position)))
         val rotation = parent.rotation.multiply(offset.rotation).multiply(pose.rotation)
         absoluteLocation = AbsolutePosRot(parent.world, position, rotation)

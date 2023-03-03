@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonSubTypes
 import com.fasterxml.jackson.annotation.JsonSubTypes.Type
 import com.fasterxml.jackson.annotation.JsonTypeInfo
 import org.apache.commons.geometry.euclidean.threed.Vector3D
-import ru.melonhell.animatronics2.core.minecraft.data.PosRot
+import ru.melonhell.animatronics2.core.minecraft.data.Transform
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "type")
 @JsonSubTypes(
@@ -16,5 +16,5 @@ import ru.melonhell.animatronics2.core.minecraft.data.PosRot
 )
 abstract class ModelConf(
     var center: Vector3D? = null,
-    var offset: PosRot? = null
+    var offset: Transform? = null
 )

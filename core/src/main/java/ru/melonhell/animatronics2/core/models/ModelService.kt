@@ -6,7 +6,7 @@ import ru.melonhell.animatronics2.core.CoreApi
 import ru.melonhell.animatronics2.core.config.ConfigService
 import ru.melonhell.animatronics2.core.config.data.models.ModelConf
 import ru.melonhell.animatronics2.core.minecraft.data.AbsolutePosRot
-import ru.melonhell.animatronics2.core.minecraft.data.PosRot
+import ru.melonhell.animatronics2.core.minecraft.data.Transform
 import ru.melonhell.animatronics2.core.models.factory.ModelFactory
 import java.io.File
 import javax.annotation.PostConstruct
@@ -44,7 +44,7 @@ class ModelService(
     fun createPart(
         conf: ModelConf,
         location: AbsolutePosRot,
-        offsetOverride: PosRot? = null,
+        offsetOverride: Transform? = null,
         centerOverride: Vector3D? = null
     ): Model {
         val factory = factories.find { it.type.isInstance(conf) }
@@ -58,7 +58,7 @@ class ModelService(
     fun createPart(
         id: String,
         location: AbsolutePosRot,
-        offsetOverride: PosRot? = null,
+        offsetOverride: Transform? = null,
         centerOverride: Vector3D? = null
     ): Model {
         val conf = parts[id] ?: throw RuntimeException("Парт с id $id не наден")

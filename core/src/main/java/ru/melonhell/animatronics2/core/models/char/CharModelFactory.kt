@@ -17,17 +17,17 @@ class CharModelFactory(
     fun createPlayer(location: AbsolutePosRot): CharModel {
         val charModel = CharModel(location)
         val typeDir = mainConfigService.data.test.playerModel
-        charModel.addPart("head", modelService.createPart("head", location), "bodyTop")
-        charModel.addPart("bodyBottom", modelService.createPart("$typeDir.bodyBottom", location))
-        charModel.addPart("bodyTop", modelService.createPart("$typeDir.bodyTop", location), "bodyBottom")
-        charModel.addPart("leftLegTop", modelService.createPart("$typeDir.leftLegTop", location))
-        charModel.addPart("leftLegBottom", modelService.createPart("$typeDir.leftLegBottom", location), "leftLegTop")
-        charModel.addPart("rightLegTop", modelService.createPart("$typeDir.rightLegTop", location))
-        charModel.addPart("rightLegBottom", modelService.createPart("$typeDir.rightLegBottom", location), "rightLegTop")
-        charModel.addPart("leftArmTop", modelService.createPart("$typeDir.leftArmTop", location), "bodyTop")
-        charModel.addPart("leftArmBottom", modelService.createPart("$typeDir.leftArmBottom", location), "leftArmTop")
-        charModel.addPart("rightArmTop", modelService.createPart("$typeDir.rightArmTop", location), "bodyTop")
-        charModel.addPart("rightArmBottom", modelService.createPart("$typeDir.rightArmBottom", location), "rightArmTop")
+        charModel.addPart("Head", modelService.createPart("head", location), "BodyTop")
+        charModel.addPart("BodyBottom", modelService.createPart("$typeDir.bodyBottom", location))
+        charModel.addPart("BodyTop", modelService.createPart("$typeDir.bodyTop", location), "BodyBottom")
+        charModel.addPart("LeftLegTop", modelService.createPart("$typeDir.leftLegTop", location))
+        charModel.addPart("LeftLegBottom", modelService.createPart("$typeDir.leftLegBottom", location), "LeftLegTop")
+        charModel.addPart("RightLegTop", modelService.createPart("$typeDir.rightLegTop", location))
+        charModel.addPart("RightLegBottom", modelService.createPart("$typeDir.rightLegBottom", location), "RightLegTop")
+        charModel.addPart("LeftArmTop", modelService.createPart("$typeDir.leftArmTop", location), "BodyTop")
+        charModel.addPart("LeftArmBottom", modelService.createPart("$typeDir.leftArmBottom", location), "LeftArmTop")
+        charModel.addPart("RightArmTop", modelService.createPart("$typeDir.rightArmTop", location), "BodyTop")
+        charModel.addPart("RightArmBottom", modelService.createPart("$typeDir.rightArmBottom", location), "RightArmTop")
         return charModel
     }
 }

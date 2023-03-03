@@ -1,7 +1,6 @@
 package ru.melonhell.animatronics2.core.models.char
 
 import ru.melonhell.animatronics2.core.minecraft.data.AbsolutePosRot
-import ru.melonhell.animatronics2.core.minecraft.data.PosRot
 import ru.melonhell.animatronics2.core.models.Model
 import ru.melonhell.animatronics2.core.models.SkinModel
 import ru.melonhell.animatronics2.core.scene.animation.Animation
@@ -9,7 +8,7 @@ import ru.melonhell.animatronics2.core.scene.animation.Pose
 import ru.melonhell.skinlib.skinImage.SkinImage
 
 class CharModel(
-    spawnLocation: AbsolutePosRot,
+    spawnLocation: AbsolutePosRot
 ) {
     private val parts: MutableMap<String, Model> = mutableMapOf()
     private val parents: MutableMap<String, String> = mutableMapOf()
@@ -38,12 +37,10 @@ class CharModel(
         if (updateInNextTick) {
             updateInNextTick = false
 
-            val charPosePosRot = (pose["char"] ?: PosRot())
-
             val charLocRot = AbsolutePosRot(
                 location.world,
-                location.position.add(location.rotation.apply(charPosePosRot.position)),
-                location.rotation.multiply(charPosePosRot.rotation)
+                location.position.add(location.rotation.apply(pose.charTransform.position)),
+                location.rotation.multiply(pose.charTransform.rotation)
             )
 
             val updated = mutableListOf<String>()
@@ -58,10 +55,10 @@ class CharModel(
     private fun recursivePartPoseUpdate(name: String, charLocRot: AbsolutePosRot, updated: MutableList<String>) {
         if (name in updated) return
         val part = parts[name] ?: return
-        val partPose = pose[name] ?: PosRot()
-        val parentName = parents[name] ?: "char"
-        val parent = parts[parentName]
-        if (parent != null) recursivePartPoseUpdate(parentName, charLocRot, updated)
+        val partPose = pose[name]
+        val parentName = parents[name]
+        val parent: Model? = if (parentName != null) parts[parentName] else null
+        if (parent != null && parentName != null) recursivePartPoseUpdate(parentName, charLocRot, updated)
         part.teleport(partPose, parent?.absoluteLocation ?: charLocRot)
         updated.add(name)
     }

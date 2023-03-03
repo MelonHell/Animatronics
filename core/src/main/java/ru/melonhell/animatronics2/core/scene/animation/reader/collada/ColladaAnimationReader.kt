@@ -5,7 +5,7 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.dataformat.xml.XmlMapper
 import com.fasterxml.jackson.module.kotlin.registerKotlinModule
 import org.apache.commons.geometry.euclidean.threed.AffineTransformMatrix3D
-import ru.melonhell.animatronics2.core.minecraft.data.PosRot
+import ru.melonhell.animatronics2.core.minecraft.data.Transform
 import ru.melonhell.animatronics2.core.scene.animation.Pose
 import ru.melonhell.animatronics2.core.scene.animation.reader.AnimationReader
 import ru.melonhell.animatronics2.core.utils.MathUtils.toQuaternionRotation
@@ -43,18 +43,18 @@ class ColladaAnimationReader(
             val rotation = matrix3D.toQuaternionRotation()
 //            println("anim name: ${animation["name"].asText()}")
             when (animation["name"].asText()) {
-                "SimplePlayer.arma" -> pose["char"] = PosRot(rotation = rotation)
-                "Head" -> pose["head"] = PosRot(rotation = rotation)
-                "Body" -> pose["bodyBottom"] = PosRot(rotation = rotation)
-                "Chest" -> pose["bodyTop"] = PosRot(rotation = rotation)
-                "Leg:Left:Upper" -> pose["leftLegTop"] = PosRot(rotation = rotation)
-                "Leg:Left:Lower" -> pose["leftLegBottom"] = PosRot(rotation = rotation)
-                "Leg:Right:Upper" -> pose["rightLegTop"] = PosRot(rotation = rotation)
-                "Leg:Right:Lower" -> pose["rightLegBottom"] = PosRot(rotation = rotation)
-                "Arm:Left:Upper" -> pose["leftArmTop"] = PosRot(rotation = rotation)
-                "Arm:Left:Lower" -> pose["leftArmBottom"] = PosRot(rotation = rotation)
-                "Arm:Right:Upper" -> pose["rightArmTop"] = PosRot(rotation = rotation)
-                "Arm:Right:Lower" -> pose["rightArmBottom"] = PosRot(rotation = rotation)
+                "SimplePlayer.arma" -> pose.charTransform = Transform(rotation = rotation)
+                "Head" -> pose["Head"] = Transform(rotation = rotation)
+                "Body" -> pose["BodyBottom"] = Transform(rotation = rotation)
+                "Chest" -> pose["BodyTop"] = Transform(rotation = rotation)
+                "Leg:Left:Upper" -> pose["LeftLegTop"] = Transform(rotation = rotation)
+                "Leg:Left:Lower" -> pose["LeftLegBottom"] = Transform(rotation = rotation)
+                "Leg:Right:Upper" -> pose["RightLegTop"] = Transform(rotation = rotation)
+                "Leg:Right:Lower" -> pose["RightLegBottom"] = Transform(rotation = rotation)
+                "Arm:Left:Upper" -> pose["LeftArmTop"] = Transform(rotation = rotation)
+                "Arm:Left:Lower" -> pose["LeftArmBottom"] = Transform(rotation = rotation)
+                "Arm:Right:Upper" -> pose["RightArmTop"] = Transform(rotation = rotation)
+                "Arm:Right:Lower" -> pose["RightArmBottom"] = Transform(rotation = rotation)
             }
 
         }

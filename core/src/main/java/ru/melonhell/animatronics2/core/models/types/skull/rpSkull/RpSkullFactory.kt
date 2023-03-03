@@ -5,7 +5,7 @@ import org.springframework.stereotype.Component
 import ru.melonhell.animatronics2.core.config.data.models.RpSkullConf
 import ru.melonhell.animatronics2.core.minecraft.data.AbsolutePosRot
 import ru.melonhell.animatronics2.core.minecraft.data.ItemStackFactory
-import ru.melonhell.animatronics2.core.minecraft.data.PosRot
+import ru.melonhell.animatronics2.core.minecraft.data.Transform
 import ru.melonhell.animatronics2.core.models.Model
 import ru.melonhell.animatronics2.core.models.ModelService
 import ru.melonhell.animatronics2.core.models.factory.AbstractModelFactory
@@ -22,7 +22,7 @@ class RpSkullFactory(
         modelService: ModelService,
         conf: RpSkullConf,
         location: AbsolutePosRot,
-        offset: PosRot?,
+        offset: Transform?,
         center: Vector3D?
     ): Model {
         return RpSkull(
@@ -31,7 +31,7 @@ class RpSkullFactory(
             itemStackFactory,
             location,
             center ?: conf.center ?: Vector3D.ZERO,
-            offset ?: conf.offset ?: PosRot(),
+            offset ?: conf.offset ?: Transform(),
             conf.uv,
             conf.customModelData
         )
