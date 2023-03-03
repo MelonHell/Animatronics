@@ -36,7 +36,7 @@ class BedrockAnimationReader(
         isCycle = animationSection.loop == "true"
     }
 
-    override fun getPoseAt(frameMillis: Int): Pose {
+    override fun getPoseAt(frameMillis: Long): Pose {
         val pose = Pose()
         val frameSecond = frameMillis / 1000.0
         for (bone in animationSection.bones) {

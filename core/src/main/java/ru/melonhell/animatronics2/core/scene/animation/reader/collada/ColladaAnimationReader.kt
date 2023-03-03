@@ -28,10 +28,10 @@ class ColladaAnimationReader(
         colladaPojo = mapper.readTree(file)
     }
 
-    override fun getPoseAt(millis: Int): Pose {
+    override fun getPoseAt(frameMillis: Long): Pose {
         val pose = Pose()
 
-        val i = (millis / 50).coerceAtMost(100)
+        val i = (frameMillis / 50).coerceAtMost(100).toInt()
 
         val libraryAnimations = colladaPojo["library_animations"]["animation"]
         libraryAnimations.elements().forEach { animation ->

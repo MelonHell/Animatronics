@@ -37,7 +37,7 @@ class MineImatorAnimationReader(
     override val duration: Int
         get() = frames * 1000 / tempo
 
-    override fun getPoseAt(frameMillis: Int): Pose {
+    override fun getPoseAt(frameMillis: Long): Pose {
         val pose = Pose()
         val frame = frameMillis * tempo / 1000.0
         for (timeline in miProjectJson.timelines) {

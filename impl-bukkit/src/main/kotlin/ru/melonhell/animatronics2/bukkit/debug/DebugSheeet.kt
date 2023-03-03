@@ -17,6 +17,7 @@ import ru.melonhell.animatronics2.core.scene.animation.Animation
 import ru.melonhell.animatronics2.core.scene.animation.reader.AnimationReaderFactory
 import ru.spliterash.springspigot.listener.SpigotListener
 import java.util.*
+import javax.annotation.PreDestroy
 
 @SpigotListener
 class DebugSheeet(
@@ -46,6 +47,7 @@ class DebugSheeet(
         }, 0, 1)
     }
 
+    @PreDestroy
     fun debugStop() {
         debugModel?.remove()
         debugTask?.cancel()

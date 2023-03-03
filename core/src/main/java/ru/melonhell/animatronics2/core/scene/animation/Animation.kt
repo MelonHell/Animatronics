@@ -1,16 +1,24 @@
 package ru.melonhell.animatronics2.core.scene.animation
 
 import ru.melonhell.animatronics2.core.scene.animation.reader.AnimationReader
+import java.lang.System.currentTimeMillis
 
 class Animation(
-    private val animationReader: AnimationReader,
-    private val frameTime: Int = 50
+    private val animationReader: AnimationReader
 ) : Iterable<Pose> {
     override fun iterator(): Iterator<Pose> = iterator {
-        do {
-            repeat(animationReader.duration / frameTime) {
-                yield(animationReader.getPoseAt(it * frameTime))
+        val startedAt = currentTimeMillis()
+        if (animationReader.isCycle) {
+            while (true) {
+                val frameMillis = currentTimeMillis() - startedAt
+                yield(animationReader.getPoseAt(frameMillis % animationReader.duration))
             }
-        } while (animationReader.isCycle)
+        } else {
+            while (true) {
+                val frameMillis = currentTimeMillis() - startedAt
+                if (frameMillis > animationReader.duration) break
+                yield(animationReader.getPoseAt(frameMillis))
+            }
+        }
     }
 }

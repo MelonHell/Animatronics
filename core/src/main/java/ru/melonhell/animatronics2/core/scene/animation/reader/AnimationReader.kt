@@ -6,5 +6,5 @@ interface AnimationReader {
     val duration: Int
     val isCycle: Boolean
 
-    fun getPoseAt(frameMillis: Int): Pose
+    fun getPoseAt(frameMillis: Long): Pose
 }
