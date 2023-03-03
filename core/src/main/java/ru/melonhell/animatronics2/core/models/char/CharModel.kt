@@ -8,12 +8,14 @@ import ru.melonhell.animatronics2.core.scene.animation.Pose
 import ru.melonhell.skinlib.skinImage.SkinImage
 
 class CharModel(
-    spawnLocation: AbsolutePosRot
+    spawnLocation: AbsolutePosRot,
+    private val charModelService: CharModelService,
 ) {
+    private var removed = false
     private val parts: MutableMap<String, Model> = mutableMapOf()
     private val parents: MutableMap<String, String> = mutableMapOf()
 
-    private var poseIterator: Iterator<Pose>? = null
+    var poseIterator: Iterator<Pose>? = null
     var location: AbsolutePosRot = spawnLocation
         set(value) {
             field = value
@@ -52,6 +54,12 @@ class CharModel(
         poseIterator = animation.iterator()
     }
 
+
+    fun resetPose() {
+        poseIterator = null
+        pose = Pose()
+    }
+
     private fun recursivePartPoseUpdate(name: String, charLocRot: AbsolutePosRot, updated: MutableList<String>) {
         if (name in updated) return
         val part = parts[name] ?: return
@@ -69,6 +77,9 @@ class CharModel(
     }
 
     fun remove() {
+        if (removed) return
+        removed = true
+        charModelService.remove(this)
         parts.values.forEach { it.remove() }
         parts.clear()
     }

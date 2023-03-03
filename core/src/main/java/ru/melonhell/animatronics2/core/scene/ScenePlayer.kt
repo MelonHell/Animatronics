@@ -42,7 +42,7 @@ class ScenePlayer(
     fun play() {
         val duration = customDuration ?: animationData.duration
         isPlaying = true
-        animationPlayers.forEach { it.play(duration) }
+        animationPlayers.forEach { it.play() }
         soundPlayers.forEach { it.play(location.world, location.position, duration) }
         CoroutineScope(Dispatchers.IO).launch {
             delay(duration.toLong() * 50)
@@ -53,7 +53,6 @@ class ScenePlayer(
     fun stop() {
         if (!isPlaying) return
         isPlaying = false
-        animationPlayers.forEach(Consumer { it.stop() })
         soundPlayers.forEach(Consumer { it.stop() })
         callback.run()
     }
