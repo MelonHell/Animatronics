@@ -13,6 +13,6 @@ class AnimationPlayer(
 ) {
     fun play() {
         model.location = location
-        model.setAnimation(Animation(animationReader))
+        model.animation = Animation(animationReader)
     }
 }

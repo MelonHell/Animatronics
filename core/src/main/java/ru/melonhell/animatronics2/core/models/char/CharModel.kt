@@ -15,7 +15,7 @@ class CharModel(
     private val parts: MutableMap<String, Model> = mutableMapOf()
     private val parents: MutableMap<String, String> = mutableMapOf()
 
-    var poseIterator: Iterator<Pose>? = null
+    var animation: Animation? = null
     var location: AbsolutePosRot = spawnLocation
         set(value) {
             field = value
@@ -31,10 +31,7 @@ class CharModel(
     private var updateInNextTick = true
 
     fun tick() {
-        val poseIter = poseIterator
-        if (poseIter?.hasNext() == true) {
-            pose = poseIter.next()
-        }
+        animation?.next()?.let { pose = it }
 
         if (updateInNextTick) {
             updateInNextTick = false
@@ -50,13 +47,8 @@ class CharModel(
         }
     }
 
-    fun setAnimation(animation: Animation) {
-        poseIterator = animation.iterator()
-    }
-
-
     fun resetPose() {
-        poseIterator = null
+        animation = null
         pose = Pose()
     }
 

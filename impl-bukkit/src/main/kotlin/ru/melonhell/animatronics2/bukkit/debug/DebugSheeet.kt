@@ -1,15 +1,10 @@
 package ru.melonhell.animatronics2.bukkit.debug
 
 import com.destroystokyo.paper.event.server.ServerTickEndEvent
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
 import org.bukkit.event.player.PlayerMoveEvent
-import org.bukkit.plugin.java.JavaPlugin
 import org.bukkit.scheduler.BukkitTask
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.absolutePosRot
 import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.absolutePosRotWithNoPitch
@@ -22,10 +17,11 @@ import ru.melonhell.animatronics2.core.scene.animation.Animation
 import ru.melonhell.animatronics2.core.scene.animation.reader.AnimationReaderFactory
 import ru.spliterash.springspigot.listener.SpigotListener
 import javax.annotation.PreDestroy
+import kotlin.math.pow
+import kotlin.math.sqrt
 
 @SpigotListener
 class DebugSheeet(
-    private val javaPlugin: JavaPlugin,
     private val charModelService: CharModelService,
     private val animationReaderFactory: AnimationReaderFactory,
     private val animationDataService: AnimationDataService
@@ -34,33 +30,35 @@ class DebugSheeet(
     var debuger: Player? = null
     var debugTask: BukkitTask? = null
 
-    var currentSpeedSqr = 0.0
+    var currentSpeed = 0.0
 
     val walkAnimData = animationDataService.getAnimationData("debug.walk")
-    val walkAnim = Animation(animationReaderFactory.newAnimationReader(walkAnimData.animations.first(), walkAnimData.directory)).iterator()
+    val walkAnim =
+        Animation(animationReaderFactory.newAnimationReader(walkAnimData.animations.first(), walkAnimData.directory))
 
     val runAnimData = animationDataService.getAnimationData("debug.run")
-    val runAnim = Animation(animationReaderFactory.newAnimationReader(runAnimData.animations.first(), runAnimData.directory)).iterator()
+    val runAnim =
+        Animation(animationReaderFactory.newAnimationReader(runAnimData.animations.first(), runAnimData.directory))
 
     @EventHandler
     fun onMove(event: PlayerMoveEvent) {
-        currentSpeedSqr = event.from.distanceSquared(event.to)
+        if (event.player == debuger && event.hasChangedPosition()) {
+            currentSpeed = sqrt((event.from.x - event.to.x).pow(2) + (event.from.z - event.to.z).pow(2))
+        }
     }
 
     @EventHandler
     fun onTickEnd(event: ServerTickEndEvent) {
         debuger?.absolutePosRotWithNoPitch()?.let { debugModel?.location = it }
-        if (currentSpeedSqr > 0.07) {
-            debugModel?.poseIterator = runAnim
-        } else if (currentSpeedSqr > 0.04) {
-            debugModel?.poseIterator = walkAnim
-        } else {
+
+        if (currentSpeed < 0.1) {
             debugModel?.resetPose()
+        } else {
+            debugModel?.animation = runAnim
+            debugModel?.animation?.speed = currentSpeed * 3
         }
 
-        currentSpeedSqr = 0.0
-
-        CoroutineScope(Dispatchers.IO).launch { debugModel?.tick() }
+        currentSpeed = 0.0
     }
 
     fun debugStart(player: Player) {
@@ -85,6 +83,6 @@ class DebugSheeet(
             animationConf.animations.first(),
             animationConf.directory
         )
-        debugModel?.setAnimation(Animation(reader))
+        debugModel?.animation = Animation(reader)
     }
 }
