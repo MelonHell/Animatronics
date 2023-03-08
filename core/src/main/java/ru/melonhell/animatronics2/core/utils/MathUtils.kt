@@ -3,23 +3,38 @@ package ru.melonhell.animatronics2.core.utils
 import org.apache.commons.geometry.euclidean.threed.AffineTransformMatrix3D
 import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
+import ru.melonhell.animatronics2.core.minecraft.data.Transform
+import ru.melonhell.animatronics2.core.scene.animation.pose.MutablePose
+import ru.melonhell.animatronics2.core.scene.animation.pose.Pose
 import kotlin.math.sqrt
 
 object MathUtils {
     // найти точку на отрезке от x1 до x2 со значением value
     @JvmStatic
-    fun lerp(x1: Double, x2: Double, value: Double): Double {
-        return x1 + (x2 - x1) * value
-    }
+    fun lerp(x1: Double, x2: Double, value: Double) = x1 + (x2 - x1) * value
 
     // то же самое для векторов
     @JvmStatic
-    fun lerp(vector1: Vector3D, vector2: Vector3D, value: Double): Vector3D {
-        return Vector3D.of(
-            lerp(vector1.x, vector2.x, value),
-            lerp(vector1.y, vector2.y, value),
-            lerp(vector1.z, vector2.z, value)
-        )
+    fun lerp(vector1: Vector3D, vector2: Vector3D, value: Double) = Vector3D.of(
+        lerp(vector1.x, vector2.x, value),
+        lerp(vector1.y, vector2.y, value),
+        lerp(vector1.z, vector2.z, value)
+    )
+
+    fun lerp(q1: QuaternionRotation, q2: QuaternionRotation, value: Double) =
+        q1.slerp(q2).apply(value)
+
+    @JvmStatic
+    fun lerp(t1: Transform, t2: Transform, value: Double) =
+        Transform(lerp(t1.position, t2.position, value), lerp(t1.rotation, t2.rotation, value))
+
+    @JvmStatic
+    fun lerp(p1: Pose, p2: Pose, value: Double): Pose {
+        val pose = MutablePose(lerp(p1.charTransform, p2.charTransform, value))
+        (p1.parts + p2.parts).forEach {
+            pose[it] = lerp(p1[it], p2[it], value)
+        }
+        return pose
     }
 
     fun AffineTransformMatrix3D.toQuaternionRotation(): QuaternionRotation {

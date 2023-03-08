@@ -3,8 +3,9 @@ package ru.melonhell.animatronics2.core.models.char
 import ru.melonhell.animatronics2.core.minecraft.data.AbsolutePosRot
 import ru.melonhell.animatronics2.core.models.Model
 import ru.melonhell.animatronics2.core.models.SkinModel
-import ru.melonhell.animatronics2.core.scene.animation.Animation
-import ru.melonhell.animatronics2.core.scene.animation.Pose
+import ru.melonhell.animatronics2.core.scene.animation.controller.Animation
+import ru.melonhell.animatronics2.core.scene.animation.pose.EmptyPose
+import ru.melonhell.animatronics2.core.scene.animation.pose.Pose
 import ru.melonhell.skinlib.skinImage.SkinImage
 
 class CharModel(
@@ -22,7 +23,7 @@ class CharModel(
             updateInNextTick = true
         }
 
-    private var pose: Pose = Pose()
+    private var pose: Pose = EmptyPose
         set(value) {
             field = value
             updateInNextTick = true
@@ -49,7 +50,7 @@ class CharModel(
 
     fun resetPose() {
         animation = null
-        pose = Pose()
+        pose = EmptyPose
     }
 
     private fun recursivePartPoseUpdate(name: String, charLocRot: AbsolutePosRot, updated: MutableList<String>) {

@@ -13,7 +13,8 @@ import ru.melonhell.animatronics2.core.config.data.animation.AnimationConf
 import ru.melonhell.animatronics2.core.config.someShit.AnimationDataService
 import ru.melonhell.animatronics2.core.models.char.CharModel
 import ru.melonhell.animatronics2.core.models.char.CharModelService
-import ru.melonhell.animatronics2.core.scene.animation.Animation
+import ru.melonhell.animatronics2.core.scene.animation.controller.PlayerAnimation
+import ru.melonhell.animatronics2.core.scene.animation.controller.SimpleAnimation
 import ru.melonhell.animatronics2.core.scene.animation.reader.AnimationReaderFactory
 import ru.spliterash.springspigot.listener.SpigotListener
 import javax.annotation.PreDestroy
@@ -32,13 +33,13 @@ class DebugSheeet(
 
     var currentSpeed = 0.0
 
-    val walkAnimData = animationDataService.getAnimationData("debug.walk")
-    val walkAnim =
-        Animation(animationReaderFactory.newAnimationReader(walkAnimData.animations.first(), walkAnimData.directory))
+    val walkAnim = animationDataService.getAnimationData("debug.run").let {
+        SimpleAnimation(animationReaderFactory.newAnimationReader(it.animations.first(), it.directory))
+    }
 
-    val runAnimData = animationDataService.getAnimationData("debug.run")
-    val runAnim =
-        Animation(animationReaderFactory.newAnimationReader(runAnimData.animations.first(), runAnimData.directory))
+    val playerAnim = PlayerAnimation(
+        walkAnim
+    )
 
     @EventHandler
     fun onMove(event: PlayerMoveEvent) {
@@ -52,10 +53,9 @@ class DebugSheeet(
         debuger?.absolutePosRotWithNoPitch()?.let { debugModel?.location = it }
 
         if (currentSpeed < 0.1) {
-            debugModel?.resetPose()
+            playerAnim.idle()
         } else {
-            debugModel?.animation = runAnim
-            debugModel?.animation?.speed = currentSpeed * 3
+            playerAnim.walk(currentSpeed * 3)
         }
 
         currentSpeed = 0.0
@@ -65,6 +65,7 @@ class DebugSheeet(
         if (debuger != null || debugModel != null) debugStop()
         debuger = player
         debugModel = charModelService.createPlayer(player.location.absolutePosRot()).apply {
+            animation = playerAnim
             skin = player.getSkinImage()
         }
     }
@@ -83,6 +84,6 @@ class DebugSheeet(
             animationConf.animations.first(),
             animationConf.directory
         )
-        debugModel?.animation = Animation(reader)
+        debugModel?.animation = SimpleAnimation(reader)
     }
 }

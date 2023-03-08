@@ -2,7 +2,7 @@ package ru.melonhell.animatronics2.core.scene.animation.player
 
 import ru.melonhell.animatronics2.core.minecraft.data.AbsolutePosRot
 import ru.melonhell.animatronics2.core.models.char.CharModel
-import ru.melonhell.animatronics2.core.scene.animation.Animation
+import ru.melonhell.animatronics2.core.scene.animation.controller.SimpleAnimation
 import ru.melonhell.animatronics2.core.scene.animation.reader.AnimationReader
 
 @Deprecated("уже ненужон, щас чисто как затычка")
@@ -13,6 +13,6 @@ class AnimationPlayer(
 ) {
     fun play() {
         model.location = location
-        model.animation = Animation(animationReader)
+        model.animation = SimpleAnimation(animationReader)
     }
 }
