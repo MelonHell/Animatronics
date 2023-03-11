@@ -5,11 +5,11 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.dataformat.xml.XmlMapper
 import com.fasterxml.jackson.module.kotlin.registerKotlinModule
 import org.apache.commons.geometry.euclidean.threed.AffineTransformMatrix3D
-import ru.melonhell.animatronics2.core.minecraft.data.Transform
+import ru.melonhell.animatronics2.core.utils.data.Transform
 import ru.melonhell.animatronics2.core.scene.animation.pose.MutablePose
 import ru.melonhell.animatronics2.core.scene.animation.pose.Pose
 import ru.melonhell.animatronics2.core.scene.animation.reader.AnimationReader
-import ru.melonhell.animatronics2.core.utils.MathUtils.toQuaternionRotation
+import ru.melonhell.animatronics2.core.utils.stat.MathUtils.toQuaternionRotation
 import java.io.File
 
 class ColladaAnimationReader(

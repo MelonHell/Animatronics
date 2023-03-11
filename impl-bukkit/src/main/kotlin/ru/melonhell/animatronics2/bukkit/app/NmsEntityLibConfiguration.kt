@@ -12,4 +12,4 @@ import ru.spliterash.springspigot.annotations.importSpringSpigotBeans.ImportSpri
     plugin = NmsEntityLibPlugin::class,
     beans = [NmsEntityLib::class]
 )
-open class NmsEntityLibConfiguration
+class NmsEntityLibConfiguration

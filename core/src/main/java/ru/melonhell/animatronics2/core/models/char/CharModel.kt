@@ -1,6 +1,7 @@
 package ru.melonhell.animatronics2.core.models.char
 
-import ru.melonhell.animatronics2.core.minecraft.data.AbsolutePosRot
+import ru.melonhell.animatronics2.core.utils.data.Transform
+import ru.melonhell.animatronics2.core.utils.wrappers.WorldWrapper
 import ru.melonhell.animatronics2.core.models.Model
 import ru.melonhell.animatronics2.core.models.SkinModel
 import ru.melonhell.animatronics2.core.scene.animation.controller.Animation
@@ -9,15 +10,16 @@ import ru.melonhell.animatronics2.core.scene.animation.pose.Pose
 import ru.melonhell.skinlib.skinImage.SkinImage
 
 class CharModel(
-    spawnLocation: AbsolutePosRot,
+    private val world: WorldWrapper,
+    spawnLocation: Transform,
     private val charModelService: CharModelService,
 ) {
     private var removed = false
-    private val parts: MutableMap<String, Model> = mutableMapOf()
-    private val parents: MutableMap<String, String> = mutableMapOf()
+    private val parts: MutableMap<String, Model> = hashMapOf()
+    private val parents: MutableMap<String, String> = hashMapOf()
 
     var animation: Animation? = null
-    var location: AbsolutePosRot = spawnLocation
+    var location: Transform = spawnLocation
         set(value) {
             field = value
             updateInNextTick = true
@@ -37,8 +39,7 @@ class CharModel(
         if (updateInNextTick) {
             updateInNextTick = false
 
-            val charLocRot = AbsolutePosRot(
-                location.world,
+            val charLocRot = Transform(
                 location.position.add(location.rotation.apply(pose.charTransform.position)),
                 location.rotation.multiply(pose.charTransform.rotation)
             )
@@ -53,14 +54,14 @@ class CharModel(
         pose = EmptyPose
     }
 
-    private fun recursivePartPoseUpdate(name: String, charLocRot: AbsolutePosRot, updated: MutableList<String>) {
+    private fun recursivePartPoseUpdate(name: String, charLocRot: Transform, updated: MutableList<String>) {
         if (name in updated) return
         val part = parts[name] ?: return
         val partPose = pose[name]
         val parentName = parents[name]
         val parent: Model? = if (parentName != null) parts[parentName] else null
         if (parent != null && parentName != null) recursivePartPoseUpdate(parentName, charLocRot, updated)
-        part.teleport(partPose, parent?.absoluteLocation ?: charLocRot)
+        part.teleport(partPose, parent?.position ?: charLocRot)
         updated.add(name)
     }
 

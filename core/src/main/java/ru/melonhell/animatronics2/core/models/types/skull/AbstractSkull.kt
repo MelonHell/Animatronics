@@ -6,8 +6,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import ru.melonhell.animatronics2.core.models.SkinModel
 import ru.melonhell.animatronics2.core.models.stand.ModelStand
-import ru.melonhell.animatronics2.core.skin.uv.UvConverterData
-import ru.melonhell.animatronics2.core.skin.uv.UvSkinImage
+import ru.melonhell.animatronics2.core.skinLib.uv.UvConverterData
+import ru.melonhell.animatronics2.core.skinLib.uv.UvSkinImage
 import ru.melonhell.skinlib.SkinService
 import ru.melonhell.skinlib.skinImage.SkinImage
 

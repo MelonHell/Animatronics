@@ -4,15 +4,15 @@ import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.apache.commons.geometry.euclidean.threed.rotation.AxisReferenceFrame
 import org.apache.commons.geometry.euclidean.threed.rotation.AxisSequence
 import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
-import ru.melonhell.animatronics2.core.minecraft.data.AbsolutePosRot
-import ru.melonhell.animatronics2.core.minecraft.data.ItemStackFactory
-import ru.melonhell.animatronics2.core.minecraft.data.StandPos
-import ru.melonhell.animatronics2.core.minecraft.data.Transform
+import ru.melonhell.animatronics2.core.utils.data.StandPos
+import ru.melonhell.animatronics2.core.utils.data.Transform
+import ru.melonhell.animatronics2.core.utils.tools.ItemStackFactory
+import ru.melonhell.animatronics2.core.utils.wrappers.WorldWrapper
 import ru.melonhell.animatronics2.core.models.stand.ModelStand
 import ru.melonhell.animatronics2.core.models.stand.ModelStandFactory
 import ru.melonhell.animatronics2.core.models.types.skull.AbstractSkull
-import ru.melonhell.animatronics2.core.skin.uv.UvConverterData
-import ru.melonhell.animatronics2.core.utils.MinecraftConsts
+import ru.melonhell.animatronics2.core.skinLib.uv.UvConverterData
+import ru.melonhell.animatronics2.core.utils.stat.MinecraftConsts
 import ru.melonhell.skinlib.SkinService
 import kotlin.math.*
 
@@ -22,7 +22,8 @@ class MiniSkull(
     modelStandFactory: ModelStandFactory,
     skinService: SkinService,
     private val itemStackFactory: ItemStackFactory,
-    override var absoluteLocation: AbsolutePosRot,
+    override val world: WorldWrapper,
+    override var position: Transform,
     override var center: Vector3D,
     override var offset: Transform,
     uvConverterData: UvConverterData? = null,
@@ -33,10 +34,10 @@ class MiniSkull(
     private val standRightArmAxisPosition = MinecraftConsts.getStandRightArmAxisPosition(small)
     private val miniSkullMagicNumber = MinecraftConsts.getMiniSkullMagicNumber(small)
 
-    private var standPos: StandPos = generatePos(absoluteLocation.rotation)
+    private var standPos: StandPos = generatePos(position.rotation)
 
     init {
-        stand = modelStandFactory.create(standPos.getNewLocation(absoluteLocation))
+        stand = modelStandFactory.create(world, standPos.getNewLocation(position.position))
         stand.small = this@MiniSkull.small
         stand.rightArmPose = standPos.rotation
         stand.rightHandItem = itemStackFactory.createHead()
@@ -44,13 +45,13 @@ class MiniSkull(
     }
 
 
-    override fun teleport(pose: Transform, parent: AbsolutePosRot) {
+    override fun teleport(pose: Transform, parent: Transform) {
         val position = parent.position.add(parent.rotation.apply(pose.position.add(offset.position)))
         val rotation = parent.rotation.multiply(offset.rotation).multiply(pose.rotation)
-        if (rotation != absoluteLocation.rotation) standPos = generatePos(rotation)
-        absoluteLocation = AbsolutePosRot(parent.world, position, rotation)
+        if (rotation != this.position.rotation) standPos = generatePos(rotation)
+        this.position = Transform(position, rotation)
         stand.rightArmPose = standPos.rotation
-        stand.location = standPos.getNewLocation(position.add(rotation.apply(center.multiply(-1.0))), parent.world)
+        stand.location = standPos.getNewLocation(position.add(rotation.apply(center.multiply(-1.0))))
         stand.update()
     }
 

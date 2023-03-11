@@ -4,15 +4,15 @@ import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.apache.commons.geometry.euclidean.threed.rotation.AxisReferenceFrame
 import org.apache.commons.geometry.euclidean.threed.rotation.AxisSequence
 import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
-import ru.melonhell.animatronics2.core.minecraft.data.AbsolutePosRot
-import ru.melonhell.animatronics2.core.minecraft.data.ItemStackFactory
-import ru.melonhell.animatronics2.core.minecraft.data.StandPos
-import ru.melonhell.animatronics2.core.minecraft.data.Transform
+import ru.melonhell.animatronics2.core.utils.data.StandPos
+import ru.melonhell.animatronics2.core.utils.data.Transform
+import ru.melonhell.animatronics2.core.utils.tools.ItemStackFactory
+import ru.melonhell.animatronics2.core.utils.wrappers.WorldWrapper
 import ru.melonhell.animatronics2.core.models.stand.ModelStand
 import ru.melonhell.animatronics2.core.models.stand.ModelStandFactory
 import ru.melonhell.animatronics2.core.models.types.skull.AbstractSkull
-import ru.melonhell.animatronics2.core.skin.uv.UvConverterData
-import ru.melonhell.animatronics2.core.utils.MinecraftConsts
+import ru.melonhell.animatronics2.core.skinLib.uv.UvConverterData
+import ru.melonhell.animatronics2.core.utils.stat.MinecraftConsts
 import ru.melonhell.skinlib.SkinService
 
 // Большая ~ 0.6 блока
@@ -21,7 +21,8 @@ class HeadSkull(
     modelStandFactory: ModelStandFactory,
     skinService: SkinService,
     private val itemStackFactory: ItemStackFactory,
-    override var absoluteLocation: AbsolutePosRot,
+    override val world: WorldWrapper,
+    override var position: Transform,
     override var center: Vector3D,
     override var offset: Transform,
     uvConverterData: UvConverterData? = null,
@@ -32,21 +33,21 @@ class HeadSkull(
     private val standHeadAxisPosition = MinecraftConsts.getStandHeadAxisPosition(small)
 
     init {
-        val standPos = generatePos(absoluteLocation.rotation)
-        stand = modelStandFactory.create(standPos.getNewLocation(absoluteLocation))
+        val standPos = generatePos(position.rotation)
+        stand = modelStandFactory.create(world, standPos.getNewLocation(position.position))
         stand.small = small
         stand.headPose = standPos.rotation
         stand.headItem = itemStackFactory.createHead()
         stand.update()
     }
 
-    override fun teleport(pose: Transform, parent: AbsolutePosRot) {
+    override fun teleport(pose: Transform, parent: Transform) {
         val position = parent.position.add(parent.rotation.apply(pose.position.add(offset.position)))
         val rotation = parent.rotation.multiply(offset.rotation).multiply(pose.rotation)
-        absoluteLocation = AbsolutePosRot(parent.world, position, rotation)
-        val standPos = generatePos(absoluteLocation.rotation)
+        this.position = Transform(position, rotation)
+        val standPos = generatePos(this.position.rotation)
         stand.headPose = standPos.rotation
-        stand.location = standPos.getNewLocation(position.add(rotation.apply(center.multiply(-1.0))), parent.world)
+        stand.location = standPos.getNewLocation(position.add(rotation.apply(center.multiply(-1.0))))
         stand.update()
     }
 

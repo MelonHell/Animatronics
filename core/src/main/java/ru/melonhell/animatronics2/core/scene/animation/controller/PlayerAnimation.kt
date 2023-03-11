@@ -2,7 +2,7 @@ package ru.melonhell.animatronics2.core.scene.animation.controller
 
 import ru.melonhell.animatronics2.core.scene.animation.pose.EmptyPose
 import ru.melonhell.animatronics2.core.scene.animation.pose.Pose
-import ru.melonhell.animatronics2.core.utils.MathUtils
+import ru.melonhell.animatronics2.core.utils.stat.MathUtils
 
 class PlayerAnimation(
     private val walkAnimation: SimpleAnimation

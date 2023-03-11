@@ -6,9 +6,10 @@ import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
 import org.bukkit.event.player.PlayerMoveEvent
 import org.bukkit.scheduler.BukkitTask
-import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.absolutePosRot
-import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.absolutePosRotWithNoPitch
-import ru.melonhell.animatronics2.bukkit.utils.SkinUtils.getSkinImage
+import ru.melonhell.animatronics2.bukkit.utils.wrappers.BukkitWorldWrapper.Companion.wrap
+import ru.melonhell.animatronics2.bukkit.utils.stat.BukkitConvertUtils.transform
+import ru.melonhell.animatronics2.bukkit.utils.stat.BukkitConvertUtils.transformWithNoPitch
+import ru.melonhell.animatronics2.bukkit.utils.stat.SkinUtils.getSkinImage
 import ru.melonhell.animatronics2.core.config.data.animation.AnimationConf
 import ru.melonhell.animatronics2.core.config.someShit.AnimationDataService
 import ru.melonhell.animatronics2.core.models.char.CharModel
@@ -50,7 +51,7 @@ class DebugSheeet(
 
     @EventHandler
     fun onTickEnd(event: ServerTickEndEvent) {
-        debuger?.absolutePosRotWithNoPitch()?.let { debugModel?.location = it }
+        debuger?.transformWithNoPitch()?.let { debugModel?.location = it }
 
         if (currentSpeed < 0.1) {
             playerAnim.idle()
@@ -64,7 +65,7 @@ class DebugSheeet(
     fun debugStart(player: Player) {
         if (debuger != null || debugModel != null) debugStop()
         debuger = player
-        debugModel = charModelService.createPlayer(player.location.absolutePosRot()).apply {
+        debugModel = charModelService.createPlayer(player.world.wrap(), player.location.transform()).apply {
             animation = playerAnim
             skin = player.getSkinImage()
         }

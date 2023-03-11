@@ -2,11 +2,11 @@ package ru.melonhell.animatronics2.core.models
 
 import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.springframework.stereotype.Component
-import ru.melonhell.animatronics2.core.CoreApi
+import ru.melonhell.animatronics2.core.utils.tools.CoreApi
 import ru.melonhell.animatronics2.core.config.ConfigService
 import ru.melonhell.animatronics2.core.config.data.models.ModelConf
-import ru.melonhell.animatronics2.core.minecraft.data.AbsolutePosRot
-import ru.melonhell.animatronics2.core.minecraft.data.Transform
+import ru.melonhell.animatronics2.core.utils.data.Transform
+import ru.melonhell.animatronics2.core.utils.wrappers.WorldWrapper
 import ru.melonhell.animatronics2.core.models.factory.ModelFactory
 import java.io.File
 import javax.annotation.PostConstruct
@@ -43,7 +43,8 @@ class ModelService(
     @Suppress("UNCHECKED_CAST")
     fun createPart(
         conf: ModelConf,
-        location: AbsolutePosRot,
+        world: WorldWrapper,
+        location: Transform,
         offsetOverride: Transform? = null,
         centerOverride: Vector3D? = null
     ): Model {
@@ -51,17 +52,18 @@ class ModelService(
                 as ModelFactory<ModelConf>?
             ?: throw RuntimeException("Фабрика для конфигурации ${conf.javaClass.name} не надена")
 
-        return factory.create(this, conf, location, offsetOverride, centerOverride)
+        return factory.create(this, conf, world, location, offsetOverride, centerOverride)
     }
 
 
     fun createPart(
         id: String,
-        location: AbsolutePosRot,
+        world: WorldWrapper,
+        location: Transform,
         offsetOverride: Transform? = null,
         centerOverride: Vector3D? = null
     ): Model {
         val conf = parts[id] ?: throw RuntimeException("Парт с id $id не наден")
-        return createPart(conf, location, offsetOverride, centerOverride)
+        return createPart(conf, world, location, offsetOverride, centerOverride)
     }
 }

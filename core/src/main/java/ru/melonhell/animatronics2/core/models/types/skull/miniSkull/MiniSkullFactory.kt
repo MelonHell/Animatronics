@@ -4,9 +4,9 @@ import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.springframework.stereotype.Component
 import ru.melonhell.animatronics2.core.config.data.models.MiniSkullConf
 import ru.melonhell.animatronics2.core.config.someShit.MainConfigService
-import ru.melonhell.animatronics2.core.minecraft.data.AbsolutePosRot
-import ru.melonhell.animatronics2.core.minecraft.data.ItemStackFactory
-import ru.melonhell.animatronics2.core.minecraft.data.Transform
+import ru.melonhell.animatronics2.core.utils.data.Transform
+import ru.melonhell.animatronics2.core.utils.tools.ItemStackFactory
+import ru.melonhell.animatronics2.core.utils.wrappers.WorldWrapper
 import ru.melonhell.animatronics2.core.models.Model
 import ru.melonhell.animatronics2.core.models.ModelService
 import ru.melonhell.animatronics2.core.models.factory.AbstractModelFactory
@@ -24,7 +24,8 @@ class MiniSkullFactory(
     override fun create(
         modelService: ModelService,
         conf: MiniSkullConf,
-        location: AbsolutePosRot,
+        world: WorldWrapper,
+        location: Transform,
         offset: Transform?,
         center: Vector3D?
     ): Model {
@@ -37,6 +38,7 @@ class MiniSkullFactory(
                 modelStandService.getFactory(),
                 skinService,
                 itemStackFactory,
+                world,
                 location,
                 center ?: conf.center ?: Vector3D.ZERO,
                 offset ?: conf.offset ?: Transform(),
@@ -47,6 +49,7 @@ class MiniSkullFactory(
             modelStandService.getFactory(),
             skinService,
             itemStackFactory,
+            world,
             location,
             center ?: conf.center ?: Vector3D.ZERO,
             offset ?: conf.offset ?: Transform(),

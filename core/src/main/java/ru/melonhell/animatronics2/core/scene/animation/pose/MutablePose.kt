@@ -1,6 +1,6 @@
 package ru.melonhell.animatronics2.core.scene.animation.pose
 
-import ru.melonhell.animatronics2.core.minecraft.data.Transform
+import ru.melonhell.animatronics2.core.utils.data.Transform
 
 class MutablePose(
     override var charTransform: Transform = Transform(),

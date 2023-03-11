@@ -8,7 +8,7 @@ import org.apache.commons.geometry.euclidean.threed.rotation.AxisSequence
 import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
 import org.springframework.stereotype.Component
 import ru.melonhell.animatronics2.core.config.JacksonSerializer
-import ru.melonhell.animatronics2.core.minecraft.data.Transform
+import ru.melonhell.animatronics2.core.utils.data.Transform
 
 @Component
 class PosRotSerializer : JacksonSerializer<Transform>(Transform::class.java) {

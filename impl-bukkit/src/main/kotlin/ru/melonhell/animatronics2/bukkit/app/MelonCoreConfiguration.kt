@@ -16,4 +16,4 @@ import ru.spliterash.springspigot.annotations.importSpringSpigotBeans.ImportSpri
     plugin = MelonCorePlugin::class,
     beans = [EntityLibService::class, BukkitEntityFactory::class, CitizensEntityFactory::class, PacketEntityFactory::class, PacketWrapperService::class]
 )
-open class MelonCoreConfiguration
+class MelonCoreConfiguration

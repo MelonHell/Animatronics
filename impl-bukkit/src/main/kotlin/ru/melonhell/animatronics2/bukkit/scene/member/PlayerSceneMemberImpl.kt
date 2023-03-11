@@ -3,9 +3,11 @@ package ru.melonhell.animatronics2.bukkit.scene.member
 import org.bukkit.Location
 import org.bukkit.entity.Player
 import ru.melonhell.animatronics2.bukkit.camera.CameraService
-import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.bukkitLocation
-import ru.melonhell.animatronics2.bukkit.utils.SkinUtils.getSkinImage
-import ru.melonhell.animatronics2.core.minecraft.data.AbsolutePosRot
+import ru.melonhell.animatronics2.bukkit.utils.wrappers.BukkitWorldWrapper.Companion.unwrap
+import ru.melonhell.animatronics2.bukkit.utils.stat.BukkitConvertUtils.bukkitLocation
+import ru.melonhell.animatronics2.bukkit.utils.stat.SkinUtils.getSkinImage
+import ru.melonhell.animatronics2.core.utils.data.Transform
+import ru.melonhell.animatronics2.core.utils.wrappers.WorldWrapper
 import ru.melonhell.animatronics2.core.scene.member.PlayerSceneMember
 import ru.melonhell.skinlib.skinImage.SkinImage
 
@@ -23,8 +25,8 @@ class PlayerSceneMemberImpl(
 
     override fun canStart(): Boolean = !cameraService.contains(player)
 
-    override fun onStart(location: AbsolutePosRot) {
-        val bukkitLocation = location.bukkitLocation()
+    override fun onStart(world: WorldWrapper, location: Transform) {
+        val bukkitLocation = location.bukkitLocation(world.unwrap())
         exitLocation = bukkitLocation
         val camera = cameraService.createCamera(player) {
             bukkitLocation

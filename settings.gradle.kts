@@ -9,5 +9,6 @@ rootProject.name = "Animatronics2"
 
 include(
     "core",
-    "impl-bukkit"
+    "impl-bukkit",
+    "impl-minestom"
 )

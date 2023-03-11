@@ -4,8 +4,9 @@ import net.md_5.bungee.api.ChatColor
 import org.bukkit.Sound
 import org.bukkit.entity.Player
 import org.springframework.stereotype.Component
+import ru.melonhell.animatronics2.bukkit.utils.wrappers.BukkitWorldWrapper.Companion.wrap
 import ru.melonhell.animatronics2.bukkit.legacy.TwoPlayerAnimation
-import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.absolutePosRotWithNoPitch
+import ru.melonhell.animatronics2.bukkit.utils.stat.BukkitConvertUtils.transformWithNoPitch
 import ru.melonhell.animatronics2.core.config.data.requests.MessageConf
 import ru.melonhell.animatronics2.core.config.data.requests.RequestMessageConf
 
@@ -37,12 +38,12 @@ class AnimationRequestSender(
         actions[Trigger.SLOT_1] = Runnable {
             stopTitle(playerFrom)
             playerFrom.playSound(playerFrom.location, Sound.UI_BUTTON_CLICK, 0.25f, 1.0f)
-            twoPlayerAnimation.play(playerFrom, playerTo, playerFrom.absolutePosRotWithNoPitch(), animName)
+            twoPlayerAnimation.play(playerFrom, playerTo, playerFrom.world.wrap(), playerFrom.transformWithNoPitch(), animName)
         }
         actions[Trigger.SLOT_2] = Runnable {
             stopTitle(playerFrom)
             playerFrom.playSound(playerFrom.location, Sound.UI_BUTTON_CLICK, 0.25f, 1.0f)
-            twoPlayerAnimation.play(playerTo, playerFrom, playerFrom.absolutePosRotWithNoPitch(), animName)
+            twoPlayerAnimation.play(playerTo, playerFrom, playerFrom.world.wrap(), playerFrom.transformWithNoPitch(), animName)
         }
         keyRequest.send(playerFrom, actions, 220)
     }

@@ -5,7 +5,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import ru.melonhell.animatronics2.core.config.data.animation.AnimationConf
-import ru.melonhell.animatronics2.core.minecraft.data.AbsolutePosRot
+import ru.melonhell.animatronics2.core.utils.data.Transform
+import ru.melonhell.animatronics2.core.utils.wrappers.WorldWrapper
 import ru.melonhell.animatronics2.core.models.char.CharModel
 import ru.melonhell.animatronics2.core.scene.animation.player.AnimationPlayer
 import ru.melonhell.animatronics2.core.scene.animation.reader.AnimationReaderFactory
@@ -17,7 +18,8 @@ import kotlin.math.min
 class ScenePlayer(
     private val animationData: AnimationConf,
     models: List<CharModel>,
-    val location: AbsolutePosRot,
+    val world: WorldWrapper,
+    val location: Transform,
     animationReaderFactory: AnimationReaderFactory,
     soundPlayerFactory: SoundPlayerFactory
 ) {
@@ -43,7 +45,7 @@ class ScenePlayer(
         val duration = customDuration ?: animationData.duration
         isPlaying = true
         animationPlayers.forEach { it.play() }
-        soundPlayers.forEach { it.play(location.world, location.position, duration) }
+        soundPlayers.forEach { it.play(world, location.position, duration) }
         CoroutineScope(Dispatchers.IO).launch {
             delay(duration.toLong() * 50)
             stop()

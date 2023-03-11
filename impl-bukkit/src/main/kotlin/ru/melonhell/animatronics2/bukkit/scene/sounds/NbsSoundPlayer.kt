@@ -6,8 +6,8 @@ import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.bukkit.Bukkit
 import org.bukkit.World
 import org.bukkit.entity.Player
-import ru.melonhell.animatronics2.bukkit.utils.BukkitConvertUtils.bukkit
-import ru.melonhell.animatronics2.core.minecraft.data.WorldWrapper
+import ru.melonhell.animatronics2.bukkit.utils.stat.BukkitConvertUtils.bukkit
+import ru.melonhell.animatronics2.core.utils.wrappers.WorldWrapper
 import ru.melonhell.animatronics2.core.scene.sound.SoundPlayer
 import ru.spliterash.springspigot.schedule.ScheduleService
 import java.io.File

@@ -10,7 +10,7 @@ import com.fasterxml.jackson.dataformat.yaml.YAMLGenerator
 import com.fasterxml.jackson.dataformat.yaml.YAMLMapper
 import com.fasterxml.jackson.module.kotlin.registerKotlinModule
 import org.springframework.stereotype.Component
-import ru.melonhell.animatronics2.core.CoreApi
+import ru.melonhell.animatronics2.core.utils.tools.CoreApi
 import java.io.File
 import java.util.regex.Pattern
 
