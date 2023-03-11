@@ -29,7 +29,8 @@ bukkit {
         "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.14.0",
         "com.fasterxml.jackson.dataformat:jackson-dataformat-xml:2.14.0",
 
-//        "io.leangen.geantyref:geantyref:1.3.13" // для клауда вроде
+        "cloud.commandframework:cloud-paper:1.8.2",
+        "cloud.commandframework:cloud-annotations:1.8.2"
     )
 }
 
@@ -50,7 +51,6 @@ dependencies {
 tasks {
     shadowJar {
         val shadowPath = "ru.melonhell.animatronics2.libs."
-        kotlinRelocate("cloud.commandframework", shadowPath + "cloud.commandframework")
         kotlinRelocate("ru.spliterash.utils.database", shadowPath + "spliterash.database")
         kotlinRelocate("ru.melonhell.skinlib", shadowPath + "melonhell.skinlib")
         archiveBaseName.set("Animatronis2-bukkit")
@@ -62,14 +62,6 @@ tasks {
             rootProject.allprojects.forEach {
                 include(dependency(it))
             }
-
-            include(dependency("cloud.commandframework:cloud-core"))
-            include(dependency("cloud.commandframework:cloud-services"))
-            include(dependency("cloud.commandframework:cloud-tasks"))
-            include(dependency("cloud.commandframework:cloud-brigadier"))
-            include(dependency("cloud.commandframework:cloud-bukkit"))
-            include(dependency("cloud.commandframework:cloud-paper"))
-            include(dependency("cloud.commandframework:cloud-annotations"))
 
             include(dependency("ru.melonhell:SkinLib"))
 
