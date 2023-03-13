@@ -40,10 +40,7 @@ class BukkitCameraListener(
     fun onPlayerDismount(event: EntityDismountEvent) {
         val entity = event.entity
         if (entity !is Player) return
-        get(entity)?.let {
-            event.isCancelled = true
-            it.remount()
-        }
+        get(entity)?.let { event.isCancelled = true }
     }
 
     @EventHandler

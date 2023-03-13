@@ -4,9 +4,11 @@ import ru.melonhell.animatronics.core.scene.animation.pose.EmptyPose
 import ru.melonhell.animatronics.core.scene.animation.pose.Pose
 import ru.melonhell.animatronics.core.utils.stat.math.lerp
 
-class PlayerAnimation(
-    private val walkAnimation: SimpleAnimation
-) : Animation {
+class PlayerAnimation() : Animation {
+
+    var walkAnimation: SimpleAnimation? = null
+    var idleAnimation: Animation? = null
+
 
     private var lastPose: Pose = EmptyPose
 
@@ -39,8 +41,8 @@ class PlayerAnimation(
     }
 
     private fun getPoseByState(state: State): Pose = when (state) {
-        State.IDLE -> EmptyPose
-        State.WALK -> walkAnimation.next()
+        State.IDLE -> idleAnimation?.next() ?: EmptyPose
+        State.WALK -> walkAnimation?.next() ?: EmptyPose
         State.JUMP -> EmptyPose
         State.ATTACK -> EmptyPose
     }
@@ -51,6 +53,6 @@ class PlayerAnimation(
 
     fun walk(speed: Double) {
         currentState = State.WALK
-        walkAnimation.speed = speed
+        walkAnimation?.speed = speed
     }
 }
