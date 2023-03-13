@@ -1,5 +1,5 @@
 plugins {
-    kotlin("jvm") version "1.7.20"
+    kotlin("jvm") version "1.7.22"
     kotlin("plugin.spring") version "1.7.22"
     `maven-publish`
 }
@@ -9,8 +9,8 @@ allprojects {
     apply(plugin = "maven-publish")
     apply(plugin = "org.jetbrains.kotlin.plugin.spring")
 
-    group = "ru.melonhell.animatronics2"
-    version = "2.0.0-SNAPSHOT"
+    group = "ru.melonhell.animatronics"
+    version = "3.0.0-SNAPSHOT"
 
     java {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -86,4 +86,7 @@ allprojects {
 configure(allprojects - project(":core")) {
     dependencies.api(project(":core"))
 }
+
+tasks.jar.get().enabled = false
+
 

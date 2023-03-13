@@ -8,13 +8,13 @@ plugins {
 
 bukkit {
     name = rootProject.name
-    main = "ru.melonhell.animatronics2.bukkit.app.AnimatronicsBukkitPlugin"
+    main = "ru.melonhell.animatronics.bukkit.app.AnimatronicsBukkitPlugin"
     apiVersion = "1.13"
     authors = listOf("MelonHell")
     depend = listOf("SpringSpigot", "ProtocolLib")
     softDepend = listOf("NoteBlockAPI", "MelonCore", "NmsEntityLib")
     libraries = listOf(
-        "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.7.20",
+        "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.7.22",
         "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.4",
         "org.jetbrains.kotlinx:kotlinx-coroutines-jdk8:1.6.4",
 
@@ -50,12 +50,11 @@ dependencies {
 
 tasks {
     shadowJar {
-        val shadowPath = "ru.melonhell.animatronics2.libs."
+        val shadowPath = "ru.melonhell.animatronics.libs."
         kotlinRelocate("ru.spliterash.utils.database", shadowPath + "spliterash.database")
         kotlinRelocate("ru.melonhell.skinlib", shadowPath + "melonhell.skinlib")
-        archiveBaseName.set("Animatronis2-bukkit")
-        archiveVersion.set("")
-        archiveClassifier.set("")
+        archiveBaseName.set(rootProject.name)
+        archiveClassifier.set("bukkit")
         minimize()
 
         dependencies {

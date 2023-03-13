@@ -5,7 +5,7 @@ pluginManagement {
     }
 }
 
-rootProject.name = "Animatronics2"
+rootProject.name = "Animatronics"
 
 include(
     "core",
