@@ -8,9 +8,7 @@ import ru.melonhell.animatronics.core.utils.data.Transform
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "type")
 @JsonSubTypes(
-    Type(value = HeadSkullConf::class, names = ["HeadSkull", "Head"]),
-    Type(value = MiniSkullConf::class, names= ["MiniSkull", "Mini"]),
-    Type(value = RpSkullConf::class, names= ["RpSkull", "Rp"]),
+    Type(value = SkullModelConf::class, names = ["Skull"]),
     Type(value = MultiModelConf::class, names = ["MultiModel", "Multi"]),
     Type(value = AliasModelConf::class, name = "Alias")
 )

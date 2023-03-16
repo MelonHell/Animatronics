@@ -41,18 +41,17 @@ class CharModelService(
     }
 
     fun createPlayer(world: WorldWrapper, location: Transform) = create(world, location).apply {
-        val typeDir = mainConfigService.data.test.playerModel
-        addPart("Head", modelService.createPart("head", world, location), "BodyTop")
-        addPart("BodyBottom", modelService.createPart("$typeDir.bodyBottom", world, location))
-        addPart("BodyTop", modelService.createPart("$typeDir.bodyTop", world, location), "BodyBottom")
-        addPart("LeftLegTop", modelService.createPart("$typeDir.leftLegTop", world, location))
-        addPart("LeftLegBottom", modelService.createPart("$typeDir.leftLegBottom", world, location), "LeftLegTop")
-        addPart("RightLegTop", modelService.createPart("$typeDir.rightLegTop", world, location))
-        addPart("RightLegBottom", modelService.createPart("$typeDir.rightLegBottom", world, location), "RightLegTop")
-        addPart("LeftArmTop", modelService.createPart("$typeDir.leftArmTop", world, location), "BodyTop")
-        addPart("LeftArmBottom", modelService.createPart("$typeDir.leftArmBottom", world, location), "LeftArmTop")
-        addPart("RightArmTop", modelService.createPart("$typeDir.rightArmTop", world, location), "BodyTop")
-        addPart("RightArmBottom", modelService.createPart("$typeDir.rightArmBottom", world, location), "RightArmTop")
+        addPart("Head", modelService.createPart("player.head", world, location), "BodyTop")
+        addPart("BodyBottom", modelService.createPart("player.bodyBottom", world, location))
+        addPart("BodyTop", modelService.createPart("player.bodyTop", world, location), "BodyBottom")
+        addPart("LeftLegTop", modelService.createPart("player.leftLegTop", world, location))
+        addPart("LeftLegBottom", modelService.createPart("player.leftLegBottom", world, location), "LeftLegTop")
+        addPart("RightLegTop", modelService.createPart("player.rightLegTop", world, location))
+        addPart("RightLegBottom", modelService.createPart("player.rightLegBottom", world, location), "RightLegTop")
+        addPart("LeftArmTop", modelService.createPart("player.leftArmTop", world, location), "BodyTop")
+        addPart("LeftArmBottom", modelService.createPart("player.leftArmBottom", world, location), "LeftArmTop")
+        addPart("RightArmTop", modelService.createPart("player.rightArmTop", world, location), "BodyTop")
+        addPart("RightArmBottom", modelService.createPart("player.rightArmBottom", world, location), "RightArmTop")
         tick()
     }
 }

@@ -35,7 +35,7 @@ bukkit {
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:1.19.2-R0.1-SNAPSHOT")
+    compileOnly("io.papermc.paper:paper-api:1.19.4-R0.1-SNAPSHOT")
 
     compileOnly("com.github.koca2000:NoteBlockAPI:1.6.1")
     compileOnly("com.comphenix.protocol:ProtocolLib:5.0.0-SNAPSHOT")

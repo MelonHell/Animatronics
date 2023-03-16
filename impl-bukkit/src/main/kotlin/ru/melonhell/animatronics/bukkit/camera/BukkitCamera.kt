@@ -1,5 +1,6 @@
 package ru.melonhell.animatronics.bukkit.camera
 
+import io.papermc.paper.entity.TeleportFlag
 import org.bukkit.Bukkit
 import org.bukkit.Location
 import org.bukkit.entity.*
@@ -107,7 +108,7 @@ class BukkitCamera(
             )
 
         @Suppress("UnstableApiUsage")
-        chairEntity.teleport(standLocation, true, false)
+        chairEntity.teleport(standLocation, TeleportFlag.EntityState.RETAIN_VEHICLE, TeleportFlag.EntityState.RETAIN_PASSENGERS)
 
         Bukkit.getScheduler().runTask(javaPlugin, Runnable { if (!removed) addEffects() })
     }

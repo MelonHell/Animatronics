@@ -1,11 +1,11 @@
-package ru.melonhell.animatronics.core.models.types.skull
+package ru.melonhell.animatronics.core.models.types.standSkull
 
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import ru.melonhell.animatronics.core.models.SkinModel
-import ru.melonhell.animatronics.core.models.stand.ModelStand
+import ru.melonhell.animatronics.core.models.entity.ModelItemDisplay
 import ru.melonhell.animatronics.core.skinLib.uv.UvConverterData
 import ru.melonhell.animatronics.core.skinLib.uv.UvSkinImage
 import ru.melonhell.skinlib.SkinService
@@ -13,9 +13,9 @@ import ru.melonhell.skinlib.skinImage.SkinImage
 
 abstract class AbstractSkull(
     private val skinService: SkinService,
-    var uvConverterData: UvConverterData? = null
+    private var uvConverterData: UvConverterData? = null
 ) : SkinModel {
-    abstract val stand: ModelStand
+    abstract val entity: ModelItemDisplay
     abstract var texture: String?
     override var skin: SkinImage? = null
         set(value) {
@@ -31,6 +31,6 @@ abstract class AbstractSkull(
         }
 
     override fun remove() {
-        stand.remove()
+        entity.remove()
     }
 }
