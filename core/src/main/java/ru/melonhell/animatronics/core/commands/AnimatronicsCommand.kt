@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component
 import ru.melonhell.animatronics.core.app.CloudCommand
 import ru.melonhell.animatronics.core.config.data.animation.AnimationConf
 import ru.melonhell.animatronics.core.config.someShit.AnimationDataService
-import ru.melonhell.animatronics.core.utils.wrappers.CommandSenderWrapper
+import ru.melonhell.animatronics.core.craft.wrappers.CommandSenderWrapper
 import java.util.*
 
 

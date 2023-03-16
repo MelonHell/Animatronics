@@ -2,8 +2,8 @@ package ru.melonhell.animatronics.minestom.utils.wrappers
 
 import net.minestom.server.command.CommandSender
 import net.minestom.server.entity.Player
-import ru.melonhell.animatronics.core.utils.wrappers.BaseWrapper
-import ru.melonhell.animatronics.core.utils.wrappers.CommandSenderWrapper
+import ru.melonhell.animatronics.core.craft.wrappers.BaseWrapper
+import ru.melonhell.animatronics.core.craft.wrappers.CommandSenderWrapper
 
 open class MinestomCommandSender(override val handle: CommandSender) : CommandSenderWrapper {
     override fun sendMessage(message: String) = handle.sendMessage(message)

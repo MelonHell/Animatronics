@@ -5,8 +5,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.springframework.stereotype.Component
+import ru.melonhell.animatronics.core.craft.wrappers.PlayerWrapper
 import ru.melonhell.animatronics.core.utils.data.EntityLocation
-import ru.melonhell.animatronics.core.utils.wrappers.PlayerWrapper
 
 @Component
 class CameraService(

@@ -7,7 +7,7 @@ import ru.melonhell.animatronics.core.config.data.main.database.DatabaseSectionS
 import ru.melonhell.animatronics.core.config.data.main.database.DatabaseSectionTest
 import ru.melonhell.animatronics.core.config.data.main.skinUploader.SkinUploaderSectionMineskin
 import ru.melonhell.animatronics.core.config.someShit.MainConfigService
-import ru.melonhell.animatronics.core.utils.tools.DataFolderProvider
+import ru.melonhell.animatronics.core.craft.tools.DataFolderProvider
 import ru.melonhell.skinlib.SkinService
 import ru.melonhell.skinlib.SkinServiceImpl
 import ru.melonhell.skinlib.skinCache.SkinCache

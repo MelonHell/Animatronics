@@ -10,10 +10,10 @@ import org.springframework.stereotype.Component
 import ru.melonhell.animatronics.core.app.CloudCommand
 import ru.melonhell.animatronics.core.config.data.animation.AnimationConf
 import ru.melonhell.animatronics.core.config.someShit.AnimationDataService
+import ru.melonhell.animatronics.core.craft.wrappers.CommandSenderWrapper
 import ru.melonhell.animatronics.core.scene.SceneFactory
 import ru.melonhell.animatronics.core.scene.member.BotSceneMember
 import ru.melonhell.animatronics.core.scene.member.SceneMember
-import ru.melonhell.animatronics.core.utils.wrappers.CommandSenderWrapper
 import ru.melonhell.animatronics.minestom.utils.stat.MinestomConvertUtils.transformWithNoPitch
 import ru.melonhell.animatronics.minestom.utils.wrappers.MinestomWorld.Companion.wrap
 import java.util.*

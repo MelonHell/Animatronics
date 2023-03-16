@@ -11,22 +11,22 @@ import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 import org.bukkit.plugin.java.JavaPlugin
 import org.springframework.stereotype.Component
+import ru.melonhell.animatronics.bukkit.craft.wrappers.BukkitPlayer.Companion.wrap
+import ru.melonhell.animatronics.bukkit.craft.wrappers.BukkitWorld.Companion.wrap
 import ru.melonhell.animatronics.bukkit.legacy.CooldownUtils
 import ru.melonhell.animatronics.bukkit.legacy.requests.AnimationRequestSender
-import ru.melonhell.animatronics.bukkit.utils.stat.BukkitConvertUtils.wrap
-import ru.melonhell.animatronics.bukkit.utils.stat.SkinUtils
-import ru.melonhell.animatronics.bukkit.utils.wrappers.BukkitPlayer.Companion.wrap
-import ru.melonhell.animatronics.bukkit.utils.wrappers.BukkitWorld.Companion.wrap
+import ru.melonhell.animatronics.bukkit.utils.BukkitConvertUtils.wrap
+import ru.melonhell.animatronics.bukkit.utils.SkinUtils
 import ru.melonhell.animatronics.core.app.CloudCommand
 import ru.melonhell.animatronics.core.camera.CameraService
 import ru.melonhell.animatronics.core.config.data.animation.AnimationConf
 import ru.melonhell.animatronics.core.config.someShit.AnimationDataService
 import ru.melonhell.animatronics.core.config.someShit.RequestMessagesService
+import ru.melonhell.animatronics.core.craft.wrappers.CommandSenderWrapper
 import ru.melonhell.animatronics.core.scene.SceneFactory
 import ru.melonhell.animatronics.core.scene.member.BotSceneMember
 import ru.melonhell.animatronics.core.scene.member.PlayerSceneMemberImpl
 import ru.melonhell.animatronics.core.scene.member.SceneMember
-import ru.melonhell.animatronics.core.utils.wrappers.CommandSenderWrapper
 import ru.melonhell.skinlib.skinImage.impl.DefaultUrlSkinImage
 import java.util.*
 

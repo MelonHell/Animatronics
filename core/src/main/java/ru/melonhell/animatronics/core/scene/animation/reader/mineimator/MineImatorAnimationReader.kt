@@ -12,7 +12,7 @@ import ru.melonhell.animatronics.core.scene.animation.pose.MutablePose
 import ru.melonhell.animatronics.core.scene.animation.pose.Pose
 import ru.melonhell.animatronics.core.scene.animation.reader.AnimationReader
 import ru.melonhell.animatronics.core.utils.data.Transform
-import ru.melonhell.animatronics.core.utils.stat.math.lerp
+import ru.melonhell.animatronics.core.utils.math.lerp
 import java.io.File
 
 class MineImatorAnimationReader(

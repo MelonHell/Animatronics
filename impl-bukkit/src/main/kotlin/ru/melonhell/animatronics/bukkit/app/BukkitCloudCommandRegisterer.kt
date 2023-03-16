@@ -9,10 +9,10 @@ import cloud.commandframework.meta.CommandMeta
 import cloud.commandframework.paper.PaperCommandManager
 import org.bukkit.plugin.java.JavaPlugin
 import org.springframework.stereotype.Component
-import ru.melonhell.animatronics.bukkit.utils.wrappers.BukkitCommandSender.Companion.unwrap
-import ru.melonhell.animatronics.bukkit.utils.wrappers.BukkitCommandSender.Companion.wrap
+import ru.melonhell.animatronics.bukkit.craft.wrappers.BukkitCommandSender.Companion.unwrap
+import ru.melonhell.animatronics.bukkit.craft.wrappers.BukkitCommandSender.Companion.wrap
 import ru.melonhell.animatronics.core.app.CloudCommand
-import ru.melonhell.animatronics.core.utils.wrappers.CommandSenderWrapper
+import ru.melonhell.animatronics.core.craft.wrappers.CommandSenderWrapper
 import java.util.function.Function
 
 

@@ -4,10 +4,10 @@ import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.springframework.stereotype.Component
 import ru.melonhell.animatronics.core.config.ConfigService
 import ru.melonhell.animatronics.core.config.data.models.ModelConf
+import ru.melonhell.animatronics.core.craft.tools.DataFolderProvider
+import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
 import ru.melonhell.animatronics.core.models.factory.ModelFactory
 import ru.melonhell.animatronics.core.utils.data.Transform
-import ru.melonhell.animatronics.core.utils.tools.DataFolderProvider
-import ru.melonhell.animatronics.core.utils.wrappers.WorldWrapper
 import java.io.File
 import javax.annotation.PostConstruct
 

@@ -4,8 +4,8 @@ import net.minestom.server.entity.PlayerSkin
 import net.minestom.server.item.ItemStack
 import net.minestom.server.item.metadata.PlayerHeadMeta
 import net.minestom.server.tag.Tag
-import ru.melonhell.animatronics.core.utils.wrappers.BaseWrapper
-import ru.melonhell.animatronics.core.utils.wrappers.ItemStackWrapper
+import ru.melonhell.animatronics.core.craft.wrappers.BaseWrapper
+import ru.melonhell.animatronics.core.craft.wrappers.ItemStackWrapper
 
 class MinestomItemStack(override var handle: ItemStack) : ItemStackWrapper {
     override fun setCustomModelData(customModelData: Int?) {

@@ -5,10 +5,10 @@ import com.xxmicloxx.NoteBlockAPI.utils.NBSDecoder
 import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.bukkit.Bukkit
 import org.bukkit.entity.Player
-import ru.melonhell.animatronics.bukkit.utils.stat.BukkitConvertUtils.bukkit
-import ru.melonhell.animatronics.bukkit.utils.wrappers.BukkitWorld.Companion.unwrap
+import ru.melonhell.animatronics.bukkit.craft.wrappers.BukkitWorld.Companion.unwrap
+import ru.melonhell.animatronics.bukkit.utils.BukkitConvertUtils.bukkit
+import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
 import ru.melonhell.animatronics.core.scene.sound.SoundPlayer
-import ru.melonhell.animatronics.core.utils.wrappers.WorldWrapper
 import ru.spliterash.springspigot.schedule.ScheduleService
 import java.io.File
 

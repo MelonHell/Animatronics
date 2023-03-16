@@ -3,9 +3,9 @@ package ru.melonhell.animatronics.bukkit.scene.sounds
 import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.bukkit.Location
 import org.bukkit.Sound
-import ru.melonhell.animatronics.bukkit.utils.wrappers.BukkitWorld.Companion.unwrap
+import ru.melonhell.animatronics.bukkit.craft.wrappers.BukkitWorld.Companion.unwrap
+import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
 import ru.melonhell.animatronics.core.scene.sound.SoundPlayer
-import ru.melonhell.animatronics.core.utils.wrappers.WorldWrapper
 import ru.spliterash.springspigot.schedule.ScheduleService
 import ru.spliterash.springspigot.schedule.func.CancelRunnable
 

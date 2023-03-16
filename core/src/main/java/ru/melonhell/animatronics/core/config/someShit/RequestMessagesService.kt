@@ -3,7 +3,7 @@ package ru.melonhell.animatronics.core.config.someShit
 import org.springframework.stereotype.Component
 import ru.melonhell.animatronics.core.config.ConfigService
 import ru.melonhell.animatronics.core.config.data.requests.RequestMessageConf
-import ru.melonhell.animatronics.core.utils.tools.DataFolderProvider
+import ru.melonhell.animatronics.core.craft.tools.DataFolderProvider
 import java.io.File
 
 @Component

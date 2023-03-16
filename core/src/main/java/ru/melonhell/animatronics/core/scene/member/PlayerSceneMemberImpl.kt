@@ -3,11 +3,11 @@ package ru.melonhell.animatronics.core.scene.member
 import org.apache.commons.geometry.euclidean.threed.Vector3D
 import ru.melonhell.animatronics.core.camera.CameraFocus
 import ru.melonhell.animatronics.core.camera.CameraService
+import ru.melonhell.animatronics.core.craft.wrappers.PlayerWrapper
+import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
 import ru.melonhell.animatronics.core.utils.data.EntityLocation
 import ru.melonhell.animatronics.core.utils.data.Look
 import ru.melonhell.animatronics.core.utils.data.Transform
-import ru.melonhell.animatronics.core.utils.wrappers.PlayerWrapper
-import ru.melonhell.animatronics.core.utils.wrappers.WorldWrapper
 import ru.melonhell.skinlib.skinImage.SkinImage
 import ru.melonhell.skinlib.skinImage.impl.PropertySkinImage
 

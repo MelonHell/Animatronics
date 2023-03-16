@@ -5,7 +5,7 @@ import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
 import org.bukkit.event.player.*
 import org.spigotmc.event.entity.EntityDismountEvent
-import ru.melonhell.animatronics.bukkit.utils.wrappers.BukkitPlayer.Companion.wrap
+import ru.melonhell.animatronics.bukkit.craft.wrappers.BukkitPlayer.Companion.wrap
 import ru.melonhell.animatronics.core.camera.CameraService
 import ru.melonhell.animatronics.core.camera.listeners.CameraInputListener
 import ru.melonhell.randomshitapi.events.inventory.PlayerOpenVehicleInventoryEvent

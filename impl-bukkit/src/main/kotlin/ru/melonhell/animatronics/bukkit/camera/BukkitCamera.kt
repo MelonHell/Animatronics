@@ -9,9 +9,9 @@ import org.bukkit.plugin.java.JavaPlugin
 import org.bukkit.potion.PotionEffect
 import org.bukkit.potion.PotionEffectType
 import org.bukkit.util.Vector
-import ru.melonhell.animatronics.bukkit.utils.stat.BukkitConvertUtils.bukkit
-import ru.melonhell.animatronics.bukkit.utils.stat.BukkitConvertUtils.bukkitLocation
-import ru.melonhell.animatronics.bukkit.utils.wrappers.BukkitPlayer.Companion.wrap
+import ru.melonhell.animatronics.bukkit.craft.wrappers.BukkitPlayer.Companion.wrap
+import ru.melonhell.animatronics.bukkit.utils.BukkitConvertUtils.bukkit
+import ru.melonhell.animatronics.bukkit.utils.BukkitConvertUtils.bukkitLocation
 import ru.melonhell.animatronics.core.camera.Camera
 import ru.melonhell.animatronics.core.camera.CameraFocus
 import ru.melonhell.animatronics.core.camera.CameraService

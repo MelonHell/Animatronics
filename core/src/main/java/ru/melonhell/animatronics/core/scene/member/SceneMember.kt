@@ -1,7 +1,7 @@
 package ru.melonhell.animatronics.core.scene.member
 
+import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
 import ru.melonhell.animatronics.core.utils.data.Transform
-import ru.melonhell.animatronics.core.utils.wrappers.WorldWrapper
 
 interface SceneMember {
     fun canStart() = true

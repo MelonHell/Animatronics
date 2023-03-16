@@ -2,13 +2,13 @@ package ru.melonhell.animatronics.bukkit.camera
 
 import org.bukkit.plugin.java.JavaPlugin
 import org.springframework.stereotype.Component
-import ru.melonhell.animatronics.bukkit.utils.wrappers.BukkitPlayer.Companion.unwrap
+import ru.melonhell.animatronics.bukkit.craft.wrappers.BukkitPlayer.Companion.unwrap
 import ru.melonhell.animatronics.core.camera.Camera
 import ru.melonhell.animatronics.core.camera.CameraFactory
 import ru.melonhell.animatronics.core.camera.CameraFocus
 import ru.melonhell.animatronics.core.camera.CameraService
 import ru.melonhell.animatronics.core.camera.hider.Hider
-import ru.melonhell.animatronics.core.utils.wrappers.PlayerWrapper
+import ru.melonhell.animatronics.core.craft.wrappers.PlayerWrapper
 import ru.melonhell.nmsentitylib.NmsEntityLib
 
 @Component

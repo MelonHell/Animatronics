@@ -9,9 +9,9 @@ import com.comphenix.protocol.events.PacketEvent
 import org.bukkit.Bukkit
 import org.bukkit.plugin.java.JavaPlugin
 import org.springframework.stereotype.Component
-import ru.melonhell.animatronics.bukkit.utils.wrappers.BukkitPlayer.Companion.unwrap
+import ru.melonhell.animatronics.bukkit.craft.wrappers.BukkitPlayer.Companion.unwrap
 import ru.melonhell.animatronics.core.camera.hider.Hider
-import ru.melonhell.animatronics.core.utils.wrappers.PlayerWrapper
+import ru.melonhell.animatronics.core.craft.wrappers.PlayerWrapper
 
 @Component
 class ProtocolLibHider(

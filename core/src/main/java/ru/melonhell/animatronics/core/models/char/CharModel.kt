@@ -1,12 +1,12 @@
 package ru.melonhell.animatronics.core.models.char
 
+import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
 import ru.melonhell.animatronics.core.models.Model
 import ru.melonhell.animatronics.core.models.SkinModel
 import ru.melonhell.animatronics.core.scene.animation.controller.Animation
 import ru.melonhell.animatronics.core.scene.animation.pose.EmptyPose
 import ru.melonhell.animatronics.core.scene.animation.pose.Pose
 import ru.melonhell.animatronics.core.utils.data.Transform
-import ru.melonhell.animatronics.core.utils.wrappers.WorldWrapper
 import ru.melonhell.skinlib.skinImage.SkinImage
 
 class CharModel(

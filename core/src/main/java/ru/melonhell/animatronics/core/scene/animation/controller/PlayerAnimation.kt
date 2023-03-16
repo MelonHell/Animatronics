@@ -2,7 +2,7 @@ package ru.melonhell.animatronics.core.scene.animation.controller
 
 import ru.melonhell.animatronics.core.scene.animation.pose.EmptyPose
 import ru.melonhell.animatronics.core.scene.animation.pose.Pose
-import ru.melonhell.animatronics.core.utils.stat.math.lerp
+import ru.melonhell.animatronics.core.utils.math.lerp
 
 class PlayerAnimation() : Animation {
 

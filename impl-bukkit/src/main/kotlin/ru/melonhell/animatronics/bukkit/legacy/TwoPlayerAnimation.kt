@@ -3,12 +3,12 @@ package ru.melonhell.animatronics.bukkit.legacy
 import org.springframework.stereotype.Component
 import ru.melonhell.animatronics.core.camera.CameraService
 import ru.melonhell.animatronics.core.config.someShit.AnimationDataService
+import ru.melonhell.animatronics.core.craft.wrappers.PlayerWrapper
+import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
 import ru.melonhell.animatronics.core.scene.SceneFactory
 import ru.melonhell.animatronics.core.scene.member.BotSceneMember
 import ru.melonhell.animatronics.core.scene.member.PlayerSceneMemberImpl
 import ru.melonhell.animatronics.core.utils.data.Transform
-import ru.melonhell.animatronics.core.utils.wrappers.PlayerWrapper
-import ru.melonhell.animatronics.core.utils.wrappers.WorldWrapper
 
 @Deprecated("")
 @Component

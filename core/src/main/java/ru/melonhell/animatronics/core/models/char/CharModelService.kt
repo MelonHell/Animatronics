@@ -3,9 +3,9 @@ package ru.melonhell.animatronics.core.models.char
 import kotlinx.coroutines.*
 import org.springframework.stereotype.Component
 import ru.melonhell.animatronics.core.config.someShit.MainConfigService
+import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
 import ru.melonhell.animatronics.core.models.ModelService
 import ru.melonhell.animatronics.core.utils.data.Transform
-import ru.melonhell.animatronics.core.utils.wrappers.WorldWrapper
 import javax.annotation.PreDestroy
 
 @Component

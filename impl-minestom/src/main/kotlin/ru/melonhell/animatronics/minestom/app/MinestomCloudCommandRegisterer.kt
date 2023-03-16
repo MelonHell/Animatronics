@@ -8,7 +8,7 @@ import cloud.commandframework.meta.CommandMeta
 import io.github.openminigameserver.cloudminestom.MinestomCommandManager
 import org.springframework.stereotype.Component
 import ru.melonhell.animatronics.core.app.CloudCommand
-import ru.melonhell.animatronics.core.utils.wrappers.CommandSenderWrapper
+import ru.melonhell.animatronics.core.craft.wrappers.CommandSenderWrapper
 import ru.melonhell.animatronics.minestom.utils.wrappers.MinestomCommandSender.Companion.unwrap
 import ru.melonhell.animatronics.minestom.utils.wrappers.MinestomCommandSender.Companion.wrap
 import java.util.function.Function
