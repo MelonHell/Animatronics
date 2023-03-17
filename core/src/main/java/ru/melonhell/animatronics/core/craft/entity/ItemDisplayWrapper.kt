@@ -34,4 +34,7 @@ interface ItemDisplayWrapper {
         GROUND,
         FIXED
     }
+
+    var interpolationDelay: Int
+    var interpolationDuration: Int
 }

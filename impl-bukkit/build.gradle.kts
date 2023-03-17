@@ -12,7 +12,7 @@ bukkit {
     apiVersion = "1.13"
     authors = listOf("MelonHell")
     depend = listOf("SpringSpigot", "ProtocolLib")
-    softDepend = listOf("NoteBlockAPI", "MelonCore", "NmsEntityLib")
+    softDepend = listOf("NoteBlockAPI", "NmsEntityLib")
     libraries = listOf(
         "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.7.22",
         "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.4",
@@ -41,8 +41,7 @@ dependencies {
     compileOnly("com.comphenix.protocol:ProtocolLib:5.0.0-SNAPSHOT")
 
     compileOnly("ru.spliterash:spring-spigot:1.0.6")
-    compileOnly("ru.melonhell:MelonCore:1.0.0")
-    compileOnly("ru.melonhell:NmsEntityLib:1.0-SNAPSHOT")
+    compileOnly("ru.melonhell:NmsEntityLib:1.0.2")
     compileOnly("ru.melonhell:RandomShitAPI:1.0.0-SNAPSHOT")
 
     implementation("cloud.commandframework:cloud-paper:1.8.0")
