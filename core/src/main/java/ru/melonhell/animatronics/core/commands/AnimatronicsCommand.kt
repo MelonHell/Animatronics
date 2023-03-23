@@ -13,10 +13,10 @@ import ru.melonhell.animatronics.core.craft.wrappers.CommandSenderWrapper
 import java.util.*
 
 
-@Component
+@CloudCommand
 class AnimatronicsCommand(
     private val animationDataService: AnimationDataService,
-) : CloudCommand {
+) {
 
     @CommandMethod("animatronics cloudtest")
     fun cloudtest(sender: CommandSenderWrapper) {

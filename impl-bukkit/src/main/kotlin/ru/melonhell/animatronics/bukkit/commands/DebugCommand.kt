@@ -17,12 +17,12 @@ import ru.melonhell.animatronics.core.config.someShit.AnimationDataService
 import ru.melonhell.animatronics.core.craft.wrappers.CommandSenderWrapper
 import java.util.*
 
-@Component
+@CloudCommand
 class DebugCommand(
     private val plugin: JavaPlugin,
     private val debugSheeet: DebugSheeet,
     private val animationDataService: AnimationDataService
-) : CloudCommand {
+) {
     @CommandMethod("animatronics debug start")
     @CommandPermission("op")
     fun debugStart(

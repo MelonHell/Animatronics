@@ -6,6 +6,7 @@ import cloud.commandframework.arguments.parser.StandardParameters
 import cloud.commandframework.execution.AsynchronousCommandExecutionCoordinator
 import cloud.commandframework.meta.CommandMeta
 import io.github.openminigameserver.cloudminestom.MinestomCommandManager
+import org.springframework.beans.factory.config.BeanPostProcessor
 import org.springframework.stereotype.Component
 import ru.melonhell.animatronics.core.app.CloudCommand
 import ru.melonhell.animatronics.core.craft.wrappers.CommandSenderWrapper
@@ -15,9 +16,7 @@ import java.util.function.Function
 
 
 @Component
-class MinestomCloudCommandRegisterer(
-    cloudCommands: List<CloudCommand>
-) {
+class MinestomCloudCommandRegisterer : BeanPostProcessor {
     private val manager: MinestomCommandManager<CommandSenderWrapper>
     private val annotationParser: AnnotationParser<CommandSenderWrapper>
 
@@ -34,7 +33,10 @@ class MinestomCloudCommandRegisterer(
         }
 
         annotationParser = AnnotationParser(manager, CommandSenderWrapper::class.java, commandMetaFunction)
+    }
 
-        cloudCommands.forEach { annotationParser.parse(it) }
+    override fun postProcessAfterInitialization(bean: Any, beanName: String): Any? {
+        if (bean.javaClass.isAnnotationPresent(CloudCommand::class.java)) annotationParser.parse(bean)
+        return bean
     }
 }

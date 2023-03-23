@@ -30,7 +30,7 @@ import ru.melonhell.animatronics.core.scene.member.SceneMember
 import ru.melonhell.skinlib.skinImage.impl.DefaultUrlSkinImage
 import java.util.*
 
-@Component
+@CloudCommand
 class LegacyCommand(
     private val plugin: JavaPlugin,
     private val cameraService: CameraService,
@@ -39,7 +39,7 @@ class LegacyCommand(
     private val animationRequestSender: AnimationRequestSender,
     private val requestMessagesService: RequestMessagesService,
     private val animationDataService: AnimationDataService
-) : CloudCommand {
+) {
     @CommandPermission("animatronics.play")
     @CommandMethod("animatronics play <player> <animation>")
     fun play(

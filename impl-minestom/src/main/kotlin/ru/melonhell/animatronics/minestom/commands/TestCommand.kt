@@ -18,11 +18,11 @@ import ru.melonhell.animatronics.minestom.utils.stat.MinestomConvertUtils.transf
 import ru.melonhell.animatronics.minestom.utils.wrappers.MinestomWorld.Companion.wrap
 import java.util.*
 
-@Component
+@CloudCommand
 class TestCommand(
     private val sceneFactory: SceneFactory,
     private val animationDataService: AnimationDataService
-) : CloudCommand {
+) {
     @CommandMethod("animatronics stom play <animation>")
     fun cloudtest(
         sender: CommandSenderWrapper,
