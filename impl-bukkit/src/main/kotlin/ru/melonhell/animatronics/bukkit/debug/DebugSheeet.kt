@@ -86,6 +86,7 @@ class DebugSheeet(
         ) {
             it as ArmorStand
             it.isInvisible = true
+            it.isPersistent = false
         } as ArmorStand
         if (debuger != null || debugModel != null) debugStop()
         debuger = player
