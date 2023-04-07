@@ -24,9 +24,6 @@ class BukkitItemStack(override val handle: ItemStack) : ItemStackWrapper {
         fun ItemStackWrapper.unwrap() = handle as ItemStack
     }
 
-    override fun hashCode() = handle.hashCode()
-    override fun equals(other: Any?): Boolean {
-        if (other is BaseWrapper) return handle == other.handle
-        return false
-    }
+    override fun hashCode() = hc()
+    override fun equals(other: Any?) = eq(other)
 }

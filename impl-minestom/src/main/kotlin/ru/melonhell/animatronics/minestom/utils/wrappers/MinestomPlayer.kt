@@ -21,9 +21,6 @@ class MinestomPlayer(override val handle: Player) : MinestomCommandSender(handle
         fun PlayerWrapper.unwrap() = handle as Player
     }
 
-    override fun hashCode() = handle.hashCode()
-    override fun equals(other: Any?): Boolean {
-        if (other is BaseWrapper) return handle == other.handle
-        return false
-    }
+    override fun hashCode() = hc()
+    override fun equals(other: Any?) = eq(other)
 }
