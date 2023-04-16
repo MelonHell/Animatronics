@@ -7,10 +7,10 @@ import ru.melonhell.animatronics.core.craft.tools.SkinTools
 import ru.melonhell.animatronics.core.scene.SceneFactory
 import ru.melonhell.animatronics.core.scene.member.BotSceneMember
 import ru.melonhell.animatronics.core.scene.member.PlayerSceneMemberImpl
-import ru.melonhell.animatronics.core.utils.data.Transform
 import ru.melonhell.animatronics.core.utils.math.transformWithNoPitch
 import ru.melonhell.uma.bukkit.internal.core.wrappers.BukkitExtension.Companion.wrap
 import ru.melonhell.uma.common.internal.camera.CameraService
+import ru.melonhell.uma.common.internal.core.utilts.data.math.Transform
 import ru.melonhell.uma.common.internal.core.wrappers.UmaPlayer
 import ru.melonhell.uma.common.internal.core.wrappers.UmaWorld
 

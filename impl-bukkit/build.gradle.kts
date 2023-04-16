@@ -12,20 +12,14 @@ bukkit {
     apiVersion = "1.13"
     authors = listOf("MelonHell")
     depend = listOf("Uma", "SpringSpigot", "ProtocolLib")
-    softDepend = listOf("NoteBlockAPI", "NmsEntityLib")
+    softDepend = listOf("NoteBlockAPI", "NmsEntityLib", "KotlinMc")
     libraries = listOf(
-        "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.7.22",
-        "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.4",
-        "org.jetbrains.kotlinx:kotlinx-coroutines-jdk8:1.6.4",
 
-        "org.apache.commons:commons-geometry-euclidean:1.0",
-        "com.google.guava:guava:31.1-jre",
         "org.apache.httpcomponents:httpclient:4.5.13",
         "org.apache.httpcomponents:httpmime:4.5.13",
 
         "com.fasterxml.jackson.core:jackson-core:2.14.0",
         "com.fasterxml.jackson.core:jackson-databind:2.14.0",
-        "com.fasterxml.jackson.module:jackson-module-kotlin:2.14.0",
         "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.14.0",
         "com.fasterxml.jackson.dataformat:jackson-dataformat-xml:2.14.0",
     )
@@ -45,9 +39,10 @@ dependencies {
 
 tasks {
     shadowJar {
-        val shadowPath = "ru.melonhell.animatronics.libs."
-        kotlinRelocate("ru.spliterash.utils.database", shadowPath + "spliterash.database")
-        kotlinRelocate("ru.melonhell.skinlib", shadowPath + "melonhell.skinlib")
+        val shadowPath = "ru.melonhell.animatronics.libs"
+        kotlinRelocate("ru.spliterash.utils.database", "$shadowPath.spliterash.database")
+        kotlinRelocate("ru.melonhell.skinlib", "$shadowPath.melonhell.skinlib")
+        kotlinRelocate("com.fasterxml.jackson.module.kotlin", "$shadowPath.jackson.kotlin")
         archiveBaseName.set(rootProject.name)
         archiveClassifier.set("bukkit")
         minimize()
@@ -65,6 +60,8 @@ tasks {
             include(dependency("ru.spliterash:sql-database-sqlite-simple"))
             include(dependency("ru.spliterash:sql-database-mysql-abstract"))
             include(dependency("ru.spliterash:sql-database-mysql-simple"))
+
+            include(dependency("com.fasterxml.jackson.module:jackson-module-kotlin"))
         }
     }
     assemble.get().dependsOn(relocateKotlinMetadata)

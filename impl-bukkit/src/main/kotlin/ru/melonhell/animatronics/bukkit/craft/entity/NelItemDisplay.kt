@@ -1,6 +1,6 @@
 package ru.melonhell.animatronics.bukkit.craft.entity
 
-import org.apache.commons.geometry.euclidean.threed.Vector3D
+
 import org.bukkit.Bukkit
 import org.bukkit.entity.EntityType
 import org.bukkit.entity.ItemDisplay
@@ -15,6 +15,7 @@ import ru.melonhell.animatronics.core.craft.wrappers.ItemStackWrapper
 import ru.melonhell.nmsentitylib.NmsEntityLib
 import ru.melonhell.nmsentitylib.entity.base.NelEntityBukkit
 import ru.melonhell.uma.bukkit.internal.core.wrappers.BukkitWorld.Companion.unwrap
+import ru.melonhell.uma.common.internal.core.utilts.data.math.Vector3D
 import ru.melonhell.uma.common.internal.core.wrappers.UmaWorld
 import org.bukkit.entity.ItemDisplay.ItemDisplayTransform as BukkitItemDisplayTransform
 import org.bukkit.util.Transformation as BukkitTransformation
@@ -23,7 +24,7 @@ class NelItemDisplay(
     override var world: UmaWorld,
     override var location: Vector3D,
     nmsEntityLib: NmsEntityLib,
-    private val plugin: JavaPlugin
+    private val plugin: JavaPlugin,
 ) : ItemDisplayWrapper {
     val entity: ItemDisplay
     override var item: ItemStackWrapper? = null

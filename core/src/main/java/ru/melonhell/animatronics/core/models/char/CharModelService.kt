@@ -4,7 +4,7 @@ import kotlinx.coroutines.*
 import org.springframework.stereotype.Component
 import ru.melonhell.animatronics.core.config.someShit.MainConfigService
 import ru.melonhell.animatronics.core.models.ModelService
-import ru.melonhell.animatronics.core.utils.data.Transform
+import ru.melonhell.uma.common.internal.core.utilts.data.math.Transform
 import ru.melonhell.uma.common.internal.core.wrappers.UmaWorld
 import javax.annotation.PreDestroy
 

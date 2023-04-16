@@ -1,7 +1,7 @@
 package ru.melonhell.animatronics.bukkit.debug
 
 import com.destroystokyo.paper.event.server.ServerTickEndEvent
-import org.apache.commons.geometry.euclidean.threed.Vector3D
+
 import org.bukkit.entity.ArmorStand
 import org.bukkit.entity.EntityType
 import org.bukkit.entity.Player
@@ -10,7 +10,7 @@ import org.bukkit.event.Listener
 import org.bukkit.event.entity.CreatureSpawnEvent
 import org.bukkit.plugin.java.JavaPlugin
 import org.bukkit.util.Vector
-import ru.melonhell.animatronics.bukkit.utils.BukkitConvertUtils.apacheVector
+import ru.melonhell.animatronics.bukkit.utils.BukkitConvertUtils.umaVector
 import ru.melonhell.animatronics.bukkit.utils.BukkitConvertUtils.bukkit
 import ru.melonhell.animatronics.bukkit.utils.BukkitConvertUtils.wrap
 import ru.melonhell.animatronics.bukkit.utils.SkinUtils.getSkinImage
@@ -28,11 +28,13 @@ import ru.melonhell.uma.common.internal.camera.CameraFocus
 import ru.melonhell.uma.common.internal.camera.CameraService
 import ru.melonhell.uma.common.internal.camera.CameraSettings
 import ru.melonhell.uma.common.internal.camera.listeners.CameraInputListener
-import ru.melonhell.uma.common.internal.core.utiltypes.SteerInput
+import ru.melonhell.uma.common.internal.core.utilts.data.craft.SteerInput
+import ru.melonhell.uma.common.internal.core.utilts.data.math.Vector3D
+import ru.melonhell.uma.common.internal.core.utilts.math.toApache
 import ru.melonhell.uma.common.internal.core.wrappers.UmaWorld
 import ru.spliterash.springspigot.listener.SpigotListener
 import javax.annotation.PreDestroy
-import ru.melonhell.uma.common.internal.core.utiltypes.Vector3D as UmaVector3D
+import ru.melonhell.uma.common.internal.core.utilts.data.math.Vector3D as UmaVector3D
 
 @SpigotListener
 class DebugSheeet(
@@ -66,8 +68,8 @@ class DebugSheeet(
     fun onTickEnd(event: ServerTickEndEvent) {
         if (debugModel == null) return
 
-        val newPosition = huita!!.location.apacheVector()
-        val currentSpeed = newPosition.distance(lastPosition)
+        val newPosition = huita!!.location.umaVector()
+        val currentSpeed = newPosition.toApache().distance(lastPosition.toApache())
         lastPosition = newPosition
 
 
@@ -82,7 +84,7 @@ class DebugSheeet(
 
         val location = huita!!.location
         location.yaw = lastYaw
-        debugModel!!.location = location.wrap().transformWithNoPitch()
+        debugModel!!.location = location.wrap().transformWithNoPitch
     }
 
     fun debugStart(player: Player) {
@@ -98,7 +100,7 @@ class DebugSheeet(
         if (debuger != null || debugModel != null) debugStop()
         debuger = player
         debugModel =
-            charModelService.createPlayer(player.world.wrap(), player.location.wrap().transformWithNoPitch()).apply {
+            charModelService.createPlayer(player.world.wrap(), player.location.wrap().transformWithNoPitch).apply {
                 animation = playerAnim
                 skin = player.getSkinImage()
             }
@@ -124,8 +126,8 @@ class DebugSheeet(
                 if (input.isLeft) x += speed
                 if (input.isRight) x -= speed
                 if (input.isJump && huita?.isOnGround == true) y += 0.5
-                val rotation = player.location.wrap().transformWithNoPitch().rotation
-                val velocity = rotation.apply(Vector3D.of(x, y, z))
+                val rotation = player.location.wrap().transformWithNoPitch.rotation
+                val velocity = rotation.apply(Vector3D(x, y, z))
                 val oldVelocity = huita?.velocity ?: Vector()
                 huita?.velocity = oldVelocity.add(velocity.bukkit())
             }

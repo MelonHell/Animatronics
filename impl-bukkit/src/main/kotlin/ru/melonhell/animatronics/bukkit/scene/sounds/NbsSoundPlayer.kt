@@ -2,12 +2,13 @@ package ru.melonhell.animatronics.bukkit.scene.sounds
 
 import com.xxmicloxx.NoteBlockAPI.songplayer.PositionSongPlayer
 import com.xxmicloxx.NoteBlockAPI.utils.NBSDecoder
-import org.apache.commons.geometry.euclidean.threed.Vector3D
+
 import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 import ru.melonhell.animatronics.bukkit.utils.BukkitConvertUtils.bukkit
 import ru.melonhell.animatronics.core.scene.sound.SoundPlayer
 import ru.melonhell.uma.bukkit.internal.core.wrappers.BukkitWorld.Companion.unwrap
+import ru.melonhell.uma.common.internal.core.utilts.data.math.Vector3D
 import ru.melonhell.uma.common.internal.core.wrappers.UmaWorld
 import ru.spliterash.springspigot.schedule.ScheduleService
 import java.io.File

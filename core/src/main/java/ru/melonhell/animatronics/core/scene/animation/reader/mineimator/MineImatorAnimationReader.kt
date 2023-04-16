@@ -3,16 +3,19 @@ package ru.melonhell.animatronics.core.scene.animation.reader.mineimator
 import com.fasterxml.jackson.databind.DeserializationFeature
 import com.fasterxml.jackson.databind.json.JsonMapper
 import com.fasterxml.jackson.module.kotlin.registerKotlinModule
-import org.apache.commons.geometry.euclidean.threed.Vector3D
+
 import org.apache.commons.geometry.euclidean.threed.rotation.AxisAngleSequence
 import org.apache.commons.geometry.euclidean.threed.rotation.AxisReferenceFrame
 import org.apache.commons.geometry.euclidean.threed.rotation.AxisSequence
-import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
 import ru.melonhell.animatronics.core.scene.animation.pose.MutablePose
 import ru.melonhell.animatronics.core.scene.animation.pose.Pose
 import ru.melonhell.animatronics.core.scene.animation.reader.AnimationReader
-import ru.melonhell.animatronics.core.utils.data.Transform
 import ru.melonhell.animatronics.core.utils.math.lerp
+import ru.melonhell.uma.common.internal.core.utilts.data.math.QuaternionRotation
+import ru.melonhell.uma.common.internal.core.utilts.data.math.Transform
+import ru.melonhell.uma.common.internal.core.utilts.data.math.Vector3D
+import ru.melonhell.uma.common.internal.core.utilts.math.ApacheQuaternionRotation
+import ru.melonhell.uma.common.internal.core.utilts.math.toUma
 import java.io.File
 
 class MineImatorAnimationReader(
@@ -55,7 +58,7 @@ class MineImatorAnimationReader(
                     "body" -> {
                         pose["BodyBottom"] = Transform(keyframe.pos, keyframe.rot)
                         val bendRot = QuaternionRotation.fromAxisAngle(
-                            Vector3D.of(1.0, 0.0, 0.0),
+                            Vector3D(1.0, 0.0, 0.0),
                             keyframe.bend.coerceIn(0.0, Math.PI)
                         )
                         pose["bodyTop"] = Transform(Vector3D.ZERO, bendRot)
@@ -64,7 +67,7 @@ class MineImatorAnimationReader(
                     "left_leg" -> {
                         pose["LeftLegTop"] = Transform(keyframe.pos, keyframe.rot)
                         val bendRot = QuaternionRotation.fromAxisAngle(
-                            Vector3D.of(1.0, 0.0, 0.0),
+                            Vector3D(1.0, 0.0, 0.0),
                             keyframe.bend.coerceIn(0.0, Math.PI)
                         )
                         pose["LeftLegBottom"] = Transform(Vector3D.ZERO, bendRot)
@@ -73,7 +76,7 @@ class MineImatorAnimationReader(
                     "right_leg" -> {
                         pose["RightLegTop"] = Transform(keyframe.pos, keyframe.rot)
                         val bendRot = QuaternionRotation.fromAxisAngle(
-                            Vector3D.of(1.0, 0.0, 0.0),
+                            Vector3D(1.0, 0.0, 0.0),
                             keyframe.bend.coerceIn(0.0, Math.PI)
                         )
                         pose["RightLegBottom"] = Transform(Vector3D.ZERO, bendRot)
@@ -82,7 +85,7 @@ class MineImatorAnimationReader(
                     "left_arm" -> {
                         pose["LeftArmTop"] = Transform(keyframe.pos, keyframe.rot)
                         val bendRot = QuaternionRotation.fromAxisAngle(
-                            Vector3D.of(-1.0, 0.0, 0.0),
+                            Vector3D(-1.0, 0.0, 0.0),
                             keyframe.bend.coerceIn(0.0, Math.PI)
                         )
                         pose["LeftArmBottom"] = Transform(Vector3D.ZERO, bendRot)
@@ -91,7 +94,7 @@ class MineImatorAnimationReader(
                     "right_arm" -> {
                         pose["RightArmTop"] = Transform(keyframe.pos, keyframe.rot)
                         val bendRot = QuaternionRotation.fromAxisAngle(
-                            Vector3D.of(-1.0, 0.0, 0.0),
+                            Vector3D(-1.0, 0.0, 0.0),
                             keyframe.bend.coerceIn(0.0, Math.PI)
                         )
                         pose["RightArmBottom"] = Transform(Vector3D.ZERO, bendRot)
@@ -130,7 +133,7 @@ class MineImatorAnimationReader(
         return null
     }
 
-    private fun Vector3D.asRotation() = QuaternionRotation.fromAxisAngleSequence(
+    private fun Vector3D.asRotation() = ApacheQuaternionRotation.fromAxisAngleSequence(
         AxisAngleSequence(
             AxisReferenceFrame.RELATIVE,
             AxisSequence.YXZ,
@@ -138,7 +141,7 @@ class MineImatorAnimationReader(
             Math.toRadians(x),
             Math.toRadians(z)
         )
-    )
+    ).toUma()
 
     private fun MineImatorKeyframe.convertToNormalKeyframe() = MineImatorFrame(pos, rot.asRotation(), bend)
 
@@ -148,11 +151,11 @@ class MineImatorAnimationReader(
         val posX = timelineKeyframe.posX
         val posY = timelineKeyframe.posZ
         val posZ = timelineKeyframe.posY
-        val pos = Vector3D.of(posX / 16.0f, posY / 16.0f, posZ / 16.0f)
+        val pos = Vector3D(posX / 16.0f, posY / 16.0f, posZ / 16.0f)
         val rotX = timelineKeyframe.rotX
         val rotY = timelineKeyframe.rotZ
         val rotZ = timelineKeyframe.rotY
-        val rot = Vector3D.of(rotX, rotY, rotZ)
+        val rot = Vector3D(rotX, rotY, rotZ)
         val bend = Math.toRadians(timelineKeyframe.bendAngleX)
         val transitionName = timelineKeyframe.transition ?: "linear"
         return MineImatorKeyframe(pos, rot, bend, MineImatorEase[transitionName])

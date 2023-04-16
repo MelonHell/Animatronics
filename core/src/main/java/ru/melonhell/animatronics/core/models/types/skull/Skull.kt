@@ -4,17 +4,17 @@ import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import org.apache.commons.geometry.euclidean.threed.Vector3D
-import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
 import ru.melonhell.animatronics.core.craft.entity.ItemDisplayWrapper
 import ru.melonhell.animatronics.core.craft.entity.ItemDisplayWrapperFactory
 import ru.melonhell.animatronics.core.craft.wrappers.ItemStackFactory
 import ru.melonhell.animatronics.core.models.SkinModel
 import ru.melonhell.animatronics.core.skinLib.uv.UvConverterData
 import ru.melonhell.animatronics.core.skinLib.uv.UvSkinImage
-import ru.melonhell.animatronics.core.utils.data.Transform
 import ru.melonhell.skinlib.SkinService
 import ru.melonhell.skinlib.skinImage.SkinImage
+import ru.melonhell.uma.common.internal.core.utilts.data.math.QuaternionRotation
+import ru.melonhell.uma.common.internal.core.utilts.data.math.Transform
+import ru.melonhell.uma.common.internal.core.utilts.data.math.Vector3D
 import ru.melonhell.uma.common.internal.core.wrappers.UmaWorld
 
 class Skull(
@@ -41,7 +41,7 @@ class Skull(
             parent.position.add(parent.rotation.apply(pose.position.add(offset.position))),
             parent.rotation.multiply(offset.rotation).multiply(pose.rotation)
         )
-        val rot180 = QuaternionRotation.fromAxisAngle(Vector3D.of(0.0, 1.0, 0.0), Math.PI)
+        val rot180 = QuaternionRotation.fromAxisAngle(Vector3D(0.0, 1.0, 0.0), Math.PI)
         entity.location = position.position.add(position.rotation.apply(center.multiply(-1.0)))
         entity.transformation = ItemDisplayWrapper.Transformation(
             leftRotation = position.rotation.multiply(rot180),

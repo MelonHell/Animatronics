@@ -1,6 +1,6 @@
 package ru.melonhell.animatronics.core.scene.animation.pose
 
-import ru.melonhell.animatronics.core.utils.data.Transform
+import ru.melonhell.uma.common.internal.core.utilts.data.math.Transform
 
 object EmptyPose : ImmutablePose(Transform.ZERO, mapOf()) {
 

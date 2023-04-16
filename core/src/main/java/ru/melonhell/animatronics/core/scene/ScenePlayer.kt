@@ -10,7 +10,7 @@ import ru.melonhell.animatronics.core.scene.animation.player.AnimationPlayer
 import ru.melonhell.animatronics.core.scene.animation.reader.AnimationReaderFactory
 import ru.melonhell.animatronics.core.scene.sound.SoundPlayer
 import ru.melonhell.animatronics.core.scene.sound.SoundPlayerFactory
-import ru.melonhell.animatronics.core.utils.data.Transform
+import ru.melonhell.uma.common.internal.core.utilts.data.math.Transform
 import ru.melonhell.uma.common.internal.core.wrappers.UmaWorld
 import java.util.function.Consumer
 import kotlin.math.min

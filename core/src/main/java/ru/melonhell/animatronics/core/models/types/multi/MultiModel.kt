@@ -1,10 +1,11 @@
 package ru.melonhell.animatronics.core.models.types.multi
 
-import org.apache.commons.geometry.euclidean.threed.Vector3D
 import ru.melonhell.animatronics.core.models.Model
 import ru.melonhell.animatronics.core.models.SkinModel
-import ru.melonhell.animatronics.core.utils.data.Transform
 import ru.melonhell.skinlib.skinImage.SkinImage
+import ru.melonhell.uma.common.internal.core.utilts.data.math.QuaternionRotation
+import ru.melonhell.uma.common.internal.core.utilts.data.math.Transform
+import ru.melonhell.uma.common.internal.core.utilts.data.math.Vector3D
 import ru.melonhell.uma.common.internal.core.wrappers.UmaWorld
 
 class MultiModel(
@@ -26,7 +27,7 @@ class MultiModel(
             parent.position.add(parent.rotation.apply(pose.position.add(offset.position))),
             parent.rotation.multiply(offset.rotation).multiply(pose.rotation)
         )
-        models.forEach { it.teleport(Transform(center.negate()), position) }
+        models.forEach { it.teleport(Transform(center.multiply(-1.0), QuaternionRotation.IDENTITY), position) }
     }
 
     override var skin: SkinImage? = null

@@ -8,8 +8,8 @@ import org.apache.commons.geometry.euclidean.threed.AffineTransformMatrix3D
 import ru.melonhell.animatronics.core.scene.animation.pose.MutablePose
 import ru.melonhell.animatronics.core.scene.animation.pose.Pose
 import ru.melonhell.animatronics.core.scene.animation.reader.AnimationReader
-import ru.melonhell.animatronics.core.utils.data.Transform
 import ru.melonhell.animatronics.core.utils.math.toQuaternionRotation
+import ru.melonhell.uma.common.internal.core.utilts.data.math.Transform
 import java.io.File
 
 class ColladaAnimationReader(

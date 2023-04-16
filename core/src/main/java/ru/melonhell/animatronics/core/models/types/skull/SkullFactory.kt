@@ -1,6 +1,5 @@
 package ru.melonhell.animatronics.core.models.types.skull
 
-import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.springframework.stereotype.Component
 import ru.melonhell.animatronics.core.config.data.models.SkullModelConf
 import ru.melonhell.animatronics.core.craft.entity.ItemDisplayWrapperFactory
@@ -8,8 +7,9 @@ import ru.melonhell.animatronics.core.craft.wrappers.ItemStackFactory
 import ru.melonhell.animatronics.core.models.Model
 import ru.melonhell.animatronics.core.models.ModelService
 import ru.melonhell.animatronics.core.models.factory.AbstractModelFactory
-import ru.melonhell.animatronics.core.utils.data.Transform
 import ru.melonhell.skinlib.SkinService
+import ru.melonhell.uma.common.internal.core.utilts.data.math.Transform
+import ru.melonhell.uma.common.internal.core.utilts.data.math.Vector3D
 import ru.melonhell.uma.common.internal.core.wrappers.UmaWorld
 
 @Component
