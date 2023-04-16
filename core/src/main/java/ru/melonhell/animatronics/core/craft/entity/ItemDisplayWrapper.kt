@@ -3,10 +3,10 @@ package ru.melonhell.animatronics.core.craft.entity
 import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
 import ru.melonhell.animatronics.core.craft.wrappers.ItemStackWrapper
-import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
+import ru.melonhell.uma.common.internal.core.wrappers.UmaWorld
 
 interface ItemDisplayWrapper {
-    var world: WorldWrapper
+    var world: UmaWorld
     var location: Vector3D
 
     var item: ItemStackWrapper?

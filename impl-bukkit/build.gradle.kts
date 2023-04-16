@@ -11,7 +11,7 @@ bukkit {
     main = "ru.melonhell.animatronics.bukkit.app.AnimatronicsBukkitPlugin"
     apiVersion = "1.13"
     authors = listOf("MelonHell")
-    depend = listOf("SpringSpigot", "ProtocolLib")
+    depend = listOf("Uma", "SpringSpigot", "ProtocolLib")
     softDepend = listOf("NoteBlockAPI", "NmsEntityLib")
     libraries = listOf(
         "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.7.22",
@@ -28,9 +28,6 @@ bukkit {
         "com.fasterxml.jackson.module:jackson-module-kotlin:2.14.0",
         "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.14.0",
         "com.fasterxml.jackson.dataformat:jackson-dataformat-xml:2.14.0",
-
-        "cloud.commandframework:cloud-paper:1.8.2",
-        "cloud.commandframework:cloud-annotations:1.8.2"
     )
 }
 
@@ -42,9 +39,8 @@ dependencies {
 
     compileOnly("ru.spliterash:spring-spigot:1.0.6")
     compileOnly("ru.melonhell:NmsEntityLib:1.0.2")
-    compileOnly("ru.melonhell:RandomShitAPI:1.0.0-SNAPSHOT")
 
-    implementation("cloud.commandframework:cloud-paper:1.8.0")
+    compileOnly("ru.melonhell.uma:uma-bukkit-external:1.0.0-SNAPSHOT")
 }
 
 tasks {

@@ -3,7 +3,6 @@ package ru.melonhell.animatronics.bukkit.craft.wrappers
 import org.bukkit.inventory.ItemStack
 import org.bukkit.inventory.meta.SkullMeta
 import ru.melonhell.animatronics.bukkit.utils.SkinUtils.setTexture
-import ru.melonhell.animatronics.core.craft.wrappers.BaseWrapper
 import ru.melonhell.animatronics.core.craft.wrappers.ItemStackWrapper
 
 class BukkitItemStack(override val handle: ItemStack) : ItemStackWrapper {

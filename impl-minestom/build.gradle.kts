@@ -1,5 +1,6 @@
 dependencies {
     compileOnly("com.github.Minestom.Minestom:Minestom:master-SNAPSHOT")
-    implementation("com.github.Konicai:cloud-minestom:7e4bbfd91b")
+
+    compileOnly("ru.melonhell.uma:uma-minestom-internal:1.0.0-SNAPSHOT")
 }
 

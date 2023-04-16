@@ -1,14 +1,14 @@
 package ru.melonhell.animatronics.core.models.types.multi
 
 import org.apache.commons.geometry.euclidean.threed.Vector3D
-import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
 import ru.melonhell.animatronics.core.models.Model
 import ru.melonhell.animatronics.core.models.SkinModel
 import ru.melonhell.animatronics.core.utils.data.Transform
 import ru.melonhell.skinlib.skinImage.SkinImage
+import ru.melonhell.uma.common.internal.core.wrappers.UmaWorld
 
 class MultiModel(
-    override val world: WorldWrapper,
+    override val world: UmaWorld,
     spawnLocation: Transform,
     override var center: Vector3D,
     override var offset: Transform,

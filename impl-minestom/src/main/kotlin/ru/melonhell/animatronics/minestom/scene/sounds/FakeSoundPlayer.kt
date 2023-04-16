@@ -1,11 +1,11 @@
 package ru.melonhell.animatronics.minestom.scene.sounds
 
 import org.apache.commons.geometry.euclidean.threed.Vector3D
-import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
 import ru.melonhell.animatronics.core.scene.sound.SoundPlayer
+import ru.melonhell.uma.common.internal.core.wrappers.UmaWorld
 
 object FakeSoundPlayer : SoundPlayer {
-    override fun play(world: WorldWrapper, position: Vector3D, maxDuration: Int) = Unit
+    override fun play(world: UmaWorld, position: Vector3D, maxDuration: Int) = Unit
     override fun stop() = Unit
 
     override val isPlaying: Boolean = false

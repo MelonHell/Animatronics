@@ -1,8 +1,8 @@
 package ru.melonhell.animatronics.core.craft.entity
 
 import org.apache.commons.geometry.euclidean.threed.Vector3D
-import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
+import ru.melonhell.uma.common.internal.core.wrappers.UmaWorld
 
 interface ItemDisplayWrapperFactory {
-    fun create(world: WorldWrapper, location: Vector3D): ItemDisplayWrapper
+    fun create(world: UmaWorld, location: Vector3D): ItemDisplayWrapper
 }

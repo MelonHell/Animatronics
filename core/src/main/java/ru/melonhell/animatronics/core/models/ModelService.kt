@@ -5,9 +5,9 @@ import org.springframework.stereotype.Component
 import ru.melonhell.animatronics.core.config.ConfigService
 import ru.melonhell.animatronics.core.config.data.models.ModelConf
 import ru.melonhell.animatronics.core.craft.tools.DataFolderProvider
-import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
 import ru.melonhell.animatronics.core.models.factory.ModelFactory
 import ru.melonhell.animatronics.core.utils.data.Transform
+import ru.melonhell.uma.common.internal.core.wrappers.UmaWorld
 import java.io.File
 import javax.annotation.PostConstruct
 
@@ -43,7 +43,7 @@ class ModelService(
     @Suppress("UNCHECKED_CAST")
     fun createPart(
         conf: ModelConf,
-        world: WorldWrapper,
+        world: UmaWorld,
         location: Transform,
         offsetOverride: Transform? = null,
         centerOverride: Vector3D? = null
@@ -58,7 +58,7 @@ class ModelService(
 
     fun createPart(
         id: String,
-        world: WorldWrapper,
+        world: UmaWorld,
         location: Transform,
         offsetOverride: Transform? = null,
         centerOverride: Vector3D? = null

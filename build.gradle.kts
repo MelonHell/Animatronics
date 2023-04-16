@@ -51,16 +51,14 @@ allprojects {
         implementation("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.14.0")
         implementation("com.fasterxml.jackson.dataformat:jackson-dataformat-xml:2.14.0")
 
-        implementation("cloud.commandframework:cloud-core:1.8.2")
-        implementation("cloud.commandframework:cloud-annotations:1.8.2")
-
         implementation("ru.melonhell:SkinLib:1.0.0")
 
         implementation("ru.spliterash:sql-database-sqlite-simple:1.0.0-SNAPSHOT")
         implementation("ru.spliterash:sql-database-mysql-simple:1.0.0-SNAPSHOT")
+
+        implementation("ru.melonhell.uma:uma-common-internal:1.0.0-SNAPSHOT")
     }
 
-    java.withSourcesJar()
     publishing {
         publications {
             create<MavenPublication>("maven") {
