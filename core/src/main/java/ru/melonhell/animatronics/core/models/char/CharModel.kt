@@ -44,8 +44,10 @@ class CharModel(
                 location.rotation.multiply(pose.charTransform.rotation)
             )
 
-            val updated = mutableListOf<String>()
-            parts.keys.forEach { recursivePartPoseUpdate(it, charLocRot, updated) }
+            synchronized(parts) {
+                val updated = mutableListOf<String>()
+                parts.keys.forEach { recursivePartPoseUpdate(it, charLocRot, updated) }
+            }
         }
     }
 
@@ -74,13 +76,13 @@ class CharModel(
         if (removed) return
         removed = true
         charModelService.remove(this)
-        parts.values.toList().forEach { it.remove() }
+        parts.values.forEach { it.remove() }
         parts.clear()
     }
 
     var skin: SkinImage? = null
         set(value) {
             field = value
-            parts.values.toList().forEach { if (it is SkinModel) it.skin = value }
+            parts.values.forEach { if (it is SkinModel) it.skin = value }
         }
 }
