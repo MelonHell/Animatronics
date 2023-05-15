@@ -1,28 +1,34 @@
 import ru.spliterash.shadowkotlinrelocate.shadowjar.kotlinRelocate
 
 plugins {
-    id("net.minecrell.plugin-yml.bukkit") version "0.5.2"
+    id("net.minecrell.plugin-yml.paper") version "0.6.0-SNAPSHOT"
     id("com.github.johnrengelman.shadow") version "7.1.2"
     id("ru.spliterash.shadow-kotlin-relocate") version "1.0.0"
 }
 
-bukkit {
+paper {
     name = rootProject.name
     main = "ru.melonhell.animatronics.bukkit.app.AnimatronicsBukkitPlugin"
-    apiVersion = "1.13"
+    apiVersion = "1.19"
     authors = listOf("MelonHell")
-    depend = listOf("Uma", "SpringSpigot", "ProtocolLib")
-    softDepend = listOf("NoteBlockAPI", "NmsEntityLib", "KotlinMc")
-    libraries = listOf(
 
-        "org.apache.httpcomponents:httpclient:4.5.13",
-        "org.apache.httpcomponents:httpmime:4.5.13",
+    depends {
+        register("GlobalLibraryLoader")
+        register("Uma")
+        register("SpringSpigot")
+        register("ProtocolLib")
+        register("NoteBlockAPI")
+        register("NmsEntityLib")
+    }
 
-        "com.fasterxml.jackson.core:jackson-core:2.14.0",
-        "com.fasterxml.jackson.core:jackson-databind:2.14.0",
-        "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.14.0",
-        "com.fasterxml.jackson.dataformat:jackson-dataformat-xml:2.14.0",
-    )
+    loadAfter {
+        register("GlobalLibraryLoader")
+        register("Uma")
+        register("SpringSpigot")
+        register("ProtocolLib")
+        register("NoteBlockAPI")
+        register("NmsEntityLib")
+    }
 }
 
 dependencies {
@@ -41,8 +47,7 @@ tasks {
     shadowJar {
         val shadowPath = "ru.melonhell.animatronics.libs"
         kotlinRelocate("ru.spliterash.utils.database", "$shadowPath.spliterash.database")
-        kotlinRelocate("ru.melonhell.skinlib", "$shadowPath.melonhell.skinlib")
-        kotlinRelocate("com.fasterxml.jackson.module.kotlin", "$shadowPath.jackson.kotlin")
+//        kotlinRelocate("ru.melonhell.skinlib", "$shadowPath.melonhell.skinlib")
         archiveBaseName.set(rootProject.name)
         archiveClassifier.set("bukkit")
         minimize()
@@ -60,10 +65,7 @@ tasks {
             include(dependency("ru.spliterash:sql-database-sqlite-simple"))
             include(dependency("ru.spliterash:sql-database-mysql-abstract"))
             include(dependency("ru.spliterash:sql-database-mysql-simple"))
-
-            include(dependency("com.fasterxml.jackson.module:jackson-module-kotlin"))
         }
     }
     assemble.get().dependsOn(relocateKotlinMetadata)
-    jar.get().enabled = false
 }

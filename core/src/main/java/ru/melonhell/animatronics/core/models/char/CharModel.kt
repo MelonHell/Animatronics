@@ -74,13 +74,13 @@ class CharModel(
         if (removed) return
         removed = true
         charModelService.remove(this)
-        parts.values.forEach { it.remove() }
+        parts.values.toList().forEach { it.remove() }
         parts.clear()
     }
 
     var skin: SkinImage? = null
         set(value) {
             field = value
-            parts.values.forEach { if (it is SkinModel) it.skin = value }
+            parts.values.toList().forEach { if (it is SkinModel) it.skin = value }
         }
 }

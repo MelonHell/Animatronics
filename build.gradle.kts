@@ -49,7 +49,6 @@ allprojects {
         implementation("com.fasterxml.jackson.core:jackson-databind:2.14.0")
         implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.14.0")
         implementation("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.14.0")
-        implementation("com.fasterxml.jackson.dataformat:jackson-dataformat-xml:2.14.0")
 
         implementation("ru.melonhell:SkinLib:1.0.0")
 
@@ -84,7 +83,5 @@ allprojects {
 configure(allprojects - project(":core")) {
     dependencies.api(project(":core"))
 }
-
-tasks.jar.get().enabled = false
 
 
