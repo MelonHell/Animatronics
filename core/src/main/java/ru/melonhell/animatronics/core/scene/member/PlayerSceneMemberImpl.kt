@@ -38,7 +38,7 @@ class PlayerSceneMemberImpl(
         val camera = cameraService.create(player, object : CameraFocus {
             override val world: UmaWorld get() = world
             override val position: Vector3D get() = Vector3D(location.position.x, location.position.y, location.position.z)
-        }, CameraSettings(), extension)
+        }, CameraSettings(zoomEnabled = true, handleOpenInventory = true), extension)
         camera.addListener(object : CameraInputListener, CameraDisconnectListener {
             override fun onDisconnect() {
                 onPlayerQuit.run()
@@ -47,7 +47,6 @@ class PlayerSceneMemberImpl(
             override fun onInput(input: SteerInput) {
                 if (input.isSneak) onPlayerSneak.run()
             }
-
         })
     }
 
