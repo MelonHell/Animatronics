@@ -44,7 +44,9 @@ class BedrockAnimationReader(
         val frameSecond = frameMillis / 1000.0
         for (bone in animationSection.bones) {
             val rot = getRotation(bone.value.rotation, frameSecond) ?: QuaternionRotation.IDENTITY
-            val pos = getVector(bone.value.position, frameSecond)?.multiply(1.0 / -16.0) ?: Vector3D.ZERO
+            val pos = getVector(bone.value.position, frameSecond)?.let {
+                Vector3D(it.x / 16.0, it.y / 16.0, it.z / -16.0)
+            } ?: Vector3D.ZERO
 
             if (bone.key.lowercase() == "char")
                 pose.charTransform = Transform(pos, rot)
