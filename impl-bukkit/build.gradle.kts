@@ -1,34 +1,21 @@
-import ru.spliterash.shadowkotlinrelocate.shadowjar.kotlinRelocate
-
 plugins {
-    id("net.minecrell.plugin-yml.paper") version "0.6.0-SNAPSHOT"
+    id("net.minecrell.plugin-yml.bukkit") version "0.5.3"
     id("com.github.johnrengelman.shadow") version "7.1.2"
-    id("ru.spliterash.shadow-kotlin-relocate") version "1.0.0"
 }
 
-paper {
+bukkit {
     name = rootProject.name
     main = "ru.melonhell.animatronics.bukkit.app.AnimatronicsBukkitPlugin"
     apiVersion = "1.19"
     authors = listOf("MelonHell")
-
-    depends {
-        register("GlobalLibraryLoader")
-        register("Uma")
-        register("SpringSpigot")
-        register("ProtocolLib")
-        register("NoteBlockAPI")
-        register("NmsEntityLib")
-    }
-
-    loadAfter {
-        register("GlobalLibraryLoader")
-        register("Uma")
-        register("SpringSpigot")
-        register("ProtocolLib")
-        register("NoteBlockAPI")
-        register("NmsEntityLib")
-    }
+    softDepend = listOf(
+        "GlobalLibraryLoader",
+        "Uma",
+        "SpringSpigot",
+        "ProtocolLib",
+        "NoteBlockAPI",
+        "NmsEntityLib"
+    )
 }
 
 dependencies {
@@ -45,9 +32,6 @@ dependencies {
 
 tasks {
     shadowJar {
-        val shadowPath = "ru.melonhell.animatronics.libs"
-        kotlinRelocate("ru.spliterash.utils.database", "$shadowPath.spliterash.database")
-//        kotlinRelocate("ru.melonhell.skinlib", "$shadowPath.melonhell.skinlib")
         archiveBaseName.set(rootProject.name)
         archiveClassifier.set("bukkit")
         minimize()
@@ -56,16 +40,7 @@ tasks {
             rootProject.allprojects.forEach {
                 include(dependency(it))
             }
-
-            include(dependency("ru.melonhell:SkinLib"))
-
-            include(dependency("ru.spliterash:sql-database-base"))
-            include(dependency("ru.spliterash:sql-database-jdbc"))
-            include(dependency("ru.spliterash:sql-database-sqlite-abstract"))
-            include(dependency("ru.spliterash:sql-database-sqlite-simple"))
-            include(dependency("ru.spliterash:sql-database-mysql-abstract"))
-            include(dependency("ru.spliterash:sql-database-mysql-simple"))
         }
     }
-    assemble.get().dependsOn(relocateKotlinMetadata)
+    assemble.get().dependsOn(shadowJar)
 }

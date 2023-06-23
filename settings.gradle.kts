@@ -1,10 +1,3 @@
-pluginManagement {
-    repositories {
-        gradlePluginPortal()
-        maven("https://repo.spliterash.ru/group/")
-    }
-}
-
 rootProject.name = "Animatronics"
 
 include(

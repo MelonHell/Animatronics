@@ -12,7 +12,6 @@ import ru.melonhell.animatronics.core.skinLib.uv.UvConverterData
 import ru.melonhell.animatronics.core.skinLib.uv.UvSkinImage
 import ru.melonhell.skinlib.SkinService
 import ru.melonhell.skinlib.skinImage.SkinImage
-import ru.melonhell.uma.common.internal.core.utilts.data.math.QuaternionRotation
 import ru.melonhell.uma.common.internal.core.utilts.data.math.Transform
 import ru.melonhell.uma.common.internal.core.utilts.data.math.Vector3D
 import ru.melonhell.uma.common.internal.core.wrappers.UmaWorld
@@ -41,10 +40,9 @@ class Skull(
             parent.position.add(parent.rotation.apply(pose.position.add(offset.position))),
             parent.rotation.multiply(offset.rotation).multiply(pose.rotation)
         )
-        val rot180 = QuaternionRotation.fromAxisAngle(Vector3D(0.0, 1.0, 0.0), Math.PI)
         entity.location = position.position.add(position.rotation.apply(center.multiply(-1.0)))
         entity.transformation = ItemDisplayWrapper.Transformation(
-            leftRotation = position.rotation.multiply(rot180),
+            leftRotation = position.rotation,
             scale = scale
         )
         entity.update()

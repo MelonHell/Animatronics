@@ -3,10 +3,8 @@ package ru.melonhell.animatronics.core.scene.animation.reader
 import org.springframework.stereotype.Component
 import ru.melonhell.animatronics.core.config.data.animation.anim.AnimConf
 import ru.melonhell.animatronics.core.config.data.animation.anim.BedrockAnimConf
-import ru.melonhell.animatronics.core.config.data.animation.anim.ColladaAnimConf
 import ru.melonhell.animatronics.core.config.data.animation.anim.MineImatorConf
 import ru.melonhell.animatronics.core.scene.animation.reader.bedrock.BedrockAnimationReader
-import ru.melonhell.animatronics.core.scene.animation.reader.collada.ColladaAnimationReader
 import ru.melonhell.animatronics.core.scene.animation.reader.mineimator.MineImatorAnimationReader
 import java.io.File
 
@@ -25,9 +23,7 @@ class AnimationReaderFactory {
                 animConf.animName
             )
 
-            is ColladaAnimConf -> ColladaAnimationReader(
-                File(animationFolder, animConf.file)
-            )
+//            is ColladaAnimConf -> ColladaAnimationReader(File(animationFolder, animConf.file))
 
             else -> throw RuntimeException("Неизвестный тип AnimationReader")
         }

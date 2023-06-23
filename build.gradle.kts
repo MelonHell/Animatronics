@@ -36,19 +36,19 @@ allprojects {
     }
 
     dependencies {
-        implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.7.20")
-        implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.4")
-        implementation("org.jetbrains.kotlinx:kotlinx-coroutines-jdk8:1.6.4")
+        implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.7.22")
+        implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.1")
+        implementation("org.jetbrains.kotlinx:kotlinx-coroutines-jdk8:1.7.1")
 
-        implementation("org.springframework:spring-context:6.0.3")
+        implementation("org.springframework:spring-context:6.0.9")
         implementation("javax.annotation:javax.annotation-api:1.3.2")
 
         implementation("org.apache.commons:commons-geometry-euclidean:1.0")
 
-        implementation("com.fasterxml.jackson.core:jackson-core:2.14.0")
-        implementation("com.fasterxml.jackson.core:jackson-databind:2.14.0")
-        implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.14.0")
-        implementation("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.14.0")
+        implementation("com.fasterxml.jackson.core:jackson-core:2.15.1")
+        implementation("com.fasterxml.jackson.core:jackson-databind:2.15.1")
+        implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.15.1")
+        implementation("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.15.1")
 
         implementation("ru.melonhell:SkinLib:1.0.0")
 
