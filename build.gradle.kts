@@ -19,20 +19,16 @@ allprojects {
     }
 
     repositories {
-        mavenLocal()
         mavenCentral()
+        maven("https://maven.melonhell.ru/public/")
+        melonhellPrivate()
+
         maven("https://jitpack.io/")
         maven("https://papermc.io/repo/repository/maven-public/") // Paper API
         maven("https://hub.spigotmc.org/nexus/content/repositories/snapshots/") // Spigot API
         maven("https://repo.aikar.co/content/groups/aikar/") // ACF
         maven("https://repo.dmulloy2.net/repository/public/") // ProtocolLib
-        maven {
-            url = uri("https://repo.spliterash.ru/all/")
-            credentials {
-                username = findProperty("SPLITERASH_NEXUS_USR")?.toString()
-                password = findProperty("SPLITERASH_NEXUS_PSW")?.toString()
-            }
-        }
+        maven("https://repo.spliterash.ru/group/")
     }
 
     dependencies {
@@ -50,7 +46,7 @@ allprojects {
         implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.15.1")
         implementation("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.15.1")
 
-        implementation("ru.melonhell:SkinLib:1.0.0")
+        implementation("ru.melonhell.skinlib:SkinLib:1.0.0")
 
         implementation("ru.spliterash:sql-database-sqlite-simple:1.0.0-SNAPSHOT")
         implementation("ru.spliterash:sql-database-mysql-simple:1.0.0-SNAPSHOT")
@@ -68,14 +64,7 @@ allprojects {
 
         repositories {
             mavenLocal()
-            maven {
-                name = "repo.spliterash"
-                url = uri("https://repo.spliterash.ru/" + rootProject.name)
-                credentials {
-                    username = findProperty("SPLITERASH_NEXUS_USR")?.toString()
-                    password = findProperty("SPLITERASH_NEXUS_PSW")?.toString()
-                }
-            }
+            melonhellPrivate()
         }
     }
 }
@@ -84,4 +73,10 @@ configure(allprojects - project(":core")) {
     dependencies.api(project(":core"))
 }
 
-
+fun RepositoryHandler.melonhellPrivate() = maven {
+    url = uri("https://maven.melonhell.ru/private/")
+    credentials {
+        username = findProperty("MELONHELL_REPO_USR")?.toString()
+        password = findProperty("MELONHELL_REPO_PSW")?.toString()
+    }
+}
