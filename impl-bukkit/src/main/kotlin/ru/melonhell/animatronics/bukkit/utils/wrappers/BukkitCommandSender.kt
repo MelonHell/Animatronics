@@ -18,9 +18,6 @@ open class BukkitCommandSender(
         fun CommandSenderWrapper.unwrap() = handle as CommandSender
     }
 
-    override fun hashCode() = handle.hashCode()
-    override fun equals(other: Any?): Boolean {
-        if (other is BaseWrapper) return handle == other.handle
-        return false
-    }
+    override fun hashCode() = hc()
+    override fun equals(other: Any?) = eq(other)
 }

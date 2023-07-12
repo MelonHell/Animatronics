@@ -35,7 +35,7 @@ class RpSkull(
         val standPos = generatePos(position.rotation)
         stand = modelStandFactory.create(world, standPos.getNewLocation(position.position))
         stand.rightArmPose = standPos.rotation
-        stand.rightHandItem = createItemStack(null)
+        stand.rightHandItem = createItemStack(DEFAULT_TEXTURE)
         stand.update()
     }
 

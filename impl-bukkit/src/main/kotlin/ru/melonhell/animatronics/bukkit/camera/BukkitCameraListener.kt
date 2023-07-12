@@ -8,8 +8,8 @@ import org.spigotmc.event.entity.EntityDismountEvent
 import ru.melonhell.animatronics.bukkit.utils.wrappers.BukkitPlayer.Companion.wrap
 import ru.melonhell.animatronics.core.camera.CameraService
 import ru.melonhell.animatronics.core.camera.listeners.CameraInputListener
-import ru.melonhell.randomshitapi.events.inventory.PlayerOpenVehicleInventoryEvent
-import ru.melonhell.randomshitapi.events.steer.PlayerSteerVehicleEvent
+import ru.melonhell.animatronics.bukkit.internal.events.inventory.PlayerOpenVehicleInventoryEvent
+import ru.melonhell.animatronics.bukkit.internal.events.steer.PlayerSteerVehicleEvent
 import ru.spliterash.springspigot.listener.SpigotListener
 
 @SpigotListener
@@ -51,13 +51,13 @@ class BukkitCameraListener(
         get(event.player)?.remount(true)
     }
 
-    @EventHandler(ignoreCancelled = true)
-    fun onPlayerMove(event: PlayerMoveEvent) {
-        get(event.player)?.let {
-            event.isCancelled = true
-            it.remount(true)
-        }
-    }
+//    @EventHandler(ignoreCancelled = true)
+//    fun onPlayerMove(event: PlayerMoveEvent) {
+//        get(event.player)?.let {
+//            event.isCancelled = true
+//            it.remount(true)
+//        }
+//    }
 
     @EventHandler
     fun onInput(event: PlayerSteerVehicleEvent) {

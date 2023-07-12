@@ -21,14 +21,7 @@ class BukkitSoundPlayerFactory(
                 scheduleService
             )
 
-            is SexSoundConf -> SexSoundPlayer(
-                soundConf.inTick,
-                soundConf.outTick,
-                soundConf.ticks,
-                scheduleService
-            )
-
-            else -> throw RuntimeException("Неизвестный тип SoundPlayer")
+            else -> throw IllegalArgumentException("Неизвестный тип SoundPlayer")
         }
     }
 }

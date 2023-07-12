@@ -1,12 +1,14 @@
 package ru.melonhell.animatronics.bukkit.camera
 
+import net.kyori.adventure.text.Component
 import org.bukkit.Bukkit
 import org.bukkit.Location
-import org.bukkit.entity.*
-import org.bukkit.event.entity.CreatureSpawnEvent
+import org.bukkit.entity.EntityType
+import org.bukkit.entity.Player
 import org.bukkit.plugin.java.JavaPlugin
 import org.bukkit.potion.PotionEffect
 import org.bukkit.potion.PotionEffectType
+import org.bukkit.scheduler.BukkitRunnable
 import org.bukkit.util.Vector
 import ru.melonhell.animatronics.bukkit.utils.stat.BukkitConvertUtils.bukkit
 import ru.melonhell.animatronics.bukkit.utils.stat.BukkitConvertUtils.bukkitLocation
@@ -19,8 +21,9 @@ import ru.melonhell.animatronics.core.camera.listeners.CameraDisconnectListener
 import ru.melonhell.animatronics.core.camera.listeners.CameraInputListener
 import ru.melonhell.animatronics.core.camera.listeners.CameraOpenInventoryListener
 import ru.melonhell.animatronics.core.utils.data.EntityLocation
-import ru.melonhell.nmsentitylib.NmsEntityLib
-import ru.melonhell.nmsentitylib.entity.base.NelEntityBukkit
+import ru.melonhell.meloncore.entitylib.EntityFactory
+import ru.melonhell.meloncore.entitylib.EntityLibService
+import ru.melonhell.meloncore.entitylib.entity.ElbArmorStand
 import java.util.*
 import kotlin.math.cos
 import kotlin.math.sin
@@ -28,14 +31,15 @@ import kotlin.math.sin
 class BukkitCamera(
     private val player: Player,
     private val focus: CameraFocus,
-    nmsEntityLib: NmsEntityLib,
+    private val entityFactory: EntityFactory,
+    private val entityLibService: EntityLibService,
     private val cameraService: CameraService,
     private val hider: Hider,
     private val javaPlugin: JavaPlugin,
-    inventoryHook: Boolean
+    inventoryHook: Boolean,
 ) : Camera {
     var zoomEnable: Boolean = true
-    private val chairEntity: Entity
+    private val chairEntity: ElbArmorStand
 
     private val inputListeners = Collections.synchronizedList(arrayListOf<CameraInputListener>())
     private val disconnectListeners = Collections.synchronizedList(arrayListOf<CameraDisconnectListener>())
@@ -45,47 +49,32 @@ class BukkitCamera(
 
     var radius = 5.0
 
+    private val effectRunnable: BukkitRunnable
+
     init {
-        if (inventoryHook) {
-            chairEntity = nmsEntityLib.spawnEntity(
-                focus.position.bukkitLocation(player.world),
-                EntityType.HORSE,
-                CreatureSpawnEvent.SpawnReason.CUSTOM,
-                {
-                    val horse = it as Horse
-                    horse.isInvisible = true
-                    horse.isInvulnerable = true
-                    horse.age = -1
-                    horse.ageLock = true
-                    horse.isSilent = true
-                    horse.maxHealth = 1.0
-                    horse.addPassenger(player)
-                },
-                javaPlugin
-            )
-        } else {
-            chairEntity = nmsEntityLib.spawnEntity(
-                focus.position.bukkitLocation(player.world),
-                EntityType.ARMOR_STAND,
-                CreatureSpawnEvent.SpawnReason.CUSTOM,
-                {
-                    val stand = it as ArmorStand
-                    stand.isInvisible = true
-                    stand.isInvulnerable = true
-                    stand.isMarker = true
-                    stand.isSilent = true
-                    stand.maxHealth = 1.0
-                    stand.addPassenger(player)
-                },
-                javaPlugin
-            )
-        }
+        chairEntity = entityFactory.spawnEntity(
+            focus.position.bukkitLocation(player.world),
+            EntityType.ARMOR_STAND
+        ) as ElbArmorStand
+        val metadata = chairEntity.metadata
+        metadata.isNoGravity = true
+        metadata.isSmall = true
+        metadata.isInvisible = true
+        metadata.isMarker = true
+        metadata.isNoBasePlate = true
+        chairEntity.metadata = metadata
+
         hider.hide(player.wrap())
+
+        effectRunnable = object : BukkitRunnable() {
+            override fun run() = addEffects()
+        }
+        effectRunnable.runTaskTimer(javaPlugin, 0, 15)
     }
 
     fun remount(teleport: Boolean = false) {
-        if (teleport) player.teleport(chairEntity)
-        chairEntity.addPassenger(player)
+//        if (teleport) player.teleport(chairEntity.location)
+//        chairEntity.addPassenger(entityLibService.wrap(player))
     }
 
     override fun tick() {
@@ -97,7 +86,7 @@ class BukkitCamera(
             radius
         )
         var newRadius = radius
-        if (rayTraceResult != null) newRadius = rayTraceResult.hitPosition.distance(focusLoc.bukkit()) - 1
+        if (rayTraceResult != null) newRadius = rayTraceResult.hitPosition.distance(focusLoc.bukkit()) - 0.8
         val standLocation =
             getStandLocation(
                 focusLoc.bukkitLocation(player.world),
@@ -106,10 +95,9 @@ class BukkitCamera(
                 newRadius
             )
 
-        @Suppress("UnstableApiUsage")
-        chairEntity.teleport(standLocation, true, false)
-
-        Bukkit.getScheduler().runTask(javaPlugin, Runnable { if (!removed) addEffects() })
+        chairEntity.addPassenger(entityLibService.wrap(player))
+        player.sendActionBar(Component.empty())
+        chairEntity.teleport(standLocation)
     }
 
     private fun addEffects() {
@@ -132,6 +120,7 @@ class BukkitCamera(
 
     override fun remove(exitLocation: EntityLocation?) {
         if (removed) return
+        effectRunnable.cancel()
         removed = true
         Bukkit.getScheduler().runTask(javaPlugin, Runnable {
             chairEntity.remove()
@@ -145,7 +134,7 @@ class BukkitCamera(
     private fun getStandLocation(center: Location, yaw: Double, pitch: Double, radius: Double): Location {
         return center.clone().add(getStandOffset(yaw, pitch, radius)).subtract(
             0.0,
-            (chairEntity as NelEntityBukkit).passengersPlayerEyesOffset,
+            -0.35 + 1.62,
             0.0
         )
     }

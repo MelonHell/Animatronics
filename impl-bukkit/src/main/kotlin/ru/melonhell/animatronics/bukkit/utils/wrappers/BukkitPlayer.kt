@@ -5,7 +5,6 @@ import ru.melonhell.animatronics.bukkit.utils.stat.BukkitConvertUtils.wrap
 import ru.melonhell.animatronics.bukkit.utils.stat.SkinUtils.getSkinProperty
 import ru.melonhell.animatronics.bukkit.utils.wrappers.BukkitWorld.Companion.wrap
 import ru.melonhell.animatronics.core.utils.data.EntityLocation
-import ru.melonhell.animatronics.core.utils.wrappers.BaseWrapper
 import ru.melonhell.animatronics.core.utils.wrappers.PlayerWrapper
 import ru.melonhell.animatronics.core.utils.wrappers.WorldWrapper
 import ru.melonhell.skinlib.SkinProperty
@@ -21,9 +20,6 @@ class BukkitPlayer(override val handle: Player) : BukkitCommandSender(handle), P
         fun PlayerWrapper.unwrap() = handle as Player
     }
 
-    override fun hashCode() = handle.hashCode()
-    override fun equals(other: Any?): Boolean {
-        if (other is BaseWrapper) return handle == other.handle
-        return false
-    }
+    override fun hashCode() = hc()
+    override fun equals(other: Any?) = eq(other)
 }

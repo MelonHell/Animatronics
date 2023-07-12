@@ -13,16 +13,10 @@ import ru.melonhell.animatronics.core.utils.wrappers.CommandSenderWrapper
 import java.util.*
 
 
-@Component
+@CloudCommand
 class AnimatronicsCommand(
     private val animationDataService: AnimationDataService,
-) : CloudCommand {
-
-    @CommandMethod("animatronics cloudtest")
-    fun cloudtest(sender: CommandSenderWrapper) {
-      sender.sendMessage("Этот ягнёнок лучший! Я его мама ебал!")
-    }
-
+) {
     @CommandMethod("animatronics reload")
     @CommandPermission("animatronics.reload")
     fun reload(sender: CommandSenderWrapper) {

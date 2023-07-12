@@ -17,7 +17,7 @@ object SkinUtils {
         texture: String?,
         owner: OfflinePlayer? = null,
         displayName: String? = null,
-        lore: List<String?>? = null
+        lore: List<String?>? = null,
     ): ItemStack {
         val head = ItemStack(Material.PLAYER_HEAD)
         val skullMeta = head.itemMeta as SkullMeta? ?: return head
@@ -47,12 +47,5 @@ object SkinUtils {
             return SkinProperty(it.value, it.signature ?: "")
         }
         return null
-    }
-
-    val skinOverrides = hashMapOf<UUID, SkinImage>()
-
-    fun Player.getSkinImage(): SkinImage? {
-        skinOverrides[uniqueId]?.let { return it }
-        return this.getSkinProperty()?.let { PropertySkinImage(it) }
     }
 }

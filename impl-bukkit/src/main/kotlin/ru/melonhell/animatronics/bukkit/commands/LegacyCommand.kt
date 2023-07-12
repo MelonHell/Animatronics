@@ -10,36 +10,32 @@ import cloud.commandframework.context.CommandContext
 import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 import org.bukkit.plugin.java.JavaPlugin
-import org.springframework.stereotype.Component
 import ru.melonhell.animatronics.bukkit.legacy.CooldownUtils
-import ru.melonhell.animatronics.bukkit.legacy.requests.AnimationRequestSender
 import ru.melonhell.animatronics.bukkit.utils.stat.BukkitConvertUtils.wrap
-import ru.melonhell.animatronics.bukkit.utils.stat.SkinUtils
 import ru.melonhell.animatronics.bukkit.utils.wrappers.BukkitPlayer.Companion.wrap
 import ru.melonhell.animatronics.bukkit.utils.wrappers.BukkitWorld.Companion.wrap
 import ru.melonhell.animatronics.core.app.CloudCommand
 import ru.melonhell.animatronics.core.camera.CameraService
 import ru.melonhell.animatronics.core.config.data.animation.AnimationConf
 import ru.melonhell.animatronics.core.config.someShit.AnimationDataService
-import ru.melonhell.animatronics.core.config.someShit.RequestMessagesService
 import ru.melonhell.animatronics.core.scene.SceneFactory
 import ru.melonhell.animatronics.core.scene.member.BotSceneMember
 import ru.melonhell.animatronics.core.scene.member.PlayerSceneMemberImpl
 import ru.melonhell.animatronics.core.scene.member.SceneMember
+import ru.melonhell.animatronics.core.utils.stat.MinecraftConsts
 import ru.melonhell.animatronics.core.utils.wrappers.CommandSenderWrapper
-import ru.melonhell.skinlib.skinImage.impl.DefaultUrlSkinImage
+import ru.melonhell.skinlib.skinImage.SkinImage
+import ru.melonhell.skinlib.skinImage.impl.PropertySkinImage
 import java.util.*
 
-@Component
+@CloudCommand
 class LegacyCommand(
     private val plugin: JavaPlugin,
     private val cameraService: CameraService,
     private val cooldownUtils: CooldownUtils,
     private val sceneFactory: SceneFactory,
-    private val animationRequestSender: AnimationRequestSender,
-    private val requestMessagesService: RequestMessagesService,
     private val animationDataService: AnimationDataService
-) : CloudCommand {
+) {
     @CommandPermission("animatronics.play")
     @CommandMethod("animatronics play <player> <animation>")
     fun play(
@@ -53,38 +49,9 @@ class LegacyCommand(
             if (cameraService.contains(player.wrap())) return@Runnable
             if (cooldown != null && cooldownUtils.cooldown(player, "animation", cooldown)) return@Runnable
             val members = mutableListOf<SceneMember>(PlayerSceneMemberImpl(player.wrap(), cameraService))
-            if (bot == true) members.add(BotSceneMember("steve"))
+            if (bot == true) members.add(BotSceneMember("steve", PropertySkinImage(MinecraftConsts.steveSkin)))
             sceneFactory.createScenePlayer(animation, player.world.wrap(), player.location.wrap().transformWithNoPitch(), members).play()
         })
-    }
-
-    @CommandPermission("animatronics.sendrequest")
-    @CommandMethod("animatronics sendrequest <playerFrom> <playerTo> <animName> <requestMessagesName>")
-    fun sendRequest(
-        sender: CommandSenderWrapper,
-        @Argument("playerFrom") playerFrom: Player,
-        @Argument("playerTo") playerTo: Player,
-        @Argument("animName") animName: String,
-        @Argument("requestMessagesName") requestMessagesName: String?
-    ) {
-        if (cooldownUtils.cooldown(playerFrom, "animation", 30)) return
-        animationRequestSender.send(
-            playerFrom,
-            playerTo,
-            animName,
-            requestMessagesService.requestMessageConfMap[requestMessagesName]!!
-        )
-    }
-
-    @CommandMethod("animatronics overrideskin")
-    @CommandPermission("op")
-    fun overrideSkin(
-        sender: CommandSenderWrapper,
-        url: String
-    ) {
-        val player = sender.handle as Player
-        if (url == "null") SkinUtils.skinOverrides.remove(player.uniqueId)
-        else SkinUtils.skinOverrides[player.uniqueId] = DefaultUrlSkinImage(url)
     }
 
     @Suggestions("animation")

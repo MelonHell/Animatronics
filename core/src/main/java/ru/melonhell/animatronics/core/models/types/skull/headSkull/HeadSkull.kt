@@ -37,7 +37,7 @@ class HeadSkull(
         stand = modelStandFactory.create(world, standPos.getNewLocation(position.position))
         stand.small = small
         stand.headPose = standPos.rotation
-        stand.headItem = itemStackFactory.createHead()
+        stand.headItem = itemStackFactory.createHead().apply { setHeadTexture(DEFAULT_TEXTURE) }
         stand.update()
     }
 

@@ -6,16 +6,20 @@ import com.comphenix.protocol.events.ListenerPriority
 import com.comphenix.protocol.events.PacketAdapter
 import com.comphenix.protocol.events.PacketContainer
 import com.comphenix.protocol.events.PacketEvent
+import dev.lone.cosmeticscore.api.temporary.CosmeticAccessor
+import dev.lone.cosmeticscore.api.temporary.CosmeticsCoreApi
 import org.bukkit.Bukkit
 import org.bukkit.plugin.java.JavaPlugin
 import org.springframework.stereotype.Component
 import ru.melonhell.animatronics.bukkit.utils.wrappers.BukkitPlayer.Companion.unwrap
 import ru.melonhell.animatronics.core.camera.hider.Hider
 import ru.melonhell.animatronics.core.utils.wrappers.PlayerWrapper
+import java.util.UUID
 
 @Component
 class ProtocolLibHider(
-    plugin: JavaPlugin
+    plugin: JavaPlugin,
+    private val cosmeticsCoreApi: CosmeticsCoreApi
 ) : Hider, PacketAdapter(
     plugin,
     ListenerPriority.LOWEST,
@@ -24,28 +28,44 @@ class ProtocolLibHider(
 
     private val hiddenSet = HashSet<Int>()
     private val protocolManager = ProtocolLibrary.getProtocolManager()
+    private val cosmeticsMap = HashMap<UUID, ArrayList<CosmeticAccessor>>()
 
     init {
         protocolManager.addPacketListener(this)
     }
 
     override fun hide(player: PlayerWrapper) {
-        hiddenSet.add(player.unwrap().entityId)
-        player.unwrap().isInvisible = true
+        val bukkitPlayer = player.unwrap()
+        hiddenSet.add(bukkitPlayer.entityId)
+        bukkitPlayer.isInvisible = true
         val container = PacketContainer(Play.Server.ENTITY_DESTROY).apply {
-            intLists.write(0, mutableListOf(player.unwrap().entityId))
+            integerArrays.write(0, intArrayOf(bukkitPlayer.entityId))
         }
-        protocolManager.getEntityTrackers(player.unwrap()).forEach {
+        protocolManager.getEntityTrackers(bukkitPlayer).forEach {
             protocolManager.sendServerPacket(it, container)
         }
+        val equippedCosmeticsAccessors: MutableList<CosmeticAccessor> = cosmeticsCoreApi.getEquippedCosmeticsAccessors(bukkitPlayer) as MutableList<CosmeticAccessor>
+        val cosmeticAccessors = arrayListOf<CosmeticAccessor>()
+        cosmeticsMap[bukkitPlayer.uniqueId] = cosmeticAccessors
+        val unequipped = arrayListOf<String>()
+        equippedCosmeticsAccessors.forEach {
+            if (it.isEquipped && !unequipped.contains(it.key)) cosmeticAccessors.add(it)
+            unequipped.add(it.key)
+            it.unequip()
+        }
+        CosmeticsCoreApi.newCosmeticAccessor(null, bukkitPlayer)
     }
 
     override fun show(player: PlayerWrapper) {
-        hiddenSet.remove(player.unwrap().entityId)
-        player.unwrap().isInvisible = false
+        val bukkitPlayer = player.unwrap()
+        hiddenSet.remove(bukkitPlayer.entityId)
+        bukkitPlayer.isInvisible = false
         Bukkit.getScheduler().runTask(plugin, Runnable {
-            protocolManager.updateEntity(player.unwrap(), protocolManager.getEntityTrackers(player.unwrap()))
+            protocolManager.updateEntity(bukkitPlayer, protocolManager.getEntityTrackers(bukkitPlayer))
         })
+        cosmeticsMap.remove(bukkitPlayer.uniqueId)?.forEach {
+            it.equip()
+        }
     }
 
     override fun onPacketSending(event: PacketEvent) {

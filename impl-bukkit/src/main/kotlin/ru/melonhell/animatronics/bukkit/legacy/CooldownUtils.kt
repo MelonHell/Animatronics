@@ -7,7 +7,6 @@ import org.bukkit.plugin.java.JavaPlugin
 import org.springframework.stereotype.Component
 import java.util.function.Function
 
-@Deprecated("")
 @Component
 class CooldownUtils(
     private val javaPlugin: JavaPlugin

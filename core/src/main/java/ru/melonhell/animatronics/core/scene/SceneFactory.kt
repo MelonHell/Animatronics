@@ -10,6 +10,7 @@ import ru.melonhell.animatronics.core.scene.member.HumanSceneMember
 import ru.melonhell.animatronics.core.scene.member.PlayerSceneMember
 import ru.melonhell.animatronics.core.scene.member.SceneMember
 import ru.melonhell.animatronics.core.scene.sound.SoundPlayerFactory
+import ru.melonhell.animatronics.core.utils.data.EntityLocation
 import ru.melonhell.animatronics.core.utils.data.Transform
 import ru.melonhell.animatronics.core.utils.tools.LocationUtils
 import ru.melonhell.animatronics.core.utils.wrappers.WorldWrapper
@@ -45,6 +46,8 @@ class SceneFactory(
             if (member is PlayerSceneMember) {
                 member.onPlayerSneak = Runnable { scenePlayer.stop() }
                 member.onPlayerQuit = Runnable { scenePlayer.stop() }
+                val playerLocation = member.player.location
+                member.exitLocation = EntityLocation(newLocation.position.add(Vector3D.of(0.0, 0.25, 0.0)), playerLocation.look)
             }
             member.onStart(world, Transform(newLocation.position.add(Vector3D.of(0.0, 1.5, 0.0)), newLocation.rotation))
         }

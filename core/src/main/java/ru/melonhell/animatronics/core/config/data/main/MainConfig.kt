@@ -18,8 +18,7 @@ data class MainConfig(
 ) {
     data class TestSection(
         var standType: String = "Multi",
-        var playerModel: String = "miniSkull",
-        var siski: Boolean = false
+        var playerModel: String = "miniSkull"
     )
     data class ResourcePackSection(
         var enabled: Boolean = false,

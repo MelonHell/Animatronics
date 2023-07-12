@@ -9,15 +9,17 @@ import ru.melonhell.animatronics.core.camera.CameraFocus
 import ru.melonhell.animatronics.core.camera.CameraService
 import ru.melonhell.animatronics.core.camera.hider.Hider
 import ru.melonhell.animatronics.core.utils.wrappers.PlayerWrapper
-import ru.melonhell.nmsentitylib.NmsEntityLib
+import ru.melonhell.meloncore.entitylib.EntityFactory
+import ru.melonhell.meloncore.entitylib.EntityLibService
 
 @Component
 class BukkitCameraFactory(
-    private val nmsEntityLib: NmsEntityLib,
+    private val entityFactory: EntityFactory,
+    private val entityLibService: EntityLibService,
     private val hider: Hider,
     private val javaPlugin: JavaPlugin
 ) : CameraFactory {
     override fun create(cameraService: CameraService, player: PlayerWrapper, focus: CameraFocus, inventoryHook: Boolean): Camera {
-        return BukkitCamera(player.unwrap(), focus, nmsEntityLib, cameraService, hider, javaPlugin, inventoryHook)
+        return BukkitCamera(player.unwrap(), focus, entityFactory, entityLibService, cameraService, hider, javaPlugin, inventoryHook)
     }
 }

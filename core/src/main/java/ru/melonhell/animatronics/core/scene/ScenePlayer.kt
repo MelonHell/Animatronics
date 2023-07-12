@@ -37,7 +37,11 @@ class ScenePlayer(
             animationPlayers.add(AnimationPlayer(models[i], location, animationReader))
         }
         for (sound in animationData.sounds) {
-            soundPlayers.add(soundPlayerFactory.newSoundPlayer(sound, animationData.directory))
+            try {
+                soundPlayers.add(soundPlayerFactory.newSoundPlayer(sound, animationData.directory))
+            } catch (ex: IllegalArgumentException) {
+                ex.printStackTrace()
+            }
         }
     }
 

@@ -40,7 +40,7 @@ class MiniSkull(
         stand = modelStandFactory.create(world, standPos.getNewLocation(position.position))
         stand.small = this@MiniSkull.small
         stand.rightArmPose = standPos.rotation
-        stand.rightHandItem = itemStackFactory.createHead()
+        stand.rightHandItem = itemStackFactory.createHead().apply { setHeadTexture(DEFAULT_TEXTURE) }
         stand.update()
     }
 

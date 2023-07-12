@@ -11,8 +11,8 @@ bukkit {
     main = "ru.melonhell.animatronics.bukkit.app.AnimatronicsBukkitPlugin"
     apiVersion = "1.13"
     authors = listOf("MelonHell")
-    depend = listOf("SpringSpigot", "ProtocolLib")
-    softDepend = listOf("NoteBlockAPI", "MelonCore", "NmsEntityLib")
+    depend = listOf("SpringSpigot", "ProtocolLib", "MelonCore", "CosmeticsCore")
+    softDepend = listOf("NoteBlockAPI")
     libraries = listOf(
         "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.7.22",
         "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.4",
@@ -35,15 +35,17 @@ bukkit {
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:1.19.2-R0.1-SNAPSHOT")
+    compileOnly("com.destroystokyo.paper:paper-api:1.16.5-R0.1-SNAPSHOT")
+    compileOnly("org.spigotmc:spigot:1.16.5-R0.1-SNAPSHOT")
 
     compileOnly("com.github.koca2000:NoteBlockAPI:1.6.1")
-    compileOnly("com.comphenix.protocol:ProtocolLib:5.0.0-SNAPSHOT")
+    compileOnly("com.comphenix.protocol:ProtocolLib:5.0.0")
 
     compileOnly("ru.spliterash:spring-spigot:1.0.6")
     compileOnly("ru.melonhell:MelonCore:1.0.0")
-    compileOnly("ru.melonhell:NmsEntityLib:1.0-SNAPSHOT")
-    compileOnly("ru.melonhell:RandomShitAPI:1.0.0-SNAPSHOT")
+
+    // Бля ну тут крч это ну крч косметикскор путь к жарнику впихуйнуть надо
+    compileOnly(files("E:/Games_old/Minecraft/Servers/AnimXMine/plugins/CosmeticsCore_1.2.2f.jar"))
 
     implementation("cloud.commandframework:cloud-paper:1.8.0")
 }

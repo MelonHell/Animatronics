@@ -8,6 +8,7 @@ import ru.melonhell.animatronics.core.scene.animation.pose.Pose
 import ru.melonhell.animatronics.core.utils.data.Transform
 import ru.melonhell.animatronics.core.utils.wrappers.WorldWrapper
 import ru.melonhell.skinlib.skinImage.SkinImage
+import java.util.Collections
 
 class CharModel(
     private val world: WorldWrapper,
@@ -15,7 +16,7 @@ class CharModel(
     private val charModelService: CharModelService,
 ) {
     private var removed = false
-    private val parts: MutableMap<String, Model> = hashMapOf()
+    private val parts: MutableMap<String, Model> = Collections.synchronizedMap(hashMapOf())
     private val parents: MutableMap<String, String> = hashMapOf()
 
     var animation: Animation? = null
@@ -45,7 +46,9 @@ class CharModel(
             )
 
             val updated = mutableListOf<String>()
-            parts.keys.forEach { recursivePartPoseUpdate(it, charLocRot, updated) }
+            synchronized(parts) {
+                parts.keys.forEach { recursivePartPoseUpdate(it, charLocRot, updated) }
+            }
         }
     }
 
@@ -54,28 +57,40 @@ class CharModel(
         pose = EmptyPose
     }
 
-    private fun recursivePartPoseUpdate(name: String, charLocRot: Transform, updated: MutableList<String>) {
+    private fun recursivePartPoseUpdate(
+        name: String,
+        charLocRot: Transform,
+        updated: MutableList<String>
+    ) {
         if (name in updated) return
         val part = parts[name] ?: return
         val partPose = pose[name]
         val parentName = parents[name]
         val parent: Model? = if (parentName != null) parts[parentName] else null
-        if (parent != null && parentName != null) recursivePartPoseUpdate(parentName, charLocRot, updated)
+        if (parent != null && parentName != null) recursivePartPoseUpdate(
+            parentName,
+            charLocRot,
+            updated
+        )
         part.teleport(partPose, parent?.position ?: charLocRot)
         updated.add(name)
     }
 
     fun addPart(name: String, partModel: Model, parent: String? = null) {
-        parts[name] = partModel
-        if (parent != null) parents[name] = parent
+        synchronized(parts) {
+            parts[name] = partModel
+            if (parent != null) parents[name] = parent
+        }
     }
 
     fun remove() {
         if (removed) return
         removed = true
         charModelService.remove(this)
-        parts.values.forEach { it.remove() }
-        parts.clear()
+        synchronized(parts) {
+            parts.values.forEach { it.remove() }
+            parts.clear()
+        }
     }
 
     var skin: SkinImage? = null
