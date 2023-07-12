@@ -2,19 +2,20 @@ package ru.melonhell.animatronics.bukkit.camera
 
 import org.bukkit.entity.Player
 import org.bukkit.event.EventHandler
+import org.bukkit.event.EventPriority
 import org.bukkit.event.Listener
 import org.bukkit.event.player.*
 import org.spigotmc.event.entity.EntityDismountEvent
+import ru.melonhell.animatronics.bukkit.internal.events.inventory.PlayerOpenVehicleInventoryEvent
+import ru.melonhell.animatronics.bukkit.internal.events.steer.PlayerSteerVehicleEvent
 import ru.melonhell.animatronics.bukkit.utils.wrappers.BukkitPlayer.Companion.wrap
 import ru.melonhell.animatronics.core.camera.CameraService
 import ru.melonhell.animatronics.core.camera.listeners.CameraInputListener
-import ru.melonhell.animatronics.bukkit.internal.events.inventory.PlayerOpenVehicleInventoryEvent
-import ru.melonhell.animatronics.bukkit.internal.events.steer.PlayerSteerVehicleEvent
 import ru.spliterash.springspigot.listener.SpigotListener
 
 @SpigotListener
 class BukkitCameraListener(
-    private val cameraService: CameraService
+    private val cameraService: CameraService,
 ) : Listener {
     private fun get(player: Player): BukkitCamera? = cameraService[player.wrap()] as BukkitCamera?
     private fun contains(player: Player): Boolean = cameraService.contains(player.wrap())
@@ -26,24 +27,21 @@ class BukkitCameraListener(
         camera.remove()
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGHEST)
     fun onPlayerInteract(event: PlayerInteractEvent) {
         if (contains(event.player)) event.isCancelled = true
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGHEST)
     fun onPlayerDropItem(event: PlayerDropItemEvent) {
         if (contains(event.player)) event.isCancelled = true
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGHEST)
     fun onPlayerDismount(event: EntityDismountEvent) {
         val entity = event.entity
         if (entity !is Player) return
-        get(entity)?.let {
-            event.isCancelled = true
-            it.remount()
-        }
+        if (contains(entity)) event.isCancelled = true
     }
 
     @EventHandler
