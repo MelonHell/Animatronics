@@ -14,21 +14,29 @@ data class MainConfig(
     val skinUploader_: String = "Настройки загрузчика скинов\nТипы: Mineskin",
     var skinUploader: SkinUploaderSection = SkinUploaderSectionMineskin(),
     val test_: String = "Тут всякая тестовая хуйня",
-    var test: TestSection = TestSection()
+    var test: TestSection = TestSection(),
+    val xmine_: String = "Настройки для XMine",
+    var xmine: XMineSection = XMineSection(),
 ) {
     data class TestSection(
         var standType: String = "Multi",
-        var playerModel: String = "miniSkull"
+        var playerModel: String = "miniSkull",
     )
+
     data class ResourcePackSection(
         var enabled: Boolean = false,
-        var customModelData: CustomModelDataSection = CustomModelDataSection()
+        var customModelData: CustomModelDataSection = CustomModelDataSection(),
     ) {
         data class CustomModelDataSection(
             var headSkull: Int? = null,
             var miniSkull: Int? = null,
             val smallHeadSkull: Int? = null,
-            var smallMiniSkull: Int? = null
+            var smallMiniSkull: Int? = null,
         )
     }
+
+    data class XMineSection(
+        val shiftSwapCommand_: String = "Команда, которая будет выполняться от консоли, когда игрок нажмёт Shift+F\nКоманда пишется без \"/\"\n%player% - ник игрока",
+        var shiftSwapCommand: String? = null,
+    )
 }
