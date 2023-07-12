@@ -96,7 +96,6 @@ class BukkitCamera(
             )
 
         chairEntity.addPassenger(entityLibService.wrap(player))
-        player.sendActionBar(Component.empty())
         chairEntity.teleport(standLocation)
     }
 
