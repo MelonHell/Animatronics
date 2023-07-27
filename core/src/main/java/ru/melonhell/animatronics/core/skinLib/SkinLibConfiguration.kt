@@ -11,9 +11,10 @@ import ru.melonhell.animatronics.core.craft.tools.DataFolderProvider
 import ru.melonhell.skinlib.SkinService
 import ru.melonhell.skinlib.SkinServiceImpl
 import ru.melonhell.skinlib.skinCache.SkinCache
-import ru.melonhell.skinlib.skinCache.impl.SkinCacheMySQL
+import ru.melonhell.skinlib.skinCache.databasedata.DatabaseDataMySQL
+import ru.melonhell.skinlib.skinCache.databasedata.DatabaseDataSQLite
+import ru.melonhell.skinlib.skinCache.impl.SkinCacheExposed
 import ru.melonhell.skinlib.skinCache.impl.SkinCacheRuntime
-import ru.melonhell.skinlib.skinCache.impl.SkinCacheSQLite
 import ru.melonhell.skinlib.skinUploader.SkinUploader
 import ru.melonhell.skinlib.skinUploader.impl.MineskinUploader
 import java.io.File
@@ -24,16 +25,20 @@ class SkinLibConfiguration {
     @Bean(destroyMethod = "close")
     fun skinCache(mainConfigService: MainConfigService, dataFolderProvider: DataFolderProvider): SkinCache {
         return when (val databaseConf = mainConfigService.data.database) {
-            is DatabaseSectionSQLite -> SkinCacheSQLite(
-                File(dataFolderProvider.dataFolder, databaseConf.file)
+            is DatabaseSectionSQLite -> SkinCacheExposed(
+                DatabaseDataSQLite(
+                    File(dataFolderProvider.dataFolder, databaseConf.file)
+                )
             )
 
-            is DatabaseSectionMySQL -> SkinCacheMySQL(
-                databaseConf.host,
-                databaseConf.port,
-                databaseConf.user,
-                databaseConf.password,
-                databaseConf.database
+            is DatabaseSectionMySQL -> SkinCacheExposed(
+                DatabaseDataMySQL(
+                    databaseConf.host,
+                    databaseConf.port,
+                    databaseConf.database,
+                    databaseConf.user,
+                    databaseConf.password
+                )
             )
 
             is DatabaseSectionTest -> SkinCacheRuntime()

@@ -46,10 +46,11 @@ allprojects {
         implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.15.1")
         implementation("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.15.1")
 
-        implementation("ru.melonhell.skinlib:SkinLib:1.0.0")
+        implementation("ru.melonhell.skinlib:SkinLib:1.1.0-SNAPSHOT")
 
-        implementation("ru.spliterash:sql-database-sqlite-simple:1.0.0-SNAPSHOT")
-        implementation("ru.spliterash:sql-database-mysql-simple:1.0.0-SNAPSHOT")
+        implementation("org.jetbrains.exposed:exposed-core:0.40.1")
+        implementation("org.jetbrains.exposed:exposed-dao:0.40.1")
+        implementation("org.jetbrains.exposed:exposed-jdbc:0.40.1")
 
         implementation("ru.melonhell.uma:uma-common-internal:1.0.0-SNAPSHOT")
     }
