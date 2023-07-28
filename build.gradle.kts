@@ -1,6 +1,6 @@
 plugins {
-    kotlin("jvm") version "1.7.22"
-    kotlin("plugin.spring") version "1.7.22"
+    kotlin("jvm") version "1.9.0"
+    kotlin("plugin.spring") version "1.9.0"
     `maven-publish`
 }
 
@@ -32,7 +32,7 @@ allprojects {
     }
 
     dependencies {
-        implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.7.22")
+        implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.0")
         implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.1")
         implementation("org.jetbrains.kotlinx:kotlinx-coroutines-jdk8:1.7.1")
 
@@ -47,12 +47,20 @@ allprojects {
         implementation("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.15.1")
 
         implementation("ru.melonhell.skinlib:SkinLib:1.1.0-SNAPSHOT")
+        implementation("ru.melonhell.datalib:DataLib:1.0.0-SNAPSHOT")
 
         implementation("org.jetbrains.exposed:exposed-core:0.40.1")
         implementation("org.jetbrains.exposed:exposed-dao:0.40.1")
         implementation("org.jetbrains.exposed:exposed-jdbc:0.40.1")
 
         implementation("ru.melonhell.uma:uma-common-internal:1.0.0-SNAPSHOT")
+
+    }
+
+    tasks.compileKotlin {
+        kotlinOptions {
+            jvmTarget = "17"
+        }
     }
 
     publishing {

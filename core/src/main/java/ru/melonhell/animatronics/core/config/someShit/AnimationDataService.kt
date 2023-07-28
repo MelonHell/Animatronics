@@ -36,7 +36,7 @@ class AnimationDataService(
 
     fun getAnimationData(name: String): AnimationConf {
         val directory = File(dataFolderProvider.dataFolder, "animations/" + name.replace(".", "/"))
-        return configService.loadAbsolute(File(directory, "animation.yml"), AnimationConf::class.java).apply {
+        return configService.load(File(directory, "animation.yml"), AnimationConf::class.java).apply {
             this.directory = directory
         }
     }

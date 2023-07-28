@@ -2,7 +2,7 @@ package ru.melonhell.animatronics.core.models.char
 
 import kotlinx.coroutines.*
 import org.springframework.stereotype.Component
-import ru.melonhell.animatronics.core.config.someShit.MainConfigService
+import ru.melonhell.animatronics.core.config.DataLib
 import ru.melonhell.animatronics.core.models.ModelService
 import ru.melonhell.uma.common.internal.core.utilts.data.math.Transform
 import ru.melonhell.uma.common.internal.core.wrappers.UmaWorld
@@ -10,8 +10,7 @@ import javax.annotation.PreDestroy
 
 @Component
 class CharModelService(
-    private val modelService: ModelService,
-    private val mainConfigService: MainConfigService
+    private val modelService: ModelService
 ) {
     private val modelList = ArrayList<CharModel>()
     private var destroyed = false

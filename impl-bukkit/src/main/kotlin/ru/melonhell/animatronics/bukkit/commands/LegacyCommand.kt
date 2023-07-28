@@ -14,9 +14,9 @@ import ru.melonhell.animatronics.bukkit.legacy.CooldownUtils
 import ru.melonhell.animatronics.bukkit.legacy.requests.AnimationRequestSender
 import ru.melonhell.animatronics.bukkit.utils.BukkitConvertUtils.wrap
 import ru.melonhell.animatronics.bukkit.utils.SkinUtils
+import ru.melonhell.animatronics.core.config.DataLib
 import ru.melonhell.animatronics.core.config.data.animation.AnimationConf
 import ru.melonhell.animatronics.core.config.someShit.AnimationDataService
-import ru.melonhell.animatronics.core.config.someShit.RequestMessagesService
 import ru.melonhell.animatronics.core.craft.tools.SkinTools
 import ru.melonhell.animatronics.core.scene.SceneFactory
 import ru.melonhell.animatronics.core.scene.member.BotSceneMember
@@ -38,7 +38,7 @@ class LegacyCommand(
     private val cooldownUtils: CooldownUtils,
     private val sceneFactory: SceneFactory,
     private val animationRequestSender: AnimationRequestSender,
-    private val requestMessagesService: RequestMessagesService,
+    private val dataLib: DataLib,
     private val animationDataService: AnimationDataService,
     private val skinTools: SkinTools,
 ) {
@@ -86,7 +86,7 @@ class LegacyCommand(
             playerFrom,
             playerTo,
             animName,
-            requestMessagesService.requestMessageConfMap[requestMessagesName]!!
+            dataLib.requestMessages[requestMessagesName]!!
         )
     }
 

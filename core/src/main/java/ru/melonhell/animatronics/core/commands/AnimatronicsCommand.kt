@@ -5,6 +5,7 @@ import cloud.commandframework.annotations.CommandPermission
 import cloud.commandframework.annotations.parsers.Parser
 import cloud.commandframework.annotations.suggestions.Suggestions
 import cloud.commandframework.context.CommandContext
+import ru.melonhell.animatronics.core.config.DataLib
 import ru.melonhell.animatronics.core.config.data.animation.AnimationConf
 import ru.melonhell.animatronics.core.config.someShit.AnimationDataService
 import ru.melonhell.uma.common.internal.cloud.CloudCommand
@@ -15,6 +16,7 @@ import java.util.*
 @CloudCommand
 class AnimatronicsCommand(
     private val animationDataService: AnimationDataService,
+    private val dataLib: DataLib
 ) {
 
     @CommandMethod("animatronics cloudtest")
@@ -26,6 +28,7 @@ class AnimatronicsCommand(
     @CommandPermission("animatronics.reload")
     fun reload(sender: UmaCommandSender) {
         animationDataService.reload()
+        dataLib.reload()
         sender.sendMessage("[Animatronics] success")
     }
 
