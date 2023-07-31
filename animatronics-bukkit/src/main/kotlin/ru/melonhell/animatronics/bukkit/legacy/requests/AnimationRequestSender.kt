@@ -39,12 +39,12 @@ class AnimationRequestSender(
         actions[Trigger.SLOT_1] = Runnable {
             stopTitle(playerFrom)
             playerFrom.playSound(playerFrom.location, Sound.UI_BUTTON_CLICK, 0.25f, 1.0f)
-            twoPlayerAnimation.play(playerFrom.wrap(), playerTo.wrap(), playerFrom.world.wrap(), playerFrom.location.wrap().transformWithNoPitch, animName)
+            twoPlayerAnimation.play(playerFrom.wrap(), playerTo.wrap(), playerFrom.world.wrap(), playerFrom.location.wrap().transformWithNoPitch(), animName)
         }
         actions[Trigger.SLOT_2] = Runnable {
             stopTitle(playerFrom)
             playerFrom.playSound(playerFrom.location, Sound.UI_BUTTON_CLICK, 0.25f, 1.0f)
-            twoPlayerAnimation.play(playerTo.wrap(), playerFrom.wrap(), playerFrom.world.wrap(), playerFrom.location.wrap().transformWithNoPitch, animName)
+            twoPlayerAnimation.play(playerTo.wrap(), playerFrom.wrap(), playerFrom.world.wrap(), playerFrom.location.wrap().transformWithNoPitch(), animName)
         }
         keyRequest.send(playerFrom, actions, 220)
     }

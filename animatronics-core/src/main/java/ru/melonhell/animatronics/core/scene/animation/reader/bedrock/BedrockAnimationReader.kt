@@ -3,18 +3,16 @@ package ru.melonhell.animatronics.core.scene.animation.reader.bedrock
 import com.fasterxml.jackson.databind.DeserializationFeature
 import com.fasterxml.jackson.databind.json.JsonMapper
 import com.fasterxml.jackson.module.kotlin.registerKotlinModule
+import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.apache.commons.geometry.euclidean.threed.rotation.AxisAngleSequence
 import org.apache.commons.geometry.euclidean.threed.rotation.AxisReferenceFrame
 import org.apache.commons.geometry.euclidean.threed.rotation.AxisSequence
+import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
 import ru.melonhell.animatronics.core.scene.animation.pose.MutablePose
 import ru.melonhell.animatronics.core.scene.animation.pose.Pose
 import ru.melonhell.animatronics.core.scene.animation.reader.AnimationReader
+import ru.melonhell.animatronics.core.utils.data.Transform
 import ru.melonhell.animatronics.core.utils.math.lerp
-import ru.melonhell.uma.common.internal.core.utilts.data.math.QuaternionRotation
-import ru.melonhell.uma.common.internal.core.utilts.data.math.Transform
-import ru.melonhell.uma.common.internal.core.utilts.data.math.Vector3D
-import ru.melonhell.uma.common.internal.core.utilts.math.ApacheQuaternionRotation
-import ru.melonhell.uma.common.internal.core.utilts.math.toUma
 import java.io.File
 
 class BedrockAnimationReader(
@@ -87,19 +85,19 @@ class BedrockAnimationReader(
         return null
     }
 
-    private fun Vector3D.asRotation() = ApacheQuaternionRotation.fromAxisAngleSequence(
-            AxisAngleSequence(
-                AxisReferenceFrame.RELATIVE,
-                AxisSequence.ZYX,
-                Math.toRadians(-z),
-                Math.toRadians(-y),
-                Math.toRadians(x)
-            )
-        ).toUma()
+    private fun Vector3D.asRotation() = QuaternionRotation.fromAxisAngleSequence(
+        AxisAngleSequence(
+            AxisReferenceFrame.RELATIVE,
+            AxisSequence.ZYX,
+            Math.toRadians(-z),
+            Math.toRadians(-y),
+            Math.toRadians(x)
+        )
+    )
 
     private fun getVector(keyframes: Map<String, List<Double>>, frameName: String): Vector3D {
         val (x, y, z) = keyframes[frameName]!!
-        return Vector3D(x, y, z)
+        return Vector3D.of(x, y, z)
     }
 
     private fun getVectorLerp(

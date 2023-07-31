@@ -66,7 +66,7 @@ class LegacyCommand(
             sceneFactory.createScenePlayer(
                 animation,
                 player.world.wrap(),
-                player.location.wrap().transformWithNoPitch,
+                player.location.wrap().transformWithNoPitch(),
                 members
             ).play()
         })

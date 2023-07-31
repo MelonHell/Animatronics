@@ -1,6 +1,6 @@
 package ru.melonhell.animatronics.core.scene.animation.pose
 
-import ru.melonhell.uma.common.internal.core.utilts.data.math.Transform
+import ru.melonhell.animatronics.core.utils.data.Transform
 
 class MutablePose(
     override var charTransform: Transform = Transform(),

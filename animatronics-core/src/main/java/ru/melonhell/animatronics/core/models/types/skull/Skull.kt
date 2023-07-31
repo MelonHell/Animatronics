@@ -4,16 +4,17 @@ import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import org.apache.commons.geometry.euclidean.threed.Vector3D
+import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
 import ru.melonhell.animatronics.core.craft.entity.ItemDisplayWrapper
 import ru.melonhell.animatronics.core.craft.entity.ItemDisplayWrapperFactory
 import ru.melonhell.animatronics.core.craft.wrappers.ItemStackFactory
 import ru.melonhell.animatronics.core.models.SkinModel
 import ru.melonhell.animatronics.core.skinLib.uv.UvConverterData
 import ru.melonhell.animatronics.core.skinLib.uv.UvSkinImage
+import ru.melonhell.animatronics.core.utils.data.Transform
 import ru.melonhell.skinlib.SkinService
 import ru.melonhell.skinlib.skinImage.SkinImage
-import ru.melonhell.uma.common.internal.core.utilts.data.math.Transform
-import ru.melonhell.uma.common.internal.core.utilts.data.math.Vector3D
 import ru.melonhell.uma.common.internal.core.wrappers.UmaWorld
 
 class Skull(

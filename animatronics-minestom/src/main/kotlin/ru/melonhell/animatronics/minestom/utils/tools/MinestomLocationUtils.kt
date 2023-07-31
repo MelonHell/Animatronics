@@ -1,9 +1,8 @@
 package ru.melonhell.animatronics.minestom.utils.tools
 
-
+import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.springframework.stereotype.Component
 import ru.melonhell.animatronics.core.craft.tools.LocationUtils
-import ru.melonhell.uma.common.internal.core.utilts.data.math.Vector3D
 import ru.melonhell.uma.common.internal.core.wrappers.UmaWorld
 
 @Component

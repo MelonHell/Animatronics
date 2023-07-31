@@ -1,11 +1,10 @@
 package ru.melonhell.animatronics.bukkit.scene.sounds
 
-
+import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.bukkit.Location
 import org.bukkit.Sound
 import ru.melonhell.animatronics.core.scene.sound.SoundPlayer
 import ru.melonhell.uma.bukkit.internal.core.wrappers.BukkitWorld.Companion.unwrap
-import ru.melonhell.uma.common.internal.core.utilts.data.math.Vector3D
 import ru.melonhell.uma.common.internal.core.wrappers.UmaWorld
 import ru.spliterash.springspigot.schedule.ScheduleService
 import ru.spliterash.springspigot.schedule.func.CancelRunnable

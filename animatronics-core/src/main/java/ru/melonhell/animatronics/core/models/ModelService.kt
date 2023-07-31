@@ -1,12 +1,12 @@
 package ru.melonhell.animatronics.core.models
 
+import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.springframework.stereotype.Component
 import ru.melonhell.animatronics.core.config.ConfigService
 import ru.melonhell.animatronics.core.config.data.models.ModelConf
 import ru.melonhell.animatronics.core.craft.tools.DataFolderProvider
 import ru.melonhell.animatronics.core.models.factory.ModelFactory
-import ru.melonhell.uma.common.internal.core.utilts.data.math.Transform
-import ru.melonhell.uma.common.internal.core.utilts.data.math.Vector3D
+import ru.melonhell.animatronics.core.utils.data.Transform
 import ru.melonhell.uma.common.internal.core.wrappers.UmaWorld
 import java.io.File
 import javax.annotation.PostConstruct

@@ -1,8 +1,8 @@
 package ru.melonhell.animatronics.core.craft.entity
 
+import org.apache.commons.geometry.euclidean.threed.Vector3D
+import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
 import ru.melonhell.animatronics.core.craft.wrappers.ItemStackWrapper
-import ru.melonhell.uma.common.internal.core.utilts.data.math.QuaternionRotation
-import ru.melonhell.uma.common.internal.core.utilts.data.math.Vector3D
 import ru.melonhell.uma.common.internal.core.wrappers.UmaWorld
 
 interface ItemDisplayWrapper {
@@ -18,9 +18,9 @@ interface ItemDisplayWrapper {
 
     data class Transformation(
         val translation: Vector3D = Vector3D.ZERO,
-        val leftRotation: QuaternionRotation = QuaternionRotation.IDENTITY,
-        val scale: Vector3D = Vector3D(1.0, 1.0, 1.0),
-        val rightRotation: QuaternionRotation = QuaternionRotation.IDENTITY,
+        val leftRotation: QuaternionRotation = QuaternionRotation.identity(),
+        val scale: Vector3D = Vector3D.of(1.0, 1.0, 1.0),
+        val rightRotation: QuaternionRotation = QuaternionRotation.identity(),
     )
 
     enum class ItemDisplayTransform {

@@ -1,8 +1,7 @@
 package ru.melonhell.animatronics.core.scene.animation.reader.mineimator
 
-import ru.melonhell.uma.common.internal.core.utilts.data.math.QuaternionRotation
-import ru.melonhell.uma.common.internal.core.utilts.data.math.Vector3D
-
+import org.apache.commons.geometry.euclidean.threed.Vector3D
+import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
 
 class MineImatorFrame(
     var pos: Vector3D,

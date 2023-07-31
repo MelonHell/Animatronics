@@ -1,10 +1,10 @@
 package ru.melonhell.animatronics.core.models.factory
 
+import org.apache.commons.geometry.euclidean.threed.Vector3D
 import ru.melonhell.animatronics.core.config.data.models.ModelConf
 import ru.melonhell.animatronics.core.models.Model
 import ru.melonhell.animatronics.core.models.ModelService
-import ru.melonhell.uma.common.internal.core.utilts.data.math.Transform
-import ru.melonhell.uma.common.internal.core.utilts.data.math.Vector3D
+import ru.melonhell.animatronics.core.utils.data.Transform
 import ru.melonhell.uma.common.internal.core.wrappers.UmaWorld
 
 interface ModelFactory<CONF : ModelConf> {

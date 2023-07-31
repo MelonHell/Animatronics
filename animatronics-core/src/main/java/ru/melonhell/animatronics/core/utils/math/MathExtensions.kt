@@ -1,7 +1,7 @@
 package ru.melonhell.animatronics.core.utils.math
 
 import org.apache.commons.geometry.euclidean.threed.AffineTransformMatrix3D
-import ru.melonhell.uma.common.internal.core.utilts.data.math.QuaternionRotation
+import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
 import kotlin.math.sqrt
 
 
@@ -53,7 +53,7 @@ fun AffineTransformMatrix3D.toQuaternionRotation(): QuaternionRotation {
 //        y *= sign(y * (arr[2] - arr[8]))
 //        z *= sign(z * (arr[4] - arr[1]))
     try {
-        return QuaternionRotation(x, y, z, w)
+        return QuaternionRotation.of(w, x, y, z)
     } catch (e: Exception) {
         println("Ашибка в toQuaternionRotation()")
         println("Матрица: $this")

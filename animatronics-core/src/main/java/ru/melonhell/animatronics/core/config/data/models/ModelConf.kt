@@ -3,8 +3,8 @@ package ru.melonhell.animatronics.core.config.data.models
 import com.fasterxml.jackson.annotation.JsonSubTypes
 import com.fasterxml.jackson.annotation.JsonSubTypes.Type
 import com.fasterxml.jackson.annotation.JsonTypeInfo
-import ru.melonhell.uma.common.internal.core.utilts.data.math.Transform
-import ru.melonhell.uma.common.internal.core.utilts.data.math.Vector3D
+import org.apache.commons.geometry.euclidean.threed.Vector3D
+import ru.melonhell.animatronics.core.utils.data.Transform
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "type")
 @JsonSubTypes(
@@ -14,5 +14,5 @@ import ru.melonhell.uma.common.internal.core.utilts.data.math.Vector3D
 )
 abstract class ModelConf(
     var center: Vector3D? = null,
-    var offset: Transform? = null,
+    var offset: Transform? = null
 )

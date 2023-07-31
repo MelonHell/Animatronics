@@ -1,5 +1,6 @@
 package ru.melonhell.animatronics.core.scene
 
+import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.springframework.stereotype.Component
 import ru.melonhell.animatronics.core.config.data.animation.AnimationConf
 import ru.melonhell.animatronics.core.craft.tools.LocationUtils
@@ -10,8 +11,7 @@ import ru.melonhell.animatronics.core.scene.member.HumanSceneMember
 import ru.melonhell.animatronics.core.scene.member.PlayerSceneMember
 import ru.melonhell.animatronics.core.scene.member.SceneMember
 import ru.melonhell.animatronics.core.scene.sound.SoundPlayerFactory
-import ru.melonhell.uma.common.internal.core.utilts.data.math.Transform
-import ru.melonhell.uma.common.internal.core.utilts.data.math.Vector3D
+import ru.melonhell.animatronics.core.utils.data.Transform
 import ru.melonhell.uma.common.internal.core.wrappers.UmaWorld
 import java.util.function.Consumer
 
@@ -46,7 +46,7 @@ class SceneFactory(
                 member.onPlayerSneak = Runnable { scenePlayer.stop() }
                 member.onPlayerQuit = Runnable { scenePlayer.stop() }
             }
-            member.onStart(world, Transform(newLocation.position.add(Vector3D(0.0, 1.5, 0.0)), newLocation.rotation))
+            member.onStart(world, Transform(newLocation.position.add(Vector3D.of(0.0, 1.5, 0.0)), newLocation.rotation))
         }
         scenePlayer.callback = Runnable {
             members.forEach(Consumer { it.onStop() })

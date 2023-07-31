@@ -1,8 +1,7 @@
 package ru.melonhell.animatronics.minestom.scene.sounds
 
-
+import org.apache.commons.geometry.euclidean.threed.Vector3D
 import ru.melonhell.animatronics.core.scene.sound.SoundPlayer
-import ru.melonhell.uma.common.internal.core.utilts.data.math.Vector3D
 import ru.melonhell.uma.common.internal.core.wrappers.UmaWorld
 
 object FakeSoundPlayer : SoundPlayer {

@@ -1,6 +1,9 @@
 package ru.melonhell.animatronics.core.scene.member
 
 import ru.melonhell.animatronics.core.craft.tools.SkinTools
+import ru.melonhell.animatronics.core.utils.data.EntityLocation
+import ru.melonhell.animatronics.core.utils.data.Look
+import ru.melonhell.animatronics.core.utils.data.Transform
 import ru.melonhell.skinlib.skinImage.SkinImage
 import ru.melonhell.skinlib.skinImage.impl.PropertySkinImage
 import ru.melonhell.uma.common.internal.camera.CameraFocus
@@ -8,14 +11,13 @@ import ru.melonhell.uma.common.internal.camera.CameraService
 import ru.melonhell.uma.common.internal.camera.CameraSettings
 import ru.melonhell.uma.common.internal.camera.listeners.CameraDisconnectListener
 import ru.melonhell.uma.common.internal.camera.listeners.CameraInputListener
-import ru.melonhell.uma.common.internal.core.utilts.data.craft.EntityLocation
-import ru.melonhell.uma.common.internal.core.utilts.data.craft.Look
-import ru.melonhell.uma.common.internal.core.utilts.data.craft.SteerInput
-import ru.melonhell.uma.common.internal.core.utilts.data.math.Transform
-import ru.melonhell.uma.common.internal.core.utilts.data.math.Vector3D
+import ru.melonhell.uma.common.internal.core.utiltypes.SteerInput
 import ru.melonhell.uma.common.internal.core.wrappers.UmaExtension
 import ru.melonhell.uma.common.internal.core.wrappers.UmaPlayer
 import ru.melonhell.uma.common.internal.core.wrappers.UmaWorld
+import ru.melonhell.uma.common.internal.core.utiltypes.EntityLocation as UmaEntityLocation
+import ru.melonhell.uma.common.internal.core.utiltypes.Look as UmaLook
+import ru.melonhell.uma.common.internal.core.utiltypes.Vector3D as UmaVector3D
 
 class PlayerSceneMemberImpl(
     val player: UmaPlayer,
@@ -52,9 +54,9 @@ class PlayerSceneMemberImpl(
 
     override fun onStop() {
 
-        val umaExitLocation = exitLocation?.let {  EntityLocation(
-            Vector3D(it.position.x, it.position.y, it.position.z),
-            Look(it.look.yaw, it.look.pitch)
+        val umaExitLocation = exitLocation?.let {  UmaEntityLocation(
+            UmaVector3D(it.position.x, it.position.y, it.position.z),
+            UmaLook(it.look.yaw, it.look.pitch)
         )}
         cameraService.remove(player, umaExitLocation)
     }
