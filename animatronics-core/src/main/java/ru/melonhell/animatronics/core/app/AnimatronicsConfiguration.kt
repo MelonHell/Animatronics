@@ -1,8 +1,7 @@
 package ru.melonhell.animatronics.core.app
 
-import org.springframework.context.annotation.ComponentScan
-import org.springframework.context.annotation.Configuration
+import com.google.inject.AbstractModule
 
-@Configuration
-@ComponentScan(basePackages = ["ru.melonhell.animatronics.core"])
-class AnimatronicsConfiguration
+class AnimatronicsConfiguration : AbstractModule() {
+
+}

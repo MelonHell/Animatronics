@@ -1,0 +1,15 @@
+[versions]
+kotlin = "1.9.0"
+kotlinx-coroutines = "1.7.3"
+cloud = "1.8.3"
+minestom-ce = "438338381e"
+
+[libraries]
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
+kotlinx-coroutines-jdk8 = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-jdk8", version.ref = "kotlinx-coroutines" }
+cloud-core = { module = "cloud.commandframework:cloud-core", version.ref = "cloud" }
+cloud-annotations = { module = "cloud.commandframework:cloud-annotations", version.ref = "cloud" }
+minestom-ce = { module = "dev.hollowcube:minestom-ce", version.ref = "minestom-ce" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
