@@ -8,39 +8,32 @@ import org.bukkit.entity.Player
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
 import org.bukkit.event.entity.CreatureSpawnEvent
-import org.bukkit.plugin.java.JavaPlugin
 import org.bukkit.util.Vector
+import ru.melonhell.animatronics.bukkit.craft.wrappers.BukkitPlayer.Companion.wrap
+import ru.melonhell.animatronics.bukkit.craft.wrappers.BukkitWorld.Companion.wrap
 import ru.melonhell.animatronics.bukkit.utils.BukkitConvertUtils.apacheVector
 import ru.melonhell.animatronics.bukkit.utils.BukkitConvertUtils.bukkit
 import ru.melonhell.animatronics.bukkit.utils.BukkitConvertUtils.wrap
 import ru.melonhell.animatronics.bukkit.utils.SkinUtils.getSkinImage
+import ru.melonhell.animatronics.core.camera.CameraFocus
+import ru.melonhell.animatronics.core.camera.CameraService
 import ru.melonhell.animatronics.core.config.data.animation.AnimationConf
 import ru.melonhell.animatronics.core.config.someShit.AnimationDataService
+import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
 import ru.melonhell.animatronics.core.models.char.CharModel
 import ru.melonhell.animatronics.core.models.char.CharModelService
 import ru.melonhell.animatronics.core.scene.animation.controller.PlayerAnimation
 import ru.melonhell.animatronics.core.scene.animation.controller.SimpleAnimation
 import ru.melonhell.animatronics.core.scene.animation.reader.AnimationReaderFactory
-import ru.melonhell.uma.bukkit.internal.core.wrappers.BukkitExtension.Companion.wrap
-import ru.melonhell.uma.bukkit.internal.core.wrappers.BukkitPlayer.Companion.wrap
-import ru.melonhell.uma.bukkit.internal.core.wrappers.BukkitWorld.Companion.wrap
-import ru.melonhell.uma.common.internal.camera.CameraFocus
-import ru.melonhell.uma.common.internal.camera.CameraService
-import ru.melonhell.uma.common.internal.camera.CameraSettings
-import ru.melonhell.uma.common.internal.camera.listeners.CameraInputListener
-import ru.melonhell.uma.common.internal.core.utiltypes.SteerInput
-import ru.melonhell.uma.common.internal.core.wrappers.UmaWorld
 import ru.spliterash.springspigot.listener.SpigotListener
 import javax.annotation.PreDestroy
-import ru.melonhell.uma.common.internal.core.utiltypes.Vector3D as UmaVector3D
 
 @SpigotListener
 class DebugSheeet(
     private val charModelService: CharModelService,
     private val animationReaderFactory: AnimationReaderFactory,
     private val animationDataService: AnimationDataService,
-    private val cameraService: CameraService,
-    private val javaPlugin: JavaPlugin
+    private val cameraService: CameraService
 ) : Listener {
     var debugModel: CharModel? = null
     var debuger: Player? = null
@@ -102,34 +95,29 @@ class DebugSheeet(
                 animation = playerAnim
                 skin = player.getSkinImage()
             }
-        val camera = cameraService.create(player.wrap(), object : CameraFocus {
-            override val world: UmaWorld
+        val camera = cameraService.createCamera(player.wrap(), object : CameraFocus {
+            override val world: WorldWrapper
                 get() = player.world.wrap()
-            override val position: UmaVector3D
-                get() {
-                    val apache = debugModel?.location?.position ?: Vector3D.ZERO
-                    return UmaVector3D(apache.x, apache.y, apache.z)
-                }
+            override val position: Vector3D
+                get() = debugModel?.location?.position ?: Vector3D.ZERO
 
-        }, CameraSettings(), javaPlugin.wrap())
-        camera.addListener(object : CameraInputListener {
-            override fun onInput(input: SteerInput) {
-                val model = debugModel ?: return
-                val speed = 0.1
-                var x = 0.0
-                var y = 0.0
-                var z = 0.0
-                if (input.isForward) z += speed
-                if (input.isBackward) z -= speed
-                if (input.isLeft) x += speed
-                if (input.isRight) x -= speed
-                if (input.isJump && huita?.isOnGround == true) y += 0.5
-                val rotation = player.location.wrap().transformWithNoPitch().rotation
-                val velocity = rotation.apply(Vector3D.of(x, y, z))
-                val oldVelocity = huita?.velocity ?: Vector()
-                huita?.velocity = oldVelocity.add(velocity.bukkit())
-            }
         })
+        camera.addInputListener {
+            val model = debugModel ?: return@addInputListener
+            val speed = 0.1
+            var x = 0.0
+            var y = 0.0
+            var z = 0.0
+            if (it.isForward) z += speed
+            if (it.isBackward) z -= speed
+            if (it.isLeft) x += speed
+            if (it.isRight) x -= speed
+            if (it.isJump && huita?.isOnGround == true) y += 0.5
+            val rotation = player.location.wrap().transformWithNoPitch().rotation
+            val velocity = rotation.apply(Vector3D.of(x, y, z))
+            val oldVelocity = huita?.velocity ?: Vector()
+            huita?.velocity = oldVelocity.add(velocity.bukkit())
+        }
     }
 
     @PreDestroy

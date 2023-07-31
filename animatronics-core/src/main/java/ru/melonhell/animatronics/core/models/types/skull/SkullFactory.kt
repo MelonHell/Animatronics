@@ -5,12 +5,12 @@ import org.springframework.stereotype.Component
 import ru.melonhell.animatronics.core.config.data.models.SkullModelConf
 import ru.melonhell.animatronics.core.craft.entity.ItemDisplayWrapperFactory
 import ru.melonhell.animatronics.core.craft.wrappers.ItemStackFactory
+import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
 import ru.melonhell.animatronics.core.models.Model
 import ru.melonhell.animatronics.core.models.ModelService
 import ru.melonhell.animatronics.core.models.factory.AbstractModelFactory
 import ru.melonhell.animatronics.core.utils.data.Transform
 import ru.melonhell.skinlib.SkinService
-import ru.melonhell.uma.common.internal.core.wrappers.UmaWorld
 
 @Component
 class SkullFactory(
@@ -21,7 +21,7 @@ class SkullFactory(
     override fun create(
         modelService: ModelService,
         conf: SkullModelConf,
-        world: UmaWorld,
+        world: WorldWrapper,
         location: Transform,
         offset: Transform?,
         center: Vector3D?

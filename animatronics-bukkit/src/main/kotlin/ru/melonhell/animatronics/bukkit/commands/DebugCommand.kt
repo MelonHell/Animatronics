@@ -9,11 +9,12 @@ import cloud.commandframework.context.CommandContext
 import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 import org.bukkit.plugin.java.JavaPlugin
+import org.springframework.stereotype.Component
 import ru.melonhell.animatronics.bukkit.debug.DebugSheeet
+import ru.melonhell.animatronics.core.app.CloudCommand
 import ru.melonhell.animatronics.core.config.data.animation.AnimationConf
 import ru.melonhell.animatronics.core.config.someShit.AnimationDataService
-import ru.melonhell.uma.common.internal.cloud.CloudCommand
-import ru.melonhell.uma.common.internal.core.wrappers.UmaCommandSender
+import ru.melonhell.animatronics.core.craft.wrappers.CommandSenderWrapper
 import java.util.*
 
 @CloudCommand
@@ -25,7 +26,7 @@ class DebugCommand(
     @CommandMethod("animatronics debug start")
     @CommandPermission("op")
     fun debugStart(
-        commandSenderWrapper: UmaCommandSender
+        commandSenderWrapper: CommandSenderWrapper
     ) {
         val player = commandSenderWrapper.handle as Player
         Bukkit.getScheduler().runTask(plugin, Runnable {
@@ -36,7 +37,7 @@ class DebugCommand(
     @CommandMethod("animatronics debug stop")
     @CommandPermission("op")
     fun debugStop(
-        sender: UmaCommandSender
+        sender: CommandSenderWrapper
     ) {
         Bukkit.getScheduler().runTask(plugin, Runnable {
             debugSheeet.debugStop()
@@ -46,19 +47,19 @@ class DebugCommand(
     @CommandPermission("op")
     @CommandMethod("animatronics debug play <animation>")
     fun debugPlay(
-        sender: UmaCommandSender,
+        sender: CommandSenderWrapper,
         @Argument("animation") animation: AnimationConf,
     ) {
         debugSheeet.playAnim(animation)
     }
 
     @Suggestions("animation")
-    fun animationSuggestions(sender: CommandContext<UmaCommandSender>, input: String): List<String> {
+    fun animationSuggestions(sender: CommandContext<CommandSenderWrapper>, input: String): List<String> {
         return animationDataService.animationNames
     }
 
     @Parser(suggestions = "animation")
-    fun animationParser(sender: CommandContext<UmaCommandSender>, input: Queue<String>): AnimationConf {
+    fun animationParser(sender: CommandContext<CommandSenderWrapper>, input: Queue<String>): AnimationConf {
         return animationDataService.getAnimationData(input.poll())
     }
 }

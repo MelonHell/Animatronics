@@ -4,12 +4,12 @@ import net.md_5.bungee.api.ChatColor
 import org.bukkit.Sound
 import org.bukkit.entity.Player
 import org.springframework.stereotype.Component
+import ru.melonhell.animatronics.bukkit.craft.wrappers.BukkitPlayer.Companion.wrap
+import ru.melonhell.animatronics.bukkit.craft.wrappers.BukkitWorld.Companion.wrap
 import ru.melonhell.animatronics.bukkit.legacy.TwoPlayerAnimation
 import ru.melonhell.animatronics.bukkit.utils.BukkitConvertUtils.wrap
 import ru.melonhell.animatronics.core.config.data.requests.MessageConf
 import ru.melonhell.animatronics.core.config.data.requests.RequestMessageConf
-import ru.melonhell.uma.bukkit.internal.core.wrappers.BukkitPlayer.Companion.wrap
-import ru.melonhell.uma.bukkit.internal.core.wrappers.BukkitWorld.Companion.wrap
 
 @Component
 class AnimationRequestSender(

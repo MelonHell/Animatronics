@@ -5,20 +5,20 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import ru.melonhell.animatronics.core.config.data.animation.AnimationConf
+import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
 import ru.melonhell.animatronics.core.models.char.CharModel
 import ru.melonhell.animatronics.core.scene.animation.player.AnimationPlayer
 import ru.melonhell.animatronics.core.scene.animation.reader.AnimationReaderFactory
 import ru.melonhell.animatronics.core.scene.sound.SoundPlayer
 import ru.melonhell.animatronics.core.scene.sound.SoundPlayerFactory
 import ru.melonhell.animatronics.core.utils.data.Transform
-import ru.melonhell.uma.common.internal.core.wrappers.UmaWorld
 import java.util.function.Consumer
 import kotlin.math.min
 
 class ScenePlayer(
     private val animationData: AnimationConf,
     models: List<CharModel>,
-    val world: UmaWorld,
+    val world: WorldWrapper,
     val location: Transform,
     animationReaderFactory: AnimationReaderFactory,
     soundPlayerFactory: SoundPlayerFactory

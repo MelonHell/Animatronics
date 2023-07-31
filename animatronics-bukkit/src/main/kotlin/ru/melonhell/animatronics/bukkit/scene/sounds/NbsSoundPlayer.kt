@@ -5,10 +5,10 @@ import com.xxmicloxx.NoteBlockAPI.utils.NBSDecoder
 import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.bukkit.Bukkit
 import org.bukkit.entity.Player
+import ru.melonhell.animatronics.bukkit.craft.wrappers.BukkitWorld.Companion.unwrap
 import ru.melonhell.animatronics.bukkit.utils.BukkitConvertUtils.bukkit
+import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
 import ru.melonhell.animatronics.core.scene.sound.SoundPlayer
-import ru.melonhell.uma.bukkit.internal.core.wrappers.BukkitWorld.Companion.unwrap
-import ru.melonhell.uma.common.internal.core.wrappers.UmaWorld
 import ru.spliterash.springspigot.schedule.ScheduleService
 import java.io.File
 
@@ -19,7 +19,7 @@ class NbsSoundPlayer(
 ) : SoundPlayer {
     private var positionSongPlayer: PositionSongPlayer? = null
 
-    override fun play(world: UmaWorld, position: Vector3D, maxDuration: Int) {
+    override fun play(world: WorldWrapper, position: Vector3D, maxDuration: Int) {
         stop()
         val song = NBSDecoder.parse(file)
         val psp = PositionSongPlayer(song)

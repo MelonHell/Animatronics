@@ -6,15 +6,16 @@ import cloud.commandframework.annotations.parsers.Parser
 import cloud.commandframework.annotations.suggestions.Suggestions
 import cloud.commandframework.context.CommandContext
 import net.minestom.server.entity.Player
+import org.springframework.stereotype.Component
+import ru.melonhell.animatronics.core.app.CloudCommand
 import ru.melonhell.animatronics.core.config.data.animation.AnimationConf
 import ru.melonhell.animatronics.core.config.someShit.AnimationDataService
+import ru.melonhell.animatronics.core.craft.wrappers.CommandSenderWrapper
 import ru.melonhell.animatronics.core.scene.SceneFactory
 import ru.melonhell.animatronics.core.scene.member.BotSceneMember
 import ru.melonhell.animatronics.core.scene.member.SceneMember
 import ru.melonhell.animatronics.minestom.utils.stat.MinestomConvertUtils.transformWithNoPitch
-import ru.melonhell.uma.common.internal.cloud.CloudCommand
-import ru.melonhell.uma.common.internal.core.wrappers.UmaCommandSender
-import ru.melonhell.uma.minestom.internal.core.wrappers.MinestomWorld.Companion.wrap
+import ru.melonhell.animatronics.minestom.utils.wrappers.MinestomWorld.Companion.wrap
 import java.util.*
 
 @CloudCommand
@@ -24,7 +25,7 @@ class TestCommand(
 ) {
     @CommandMethod("animatronics stom play <animation>")
     fun cloudtest(
-        sender: UmaCommandSender,
+        sender: CommandSenderWrapper,
         @Argument("animation") animation: AnimationConf,
     ) {
         try {
@@ -38,12 +39,12 @@ class TestCommand(
     }
 
     @Suggestions("animation")
-    fun animationSuggestions(sender: CommandContext<UmaCommandSender>, input: String): List<String> {
+    fun animationSuggestions(sender: CommandContext<CommandSenderWrapper>, input: String): List<String> {
         return animationDataService.animationNames
     }
 
     @Parser(suggestions = "animation")
-    fun animationParser(sender: CommandContext<UmaCommandSender>, input: Queue<String>): AnimationConf {
+    fun animationParser(sender: CommandContext<CommandSenderWrapper>, input: Queue<String>): AnimationConf {
         return animationDataService.getAnimationData(input.poll())
     }
 }
