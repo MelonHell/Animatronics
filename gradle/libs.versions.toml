@@ -4,6 +4,7 @@ kotlinx-coroutines = "1.7.3"
 cloud = "1.8.3"
 cloud-minestom = "1.0.0-SNAPSHOT"
 minestom-ce = "438338381e"
+paper = "1.19.4-R0.1-SNAPSHOT"
 
 [libraries]
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
@@ -13,6 +14,7 @@ cloud-annotations = { module = "cloud.commandframework:cloud-annotations", versi
 cloud-paper = { module = "cloud.commandframework:cloud-paper", version.ref = "cloud" }
 cloud-minestom = { module = "ru.melonhell.cloudminestom:cloud-minestom", version.ref = "cloud-minestom" }
 minestom-ce = { module = "dev.hollowcube:minestom-ce", version.ref = "minestom-ce" }
+paper-api = { module = "io.papermc.paper:paper-api", version.ref = "paper" }
 
 [plugins]
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }

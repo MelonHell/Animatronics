@@ -10,8 +10,6 @@ bukkit {
     authors = listOf("MelonHell")
     softDepend = listOf(
         "GlobalLibraryLoader",
-        "Uma",
-        "SpringSpigot",
         "ProtocolLib",
         "NoteBlockAPI",
         "NmsEntityLib"
@@ -21,26 +19,19 @@ bukkit {
 dependencies {
     api(projects.animatronicsCore)
 
-    api(libs.cloud.paper)
+    compileOnly(libs.paper.api)
 
-    compileOnly("io.papermc.paper:paper-api:1.19.4-R0.1-SNAPSHOT")
+    api(libs.cloud.paper)
 
     compileOnly("com.github.koca2000:NoteBlockAPI:1.6.1")
     compileOnly("com.comphenix.protocol:ProtocolLib:5.0.0")
-
     compileOnly("ru.melonhell.nmsentitylib:NmsEntityLib:1.0.3")
 }
 
 tasks {
     shadowJar {
-        archiveBaseName.set(rootProject.name)
-        archiveClassifier.set("bukkit")
-        minimize()
-
         dependencies {
-            rootProject.allprojects.forEach {
-                include(dependency(it))
-            }
+            rootProject.allprojects.forEach { include(dependency(it)) }
         }
     }
     assemble.get().dependsOn(shadowJar)

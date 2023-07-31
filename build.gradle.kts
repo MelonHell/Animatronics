@@ -1,21 +1,13 @@
 plugins {
-//    alias(libs.plugins.kotlin)
-    kotlin("jvm") version "1.9.0"
+    alias(libs.plugins.kotlin.jvm)
     `maven-publish`
 }
 
-allprojects {
+subprojects {
     apply(plugin = "kotlin")
     apply(plugin = "maven-publish")
 
-    group = "ru.melonhell.animatronics"
     version = "4.0.0-SNAPSHOT"
-
-    java {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-        withSourcesJar()
-    }
 
     repositories {
         mavenCentral()
@@ -24,13 +16,8 @@ allprojects {
 
         maven("https://jitpack.io/")
         maven("https://papermc.io/repo/repository/maven-public/") // Paper API
-        maven("https://hub.spigotmc.org/nexus/content/repositories/snapshots/") // Spigot API
-        maven("https://repo.aikar.co/content/groups/aikar/") // ACF
         maven("https://repo.dmulloy2.net/repository/public/") // ProtocolLib
-        maven("https://repo.spliterash.ru/group/")
     }
-
-
 
     tasks.compileKotlin {
         kotlinOptions {
@@ -38,9 +25,16 @@ allprojects {
         }
     }
 
+    java {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+        withSourcesJar()
+    }
+
     publishing {
         publications {
             create<MavenPublication>("maven") {
+                groupId = "ru.melonhell.animatronics"
                 artifactId = project.name
                 from(components["java"])
             }
@@ -53,10 +47,12 @@ allprojects {
     }
 }
 
-fun RepositoryHandler.melonhellPrivate() = maven {
-    url = uri("https://maven.melonhell.ru/private/")
+fun AuthenticationSupported.melonhellCredentials() = credentials {
     credentials {
-        username = findProperty("MELONHELL_REPO_USR")?.toString()
-        password = findProperty("MELONHELL_REPO_PSW")?.toString()
+        username = extensions.extraProperties["melonhell.username"]?.toString()
+        password = extensions.extraProperties["melonhell.password"]?.toString()
     }
 }
+
+fun RepositoryHandler.melonhellPrivate() =
+    maven("https://maven.melonhell.ru/private/") { melonhellCredentials() }

@@ -1,8 +1,8 @@
 dependencies {
     api(projects.animatronicsCore)
 
-    api(libs.cloud.minestom)
+    compileOnly(libs.minestom.ce)
 
-    compileOnly("dev.hollowcube:minestom-ce:438338381e")
+    api(libs.cloud.minestom)
 }
 
