@@ -1,10 +1,10 @@
-package ru.melonhell.animatronics.minestom.utils.tools
+package ru.melonhell.animatronics.minestom.craft.tools
 
-import org.springframework.stereotype.Component
+import jakarta.inject.Singleton
 import ru.melonhell.animatronics.core.craft.tools.DataFolderProvider
 import java.io.File
 
-@Component
+@Singleton
 class MinestomDataFolder : DataFolderProvider {
     override val dataFolder: File = File("animatronics2-conf")
 }

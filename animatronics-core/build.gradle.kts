@@ -21,6 +21,4 @@ dependencies {
     api("org.jetbrains.exposed:exposed-core:0.40.1")
     api("org.jetbrains.exposed:exposed-dao:0.40.1")
     api("org.jetbrains.exposed:exposed-jdbc:0.40.1")
-
-//    api("ru.melonhell.uma:uma-common-internal:1.0.0-SNAPSHOT")
 }

@@ -1,13 +1,12 @@
-package ru.melonhell.animatronics.minestom.utils.wrappers
+package ru.melonhell.animatronics.minestom.craft.wrappers
 
 import net.minestom.server.entity.Player
-import ru.melonhell.animatronics.core.craft.wrappers.BaseWrapper
 import ru.melonhell.animatronics.core.craft.wrappers.PlayerWrapper
 import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
 import ru.melonhell.animatronics.core.utils.data.EntityLocation
-import ru.melonhell.animatronics.minestom.utils.stat.MinestomConvertUtils.entityLocation
-import ru.melonhell.animatronics.minestom.utils.stat.MinestomConvertUtils.skinLib
-import ru.melonhell.animatronics.minestom.utils.wrappers.MinestomWorld.Companion.wrap
+import ru.melonhell.animatronics.minestom.utils.MinestomConvertUtils.entityLocation
+import ru.melonhell.animatronics.minestom.utils.MinestomConvertUtils.skinLib
+import ru.melonhell.animatronics.minestom.craft.wrappers.MinestomWorld.Companion.wrap
 import ru.melonhell.skinlib.SkinProperty
 
 class MinestomPlayer(override val handle: Player) : MinestomCommandSender(handle), PlayerWrapper {

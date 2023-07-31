@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics.minestom.utils.wrappers
+package ru.melonhell.animatronics.minestom.craft.wrappers
 
 import net.minestom.server.command.CommandSender
 import net.minestom.server.entity.Player

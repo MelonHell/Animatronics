@@ -1,11 +1,11 @@
-package ru.melonhell.animatronics.minestom.utils.tools
+package ru.melonhell.animatronics.minestom.craft.tools
 
+import jakarta.inject.Singleton
 import org.apache.commons.geometry.euclidean.threed.Vector3D
-import org.springframework.stereotype.Component
 import ru.melonhell.animatronics.core.craft.tools.LocationUtils
 import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
 
-@Component
+@Singleton
 class MinestomLocationUtils : LocationUtils {
     override fun getGroundLocation(world: WorldWrapper, location: Vector3D): Vector3D {
         // TODO это затычка

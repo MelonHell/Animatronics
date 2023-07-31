@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics.minestom.utils.stat
+package ru.melonhell.animatronics.minestom.utils
 
 import com.extollit.linalg.mutable.Vec3d
 import net.minestom.server.coordinate.Pos

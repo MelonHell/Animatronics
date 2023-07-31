@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics.minestom.utils.wrappers
+package ru.melonhell.animatronics.minestom.craft.wrappers
 
 import net.minestom.server.entity.PlayerSkin
 import net.minestom.server.item.ItemStack

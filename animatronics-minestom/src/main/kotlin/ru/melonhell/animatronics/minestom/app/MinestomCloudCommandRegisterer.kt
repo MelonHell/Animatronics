@@ -5,18 +5,20 @@ import cloud.commandframework.arguments.parser.ParserParameters
 import cloud.commandframework.arguments.parser.StandardParameters
 import cloud.commandframework.execution.AsynchronousCommandExecutionCoordinator
 import cloud.commandframework.meta.CommandMeta
-import io.github.openminigameserver.cloudminestom.MinestomCommandManager
-import org.springframework.beans.factory.config.BeanPostProcessor
-import org.springframework.stereotype.Component
-import ru.melonhell.animatronics.core.app.CloudCommand
+import cloud.commandframework.minestom.MinestomCommandManager
+import jakarta.inject.Inject
+import jakarta.inject.Singleton
+import ru.melonhell.animatronics.core.commands.CloudCommand
 import ru.melonhell.animatronics.core.craft.wrappers.CommandSenderWrapper
-import ru.melonhell.animatronics.minestom.utils.wrappers.MinestomCommandSender.Companion.unwrap
-import ru.melonhell.animatronics.minestom.utils.wrappers.MinestomCommandSender.Companion.wrap
+import ru.melonhell.animatronics.minestom.craft.wrappers.MinestomCommandSender.Companion.unwrap
+import ru.melonhell.animatronics.minestom.craft.wrappers.MinestomCommandSender.Companion.wrap
 import java.util.function.Function
 
 
-@Component
-class MinestomCloudCommandRegisterer : BeanPostProcessor {
+@Singleton
+class MinestomCloudCommandRegisterer @Inject constructor(
+    commands: Set<CloudCommand>,
+) {
     private val manager: MinestomCommandManager<CommandSenderWrapper>
     private val annotationParser: AnnotationParser<CommandSenderWrapper>
 
@@ -33,10 +35,9 @@ class MinestomCloudCommandRegisterer : BeanPostProcessor {
         }
 
         annotationParser = AnnotationParser(manager, CommandSenderWrapper::class.java, commandMetaFunction)
-    }
 
-    override fun postProcessAfterInitialization(bean: Any, beanName: String): Any? {
-        if (bean.javaClass.isAnnotationPresent(CloudCommand::class.java)) annotationParser.parse(bean)
-        return bean
+        commands.forEach {
+            annotationParser.parse(it)
+        }
     }
 }
