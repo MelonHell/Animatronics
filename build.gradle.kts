@@ -78,8 +78,8 @@ allprojects {
     }
 }
 
-configure(allprojects - project(":core")) {
-    dependencies.api(project(":core"))
+configure(allprojects - project(":animatronics-core")) {
+    dependencies.api(project(":animatronics-core"))
 }
 
 fun RepositoryHandler.melonhellPrivate() = maven {
