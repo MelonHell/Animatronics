@@ -1,12 +1,13 @@
 package ru.melonhell.animatronics.bukkit.craft.tools
 
+import jakarta.inject.Inject
+import jakarta.inject.Singleton
 import org.bukkit.plugin.java.JavaPlugin
-import org.springframework.stereotype.Component
 import ru.melonhell.animatronics.core.craft.tools.DataFolderProvider
 
-@Component
-class BukkitDataFolder(
-    private val javaPlugin: JavaPlugin
+@Singleton
+class BukkitDataFolder @Inject constructor(
+    private val javaPlugin: JavaPlugin,
 ) : DataFolderProvider {
     override val dataFolder get() = javaPlugin.dataFolder
 }

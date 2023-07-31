@@ -1,6 +1,7 @@
 package ru.melonhell.animatronics.core.config
 
-import org.springframework.stereotype.Component
+import jakarta.inject.Inject
+import jakarta.inject.Singleton
 import ru.melonhell.animatronics.core.config.data.main.MainConfig
 import ru.melonhell.animatronics.core.config.data.requests.RequestMessageConf
 import ru.melonhell.animatronics.core.craft.tools.DataFolderProvider
@@ -9,8 +10,8 @@ import ru.melonhell.datalib.config.defaultSettings
 import ru.melonhell.datalib.config.yamlConfigServiceOf
 import java.io.File
 
-@Component
-class DataLib(
+@Singleton
+class DataLib @Inject constructor(
     dataFolderProvider: DataFolderProvider,
 ) {
     private val mainConfig = Config(

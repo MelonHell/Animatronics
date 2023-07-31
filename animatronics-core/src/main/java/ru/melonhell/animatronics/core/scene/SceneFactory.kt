@@ -1,7 +1,8 @@
 package ru.melonhell.animatronics.core.scene
 
+import jakarta.inject.Inject
+import jakarta.inject.Singleton
 import org.apache.commons.geometry.euclidean.threed.Vector3D
-import org.springframework.stereotype.Component
 import ru.melonhell.animatronics.core.config.data.animation.AnimationConf
 import ru.melonhell.animatronics.core.craft.tools.LocationUtils
 import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
@@ -15,19 +16,19 @@ import ru.melonhell.animatronics.core.scene.sound.SoundPlayerFactory
 import ru.melonhell.animatronics.core.utils.data.Transform
 import java.util.function.Consumer
 
-@Component
-class SceneFactory(
+@Singleton
+class SceneFactory @Inject constructor(
     private val charModelService: CharModelService,
     private val animationReaderFactory: AnimationReaderFactory,
     private val soundPlayerFactory: SoundPlayerFactory,
-    private val locationUtils: LocationUtils
+    private val locationUtils: LocationUtils,
 ) {
     fun createScenePlayer(
         animationConf: AnimationConf,
         world: WorldWrapper,
         location: Transform,
         members: List<SceneMember>,
-        customDuration: Int? = null
+        customDuration: Int? = null,
     ): ScenePlayer {
         val newLocation = locationUtils.getGroundLocation(world, location)
         val models: MutableList<CharModel> = ArrayList()
@@ -40,7 +41,8 @@ class SceneFactory(
                 throw RuntimeException("Этот мембер ещё не реализован")
             }
         }
-        val scenePlayer = ScenePlayer(animationConf, models, world, newLocation, animationReaderFactory, soundPlayerFactory)
+        val scenePlayer =
+            ScenePlayer(animationConf, models, world, newLocation, animationReaderFactory, soundPlayerFactory)
         for (member in members) {
             if (member is PlayerSceneMember) {
                 member.onPlayerSneak = Runnable { scenePlayer.stop() }

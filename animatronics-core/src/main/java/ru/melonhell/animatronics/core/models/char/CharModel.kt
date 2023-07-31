@@ -44,8 +44,8 @@ class CharModel(
                 location.rotation.multiply(pose.charTransform.rotation)
             )
 
+            val updated = mutableListOf<String>()
             synchronized(parts) {
-                val updated = mutableListOf<String>()
                 parts.keys.forEach { recursivePartPoseUpdate(it, charLocRot, updated) }
             }
         }
@@ -68,21 +68,27 @@ class CharModel(
     }
 
     fun addPart(name: String, partModel: Model, parent: String? = null) {
-        parts[name] = partModel
-        if (parent != null) parents[name] = parent
+        synchronized(parts) {
+            parts[name] = partModel
+            if (parent != null) parents[name] = parent
+        }
     }
 
     fun remove() {
         if (removed) return
         removed = true
         charModelService.remove(this)
-        parts.values.forEach { it.remove() }
-        parts.clear()
+        synchronized(parts) {
+            parts.values.forEach { it.remove() }
+            parts.clear()
+        }
     }
 
     var skin: SkinImage? = null
         set(value) {
             field = value
-            parts.values.forEach { if (it is SkinModel) it.skin = value }
+            synchronized(parts) {
+                parts.values.forEach { if (it is SkinModel) it.skin = value }
+            }
         }
 }

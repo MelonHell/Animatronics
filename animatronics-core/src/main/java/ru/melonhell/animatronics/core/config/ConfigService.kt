@@ -9,13 +9,13 @@ import com.fasterxml.jackson.databind.ser.std.StdSerializer
 import com.fasterxml.jackson.dataformat.yaml.YAMLGenerator
 import com.fasterxml.jackson.dataformat.yaml.YAMLMapper
 import com.fasterxml.jackson.module.kotlin.registerKotlinModule
-import org.springframework.stereotype.Component
-import ru.melonhell.animatronics.core.craft.tools.DataFolderProvider
+import jakarta.inject.Inject
+import jakarta.inject.Singleton
 import java.io.File
 
-@Component
-class ConfigService(
-    serializers: List<JacksonSerializer<*>>
+@Singleton
+class ConfigService @Inject constructor(
+    serializers: Set<JacksonSerializer<*>>,
 ) {
     private val mapper = YAMLMapper.builder()
         .disable(YAMLGenerator.Feature.WRITE_DOC_START_MARKER)

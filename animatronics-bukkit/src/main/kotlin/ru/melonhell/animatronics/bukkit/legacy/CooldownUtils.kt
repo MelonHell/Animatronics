@@ -1,16 +1,17 @@
 package ru.melonhell.animatronics.bukkit.legacy
 
+import jakarta.inject.Inject
+import jakarta.inject.Singleton
 import org.bukkit.entity.Player
 import org.bukkit.metadata.FixedMetadataValue
 import org.bukkit.metadata.Metadatable
 import org.bukkit.plugin.java.JavaPlugin
-import org.springframework.stereotype.Component
 import java.util.function.Function
 
 @Deprecated("")
-@Component
-class CooldownUtils(
-    private val javaPlugin: JavaPlugin
+@Singleton
+class CooldownUtils @Inject constructor(
+    private val javaPlugin: JavaPlugin,
 ) {
 
     var message: Function<Int, String>? =

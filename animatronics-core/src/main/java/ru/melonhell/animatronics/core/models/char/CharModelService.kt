@@ -1,17 +1,16 @@
 package ru.melonhell.animatronics.core.models.char
 
+import jakarta.annotation.PreDestroy
+import jakarta.inject.Inject
+import jakarta.inject.Singleton
 import kotlinx.coroutines.*
-import org.springframework.stereotype.Component
-import ru.melonhell.animatronics.core.config.someShit.MainConfigService
 import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
-import ru.melonhell.animatronics.core.config.DataLib
 import ru.melonhell.animatronics.core.models.ModelService
 import ru.melonhell.animatronics.core.utils.data.Transform
-import javax.annotation.PreDestroy
 
-@Component
-class CharModelService(
-    private val modelService: ModelService
+@Singleton
+class CharModelService @Inject constructor(
+    private val modelService: ModelService,
 ) {
     private val modelList = ArrayList<CharModel>()
     private var destroyed = false

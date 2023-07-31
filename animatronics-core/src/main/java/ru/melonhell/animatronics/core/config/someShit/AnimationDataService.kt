@@ -1,21 +1,20 @@
 package ru.melonhell.animatronics.core.config.someShit
 
-import org.springframework.stereotype.Component
+import jakarta.inject.Inject
+import jakarta.inject.Singleton
 import ru.melonhell.animatronics.core.config.ConfigService
 import ru.melonhell.animatronics.core.config.data.animation.AnimationConf
 import ru.melonhell.animatronics.core.craft.tools.DataFolderProvider
 import java.io.File
-import javax.annotation.PostConstruct
 
-@Component
-class AnimationDataService(
+@Singleton
+class AnimationDataService @Inject constructor(
     private val configService: ConfigService,
     private val dataFolderProvider: DataFolderProvider
 ) {
     var animationNames: MutableList<String> = ArrayList()
 
-    @PostConstruct
-    fun postConstruct() {
+    init {
         reload()
     }
 

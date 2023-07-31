@@ -3,12 +3,12 @@ package ru.melonhell.animatronics.core.config.serializers
 import com.fasterxml.jackson.core.JsonGenerator
 import com.fasterxml.jackson.core.JsonParser
 import com.fasterxml.jackson.databind.JsonNode
-import org.springframework.stereotype.Component
+import jakarta.inject.Singleton
 import ru.melonhell.animatronics.core.config.JacksonSerializer
 import ru.melonhell.animatronics.core.skinLib.uv.UvConverterAction
 import ru.melonhell.animatronics.core.skinLib.uv.UvConverterData
 
-@Component
+@Singleton
 class UvConverterSerializer : JacksonSerializer<UvConverterData>(UvConverterData::class.java) {
     override fun serialize(value: UvConverterData, gen: JsonGenerator) {
         TODO("Not yet implemented")

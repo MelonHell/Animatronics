@@ -1,11 +1,10 @@
 package ru.melonhell.animatronics.minestom.app
 
-import org.springframework.context.annotation.ComponentScan
-import org.springframework.context.annotation.Configuration
-import org.springframework.context.annotation.Import
-import ru.melonhell.animatronics.core.app.AnimatronicsConfiguration
+import com.google.inject.AbstractModule
+import ru.melonhell.animatronics.core.app.AnimatronicsCoreModule
 
-@Configuration
-@ComponentScan(basePackages = ["ru.melonhell.animatronics.minestom"])
-@Import(AnimatronicsConfiguration::class)
-class AnimatronicsMinestomAutoConfiguration
+class AnimatronicsMinestomModule : AbstractModule() {
+    override fun configure() {
+        install(AnimatronicsCoreModule)
+    }
+}

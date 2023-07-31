@@ -1,6 +1,7 @@
 package ru.melonhell.animatronics.bukkit.legacy
 
-import org.springframework.stereotype.Component
+import jakarta.inject.Inject
+import jakarta.inject.Singleton
 import ru.melonhell.animatronics.core.camera.CameraService
 import ru.melonhell.animatronics.core.config.someShit.AnimationDataService
 import ru.melonhell.animatronics.core.craft.wrappers.PlayerWrapper
@@ -11,18 +12,18 @@ import ru.melonhell.animatronics.core.scene.member.PlayerSceneMemberImpl
 import ru.melonhell.animatronics.core.utils.data.Transform
 
 @Deprecated("")
-@Component
-class TwoPlayerAnimation(
+@Singleton
+class TwoPlayerAnimation @Inject constructor(
     private val cameraService: CameraService,
     private val sceneFactory: SceneFactory,
-    private val animationDataService: AnimationDataService
+    private val animationDataService: AnimationDataService,
 ) {
     fun play(
         player1: PlayerWrapper,
         player2: PlayerWrapper,
         world: WorldWrapper,
         location: Transform,
-        animName: String
+        animName: String,
     ) {
         if (cameraService.contains(player1)) return
         if (cameraService.contains(player2)) return

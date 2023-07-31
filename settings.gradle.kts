@@ -31,5 +31,5 @@ rootProject.name = "Animatronics"
 include(
     "animatronics-core",
     "animatronics-bukkit",
-    "animatronics-minestom"
+//    "animatronics-minestom"
 )

@@ -5,17 +5,17 @@ import com.xxmicloxx.NoteBlockAPI.utils.NBSDecoder
 import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.bukkit.Bukkit
 import org.bukkit.entity.Player
+import org.bukkit.plugin.java.JavaPlugin
 import ru.melonhell.animatronics.bukkit.craft.wrappers.BukkitWorld.Companion.unwrap
 import ru.melonhell.animatronics.bukkit.utils.BukkitConvertUtils.bukkit
 import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
 import ru.melonhell.animatronics.core.scene.sound.SoundPlayer
-import ru.spliterash.springspigot.schedule.ScheduleService
 import java.io.File
 
 class NbsSoundPlayer(
     private val start: Short,
     private val file: File,
-    private val scheduleService: ScheduleService
+    private val javaPlugin: JavaPlugin,
 ) : SoundPlayer {
     private var positionSongPlayer: PositionSongPlayer? = null
 
@@ -30,7 +30,7 @@ class NbsSoundPlayer(
         psp.autoDestroy = true
         psp.tick = start
         psp.isPlaying = true
-        if (maxDuration != 0) scheduleService.runSyncTask({ stop() }, maxDuration.toLong())
+        if (maxDuration != 0) Bukkit.getScheduler().runTaskLater(javaPlugin, Runnable { stop() }, maxDuration.toLong())
     }
 
     override fun stop() {

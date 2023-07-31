@@ -2,15 +2,15 @@ package ru.melonhell.animatronics.core.config.serializers
 
 import com.fasterxml.jackson.core.JsonGenerator
 import com.fasterxml.jackson.core.JsonParser
+import jakarta.inject.Singleton
 import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.apache.commons.geometry.euclidean.threed.rotation.AxisAngleSequence
 import org.apache.commons.geometry.euclidean.threed.rotation.AxisSequence
 import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
-import org.springframework.stereotype.Component
 import ru.melonhell.animatronics.core.config.JacksonSerializer
 import ru.melonhell.animatronics.core.utils.data.Transform
 
-@Component
+@Singleton
 class PosRotSerializer : JacksonSerializer<Transform>(Transform::class.java) {
     override fun serialize(value: Transform, gen: JsonGenerator) {
         val (angleX, angleY, angleZ) = value.rotation.toRelativeAxisAngleSequence(AxisSequence.XYZ).angles

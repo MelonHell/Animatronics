@@ -1,31 +1,32 @@
 package ru.melonhell.animatronics.bukkit.scene.sounds
 
-import org.springframework.stereotype.Component
+import jakarta.inject.Inject
+import jakarta.inject.Singleton
+import org.bukkit.plugin.java.JavaPlugin
 import ru.melonhell.animatronics.core.config.data.animation.sound.NbsSoundConf
 import ru.melonhell.animatronics.core.config.data.animation.sound.SexSoundConf
 import ru.melonhell.animatronics.core.config.data.animation.sound.SoundConf
 import ru.melonhell.animatronics.core.scene.sound.SoundPlayer
 import ru.melonhell.animatronics.core.scene.sound.SoundPlayerFactory
-import ru.spliterash.springspigot.schedule.ScheduleService
 import java.io.File
 
-@Component
-class BukkitSoundPlayerFactory(
-    private val scheduleService: ScheduleService
+@Singleton
+class BukkitSoundPlayerFactory @Inject constructor(
+    private val javaPlugin: JavaPlugin,
 ) : SoundPlayerFactory {
     override fun newSoundPlayer(soundConf: SoundConf, animationFolder: File): SoundPlayer {
         return when (soundConf) {
             is NbsSoundConf -> NbsSoundPlayer(
                 soundConf.start.toShort(),
                 File(animationFolder, soundConf.file),
-                scheduleService
+                javaPlugin
             )
 
             is SexSoundConf -> SexSoundPlayer(
                 soundConf.inTick,
                 soundConf.outTick,
                 soundConf.ticks,
-                scheduleService
+                javaPlugin
             )
 
             else -> throw RuntimeException("Неизвестный тип SoundPlayer")

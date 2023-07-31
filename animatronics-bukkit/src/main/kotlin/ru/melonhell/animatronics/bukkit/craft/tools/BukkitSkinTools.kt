@@ -1,15 +1,15 @@
 package ru.melonhell.animatronics.bukkit.craft.tools
 
-import org.springframework.stereotype.Component
+import jakarta.inject.Singleton
+import ru.melonhell.animatronics.bukkit.craft.wrappers.BukkitPlayer.Companion.unwrap
 import ru.melonhell.animatronics.bukkit.utils.SkinUtils.getSkinProperty
 import ru.melonhell.animatronics.core.craft.tools.SkinTools
+import ru.melonhell.animatronics.core.craft.wrappers.PlayerWrapper
 import ru.melonhell.skinlib.SkinProperty
-import ru.melonhell.uma.bukkit.internal.core.wrappers.BukkitPlayer.Companion.unwrap
-import ru.melonhell.uma.common.internal.core.wrappers.UmaPlayer
 
-@Component
-class BukkitSkinTools : SkinTools{
-    override fun getSkinProperty(player: UmaPlayer): SkinProperty? {
+@Singleton
+class BukkitSkinTools : SkinTools {
+    override fun getSkinProperty(player: PlayerWrapper): SkinProperty? {
         return player.unwrap().getSkinProperty()
     }
 }

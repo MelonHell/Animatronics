@@ -1,7 +1,8 @@
 package ru.melonhell.animatronics.core.models
 
+import jakarta.inject.Inject
+import jakarta.inject.Singleton
 import org.apache.commons.geometry.euclidean.threed.Vector3D
-import org.springframework.stereotype.Component
 import ru.melonhell.animatronics.core.config.ConfigService
 import ru.melonhell.animatronics.core.config.data.models.ModelConf
 import ru.melonhell.animatronics.core.craft.tools.DataFolderProvider
@@ -9,20 +10,16 @@ import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
 import ru.melonhell.animatronics.core.models.factory.ModelFactory
 import ru.melonhell.animatronics.core.utils.data.Transform
 import java.io.File
-import javax.annotation.PostConstruct
 
-@Component
-class ModelService(
-    private val dataFolderProvider: DataFolderProvider,
+@Singleton
+class ModelService @Inject constructor(
+    dataFolderProvider: DataFolderProvider,
     private val configService: ConfigService,
-    private val factories: Collection<ModelFactory<*>>
+    private val factories: Set<ModelFactory<*>>,
 ) {
     private var parts: MutableMap<String, ModelConf> = hashMapOf()
 
-    @PostConstruct
-    fun init() {
-        parts.clear()
-
+    init {
         val partsFolder = File(dataFolderProvider.dataFolder, "models")
         partsFolder.mkdirs()
 
@@ -46,7 +43,7 @@ class ModelService(
         world: WorldWrapper,
         location: Transform,
         offsetOverride: Transform? = null,
-        centerOverride: Vector3D? = null
+        centerOverride: Vector3D? = null,
     ): Model {
         val factory = factories.find { it.type.isInstance(conf) }
                 as ModelFactory<ModelConf>?
@@ -61,7 +58,7 @@ class ModelService(
         world: WorldWrapper,
         location: Transform,
         offsetOverride: Transform? = null,
-        centerOverride: Vector3D? = null
+        centerOverride: Vector3D? = null,
     ): Model {
         val conf = parts[id] ?: throw RuntimeException("Парт с id $id не наден")
         return createPart(conf, world, location, offsetOverride, centerOverride)

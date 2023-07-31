@@ -1,8 +1,8 @@
 package ru.melonhell.animatronics.bukkit.craft.tools
 
+import jakarta.inject.Singleton
 import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.bukkit.util.Vector
-import org.springframework.stereotype.Component
 import ru.melonhell.animatronics.bukkit.craft.wrappers.BukkitWorld.Companion.unwrap
 import ru.melonhell.animatronics.bukkit.utils.BukkitConvertUtils.apacheVector
 import ru.melonhell.animatronics.bukkit.utils.BukkitConvertUtils.bukkitLocation
@@ -10,7 +10,7 @@ import ru.melonhell.animatronics.bukkit.utils.RayTraceUtils
 import ru.melonhell.animatronics.core.craft.tools.LocationUtils
 import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
 
-@Component
+@Singleton
 class BukkitLocationUtils : LocationUtils {
     override fun getGroundLocation(world: WorldWrapper, location: Vector3D): Vector3D {
         val radius: Double = RayTraceUtils.worldRayTraceBlocks(

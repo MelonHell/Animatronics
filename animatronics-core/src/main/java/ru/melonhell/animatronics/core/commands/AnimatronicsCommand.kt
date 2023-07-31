@@ -5,25 +5,24 @@ import cloud.commandframework.annotations.CommandPermission
 import cloud.commandframework.annotations.parsers.Parser
 import cloud.commandframework.annotations.suggestions.Suggestions
 import cloud.commandframework.context.CommandContext
-import org.springframework.stereotype.Component
-import ru.melonhell.animatronics.core.app.CloudCommand
-import ru.melonhell.animatronics.core.config.data.animation.AnimationConf
-import ru.melonhell.animatronics.core.config.someShit.AnimationDataService
-import ru.melonhell.animatronics.core.craft.wrappers.CommandSenderWrapper
+import jakarta.inject.Inject
+import jakarta.inject.Singleton
 import ru.melonhell.animatronics.core.config.DataLib
 import ru.melonhell.animatronics.core.config.data.animation.AnimationConf
 import ru.melonhell.animatronics.core.config.someShit.AnimationDataService
+import ru.melonhell.animatronics.core.craft.wrappers.CommandSenderWrapper
 import java.util.*
 
 
-class AnimatronicsCommand(
+@Singleton
+class AnimatronicsCommand @Inject constructor(
     private val animationDataService: AnimationDataService,
-    private val dataLib: DataLib
+    private val dataLib: DataLib,
 ) : CloudCommand {
 
     @CommandMethod("animatronics cloudtest")
     fun cloudtest(sender: CommandSenderWrapper) {
-      sender.sendMessage("Этот ягнёнок лучший! Я его мама ебал!")
+        sender.sendMessage("Этот ягнёнок лучший! Я его мама ебал!")
     }
 
     @CommandMethod("animatronics reload")

@@ -2,11 +2,11 @@ package ru.melonhell.animatronics.core.config.serializers
 
 import com.fasterxml.jackson.core.JsonGenerator
 import com.fasterxml.jackson.core.JsonParser
+import jakarta.inject.Singleton
 import org.apache.commons.geometry.euclidean.threed.Vector3D
-import org.springframework.stereotype.Component
 import ru.melonhell.animatronics.core.config.JacksonSerializer
 
-@Component
+@Singleton
 class Vector3DSerializer : JacksonSerializer<Vector3D>(Vector3D::class.java) {
     override fun serialize(value: Vector3D, gen: JsonGenerator) {
         gen.writeString("${value.x}, ${value.y}, ${value.z}")

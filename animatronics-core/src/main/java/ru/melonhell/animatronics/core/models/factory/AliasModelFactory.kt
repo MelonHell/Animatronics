@@ -1,15 +1,15 @@
 package ru.melonhell.animatronics.core.models.factory
 
+import jakarta.inject.Singleton
 import org.apache.commons.geometry.euclidean.threed.Vector3D
-import org.springframework.stereotype.Component
 import ru.melonhell.animatronics.core.config.data.models.AliasModelConf
 import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
 import ru.melonhell.animatronics.core.models.Model
 import ru.melonhell.animatronics.core.models.ModelService
 import ru.melonhell.animatronics.core.utils.data.Transform
 
-@Component
-class AliasModelFactory : AbstractModelFactory<AliasModelConf>() {
+@Singleton
+class AliasModelFactory : ModelFactory<AliasModelConf> {
     override fun create(modelService: ModelService, conf: AliasModelConf, world: WorldWrapper, location: Transform, offset: Transform?, center: Vector3D?): Model {
         return modelService.createPart(
             conf.id,
@@ -19,4 +19,6 @@ class AliasModelFactory : AbstractModelFactory<AliasModelConf>() {
             center ?: conf.center,
         )
     }
+
+    override val type: Class<AliasModelConf> get() = AliasModelConf::class.java
 }

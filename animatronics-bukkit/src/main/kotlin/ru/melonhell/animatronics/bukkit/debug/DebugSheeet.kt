@@ -1,6 +1,9 @@
 package ru.melonhell.animatronics.bukkit.debug
 
 import com.destroystokyo.paper.event.server.ServerTickEndEvent
+import jakarta.annotation.PreDestroy
+import jakarta.inject.Inject
+import jakarta.inject.Singleton
 import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.bukkit.entity.ArmorStand
 import org.bukkit.entity.EntityType
@@ -25,11 +28,9 @@ import ru.melonhell.animatronics.core.models.char.CharModelService
 import ru.melonhell.animatronics.core.scene.animation.controller.PlayerAnimation
 import ru.melonhell.animatronics.core.scene.animation.controller.SimpleAnimation
 import ru.melonhell.animatronics.core.scene.animation.reader.AnimationReaderFactory
-import ru.spliterash.springspigot.listener.SpigotListener
-import javax.annotation.PreDestroy
 
-@SpigotListener
-class DebugSheeet(
+@Singleton
+class DebugSheeet @Inject constructor(
     private val charModelService: CharModelService,
     private val animationReaderFactory: AnimationReaderFactory,
     private val animationDataService: AnimationDataService,

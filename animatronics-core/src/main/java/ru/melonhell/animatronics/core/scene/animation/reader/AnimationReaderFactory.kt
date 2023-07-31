@@ -1,6 +1,6 @@
 package ru.melonhell.animatronics.core.scene.animation.reader
 
-import org.springframework.stereotype.Component
+import jakarta.inject.Singleton
 import ru.melonhell.animatronics.core.config.data.animation.anim.AnimConf
 import ru.melonhell.animatronics.core.config.data.animation.anim.BedrockAnimConf
 import ru.melonhell.animatronics.core.config.data.animation.anim.MineImatorConf
@@ -8,7 +8,7 @@ import ru.melonhell.animatronics.core.scene.animation.reader.bedrock.BedrockAnim
 import ru.melonhell.animatronics.core.scene.animation.reader.mineimator.MineImatorAnimationReader
 import java.io.File
 
-@Component
+@Singleton
 class AnimationReaderFactory {
     fun newAnimationReader(animConf: AnimConf, animationFolder: File): AnimationReader {
         return when (animConf) {
@@ -18,6 +18,7 @@ class AnimationReaderFactory {
                 animConf.frames,
                 animConf.cycle
             )
+
             is BedrockAnimConf -> BedrockAnimationReader(
                 File(animationFolder, animConf.file),
                 animConf.animName

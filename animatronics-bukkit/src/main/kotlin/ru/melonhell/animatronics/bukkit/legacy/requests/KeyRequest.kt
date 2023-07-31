@@ -1,12 +1,14 @@
 package ru.melonhell.animatronics.bukkit.legacy.requests
 
+import jakarta.inject.Inject
+import jakarta.inject.Singleton
+import org.bukkit.Bukkit
 import org.bukkit.entity.Player
-import org.springframework.stereotype.Component
-import ru.spliterash.springspigot.schedule.ScheduleService
+import org.bukkit.plugin.java.JavaPlugin
 
-@Component
-class KeyRequest(
-    private val scheduleService: ScheduleService
+@Singleton
+class KeyRequest @Inject constructor(
+    private val javaPlugin: JavaPlugin,
 ) {
     private val actionsMap: MutableMap<Player, Map<Trigger, Runnable>> = HashMap()
     private val hasSlotAction: MutableMap<Player, Boolean> = HashMap()
@@ -21,8 +23,9 @@ class KeyRequest(
                 break
             }
         }
-        scheduleService.runSyncTask({
-            if (!actionsMap.containsKey(player)) return@runSyncTask
+
+        Bukkit.getScheduler().runTaskLater(javaPlugin, Runnable {
+            if (!actionsMap.containsKey(player)) return@Runnable
             hasSlotAction.remove(player)
             actionsMap.remove(player)
             val runnable = actions[Trigger.TIMEOUT]
