@@ -10,7 +10,7 @@ allprojects {
     apply(plugin = "org.jetbrains.kotlin.plugin.spring")
 
     group = "ru.melonhell.animatronics"
-    version = "3.0.0-SNAPSHOT"
+    version = "4.0.0-SNAPSHOT"
 
     java {
         sourceCompatibility = JavaVersion.VERSION_17
