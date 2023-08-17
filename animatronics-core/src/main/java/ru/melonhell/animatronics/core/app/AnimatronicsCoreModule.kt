@@ -5,6 +5,7 @@ import ru.melonhell.animatronics.core.commands.CoreCommandsModule
 import ru.melonhell.animatronics.core.config.ConfigModule
 import ru.melonhell.animatronics.core.models.ModelsModule
 import ru.melonhell.animatronics.core.scene.SceneFactory
+import ru.melonhell.animatronics.core.scene.SceneModule
 import ru.melonhell.animatronics.core.skinLib.SkinLibModule
 
 object AnimatronicsCoreModule : AbstractModule() {
@@ -15,6 +16,6 @@ object AnimatronicsCoreModule : AbstractModule() {
         install(ModelsModule)
         install(ConfigModule)
 
-        bind(SceneFactory::class.java)
+        install(SceneModule)
     }
 }

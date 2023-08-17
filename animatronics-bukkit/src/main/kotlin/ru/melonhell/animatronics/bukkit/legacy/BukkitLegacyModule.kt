@@ -14,7 +14,7 @@ object BukkitLegacyModule : AbstractModule() {
         bind(CooldownUtils::class.java)
         bind(AnimationRequestSender::class.java)
         bind(KeyRequest::class.java)
-        bind(EventPacketListener::class.java)
+        bind(EventPacketListener::class.java).asEagerSingleton()
         Multibinder.newSetBinder(binder(), Listener::class.java).apply {
             addBinding().to(KeyListener::class.java)
         }

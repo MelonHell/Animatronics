@@ -1,6 +1,7 @@
 [versions]
 kotlin = "1.9.0"
 kotlinx-coroutines = "1.7.3"
+guice = "7.0.0"
 cloud = "1.8.3"
 cloud-minestom = "1.0.0-SNAPSHOT"
 minestom-ce = "438338381e"
@@ -9,6 +10,7 @@ paper = "1.19.4-R0.1-SNAPSHOT"
 [libraries]
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutines-jdk8 = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-jdk8", version.ref = "kotlinx-coroutines" }
+guice = { module = "com.google.inject:guice", version.ref = "guice" }
 cloud-core = { module = "cloud.commandframework:cloud-core", version.ref = "cloud" }
 cloud-annotations = { module = "cloud.commandframework:cloud-annotations", version.ref = "cloud" }
 cloud-paper = { module = "cloud.commandframework:cloud-paper", version.ref = "cloud" }

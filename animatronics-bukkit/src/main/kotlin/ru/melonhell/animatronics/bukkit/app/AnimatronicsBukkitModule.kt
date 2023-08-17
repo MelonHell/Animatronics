@@ -15,7 +15,7 @@ class AnimatronicsBukkitModule(
 ) : AbstractModule() {
     override fun configure() {
         bind(JavaPlugin::class.java).toInstance(plugin)
-        bind(BukkitCloudCommandRegisterer::class.java)
+        bind(BukkitCloudCommandRegisterer::class.java).asEagerSingleton()
         install(AnimatronicsCoreModule)
         install(NmsEntityLibModule)
         install(BukkitCommandsModule)
