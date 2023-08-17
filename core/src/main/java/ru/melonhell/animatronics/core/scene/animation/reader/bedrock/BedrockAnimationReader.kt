@@ -17,7 +17,8 @@ import java.io.File
 
 class BedrockAnimationReader(
     file: File,
-    animationName: String
+    animationName: String,
+    private val boneBinds: Map<String, String>,
 ) : AnimationReader {
     private val animationJson: BedrockAnimationJson
     override val duration: Int
@@ -46,10 +47,12 @@ class BedrockAnimationReader(
                 Vector3D.of(it.x / 16.0, it.y / 16.0, it.z / -16.0)
             } ?: Vector3D.ZERO
 
-            if (bone.key.lowercase() == "char")
+            val boneName = boneBinds[bone.key] ?: bone.key
+
+            if (boneName.lowercase() == "char")
                 pose.charTransform = Transform(pos, rot)
             else
-                pose[bone.key] = Transform(pos, rot)
+                pose[boneName] = Transform(pos, rot)
         }
         return pose
     }
@@ -104,7 +107,7 @@ class BedrockAnimationReader(
         keyframes: Map<String, List<Double>>,
         frameSecond: Double,
         prevFrameName: String,
-        nextFrameName: String
+        nextFrameName: String,
     ): Vector3D {
         val keyframePrev = getVector(keyframes, prevFrameName)
         val keyframeNext = getVector(keyframes, nextFrameName)
