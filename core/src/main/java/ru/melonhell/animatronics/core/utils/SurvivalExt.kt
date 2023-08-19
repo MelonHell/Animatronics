@@ -4,5 +4,5 @@ import ru.melonhell.skinlib.SkinProperty
 import ru.melonhell.survival.api.SPlayer
 
 fun SPlayer.getSkinProperty(): SkinProperty? {
-    return skin()?.let { SkinProperty(it.textures, it.signature!!) }
+    return skin()?.let { SkinProperty(it.textures(), it.signature()!!) }
 }

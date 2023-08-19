@@ -5,7 +5,7 @@ guice = "7.0.0"
 litecommands = "2.8.9"
 minestom-ce = "438338381e"
 paper = "1.19.4-R0.1-SNAPSHOT"
-survival = "0.0.1"
+survival = "0.0.3"
 
 [libraries]
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }

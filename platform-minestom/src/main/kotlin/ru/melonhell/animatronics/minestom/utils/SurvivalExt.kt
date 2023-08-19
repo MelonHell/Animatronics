@@ -6,13 +6,13 @@ import net.minestom.server.instance.Instance
 import ru.melonhell.survival.api.SPlayer
 import ru.melonhell.survival.api.SWorld
 import ru.melonhell.survival.api.commands.SCommandSender
-import ru.melonhell.survival.platform.minestom.MinestomSCommandSender
-import ru.melonhell.survival.platform.minestom.MinestomSPlayer
-import ru.melonhell.survival.platform.minestom.MinestomSWorld
+import ru.melonhell.survival.platform.minestom.MinestomSCommandSenderConverter
+import ru.melonhell.survival.platform.minestom.MinestomSPlayerConverter
+import ru.melonhell.survival.platform.minestom.MinestomSWorldConverter
 
-fun CommandSender.wrap(): SCommandSender = MinestomSCommandSender.wrap(this)
-fun SCommandSender.unwrap(): CommandSender = MinestomSCommandSender.unwrap(this)
-fun Player.wrap(): SPlayer = MinestomSPlayer.wrap(this)
-fun SPlayer.unwrap(): Player = MinestomSPlayer.unwrap(this)
-fun Instance.wrap(): SWorld = MinestomSWorld.wrap(this)
-fun SWorld.unwrap(): Instance = MinestomSWorld.unwrap(this)
+fun CommandSender.wrap(): SCommandSender = MinestomSCommandSenderConverter.surv(this)
+fun SCommandSender.unwrap(): CommandSender = MinestomSCommandSenderConverter.unsurv(this)
+fun Player.wrap(): SPlayer = MinestomSPlayerConverter.surv(this)
+fun SPlayer.unwrap(): Player = MinestomSPlayerConverter.unsurv(this)
+fun Instance.wrap(): SWorld = MinestomSWorldConverter.surv(this)
+fun SWorld.unwrap(): Instance = MinestomSWorldConverter.unsurv(this)
