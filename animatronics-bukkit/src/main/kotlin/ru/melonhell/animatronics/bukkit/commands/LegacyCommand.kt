@@ -1,17 +1,17 @@
 package ru.melonhell.animatronics.bukkit.commands
 
-import cloud.commandframework.annotations.Argument
-import cloud.commandframework.annotations.CommandMethod
-import cloud.commandframework.annotations.CommandPermission
-import cloud.commandframework.annotations.Flag
-import cloud.commandframework.annotations.parsers.Parser
-import cloud.commandframework.annotations.suggestions.Suggestions
-import cloud.commandframework.context.CommandContext
+
+import dev.rollczi.litecommands.argument.Arg
+import dev.rollczi.litecommands.argument.flag.Flag
+import dev.rollczi.litecommands.command.execute.Execute
+import dev.rollczi.litecommands.command.permission.Permission
+import dev.rollczi.litecommands.command.route.Route
 import jakarta.inject.Inject
 import jakarta.inject.Singleton
 import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 import org.bukkit.plugin.java.JavaPlugin
+import panda.std.Option
 import ru.melonhell.animatronics.bukkit.craft.wrappers.BukkitPlayer.Companion.wrap
 import ru.melonhell.animatronics.bukkit.craft.wrappers.BukkitWorld.Companion.wrap
 import ru.melonhell.animatronics.bukkit.legacy.CooldownUtils
@@ -19,10 +19,9 @@ import ru.melonhell.animatronics.bukkit.legacy.requests.AnimationRequestSender
 import ru.melonhell.animatronics.bukkit.utils.BukkitConvertUtils.wrap
 import ru.melonhell.animatronics.bukkit.utils.SkinUtils
 import ru.melonhell.animatronics.core.camera.CameraService
-import ru.melonhell.animatronics.core.commands.CloudCommand
+import ru.melonhell.animatronics.core.commands.base.LiteCommand
 import ru.melonhell.animatronics.core.config.DataLib
 import ru.melonhell.animatronics.core.config.data.animation.AnimationConf
-import ru.melonhell.animatronics.core.config.someShit.AnimationDataService
 import ru.melonhell.animatronics.core.craft.wrappers.CommandSenderWrapper
 import ru.melonhell.animatronics.core.scene.SceneFactory
 import ru.melonhell.animatronics.core.scene.member.BotSceneMember
@@ -32,27 +31,29 @@ import ru.melonhell.skinlib.skinImage.impl.DefaultUrlSkinImage
 import java.util.*
 
 @Singleton
+@Route(name = "animatronics")
 class LegacyCommand @Inject constructor(
     private val plugin: JavaPlugin,
     private val cameraService: CameraService,
     private val cooldownUtils: CooldownUtils,
     private val sceneFactory: SceneFactory,
     private val animationRequestSender: AnimationRequestSender,
-    private val dataLib: DataLib,
-    private val animationDataService: AnimationDataService,
-) : CloudCommand {
-    @CommandPermission("animatronics.play")
-    @CommandMethod("animatronics play <player> <animation>")
+    private val dataLib: DataLib
+) : LiteCommand {
+    @Permission("animatronics.play")
+    @Execute(route = "play")
     fun play(
         sender: CommandSenderWrapper,
-        @Argument("player") player: Player,
-        @Argument("animation") animation: AnimationConf,
-        @Flag("bot") bot: Boolean?,
-        @Flag("cooldown") cooldown: Int?,
+        @Arg player: Player,
+        @Arg animation: AnimationConf,
+        @Flag("-bot") bot: Boolean,
+//        @Flag("cooldown") cooldown: Option<Int>,
     ) {
+//        val bot = false
+        val cooldown = Option.none<Int>()
         Bukkit.getScheduler().runTask(plugin, Runnable {
             if (cameraService.contains(player.wrap())) return@Runnable
-            if (cooldown != null && cooldownUtils.cooldown(player, "animation", cooldown)) return@Runnable
+            if (cooldown.isPresent && cooldownUtils.cooldown(player, "animation", cooldown.get())) return@Runnable
             val members = mutableListOf<SceneMember>(PlayerSceneMemberImpl(player.wrap(), cameraService))
             if (bot == true) members.add(BotSceneMember("steve"))
             sceneFactory.createScenePlayer(
@@ -64,14 +65,14 @@ class LegacyCommand @Inject constructor(
         })
     }
 
-    @CommandPermission("animatronics.sendrequest")
-    @CommandMethod("animatronics sendrequest <playerFrom> <playerTo> <animName> <requestMessagesName>")
+    @Permission("animatronics.sendrequest")
+    @Execute(route = "sendrequest")
     fun sendRequest(
         sender: CommandSenderWrapper,
-        @Argument("playerFrom") playerFrom: Player,
-        @Argument("playerTo") playerTo: Player,
-        @Argument("animName") animName: String,
-        @Argument("requestMessagesName") requestMessagesName: String?,
+        @Arg playerFrom: Player,
+        @Arg playerTo: Player,
+        @Arg animName: String,
+        @Arg requestMessagesName: String?,
     ) {
         if (cooldownUtils.cooldown(playerFrom, "animation", 30)) return
         animationRequestSender.send(
@@ -82,24 +83,24 @@ class LegacyCommand @Inject constructor(
         )
     }
 
-    @CommandMethod("animatronics overrideskin")
-    @CommandPermission("op")
+    @Permission("op")
+    @Execute(route = "overrideskin")
     fun overrideSkin(
         sender: CommandSenderWrapper,
-        url: String,
+        @Arg url: String,
     ) {
         val player = sender.handle as Player
         if (url == "null") SkinUtils.skinOverrides.remove(player.uniqueId)
         else SkinUtils.skinOverrides[player.uniqueId] = DefaultUrlSkinImage(url)
     }
 
-    @Suggestions("animation")
-    fun animationSuggestions(sender: CommandContext<CommandSenderWrapper>, input: String): List<String> {
-        return animationDataService.animationNames
-    }
-
-    @Parser(suggestions = "animation")
-    fun animationParser(sender: CommandContext<CommandSenderWrapper>, input: Queue<String>): AnimationConf {
-        return animationDataService.getAnimationData(input.poll())
-    }
+//    @Suggestions("animation")
+//    fun animationSuggestions(sender: CommandContext<CommandSenderWrapper>, input: String): List<String> {
+//        return animationDataService.animationNames
+//    }
+//
+//    @Parser(suggestions = "animation")
+//    fun animationParser(sender: CommandContext<CommandSenderWrapper>, input: Queue<String>): AnimationConf {
+//        return animationDataService.getAnimationData(input.poll())
+//    }
 }

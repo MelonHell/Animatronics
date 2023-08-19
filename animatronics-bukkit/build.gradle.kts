@@ -21,7 +21,7 @@ dependencies {
 
     compileOnly(libs.paper.api)
 
-    api(libs.cloud.paper)
+    api(libs.litecommands.bukkit.adventure)
 
     compileOnly("com.github.koca2000:NoteBlockAPI:1.6.1")
     compileOnly("com.comphenix.protocol:ProtocolLib:5.0.0")

@@ -2,8 +2,7 @@ dependencies {
     api(libs.kotlinx.coroutines.core)
     api(libs.kotlinx.coroutines.jdk8)
 
-    api(libs.cloud.core)
-    api(libs.cloud.annotations)
+    api(libs.litecommands.core)
 
     api(libs.guice)
     api("jakarta.annotation:jakarta.annotation-api:2.1.1")

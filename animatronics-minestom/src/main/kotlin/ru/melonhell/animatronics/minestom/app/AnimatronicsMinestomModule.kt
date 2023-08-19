@@ -9,7 +9,7 @@ import ru.melonhell.animatronics.minestom.scene.MinestomSceneModule
 object AnimatronicsMinestomModule : AbstractModule() {
     override fun configure() {
         install(AnimatronicsCoreModule)
-        bind(MinestomCloudCommandRegisterer::class.java).asEagerSingleton()
+        bind(MinestomLiteCommandsRegisterer::class.java).asEagerSingleton()
 
         install(MinestomCommandsModule)
         install(MinestomCraftModule)

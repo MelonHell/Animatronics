@@ -17,6 +17,7 @@ subprojects {
         maven("https://jitpack.io/")
         maven("https://papermc.io/repo/repository/maven-public/") // Paper API
         maven("https://repo.dmulloy2.net/repository/public/") // ProtocolLib
+        maven("https://repo.panda-lang.org/releases/") // LiteCommands
     }
 
     tasks.compileKotlin {

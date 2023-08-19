@@ -1,45 +1,35 @@
 package ru.melonhell.animatronics.core.commands
 
-import cloud.commandframework.annotations.CommandMethod
-import cloud.commandframework.annotations.CommandPermission
-import cloud.commandframework.annotations.parsers.Parser
-import cloud.commandframework.annotations.suggestions.Suggestions
-import cloud.commandframework.context.CommandContext
+import dev.rollczi.litecommands.command.execute.Execute
+import dev.rollczi.litecommands.command.permission.Permission
+import dev.rollczi.litecommands.command.route.Route
 import jakarta.inject.Inject
 import jakarta.inject.Singleton
+import ru.melonhell.animatronics.core.commands.base.LiteCommand
 import ru.melonhell.animatronics.core.config.DataLib
-import ru.melonhell.animatronics.core.config.data.animation.AnimationConf
 import ru.melonhell.animatronics.core.config.someShit.AnimationDataService
 import ru.melonhell.animatronics.core.craft.wrappers.CommandSenderWrapper
 import java.util.*
 
 
 @Singleton
+@Route(name = "animatronics")
 class AnimatronicsCommand @Inject constructor(
     private val animationDataService: AnimationDataService,
     private val dataLib: DataLib,
-) : CloudCommand {
+) : LiteCommand {
 
-    @CommandMethod("animatronics cloudtest")
+    @Permission("op")
+    @Execute(route = "cloudtest")
     fun cloudtest(sender: CommandSenderWrapper) {
         sender.sendMessage("Этот ягнёнок лучший! Я его мама ебал!")
     }
 
-    @CommandMethod("animatronics reload")
-    @CommandPermission("animatronics.reload")
+    @Permission("animatronics.reload")
+    @Execute(route = "reload")
     fun reload(sender: CommandSenderWrapper) {
         animationDataService.reload()
         dataLib.reload()
         sender.sendMessage("[Animatronics] success")
-    }
-
-    @Suggestions("animation")
-    fun animationSuggestions(sender: CommandContext<CommandSenderWrapper>, input: String): List<String> {
-        return animationDataService.animationNames
-    }
-
-    @Parser(suggestions = "animation")
-    fun animationParser(sender: CommandContext<CommandSenderWrapper>, input: Queue<String>): AnimationConf {
-        return animationDataService.getAnimationData(input.poll())
     }
 }

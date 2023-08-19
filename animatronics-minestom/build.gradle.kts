@@ -3,6 +3,6 @@ dependencies {
 
     compileOnly(libs.minestom.ce)
 
-    api(libs.cloud.minestom)
+    api(libs.litecommands.minestom)
 }
 
