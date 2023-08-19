@@ -1,6 +1,6 @@
 package ru.melonhell.animatronics.core.scene.animation.pose
 
-import ru.melonhell.animatronics.core.utils.data.Transform
+import ru.melonhell.animatronics.core.craft.data.Transform
 
 interface Pose {
     val charTransform: Transform

@@ -4,12 +4,13 @@ import jakarta.inject.Inject
 import jakarta.inject.Singleton
 import ru.melonhell.animatronics.core.camera.CameraService
 import ru.melonhell.animatronics.core.config.someShit.AnimationDataService
-import ru.melonhell.animatronics.core.craft.wrappers.PlayerWrapper
-import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
 import ru.melonhell.animatronics.core.scene.SceneFactory
 import ru.melonhell.animatronics.core.scene.member.BotSceneMember
 import ru.melonhell.animatronics.core.scene.member.PlayerSceneMemberImpl
-import ru.melonhell.animatronics.core.utils.data.Transform
+import ru.melonhell.animatronics.core.craft.data.Transform
+import ru.melonhell.animatronics.core.craft.tools.LocationUtils
+import ru.melonhell.survival.api.SPlayer
+import ru.melonhell.survival.api.SWorld
 
 @Deprecated("")
 @Singleton
@@ -17,11 +18,12 @@ class TwoPlayerAnimation @Inject constructor(
     private val cameraService: CameraService,
     private val sceneFactory: SceneFactory,
     private val animationDataService: AnimationDataService,
+    private val locationUtils: LocationUtils
 ) {
     fun play(
-        player1: PlayerWrapper,
-        player2: PlayerWrapper,
-        world: WorldWrapper,
+        player1: SPlayer,
+        player2: SPlayer,
+        world: SWorld,
         location: Transform,
         animName: String,
     ) {
@@ -35,7 +37,7 @@ class TwoPlayerAnimation @Inject constructor(
         sceneFactory.createScenePlayer(animationData, world, location, members, null).play()
     }
 
-    fun play(player: PlayerWrapper, botSkin: String, animName: String, isActive: Boolean) {
+    fun play(player: SPlayer, botSkin: String, animName: String, isActive: Boolean) {
         if (cameraService.contains(player)) return
         val animationData = animationDataService.getAnimationData(animName)
         val members = if (isActive) {
@@ -45,8 +47,8 @@ class TwoPlayerAnimation @Inject constructor(
         }
         sceneFactory.createScenePlayer(
             animationData,
-            player.world!!,
-            player.location.transformWithNoPitch(),
+            player.world()!!,
+            locationUtils.getPlayerLocation(player).transformWithNoPitch(),
             members,
             null
         ).play()

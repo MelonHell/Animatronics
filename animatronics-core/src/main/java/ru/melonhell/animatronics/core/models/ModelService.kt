@@ -6,9 +6,9 @@ import org.apache.commons.geometry.euclidean.threed.Vector3D
 import ru.melonhell.animatronics.core.config.ConfigService
 import ru.melonhell.animatronics.core.config.data.models.ModelConf
 import ru.melonhell.animatronics.core.craft.tools.DataFolderProvider
-import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
 import ru.melonhell.animatronics.core.models.factory.ModelFactory
-import ru.melonhell.animatronics.core.utils.data.Transform
+import ru.melonhell.animatronics.core.craft.data.Transform
+import ru.melonhell.survival.api.SWorld
 import java.io.File
 
 @Singleton
@@ -40,7 +40,7 @@ class ModelService @Inject constructor(
     @Suppress("UNCHECKED_CAST")
     fun createPart(
         conf: ModelConf,
-        world: WorldWrapper,
+        world: SWorld,
         location: Transform,
         offsetOverride: Transform? = null,
         centerOverride: Vector3D? = null,
@@ -55,7 +55,7 @@ class ModelService @Inject constructor(
 
     fun createPart(
         id: String,
-        world: WorldWrapper,
+        world: SWorld,
         location: Transform,
         offsetOverride: Transform? = null,
         centerOverride: Vector3D? = null,

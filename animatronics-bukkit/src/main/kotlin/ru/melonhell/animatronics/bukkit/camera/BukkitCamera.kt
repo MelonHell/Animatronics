@@ -9,9 +9,9 @@ import org.bukkit.plugin.java.JavaPlugin
 import org.bukkit.potion.PotionEffect
 import org.bukkit.potion.PotionEffectType
 import org.bukkit.util.Vector
-import ru.melonhell.animatronics.bukkit.craft.wrappers.BukkitPlayer.Companion.wrap
 import ru.melonhell.animatronics.bukkit.utils.BukkitConvertUtils.bukkit
 import ru.melonhell.animatronics.bukkit.utils.BukkitConvertUtils.bukkitLocation
+import ru.melonhell.animatronics.bukkit.utils.wrap
 import ru.melonhell.animatronics.core.camera.Camera
 import ru.melonhell.animatronics.core.camera.CameraFocus
 import ru.melonhell.animatronics.core.camera.CameraService
@@ -19,7 +19,7 @@ import ru.melonhell.animatronics.core.camera.hider.Hider
 import ru.melonhell.animatronics.core.camera.listeners.CameraDisconnectListener
 import ru.melonhell.animatronics.core.camera.listeners.CameraInputListener
 import ru.melonhell.animatronics.core.camera.listeners.CameraOpenInventoryListener
-import ru.melonhell.animatronics.core.utils.data.EntityLocation
+import ru.melonhell.animatronics.core.craft.data.EntityLocation
 import ru.melonhell.nmsentitylib.NmsEntityLib
 import ru.melonhell.nmsentitylib.entity.base.NelEntityBukkit
 import java.util.*

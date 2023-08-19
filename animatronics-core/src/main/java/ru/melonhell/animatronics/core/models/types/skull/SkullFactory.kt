@@ -6,12 +6,12 @@ import org.apache.commons.geometry.euclidean.threed.Vector3D
 import ru.melonhell.animatronics.core.config.data.models.SkullModelConf
 import ru.melonhell.animatronics.core.craft.entity.ItemDisplayWrapperFactory
 import ru.melonhell.animatronics.core.craft.wrappers.ItemStackFactory
-import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
 import ru.melonhell.animatronics.core.models.Model
 import ru.melonhell.animatronics.core.models.ModelService
 import ru.melonhell.animatronics.core.models.factory.ModelFactory
-import ru.melonhell.animatronics.core.utils.data.Transform
+import ru.melonhell.animatronics.core.craft.data.Transform
 import ru.melonhell.skinlib.SkinService
+import ru.melonhell.survival.api.SWorld
 
 @Singleton
 class SkullFactory @Inject constructor(
@@ -22,7 +22,7 @@ class SkullFactory @Inject constructor(
     override fun create(
         modelService: ModelService,
         conf: SkullModelConf,
-        world: WorldWrapper,
+        world: SWorld,
         location: Transform,
         offset: Transform?,
         center: Vector3D?

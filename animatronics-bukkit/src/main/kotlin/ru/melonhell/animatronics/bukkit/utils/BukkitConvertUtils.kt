@@ -8,8 +8,8 @@ import org.bukkit.util.EulerAngle
 import org.bukkit.util.Vector
 import org.joml.Quaternionf
 import org.joml.Vector3f
-import ru.melonhell.animatronics.core.utils.data.EntityLocation
-import ru.melonhell.animatronics.core.utils.data.Look
+import ru.melonhell.animatronics.core.craft.data.EntityLocation
+import ru.melonhell.animatronics.core.craft.data.Look
 
 object BukkitConvertUtils {
     fun Vector3D.bukkit(): Vector = Vector(x, y, z)

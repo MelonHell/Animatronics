@@ -10,9 +10,9 @@ import jakarta.inject.Inject
 import jakarta.inject.Singleton
 import org.bukkit.Bukkit
 import org.bukkit.plugin.java.JavaPlugin
-import ru.melonhell.animatronics.bukkit.craft.wrappers.BukkitPlayer.Companion.unwrap
+import ru.melonhell.animatronics.bukkit.utils.unwrap
 import ru.melonhell.animatronics.core.camera.hider.Hider
-import ru.melonhell.animatronics.core.craft.wrappers.PlayerWrapper
+import ru.melonhell.survival.api.SPlayer
 
 @Singleton
 class ProtocolLibHider @Inject constructor(
@@ -30,22 +30,24 @@ class ProtocolLibHider @Inject constructor(
         protocolManager.addPacketListener(this)
     }
 
-    override fun hide(player: PlayerWrapper) {
-        hiddenSet.add(player.unwrap().entityId)
-        player.unwrap().isInvisible = true
+    override fun hide(player: SPlayer) {
+        val bPlayer = player.unwrap()
+        hiddenSet.add(bPlayer.entityId)
+        bPlayer.isInvisible = true
         val container = PacketContainer(Play.Server.ENTITY_DESTROY).apply {
-            intLists.write(0, mutableListOf(player.unwrap().entityId))
+            intLists.write(0, mutableListOf(bPlayer.entityId))
         }
-        protocolManager.getEntityTrackers(player.unwrap()).forEach {
+        protocolManager.getEntityTrackers(bPlayer).forEach {
             protocolManager.sendServerPacket(it, container)
         }
     }
 
-    override fun show(player: PlayerWrapper) {
-        hiddenSet.remove(player.unwrap().entityId)
-        player.unwrap().isInvisible = false
+    override fun show(player: SPlayer) {
+        val bPlayer = player.unwrap()
+        hiddenSet.remove(bPlayer.entityId)
+        bPlayer.isInvisible = false
         Bukkit.getScheduler().runTask(plugin, Runnable {
-            protocolManager.updateEntity(player.unwrap(), protocolManager.getEntityTrackers(player.unwrap()))
+            protocolManager.updateEntity(bPlayer, protocolManager.getEntityTrackers(bPlayer))
         })
     }
 

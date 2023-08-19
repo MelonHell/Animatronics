@@ -21,6 +21,8 @@ dependencies {
 
     compileOnly(libs.paper.api)
 
+    api(libs.survival.platform.bukkit)
+
     api(libs.litecommands.bukkit.adventure)
 
     compileOnly("com.github.koca2000:NoteBlockAPI:1.6.1")

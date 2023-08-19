@@ -7,20 +7,20 @@ import org.bukkit.entity.ItemDisplay
 import org.bukkit.event.entity.CreatureSpawnEvent
 import org.bukkit.plugin.java.JavaPlugin
 import ru.melonhell.animatronics.bukkit.craft.wrappers.BukkitItemStack.Companion.unwrap
-import ru.melonhell.animatronics.bukkit.craft.wrappers.BukkitWorld.Companion.unwrap
 import ru.melonhell.animatronics.bukkit.utils.BukkitConvertUtils.bukkitLocation
 import ru.melonhell.animatronics.bukkit.utils.BukkitConvertUtils.jomlFloat
+import ru.melonhell.animatronics.bukkit.utils.unwrap
 import ru.melonhell.animatronics.core.craft.entity.ItemDisplayWrapper
 import ru.melonhell.animatronics.core.craft.entity.ItemDisplayWrapper.*
 import ru.melonhell.animatronics.core.craft.wrappers.ItemStackWrapper
-import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
 import ru.melonhell.nmsentitylib.NmsEntityLib
 import ru.melonhell.nmsentitylib.entity.base.NelEntityBukkit
+import ru.melonhell.survival.api.SWorld
 import org.bukkit.entity.ItemDisplay.ItemDisplayTransform as BukkitItemDisplayTransform
 import org.bukkit.util.Transformation as BukkitTransformation
 
 class NelItemDisplay(
-    override var world: WorldWrapper,
+    override var world: SWorld,
     override var location: Vector3D,
     nmsEntityLib: NmsEntityLib,
     private val plugin: JavaPlugin

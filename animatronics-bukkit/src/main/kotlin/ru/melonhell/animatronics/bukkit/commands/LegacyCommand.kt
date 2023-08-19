@@ -3,6 +3,7 @@ package ru.melonhell.animatronics.bukkit.commands
 
 import dev.rollczi.litecommands.argument.Arg
 import dev.rollczi.litecommands.argument.flag.Flag
+import dev.rollczi.litecommands.command.async.Async
 import dev.rollczi.litecommands.command.execute.Execute
 import dev.rollczi.litecommands.command.permission.Permission
 import dev.rollczi.litecommands.command.route.Route
@@ -12,22 +13,23 @@ import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 import org.bukkit.plugin.java.JavaPlugin
 import panda.std.Option
-import ru.melonhell.animatronics.bukkit.craft.wrappers.BukkitPlayer.Companion.wrap
-import ru.melonhell.animatronics.bukkit.craft.wrappers.BukkitWorld.Companion.wrap
 import ru.melonhell.animatronics.bukkit.legacy.CooldownUtils
 import ru.melonhell.animatronics.bukkit.legacy.requests.AnimationRequestSender
 import ru.melonhell.animatronics.bukkit.utils.BukkitConvertUtils.wrap
 import ru.melonhell.animatronics.bukkit.utils.SkinUtils
+import ru.melonhell.animatronics.bukkit.utils.unwrap
+import ru.melonhell.animatronics.bukkit.utils.wrap
 import ru.melonhell.animatronics.core.camera.CameraService
 import ru.melonhell.animatronics.core.commands.base.LiteCommand
 import ru.melonhell.animatronics.core.config.DataLib
 import ru.melonhell.animatronics.core.config.data.animation.AnimationConf
-import ru.melonhell.animatronics.core.craft.wrappers.CommandSenderWrapper
 import ru.melonhell.animatronics.core.scene.SceneFactory
 import ru.melonhell.animatronics.core.scene.member.BotSceneMember
 import ru.melonhell.animatronics.core.scene.member.PlayerSceneMemberImpl
 import ru.melonhell.animatronics.core.scene.member.SceneMember
 import ru.melonhell.skinlib.skinImage.impl.DefaultUrlSkinImage
+import ru.melonhell.survival.api.SPlayer
+import ru.melonhell.survival.api.commands.SCommandSender
 import java.util.*
 
 @Singleton
@@ -40,10 +42,11 @@ class LegacyCommand @Inject constructor(
     private val animationRequestSender: AnimationRequestSender,
     private val dataLib: DataLib
 ) : LiteCommand {
+    @Async
     @Permission("animatronics.play")
     @Execute(route = "play")
     fun play(
-        sender: CommandSenderWrapper,
+        sender: SCommandSender,
         @Arg player: Player,
         @Arg animation: AnimationConf,
         @Flag("-bot") bot: Boolean,
@@ -65,10 +68,11 @@ class LegacyCommand @Inject constructor(
         })
     }
 
+    @Async
     @Permission("animatronics.sendrequest")
     @Execute(route = "sendrequest")
     fun sendRequest(
-        sender: CommandSenderWrapper,
+        sender: SCommandSender,
         @Arg playerFrom: Player,
         @Arg playerTo: Player,
         @Arg animName: String,
@@ -83,13 +87,14 @@ class LegacyCommand @Inject constructor(
         )
     }
 
+    @Async
     @Permission("op")
     @Execute(route = "overrideskin")
     fun overrideSkin(
-        sender: CommandSenderWrapper,
+        sender: SPlayer,
         @Arg url: String,
     ) {
-        val player = sender.handle as Player
+        val player = sender.unwrap()
         if (url == "null") SkinUtils.skinOverrides.remove(player.uniqueId)
         else SkinUtils.skinOverrides[player.uniqueId] = DefaultUrlSkinImage(url)
     }

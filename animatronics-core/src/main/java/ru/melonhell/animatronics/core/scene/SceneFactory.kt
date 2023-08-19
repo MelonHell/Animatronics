@@ -5,7 +5,6 @@ import jakarta.inject.Singleton
 import org.apache.commons.geometry.euclidean.threed.Vector3D
 import ru.melonhell.animatronics.core.config.data.animation.AnimationConf
 import ru.melonhell.animatronics.core.craft.tools.LocationUtils
-import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
 import ru.melonhell.animatronics.core.models.char.CharModel
 import ru.melonhell.animatronics.core.models.char.CharModelService
 import ru.melonhell.animatronics.core.scene.animation.reader.AnimationReaderFactory
@@ -13,7 +12,8 @@ import ru.melonhell.animatronics.core.scene.member.HumanSceneMember
 import ru.melonhell.animatronics.core.scene.member.PlayerSceneMember
 import ru.melonhell.animatronics.core.scene.member.SceneMember
 import ru.melonhell.animatronics.core.scene.sound.SoundPlayerFactory
-import ru.melonhell.animatronics.core.utils.data.Transform
+import ru.melonhell.animatronics.core.craft.data.Transform
+import ru.melonhell.survival.api.SWorld
 import java.util.function.Consumer
 
 @Singleton
@@ -25,7 +25,7 @@ class SceneFactory @Inject constructor(
 ) {
     fun createScenePlayer(
         animationConf: AnimationConf,
-        world: WorldWrapper,
+        world: SWorld,
         location: Transform,
         members: List<SceneMember>,
         customDuration: Int? = null,

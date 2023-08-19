@@ -1,4 +1,4 @@
-package ru.melonhell.animatronics.core.utils.data
+package ru.melonhell.animatronics.core.craft.data
 
 import org.apache.commons.geometry.euclidean.threed.Vector3D
 

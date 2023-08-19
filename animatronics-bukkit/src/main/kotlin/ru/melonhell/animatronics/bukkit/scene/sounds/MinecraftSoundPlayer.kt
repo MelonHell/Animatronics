@@ -4,10 +4,10 @@ import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.bukkit.Bukkit
 import org.bukkit.SoundCategory
 import org.bukkit.entity.Player
-import ru.melonhell.animatronics.bukkit.craft.wrappers.BukkitWorld.Companion.unwrap
 import ru.melonhell.animatronics.bukkit.utils.BukkitConvertUtils.bukkitLocation
-import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
+import ru.melonhell.animatronics.bukkit.utils.unwrap
 import ru.melonhell.animatronics.core.scene.sound.SoundPlayer
+import ru.melonhell.survival.api.SWorld
 
 class MinecraftSoundPlayer(
     private val sound: String,
@@ -19,7 +19,7 @@ class MinecraftSoundPlayer(
     private var players: List<Player>? = null
     override val isPlaying get() = players != null
 
-    override fun play(world: WorldWrapper, position: Vector3D, maxDuration: Int) {
+    override fun play(world: SWorld, position: Vector3D, maxDuration: Int) {
         val bWorld = world.unwrap()
         val location = position.bukkitLocation(bWorld)
         val players = Bukkit.getOnlinePlayers().stream()

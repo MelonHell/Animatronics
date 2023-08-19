@@ -3,16 +3,17 @@ package ru.melonhell.animatronics.core.scene.member
 import org.apache.commons.geometry.euclidean.threed.Vector3D
 import ru.melonhell.animatronics.core.camera.CameraFocus
 import ru.melonhell.animatronics.core.camera.CameraService
-import ru.melonhell.animatronics.core.craft.wrappers.PlayerWrapper
-import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
-import ru.melonhell.animatronics.core.utils.data.EntityLocation
-import ru.melonhell.animatronics.core.utils.data.Look
-import ru.melonhell.animatronics.core.utils.data.Transform
+import ru.melonhell.animatronics.core.craft.data.EntityLocation
+import ru.melonhell.animatronics.core.craft.data.Look
+import ru.melonhell.animatronics.core.craft.data.Transform
+import ru.melonhell.animatronics.core.utils.getSkinProperty
 import ru.melonhell.skinlib.skinImage.SkinImage
 import ru.melonhell.skinlib.skinImage.impl.PropertySkinImage
+import ru.melonhell.survival.api.SPlayer
+import ru.melonhell.survival.api.SWorld
 
 class PlayerSceneMemberImpl(
-    val player: PlayerWrapper,
+    val player: SPlayer,
     private val cameraService: CameraService
 ) : PlayerSceneMember {
 
@@ -21,14 +22,14 @@ class PlayerSceneMemberImpl(
     override var onPlayerQuit = Runnable {}
     override var onPlayerSneak = Runnable {}
     override val skin: SkinImage?
-        get() = player.skinProperty?.let { PropertySkinImage(it) }
+        get() = player.getSkinProperty()?.let { PropertySkinImage(it) }
 
     override fun canStart(): Boolean = !cameraService.contains(player)
 
-    override fun onStart(world: WorldWrapper, location: Transform) {
+    override fun onStart(world: SWorld, location: Transform) {
         exitLocation = EntityLocation(location.position, Look())
         val camera = cameraService.createCamera(player, object : CameraFocus {
-            override val world: WorldWrapper get() = world
+            override val world: SWorld get() = world
             override val position: Vector3D get() = location.position
         })
         camera.addInputListener {
@@ -42,5 +43,5 @@ class PlayerSceneMemberImpl(
     }
 
     override val name: String
-        get() = player.name
+        get() = player.username()
 }

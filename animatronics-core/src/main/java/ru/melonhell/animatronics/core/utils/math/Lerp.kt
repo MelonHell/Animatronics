@@ -4,7 +4,7 @@ import org.apache.commons.geometry.euclidean.threed.Vector3D
 import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
 import ru.melonhell.animatronics.core.scene.animation.pose.MutablePose
 import ru.melonhell.animatronics.core.scene.animation.pose.Pose
-import ru.melonhell.animatronics.core.utils.data.Transform
+import ru.melonhell.animatronics.core.craft.data.Transform
 
 fun lerp(x1: Double, x2: Double, value: Double) = x1 + (x2 - x1) * value
 

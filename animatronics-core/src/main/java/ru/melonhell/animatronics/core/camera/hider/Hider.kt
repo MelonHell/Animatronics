@@ -1,8 +1,8 @@
 package ru.melonhell.animatronics.core.camera.hider
 
-import ru.melonhell.animatronics.core.craft.wrappers.PlayerWrapper
+import ru.melonhell.survival.api.SPlayer
 
 interface Hider {
-    fun hide(player: PlayerWrapper)
-    fun show(player: PlayerWrapper)
+    fun hide(player: SPlayer)
+    fun show(player: SPlayer)
 }

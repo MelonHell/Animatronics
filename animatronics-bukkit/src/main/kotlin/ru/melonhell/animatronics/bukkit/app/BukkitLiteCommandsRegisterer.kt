@@ -9,10 +9,10 @@ import org.bukkit.Bukkit
 import org.bukkit.command.CommandSender
 import org.bukkit.entity.Player
 import panda.std.Result
-import ru.melonhell.animatronics.bukkit.craft.wrappers.BukkitCommandSender.Companion.wrap
+import ru.melonhell.animatronics.bukkit.utils.wrap
 import ru.melonhell.animatronics.core.commands.base.LiteModule
 import ru.melonhell.animatronics.core.commands.base.LiteModule.Companion.module
-import ru.melonhell.animatronics.core.craft.wrappers.CommandSenderWrapper
+import ru.melonhell.survival.api.commands.SCommandSender
 
 @Singleton
 class BukkitLiteCommandsRegisterer @Inject constructor(
@@ -22,8 +22,8 @@ class BukkitLiteCommandsRegisterer @Inject constructor(
 
     init {
         liteCommands = LitePaperAdventureFactory.builder(Bukkit.getServer(), "animatronics")
-            .contextualBind(CommandSenderWrapper::class.java) { sender, _ ->
-                Result.ok<CommandSenderWrapper, Any?>(sender.wrap())
+            .contextualBind(SCommandSender::class.java) { sender, _ ->
+                Result.ok<SCommandSender, Any?>(sender.wrap())
             }
             .argument(Player::class.java, BukkitPlayerArgument(Bukkit.getServer(), "&cPlayer not found!"))
             .module(*modules.toTypedArray())

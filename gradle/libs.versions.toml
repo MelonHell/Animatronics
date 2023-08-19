@@ -5,6 +5,7 @@ guice = "7.0.0"
 litecommands = "2.8.9"
 minestom-ce = "438338381e"
 paper = "1.19.4-R0.1-SNAPSHOT"
+survival = "0.0.1"
 
 [libraries]
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
@@ -19,6 +20,10 @@ litecommands-minestom = { module = "dev.rollczi.litecommands:minestom", version.
 minestom-ce = { module = "dev.hollowcube:minestom-ce", version.ref = "minestom-ce" }
 
 paper-api = { module = "io.papermc.paper:paper-api", version.ref = "paper" }
+
+survival-api = { module = "ru.melonhell.survival:api", version.ref = "survival" }
+survival-platform-bukkit = { module = "ru.melonhell.survival:platform-bukkit", version.ref = "survival" }
+survival-platform-minestom = { module = "ru.melonhell.survival:platform-minestom", version.ref = "survival" }
 
 [plugins]
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }

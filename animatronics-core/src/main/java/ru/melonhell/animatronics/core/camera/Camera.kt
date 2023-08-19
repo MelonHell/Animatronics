@@ -3,7 +3,7 @@ package ru.melonhell.animatronics.core.camera
 import ru.melonhell.animatronics.core.camera.listeners.CameraDisconnectListener
 import ru.melonhell.animatronics.core.camera.listeners.CameraInputListener
 import ru.melonhell.animatronics.core.camera.listeners.CameraOpenInventoryListener
-import ru.melonhell.animatronics.core.utils.data.EntityLocation
+import ru.melonhell.animatronics.core.craft.data.EntityLocation
 
 interface Camera {
     val removed: Boolean

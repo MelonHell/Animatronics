@@ -4,9 +4,9 @@ import jakarta.annotation.PreDestroy
 import jakarta.inject.Inject
 import jakarta.inject.Singleton
 import kotlinx.coroutines.*
-import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
 import ru.melonhell.animatronics.core.models.ModelService
-import ru.melonhell.animatronics.core.utils.data.Transform
+import ru.melonhell.animatronics.core.craft.data.Transform
+import ru.melonhell.survival.api.SWorld
 
 @Singleton
 class CharModelService @Inject constructor(
@@ -31,7 +31,7 @@ class CharModelService @Inject constructor(
         modelList.clear()
     }
 
-    fun create(world: WorldWrapper, location: Transform): CharModel =
+    fun create(world: SWorld, location: Transform): CharModel =
         CharModel(world, location, this).apply { modelList.add(this) }
 
     fun remove(charModel: CharModel) {
@@ -39,7 +39,7 @@ class CharModelService @Inject constructor(
         charModel.remove()
     }
 
-    fun createPlayer(world: WorldWrapper, location: Transform) = create(world, location).apply {
+    fun createPlayer(world: SWorld, location: Transform) = create(world, location).apply {
         addPart("Head", modelService.createPart("player.head", world, location), "BodyTop")
         addPart("BodyBottom", modelService.createPart("player.bodyBottom", world, location))
         addPart("BodyTop", modelService.createPart("player.bodyTop", world, location), "BodyBottom")

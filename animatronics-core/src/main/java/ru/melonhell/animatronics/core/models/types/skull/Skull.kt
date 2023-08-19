@@ -5,23 +5,22 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.apache.commons.geometry.euclidean.threed.Vector3D
-import org.apache.commons.geometry.euclidean.threed.rotation.QuaternionRotation
 import ru.melonhell.animatronics.core.craft.entity.ItemDisplayWrapper
 import ru.melonhell.animatronics.core.craft.entity.ItemDisplayWrapperFactory
 import ru.melonhell.animatronics.core.craft.wrappers.ItemStackFactory
-import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
 import ru.melonhell.animatronics.core.models.SkinModel
 import ru.melonhell.animatronics.core.skinLib.uv.UvConverterData
 import ru.melonhell.animatronics.core.skinLib.uv.UvSkinImage
-import ru.melonhell.animatronics.core.utils.data.Transform
+import ru.melonhell.animatronics.core.craft.data.Transform
 import ru.melonhell.skinlib.SkinService
 import ru.melonhell.skinlib.skinImage.SkinImage
+import ru.melonhell.survival.api.SWorld
 
 class Skull(
     modelStandFactory: ItemDisplayWrapperFactory,
     private val skinService: SkinService,
     private val itemStackFactory: ItemStackFactory,
-    override val world: WorldWrapper,
+    override val world: SWorld,
     override var position: Transform,
     override var center: Vector3D,
     override var offset: Transform,

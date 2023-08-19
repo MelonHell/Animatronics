@@ -3,7 +3,7 @@ package ru.melonhell.animatronics.core.scene.animation.player
 import ru.melonhell.animatronics.core.models.char.CharModel
 import ru.melonhell.animatronics.core.scene.animation.controller.SimpleAnimation
 import ru.melonhell.animatronics.core.scene.animation.reader.AnimationReader
-import ru.melonhell.animatronics.core.utils.data.Transform
+import ru.melonhell.animatronics.core.craft.data.Transform
 
 @Deprecated("уже ненужон, щас чисто как затычка")
 class AnimationPlayer(

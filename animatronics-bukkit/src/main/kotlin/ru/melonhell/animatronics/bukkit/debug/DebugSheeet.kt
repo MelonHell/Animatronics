@@ -12,29 +12,28 @@ import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
 import org.bukkit.event.entity.CreatureSpawnEvent
 import org.bukkit.util.Vector
-import ru.melonhell.animatronics.bukkit.craft.wrappers.BukkitPlayer.Companion.wrap
-import ru.melonhell.animatronics.bukkit.craft.wrappers.BukkitWorld.Companion.wrap
 import ru.melonhell.animatronics.bukkit.utils.BukkitConvertUtils.apacheVector
 import ru.melonhell.animatronics.bukkit.utils.BukkitConvertUtils.bukkit
 import ru.melonhell.animatronics.bukkit.utils.BukkitConvertUtils.wrap
 import ru.melonhell.animatronics.bukkit.utils.SkinUtils.getSkinImage
+import ru.melonhell.animatronics.bukkit.utils.wrap
 import ru.melonhell.animatronics.core.camera.CameraFocus
 import ru.melonhell.animatronics.core.camera.CameraService
 import ru.melonhell.animatronics.core.config.data.animation.AnimationConf
 import ru.melonhell.animatronics.core.config.someShit.AnimationDataService
-import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
 import ru.melonhell.animatronics.core.models.char.CharModel
 import ru.melonhell.animatronics.core.models.char.CharModelService
 import ru.melonhell.animatronics.core.scene.animation.controller.PlayerAnimation
 import ru.melonhell.animatronics.core.scene.animation.controller.SimpleAnimation
 import ru.melonhell.animatronics.core.scene.animation.reader.AnimationReaderFactory
+import ru.melonhell.survival.api.SWorld
 
 @Singleton
 class DebugSheeet @Inject constructor(
     private val charModelService: CharModelService,
     private val animationReaderFactory: AnimationReaderFactory,
     private val animationDataService: AnimationDataService,
-    private val cameraService: CameraService
+    private val cameraService: CameraService,
 ) : Listener {
     var debugModel: CharModel? = null
     var debuger: Player? = null
@@ -97,7 +96,7 @@ class DebugSheeet @Inject constructor(
                 skin = player.getSkinImage()
             }
         val camera = cameraService.createCamera(player.wrap(), object : CameraFocus {
-            override val world: WorldWrapper
+            override val world: SWorld
                 get() = player.world.wrap()
             override val position: Vector3D
                 get() = debugModel?.location?.position ?: Vector3D.ZERO

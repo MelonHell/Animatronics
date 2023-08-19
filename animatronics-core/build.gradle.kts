@@ -2,6 +2,8 @@ dependencies {
     api(libs.kotlinx.coroutines.core)
     api(libs.kotlinx.coroutines.jdk8)
 
+    api(libs.survival.api)
+
     api(libs.litecommands.core)
 
     api(libs.guice)

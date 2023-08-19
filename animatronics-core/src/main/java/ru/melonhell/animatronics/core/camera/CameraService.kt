@@ -6,16 +6,16 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import ru.melonhell.animatronics.core.craft.wrappers.PlayerWrapper
-import ru.melonhell.animatronics.core.utils.data.EntityLocation
+import ru.melonhell.animatronics.core.craft.data.EntityLocation
+import ru.melonhell.survival.api.SPlayer
 
 @Singleton
 class CameraService @Inject constructor(
     private val cameraFactory: CameraFactory
 ) {
-    private val cameras: MutableMap<PlayerWrapper, Camera> = HashMap()
+    private val cameras: MutableMap<SPlayer, Camera> = HashMap()
 
-    fun createCamera(player: PlayerWrapper, focus: CameraFocus): Camera {
+    fun createCamera(player: SPlayer, focus: CameraFocus): Camera {
         val camera = createNoTickCamera(player, focus)
         CoroutineScope(Dispatchers.IO).launch {
             while (true) {
@@ -27,18 +27,18 @@ class CameraService @Inject constructor(
         return camera
     }
 
-    fun createNoTickCamera(player: PlayerWrapper, focus: CameraFocus): Camera {
-        if (cameras.containsKey(player)) throw RuntimeException("Игрок ${player.name} уже в какой-то камере")
+    fun createNoTickCamera(player: SPlayer, focus: CameraFocus): Camera {
+        if (cameras.containsKey(player)) throw RuntimeException("Игрок ${player.username()} уже в какой-то камере")
         val camera = cameraFactory.create(this, player, focus)
         cameras[player] = camera
         return camera
     }
 
-    fun contains(player: PlayerWrapper) = cameras.containsKey(player)
+    fun contains(player: SPlayer) = cameras.containsKey(player)
 
-    operator fun get(player: PlayerWrapper) = cameras[player]
+    operator fun get(player: SPlayer) = cameras[player]
 
-    fun remove(player: PlayerWrapper, exitLocation: EntityLocation? = null) {
+    fun remove(player: SPlayer, exitLocation: EntityLocation? = null) {
         val camera = cameras[player] ?: return
         cameras.remove(player)
         if (!camera.removed) camera.remove(exitLocation)

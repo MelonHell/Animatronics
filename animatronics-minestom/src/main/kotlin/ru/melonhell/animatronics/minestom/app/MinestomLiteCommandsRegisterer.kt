@@ -10,8 +10,8 @@ import net.minestom.server.command.CommandSender
 import net.minestom.server.entity.Player
 import panda.std.Result
 import ru.melonhell.animatronics.core.commands.base.LiteModule
-import ru.melonhell.animatronics.core.craft.wrappers.CommandSenderWrapper
-import ru.melonhell.animatronics.minestom.craft.wrappers.MinestomCommandSender.Companion.wrap
+import ru.melonhell.animatronics.minestom.utils.wrap
+import ru.melonhell.survival.api.commands.SCommandSender
 
 @Singleton
 class MinestomLiteCommandsRegisterer @Inject constructor(
@@ -21,8 +21,8 @@ class MinestomLiteCommandsRegisterer @Inject constructor(
 
     init {
         val builder = LiteMinestomFactory.builder(MinecraftServer.getServer(), MinecraftServer.getCommandManager())
-        builder.contextualBind(CommandSenderWrapper::class.java) { sender, _ ->
-            Result.ok<CommandSenderWrapper, Any?>(sender.wrap())
+        builder.contextualBind(SCommandSender::class.java) { sender, _ ->
+            Result.ok<SCommandSender, Any?>(sender.wrap())
         }
 
         builder.argument(

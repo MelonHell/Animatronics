@@ -5,9 +5,9 @@ import org.bukkit.Location
 import org.bukkit.Sound
 import org.bukkit.plugin.java.JavaPlugin
 import org.bukkit.scheduler.BukkitRunnable
-import ru.melonhell.animatronics.bukkit.craft.wrappers.BukkitWorld.Companion.unwrap
-import ru.melonhell.animatronics.core.craft.wrappers.WorldWrapper
+import ru.melonhell.animatronics.bukkit.utils.unwrap
 import ru.melonhell.animatronics.core.scene.sound.SoundPlayer
+import ru.melonhell.survival.api.SWorld
 
 class SexSoundPlayer(
     private val inTick: Int,
@@ -19,7 +19,7 @@ class SexSoundPlayer(
     override var isPlaying = false
         private set
 
-    override fun play(world: WorldWrapper, position: Vector3D, maxDuration: Int) {
+    override fun play(world: SWorld, position: Vector3D, maxDuration: Int) {
         val location = Location(world.unwrap(), position.x, position.y, position.z)
         isPlaying = true
         val i = intArrayOf(0)
