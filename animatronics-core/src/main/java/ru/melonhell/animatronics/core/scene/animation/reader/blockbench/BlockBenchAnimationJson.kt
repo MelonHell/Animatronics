@@ -7,7 +7,7 @@ data class BlockBenchAnimationJson(
 ) {
     data class Animation(
         val name: String,
-        val loop: String = "false",
+        val loop: String = "once",
         val length: Double,
         val animators: Map<UUID, Animator>
     )
