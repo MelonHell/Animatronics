@@ -3,6 +3,7 @@ package ru.melonhell.animatronics.bukkit.scene.sounds
 import jakarta.inject.Inject
 import jakarta.inject.Singleton
 import org.bukkit.plugin.java.JavaPlugin
+import ru.melonhell.animatronics.core.config.data.animation.sound.MinecraftSoundConf
 import ru.melonhell.animatronics.core.config.data.animation.sound.NbsSoundConf
 import ru.melonhell.animatronics.core.config.data.animation.sound.SexSoundConf
 import ru.melonhell.animatronics.core.config.data.animation.sound.SoundConf
@@ -20,6 +21,13 @@ class BukkitSoundPlayerFactory @Inject constructor(
                 soundConf.start.toShort(),
                 File(animationFolder, soundConf.file),
                 javaPlugin
+            )
+
+            is MinecraftSoundConf -> MinecraftSoundPlayer(
+                soundConf.sound,
+                soundConf.volume,
+                soundConf.pitch,
+                soundConf.maxDistance
             )
 
             is SexSoundConf -> SexSoundPlayer(

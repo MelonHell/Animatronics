@@ -4,4 +4,4 @@ data class SexSoundConf(
     val inTick: Int,
     val outTick: Int,
     val ticks: Int
-) : SoundConf()
+) : SoundConf
