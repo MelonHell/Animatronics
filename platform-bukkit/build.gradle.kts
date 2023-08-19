@@ -17,7 +17,7 @@ bukkit {
 }
 
 dependencies {
-    api(projects.animatronicsCore)
+    api(projects.core)
 
     compileOnly(libs.paper.api)
 

@@ -1,5 +1,5 @@
 dependencies {
-    api(projects.animatronicsCore)
+    api(projects.core)
 
     compileOnly(libs.minestom.ce)
 

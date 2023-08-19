@@ -26,6 +26,10 @@ subprojects {
         }
     }
 
+    tasks.withType<Jar> {
+        archiveBaseName = "${rootProject.name}-${project.name}"
+    }
+
     java {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
