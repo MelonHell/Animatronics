@@ -7,6 +7,6 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "type")
 @JsonSubTypes(
     Type(value = NbsSoundConf::class, names = ["NBS"]),
-    Type(value = SexSoundConf::class, names = ["sex"]),
+    Type(value = MinecraftSoundConf::class, names = ["Minecraft"])
 )
-abstract class SoundConf
+interface SoundConf
