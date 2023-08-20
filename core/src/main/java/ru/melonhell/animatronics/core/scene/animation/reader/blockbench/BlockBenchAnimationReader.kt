@@ -35,7 +35,7 @@ class BlockBenchAnimationReader(
         animationJson = mapper.readValue(file, BlockBenchAnimationJson::class.java)
         animationSection = animationJson.animations.first { it.name == animationName }
         duration = (animationSection.length * 1000).toInt()
-        isCycle = animationSection.loop.lowercase() == "true"
+        isCycle = animationSection.loop.lowercase() == "loop"
     }
 
     override fun getPoseAt(frameMillis: Long): Pose {
