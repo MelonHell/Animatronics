@@ -16,7 +16,8 @@ data class Look(
         return yawRotation().multiply(pitchRotation())
     }
 
-    private fun yawRotation() = QuaternionRotation.fromAxisAngle(Vector3D.Unit.MINUS_Y, Math.toRadians(yaw.toDouble()))
+    private fun yawRotation() =
+        QuaternionRotation.fromAxisAngle(Vector3D.Unit.MINUS_Y, Math.toRadians(yaw.toDouble()))
     private fun pitchRotation() =
         QuaternionRotation.fromAxisAngle(Vector3D.Unit.PLUS_X, Math.toRadians(pitch.toDouble()))
 }

@@ -6,6 +6,8 @@ import ru.melonhell.animatronics.core.scene.animation.controller.Animation
 import ru.melonhell.animatronics.core.scene.animation.pose.EmptyPose
 import ru.melonhell.animatronics.core.scene.animation.pose.Pose
 import ru.melonhell.animatronics.core.craft.data.Transform
+import ru.melonhell.animatronics.core.utils.apacheGeometry.plus
+import ru.melonhell.animatronics.core.utils.apacheGeometry.times
 import ru.melonhell.skinlib.skinImage.SkinImage
 import ru.melonhell.survival.api.SWorld
 
@@ -40,8 +42,8 @@ class CharModel(
             updateInNextTick = false
 
             val charLocRot = Transform(
-                location.position.add(location.rotation.apply(pose.charTransform.position)),
-                location.rotation.multiply(pose.charTransform.rotation)
+                location.position + location.rotation.apply(pose.charTransform.position),
+                location.rotation * pose.charTransform.rotation
             )
 
             val updated = mutableListOf<String>()

@@ -12,6 +12,8 @@ import ru.melonhell.animatronics.core.models.SkinModel
 import ru.melonhell.animatronics.core.skinLib.uv.UvConverterData
 import ru.melonhell.animatronics.core.skinLib.uv.UvSkinImage
 import ru.melonhell.animatronics.core.craft.data.Transform
+import ru.melonhell.animatronics.core.utils.apacheGeometry.plus
+import ru.melonhell.animatronics.core.utils.apacheGeometry.times
 import ru.melonhell.skinlib.SkinService
 import ru.melonhell.skinlib.skinImage.SkinImage
 import ru.melonhell.survival.api.SWorld
@@ -37,10 +39,10 @@ class Skull(
 
     override fun teleport(pose: Transform, parent: Transform) {
         this.position = Transform(
-            parent.position.add(parent.rotation.apply(pose.position.add(offset.position))),
-            parent.rotation.multiply(offset.rotation).multiply(pose.rotation)
+            parent.position + parent.rotation.apply(pose.position + offset.position),
+            parent.rotation * offset.rotation * pose.rotation
         )
-        entity.location = position.position.add(position.rotation.apply(center.multiply(-1.0)))
+        entity.location = position.position + position.rotation.apply(center * -1.0)
         entity.transformation = ItemDisplayWrapper.Transformation(
             leftRotation = position.rotation,
             scale = scale
