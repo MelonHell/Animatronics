@@ -8,7 +8,6 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo
 @JsonSubTypes(
     Type(value = MineImatorConf::class, names = ["MineImator"]),
     Type(value = BedrockAnimConf::class, names = ["Bedrock"]),
-    Type(value = BlockBenchAnimConf::class, names = ["BlockBench"]),
-    Type(value = ColladaAnimConf::class, names = ["Collada"]),
+    Type(value = BlockBenchAnimConf::class, names = ["BlockBench"])
 )
 abstract class AnimConf

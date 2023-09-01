@@ -33,8 +33,6 @@ class AnimationReaderFactory {
                 animConf.boneBinds
             )
 
-//            is ColladaAnimConf -> ColladaAnimationReader(File(animationFolder, animConf.file))
-
             else -> throw RuntimeException("Неизвестный тип AnimationReader")
         }
     }
