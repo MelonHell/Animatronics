@@ -118,15 +118,18 @@ class BukkitCamera(
         openInventoryListeners.add(listener)
     }
 
-    override fun remove(exitLocation: EntityLocation?) {
+    override fun remove(exitLocation: EntityLocation?, onPlayerTeleported: Runnable?) {
         if (removed) return
         effectRunnable.cancel()
         removed = true
         Bukkit.getScheduler().runTask(javaPlugin, Runnable {
             chairEntity.remove()
-            if (exitLocation != null) player.teleport(exitLocation.bukkit(player.world))
+            if (exitLocation != null) {
+                player.teleport(exitLocation.bukkit(player.world))
+                onPlayerTeleported?.run()
+            }
         })
-        cameraService.remove(player.wrap())
+        cameraService.remove(player.wrap(), onPlayerTeleported = onPlayerTeleported)
         hider.show(player.wrap())
         inputListeners.clear()
     }

@@ -21,6 +21,7 @@ class PlayerSceneMemberImpl(
 
     override var onPlayerQuit = Runnable {}
     override var onPlayerSneak = Runnable {}
+    override var onPlayerTeleported = Runnable {}
     override val skin: SkinImage get() = PropertySkinImage((player.skinProperty ?: MinecraftConsts.steveSkin))
 
     override fun canStart(): Boolean = !cameraService.contains(player)
@@ -38,7 +39,7 @@ class PlayerSceneMemberImpl(
     }
 
     override fun onStop() {
-        cameraService.remove(player, exitLocation)
+        cameraService.remove(player, exitLocation, onPlayerTeleported)
     }
 
     override val name: String

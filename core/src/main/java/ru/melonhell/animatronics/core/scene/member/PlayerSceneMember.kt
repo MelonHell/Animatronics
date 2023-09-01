@@ -7,5 +7,6 @@ interface PlayerSceneMember : HumanSceneMember {
     val player: PlayerWrapper
     var onPlayerQuit: Runnable
     var onPlayerSneak: Runnable
+    var onPlayerTeleported: Runnable
     var exitLocation: EntityLocation?
 }

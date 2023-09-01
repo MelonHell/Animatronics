@@ -37,9 +37,9 @@ class CameraService(
 
     operator fun get(player: PlayerWrapper) = cameras[player]
 
-    fun remove(player: PlayerWrapper, exitLocation: EntityLocation? = null) {
+    fun remove(player: PlayerWrapper, exitLocation: EntityLocation? = null, onPlayerTeleported: Runnable? = null) {
         val camera = cameras[player] ?: return
         cameras.remove(player)
-        if (!camera.removed) camera.remove(exitLocation)
+        if (!camera.removed) camera.remove(exitLocation, onPlayerTeleported)
     }
 }
