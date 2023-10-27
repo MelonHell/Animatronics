@@ -8,6 +8,7 @@ import com.comphenix.protocol.events.PacketContainer
 import com.comphenix.protocol.events.PacketEvent
 import dev.lone.cosmeticscore.api.temporary.CosmeticAccessor
 import dev.lone.cosmeticscore.api.temporary.CosmeticsCoreApi
+import dev.lone.cosmeticscore.api.temporary.exceptions.CosmeticException
 import org.bukkit.Bukkit
 import org.bukkit.plugin.java.JavaPlugin
 import org.springframework.stereotype.Component
@@ -63,8 +64,12 @@ class ProtocolLibHider(
         Bukkit.getScheduler().runTask(plugin, Runnable {
             protocolManager.updateEntity(bukkitPlayer, protocolManager.getEntityTrackers(bukkitPlayer))
         })
-        cosmeticsMap.remove(bukkitPlayer.uniqueId)?.forEach {
-            it.equip()
+        val cosmeticAccessors = cosmeticsMap.remove(bukkitPlayer.uniqueId)
+        try {
+            cosmeticAccessors?.forEach { it.equip() }
+        } catch (e: CosmeticException) {
+            // Крч не получилось надеть косметику обратно да и хуй с ним,
+            // скорее всего это из-за того что игрок уже ливнул с сервера
         }
     }
 
