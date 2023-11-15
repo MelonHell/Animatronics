@@ -11,8 +11,8 @@ bukkit {
     main = "ru.melonhell.animatronics.bukkit.app.AnimatronicsBukkitPlugin"
     apiVersion = "1.13"
     authors = listOf("MelonHell")
-    depend = listOf("SpringSpigot", "ProtocolLib", "MelonCore", "CosmeticsCore")
-    softDepend = listOf("NoteBlockAPI")
+    depend = listOf("SpringSpigot", "ProtocolLib", "MelonCore")
+    softDepend = listOf("NoteBlockAPI", "CosmeticsCore")
     libraries = listOf(
         "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.7.22",
         "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.4",
