@@ -45,7 +45,7 @@ dependencies {
     compileOnly("ru.melonhell:MelonCore:1.0.0")
 
     // Бля ну тут крч это ну крч косметикскор путь к жарнику впихуйнуть надо
-    compileOnly(files("E:/Games_old/Minecraft/Servers/AnimXMine/plugins/CosmeticsCore_1.2.2f.jar"))
+    compileOnly(files("E:/Downloads/CosmeticsCore_1.2.3d.jar"))
 
     implementation("cloud.commandframework:cloud-paper:1.8.0")
 }

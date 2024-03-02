@@ -18,7 +18,6 @@ import java.util.UUID
 
 class CosmeticsCoreProtocolLibHider(
     plugin: JavaPlugin,
-    private val cosmeticsCoreApi: CosmeticsCoreApi
 ) : Hider, PacketAdapter(
     plugin,
     ListenerPriority.LOWEST,
@@ -43,7 +42,8 @@ class CosmeticsCoreProtocolLibHider(
         protocolManager.getEntityTrackers(bukkitPlayer).forEach {
             protocolManager.sendServerPacket(it, container)
         }
-        val equippedCosmeticsAccessors: MutableList<CosmeticAccessor> = cosmeticsCoreApi.getEquippedCosmeticsAccessors(bukkitPlayer) as MutableList<CosmeticAccessor>
+
+        val equippedCosmeticsAccessors: MutableList<CosmeticAccessor> = CosmeticsCoreApi.getEquippedCosmeticsAccessors(bukkitPlayer) as MutableList<CosmeticAccessor>
         val cosmeticAccessors = arrayListOf<CosmeticAccessor>()
         cosmeticsMap[bukkitPlayer.uniqueId] = cosmeticAccessors
         val unequipped = arrayListOf<String>()

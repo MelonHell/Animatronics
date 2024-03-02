@@ -11,7 +11,7 @@ class HiderConfiguration {
     @Bean
     fun hider(javaPlugin: JavaPlugin): Hider {
         return if (Bukkit.getPluginManager().getPlugin("CosmeticsCore") != null) {
-            CosmeticsCoreProtocolLibHider(javaPlugin, dev.lone.cosmeticscore.api.temporary.CosmeticsCoreApi())
+            CosmeticsCoreProtocolLibHider(javaPlugin)
         } else {
             ProtocolLibHider(javaPlugin)
         }
